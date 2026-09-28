@@ -1,0 +1,11 @@
+{
+ "jar_round_D20": 3.591620334016625,
+ "jar_round_D100": 16.390865250024945,
+ "lstm_epoch_D100": 0.8675726181245409,
+ "lstm_epoch_D1000": 9.164646235818509,
+ "mamba_epoch_D100": 7.132844756706618,
+ "mamba_epoch_D1000": 65.53263470879756,
+ "transformer_epoch_D100": 1.3244064172613434,
+ "transformer_epoch_D1000": 40.10733190923929,
+ "jar_training_protocol_v2": 799.2994233616628
+}

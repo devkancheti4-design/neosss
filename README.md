@@ -445,7 +445,7 @@ fresh seeds 71-73; success fixed in advance: recall >= 90% at delay 100.
 cells for a guaranteed linear readout, and the laws built 16-36. 128 players cost about 1.9x per
 seed. CPU minutes were measured with 12 runs sharing the machine, so they are inflated.
 
-## Rivals trained with backprop, same task and same test episodes
+## Rivals trained with backprop, same task and same test episodes (3 seeds each)
 
 Learning rate picked on seed 71's validation from {3e-4, 1e-3, 3e-3}, then fixed. Backprop
 models see each episode on its own; the jar and reservoir run all episodes back to back.
@@ -453,9 +453,19 @@ models see each episode on its own; the jar and reservoir run all episodes back 
 | model | trained and tested at 100 | trained at 100, tested at 1,000 | trained and tested at 1,000 |
 |---|---|---|---|
 | **memory jar** (8, 16, 32 symbols) | **100%** | **100%** (every seed) | - (trained at 100 only) |
-| transformer, 8 / 32 symbols | 100% / 100% | **fails**: 15% / 3.7% | **100% / 100%** (3-8 epochs) |
-| Mamba-style, 8 / 32 symbols | 100% / 100% | 100% / 82.9% (52, 99, 97%) | **fails**: 12.2% / 3.4% (chance) |
+| transformer, 8 / 32 symbols | 100% / 100% | **fails**: 17.9% / 3.7% | **100% / 100%** (2-3 epochs) |
+| Mamba-style, 8 / 32 symbols | 100% / 100% | unreliable: 100, 39, 52% / 52, 99, 97% | **fails**: chance |
 | LSTM, tuned, 8 / 32 symbols | chance | chance | chance |
 | reservoir, 8 / 32 symbols | 100% / 100% | - | chance |
 
-Seeds 72-73 for the transformer and Mamba at delay 1,000 were still running when this was written.
+## Cost, clean (one CPU thread, idle machine, `python3 cost_bench.py`)
+
+| | memory jar | transformer | Mamba-style | LSTM | reservoir |
+|---|---|---|---|---|---|
+| training to a working model | 799 s (at 100, holds at 1,000) | 80-120 s (at 1,000) | 50 s at 100 (carry-over unreliable) | never works | ~6 s (at 100 only) |
+| running one 1,000-step episode | 11.5 ms | 6.5 ms | 12.2 ms | 1.5 ms | 1.8 ms |
+
+The jar is neither cheap to train nor cheap to run in real time. Its operation count per step is
+small, but it is many small element-wise steps, so it runs 7.6x slower than an LSTM here. Its
+distinguishing result is reliability: learn at 100 steps, hold at 1,000, on every seed, with no
+gradients.

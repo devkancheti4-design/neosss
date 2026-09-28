@@ -117,6 +117,7 @@ repeat 3.9%, contrast 0.0%; steps shrink 87%, grow 13%.
 
 Cost at delay 100, same CPU: jar training 5.8 min (~1e12 ops), LSTM 1 min (~3e12),
 reservoir 1 s (~1e9). Running cost per step: jar ~6,000 ops, reservoir ~25,000, LSTM ~140,000.
+**Corrected in section 11.4:** in measured real time the jar runs 7.6x slower than the LSTM.
 
 ### 4.5 Replication
 
@@ -263,8 +264,8 @@ Success rates use the Wilson 95% interval:
   and sent dots exploring with shrinking steps.
 - Jar LM is 14 points behind an LSTM; nested jars are worse than one.
 - Mixed noise ≥ 0.3 destroys memory (flag detection).
-- A transformer trained at delay 1,000 also gets 100%, in 2-8 CPU-minutes, faster than the jar's ~28 (section 11).
-- The jar is not cheaper to train than transformer or Mamba on this task; the reservoir is far cheaper.
+- A transformer trained at delay 1,000 also gets 100%, in 80-120 s of one thread, 7-10x cheaper than the jar's 799 s (section 11).
+- The jar is neither cheap to train nor cheap to run in real time: 11.5 ms per 1,000-step episode vs 1.5 ms for an LSTM (section 11.4). The earlier "cheap to run" claim counted operations, not time.
 - Later skills under the routing law formed fewer cells (2 of 6 below 90%); fixed by the two fixes (section 10).
 
 ## 8. Open problems and next steps
@@ -273,7 +274,7 @@ Success rates use the Wilson 95% interval:
 2. Flag-detector law: read the flag over several steps / by timing, to approach the P_dec ceiling.
 3. Routing law v2: HELPS_NOW as individual relevance, formally.
 4. Scale: 32 symbols and 128 players done (12/12). Next: several items at once, 256+ symbols, real sequence data.
-5. Rivals done at small scale (section 11). Next: finish seeds 72-73 at delay 1,000, idle-machine cost benchmark, matched-compute comparison.
+5. Rivals and clean cost done (section 11). Next: a fused jar kernel to see if running cost can drop; train-short/test-long on real sequence data.
 6. Reddit post: drafted with honest numbers, **not posted**; needs the subreddit and explicit OK.
 
 ## 9. Reproduce
@@ -354,24 +355,23 @@ the bound. TAKE is applied after the wall step, so held cells lose no dimension 
 
 | model | at 100 | trained at 100, tested at 1,000 | trained at 1,000 |
 |---|---|---|---|
-| memory jar | 100% | 100% on every seed (8, 16, 32 symbols) | not needed |
-| transformer (2 layers, width 64, ~100k weights) | 100% | fails: 15% (8 sym), 3.7% (32 sym) | 100% (3-8 epochs) |
-| Mamba-style SSM (2 layers, ~67k weights) | 100% | 100% (8 sym); 52 / 99 / 97% (32 sym) | fails: chance |
+| memory jar | 100% | 100% on every seed (8, 16, 32 symbols; 12/12 plus 30/30 earlier) | not needed |
+| transformer (2 layers, width 64, ~100k weights) | 100% | fails: 17.9% (8 sym), 3.7% (32 sym) | **100%, 6/6 seeds** (2-3 epochs at the chosen rate) |
+| Mamba-style SSM (2 layers, ~67k weights) | 100% | unreliable: 100 / 39 / 52% (8 sym), 52 / 99 / 97% (32 sym) | fails: chance, 6/6 seeds |
 | LSTM, tuned (128 hidden) | chance | chance | chance |
 | reservoir (500 units) | 100% | - | chance |
 
-- The transformer solves the task outright when trained at the length it is tested on, quickly
-  (2-8 CPU-minutes at delay 1,000). It cannot carry a delay-100 skill to 1,000 (its positions
-  at 1,000 were never seen).
-- Mamba is the reverse: it cannot learn at 1,000 from scratch (gradient through 1,000 steps), but
-  a delay-100 skill mostly carries over; the carry-over depends on the learning rate (seed 71,
-  32 symbols: 52% at 1e-3, 98% at 3e-3), so it is not reliable.
+All cells are 3 seeds (71-73); learning rate picked on seed 71's validation.
+
+- The transformer solves the task outright when trained at the length it is tested on, and
+  cheaply (80-120 s of one CPU thread at delay 1,000). It cannot carry a delay-100 skill to 1,000.
+- Mamba is the reverse: it cannot learn at 1,000 from scratch, and a delay-100 skill carries
+  over on only 3 of 6 seed/symbol pairs at >= 90%; it depends on seed and learning rate.
 - The jar is the only model tested that learns at 100 and holds at 1,000 on every seed, with no
   gradients. It is **not** the only model that can solve delay 1,000: the transformer can, if
-  trained there.
+  trained there, faster and cheaper.
 - Fairness notes: backprop models reset per episode while the jar runs continuously (harder for
   the jar); every backprop model got a learning-rate search, the jar used fixed settings.
-- Pending when written: seeds 72-73 of the transformer and Mamba at delay 1,000.
 
 ### 11.3 Predictions vs results
 
@@ -387,15 +387,36 @@ the bound. TAKE is applied after the wall step, so held cells lose no dimension 
 | reservoir 100% at 100, lower with 32 symbols | half wrong: 100% with 32 symbols too |
 | reservoir chance at 1,000 | correct |
 | the jar will not be the only model that recalls at 1,000 | correct: the transformer does |
+| jar training costs about 1-2 epochs of LSTM or Mamba, less than the transformer at 1,000 | **wrong**: jar 799 s = ~12 Mamba epochs at 1,000, 7-10x a successful transformer run (80-120 s) |
+| reservoir 100-1,000x cheaper to train | correct: ~6 s at delay 100, ~130x cheaper than the jar |
+| jar cheapest to run once trained (fewest operations per step) | **wrong** in real time: jar 11.5 ms per 1,000-step episode vs LSTM 1.5, reservoir 1.8, transformer 6.5, Mamba 12.2 |
 
-### 11.4 Cost
+### 11.4 Cost (clean: one CPU thread, idle machine, `cost_bench.py`)
 
-Training (CPU-seconds, single-threaded, 12 runs sharing the machine, so inflated):
-jar 27-29 CPU-min per seed (64 players), 50-53 (128 players); transformer at 1,000: 2-8 CPU-min;
-Mamba at 100: 1.4-5 CPU-min, at 1,000 (failed): 16-61 CPU-min; LSTM at 1,000: 2-11 CPU-min;
-reservoir: 0.1 (at 100) to 1 CPU-min (at 1,000). So the jar trains **slower** than the
-transformer and Mamba here, and the reservoir is the cheapest by far. Per-step running cost on an
-idle machine: `cost_bench.py` (pending).
+Training, per unit and per run:
+
+| model | unit cost | units used | one successful run | incl. learning-rate search |
+|---|---|---|---|---|
+| memory jar (protocol v2) | 3.6 s per round at 20, 16.4 s at 100 | 40 + 40 rounds | **799 s** | none needed (fixed settings) |
+| transformer at 1,000 | 40.1 s per epoch | 2-3 (chosen rate) | **80-120 s** | 13 epochs, 521 s |
+| transformer at 100 | 1.3 s per epoch | 2-5 | 3-7 s (but fails at 1,000) | ~15 s |
+| Mamba at 100 | 7.1 s per epoch | 7 | 50 s (carry-over unreliable) | ~210 s |
+| Mamba at 1,000 | 65.5 s per epoch | 13-19 | fails | fails |
+| LSTM at 1,000 | 9.2 s per epoch | 9-19 | fails | fails |
+| reservoir | - | - | ~6 s at 100 | 4 settings |
+
+Running once trained (one 1,000-step episode per stream, batched, one thread):
+LSTM **1.5 ms**, reservoir 1.8 ms, transformer 6.5 ms, jar 11.5 ms, Mamba 12.2 ms.
+
+Correction to section 4.4: the jar's per-step operation count is small (~6,000 for 64 players
+vs ~140,000 for the LSTM), but in real time it is 7.6x **slower** than the LSTM, because it is
+many small element-wise steps (3 physics ticks, catch checks, the memory law) instead of a few
+large fused matrix products. Counting operations flattered it. A fused kernel or hardware built
+for particle physics could change this; as implemented, the jar is neither cheap to train nor
+cheap to run.
+
+(The earlier CPU-minute figures, 27-53 per seed, were measured with 12 runs sharing the machine;
+the clean jar figure is 13.3 min at 64 players.)
 
 ## 12. File map
 

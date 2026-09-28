@@ -33,3 +33,7 @@ picked learning rates: {'lstm D100': 0.001, 'lstm D1000': 0.0003, 'mamba D100': 
   {"val": 1.0, "test": 1.0, "best_epoch": 9, "epochs": 9, "params": 69856, "test_at_1000": 0.97, "kind": "mamba", "symbols": 32, "delay": 100, "seed": 73, "lr": 0.001, "seconds": 103.8, "cpu_seconds": 101.6}
   {"val": 0.026, "test": 0.03, "best_epoch": 2, "epochs": 10, "params": 88608, "kind": "lstm", "symbols": 32, "delay": 1000, "seed": 73, "lr": 0.0003, "seconds": 117.9, "cpu_seconds": 119.2}
   {"val": 0.032, "test": 0.032, "best_epoch": 3, "epochs": 11, "params": 88608, "kind": "lstm", "symbols": 32, "delay": 1000, "seed": 72, "lr": 0.0003, "seconds": 130.4, "cpu_seconds": 131.8}
+  {"val": 0.044, "test": 0.036, "best_epoch": 1, "epochs": 9, "params": 69856, "kind": "mamba", "symbols": 32, "delay": 1000, "seed": 72, "lr": 0.0003, "seconds": 1011.6, "cpu_seconds": 961.8}
+  {"val": 0.038, "test": 0.028, "best_epoch": 2, "epochs": 10, "params": 69856, "kind": "mamba", "symbols": 32, "delay": 1000, "seed": 73, "lr": 0.0003, "seconds": 1132.6, "cpu_seconds": 1081.5}
+  {"val": 1.0, "test": 1.0, "best_epoch": 2, "epochs": 2, "params": 104480, "kind": "transformer", "symbols": 32, "delay": 1000, "seed": 72, "lr": 0.003, "seconds": 151.6, "cpu_seconds": 152.6}
+  {"val": 1.0, "test": 1.0, "best_epoch": 2, "epochs": 2, "params": 104480, "kind": "transformer", "symbols": 32, "delay": 1000, "seed": 73, "lr": 0.003, "seconds": 134.7, "cpu_seconds": 136.7}

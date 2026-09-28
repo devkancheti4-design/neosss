@@ -1,8 +1,9 @@
-"""Cost once trained: wall-clock to run one 1,000-step recall episode, per stream, on ONE thread.
+"""Clean cost on ONE thread, idle machine, 8 symbols.
 
-Every model processes the same 200 episodes at delay 1,000 (8 symbols) in batches; time is
-divided by the number of episodes. Run on an idle machine. Training cost comes from each run's
-own cpu_seconds (all training runs were single-threaded).
+Running cost: wall-clock to run one 1,000-step recall episode per stream (200 episodes, batched).
+Training cost per unit: one jar optimizer round (16 candidate jars, 1,024 practice episodes) at
+delay 20 and 100, and one epoch (63 batches of 32 plus validation) of each backprop model at
+delay 100 and 1,000. Totals = units actually used by each run (rounds or epochs from its file).
 """
 import json
 import sys
@@ -71,8 +72,48 @@ def net_cost(kind, batch=50):
     return timed(run)
 
 
+def jar_round(Dr, theta_path):
+    task = mj.MemoryTask(Dr, 71)
+    T = torch.load(theta_path)[None].repeat(16, 1) + 0.1 * torch.randn(16, 6 * ro.N)
+    seeds = torch.arange(1024) * 7 + 5
+    t0 = time.perf_counter()
+    task.losses(T, seeds, None)
+    return time.perf_counter() - t0
+
+
+def net_epoch(kind, Dr):
+    X, y = rt.make_episodes(rt.TRAIN + rt.VAL, Dr, seed=5)
+    Xt, yt = torch.from_numpy(X), torch.from_numpy(y)
+    net = rm.Net(kind)
+    opt = torch.optim.Adam(net.parameters(), 1e-3)
+    t0 = time.perf_counter()
+    for i in range(3):
+        loss = torch.nn.functional.cross_entropy(net(Xt[i * 32:(i + 1) * 32]), yt[i * 32:(i + 1) * 32])
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    batch = (time.perf_counter() - t0) / 3
+    net.eval()
+    t0 = time.perf_counter()
+    with torch.no_grad():
+        for i in range(rt.TRAIN, rt.TRAIN + rt.VAL, 50):
+            net(Xt[i:i + 50])
+    return 63 * batch + (time.perf_counter() - t0)
+
+
 if __name__ == "__main__":
-    out = {"jar_64_players": jar_cost(sys.argv[1] if len(sys.argv) > 1 else "replicate_mem/jar_seed21.pt"),
+    jar_path = sys.argv[1] if len(sys.argv) > 1 else "replicate_mem/jar_seed21.pt"
+    unit = {"jar_round_D20": jar_round(20, jar_path), "jar_round_D100": jar_round(100, jar_path)}
+    for kind in ("lstm", "mamba", "transformer"):
+        for Dr in (100, 1000):
+            unit[f"{kind}_epoch_D{Dr}"] = net_epoch(kind, Dr)
+            print(f"  {kind} epoch at {Dr}: {unit[f'{kind}_epoch_D{Dr}']:.1f}s", flush=True)
+    unit["jar_training_protocol_v2"] = 40 * unit["jar_round_D20"] + 40 * unit["jar_round_D100"]
+    for k, v in unit.items():
+        print(f"  {k:26s} {v:8.1f} s (1 thread)", flush=True)
+    json.dump(unit, open("race_models/training_unit_cost.json", "w"), indent=1)
+
+    out = {"jar_64_players": jar_cost(jar_path),
            "reservoir_500": reservoir_cost()}
     for kind in ("lstm", "mamba", "transformer"):
         out[kind] = net_cost(kind)
