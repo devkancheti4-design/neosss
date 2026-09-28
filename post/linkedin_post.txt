@@ -1,0 +1,20 @@
+Research update: a gradient-free "jar" model that remembers perfectly over long delays
+
+I've been building a new kind of model: a swarm of interacting particles, steered by a small set of rules instead of backpropagation. No gradients anywhere.
+
+The test: remember one of 32 symbols through 1,000 steps of noise, after training at only 100 steps.
+
+• Jar: 100% recall, 12 of 12 fresh runs (8 to 32 symbols, 64 to 128 particles)
+• Mamba-style state-space model: 82.9% on average; only half of runs held
+• Transformer: 3.7% (chance). It does reach 100% if trained directly at 1,000 steps.
+• LSTM: chance
+
+Also:
+• Zero forgetting while learning three skills one after another
+• The fastest model that solves the task when processing one step at a time: 46 ms per 1,000 steps, against 125 ms for a transformer
+
+Honest limits: trains 5-8x slower than a transformer; behind backprop on images, text and few-shot learning; tested on a synthetic memory task (30 seeds at 8 symbols, 3 seeds per larger setting).
+
+Every prediction was written down before the tests ran.
+
+#MachineLearning #AIResearch
