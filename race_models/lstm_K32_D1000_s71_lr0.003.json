@@ -1,0 +1,1 @@
+{"val": 0.044, "test": 0.026, "best_epoch": 8, "epochs": 16, "params": 88608, "kind": "lstm", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.003, "seconds": 531.0, "cpu_seconds": 355.9}

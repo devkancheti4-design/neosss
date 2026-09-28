@@ -1,0 +1,35 @@
+24 jobs, symbols 32
+  {"val": 1.0, "test": 1.0, "radius": 0.95, "leak": 0.1, "params": 16000, "kind": "reservoir", "symbols": 32, "delay": 100, "seed": 72, "lr": null, "seconds": 7.8, "cpu_seconds": 6.3}
+  {"val": 1.0, "test": 1.0, "radius": 0.95, "leak": 0.1, "params": 16000, "kind": "reservoir", "symbols": 32, "delay": 100, "seed": 71, "lr": null, "seconds": 8.0, "cpu_seconds": 6.4}
+  {"val": 1.0, "test": 1.0, "radius": 0.95, "leak": 0.1, "params": 16000, "kind": "reservoir", "symbols": 32, "delay": 100, "seed": 73, "lr": null, "seconds": 8.0, "cpu_seconds": 6.4}
+  {"val": 0.04, "test": 0.038, "radius": 0.95, "leak": 0.1, "params": 16000, "kind": "reservoir", "symbols": 32, "delay": 1000, "seed": 71, "lr": null, "seconds": 70.1, "cpu_seconds": 58.4}
+  {"val": 0.046, "test": 0.016, "radius": 0.95, "leak": 0.1, "params": 16000, "kind": "reservoir", "symbols": 32, "delay": 1000, "seed": 72, "lr": null, "seconds": 69.6, "cpu_seconds": 57.7}
+  {"val": 0.04, "test": 0.034, "best_epoch": 3, "epochs": 11, "params": 88608, "test_at_1000": 0.038, "kind": "lstm", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.0003, "seconds": 47.4, "cpu_seconds": 28.5}
+  {"val": 0.038, "test": 0.026, "radius": 0.95, "leak": 0.1, "params": 16000, "kind": "reservoir", "symbols": 32, "delay": 1000, "seed": 73, "lr": null, "seconds": 62.3, "cpu_seconds": 53.0}
+  {"val": 0.042, "test": 0.032, "best_epoch": 6, "epochs": 14, "params": 88608, "test_at_1000": 0.024, "kind": "lstm", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.001, "seconds": 55.7, "cpu_seconds": 33.5}
+  {"val": 0.036, "test": 0.024, "best_epoch": 4, "epochs": 12, "params": 88608, "test_at_1000": 0.04, "kind": "lstm", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.003, "seconds": 51.9, "cpu_seconds": 30.3}
+  {"val": 1.0, "test": 1.0, "best_epoch": 7, "epochs": 7, "params": 69856, "test_at_1000": 0.524, "kind": "mamba", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.001, "seconds": 278.4, "cpu_seconds": 150.3}
+  {"val": 0.036, "test": 0.04, "best_epoch": 1, "epochs": 9, "params": 69856, "test_at_1000": 0.03, "kind": "mamba", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.0003, "seconds": 343.6, "cpu_seconds": 183.9}
+  {"val": 1.0, "test": 1.0, "best_epoch": 5, "epochs": 5, "params": 104480, "test_at_1000": 0.026, "kind": "transformer", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.0003, "seconds": 48.2, "cpu_seconds": 27.3}
+  {"val": 1.0, "test": 1.0, "best_epoch": 3, "epochs": 3, "params": 104480, "test_at_1000": 0.026, "kind": "transformer", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.001, "seconds": 33.9, "cpu_seconds": 19.8}
+  {"val": 1.0, "test": 1.0, "best_epoch": 2, "epochs": 2, "params": 104480, "test_at_1000": 0.058, "kind": "transformer", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.003, "seconds": 28.5, "cpu_seconds": 16.0}
+  {"val": 1.0, "test": 1.0, "best_epoch": 7, "epochs": 7, "params": 69856, "test_at_1000": 0.982, "kind": "mamba", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.003, "seconds": 271.2, "cpu_seconds": 151.6}
+  {"val": 0.05, "test": 0.022, "best_epoch": 12, "epochs": 20, "params": 88608, "kind": "lstm", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.001, "seconds": 786.3, "cpu_seconds": 446.9}
+  {"val": 0.06, "test": 0.026, "best_epoch": 23, "epochs": 30, "params": 88608, "kind": "lstm", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.0003, "seconds": 1148.0, "cpu_seconds": 674.5}
+  {"val": 0.044, "test": 0.026, "best_epoch": 8, "epochs": 16, "params": 88608, "kind": "lstm", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.003, "seconds": 531.0, "cpu_seconds": 355.9}
+  {"val": 0.04, "test": 0.034, "best_epoch": 2, "epochs": 10, "params": 69856, "kind": "mamba", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.0003, "seconds": 5233.7, "cpu_seconds": 3068.6}
+  {"val": 0.04, "test": 0.03, "best_epoch": 2, "epochs": 10, "params": 69856, "kind": "mamba", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.001, "seconds": 5042.4, "cpu_seconds": 2960.1}
+  {"val": 1.0, "test": 1.0, "best_epoch": 8, "epochs": 8, "params": 104480, "kind": "transformer", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.0003, "seconds": 471.2, "cpu_seconds": 459.4}
+  {"val": 1.0, "test": 1.0, "best_epoch": 4, "epochs": 4, "params": 104480, "kind": "transformer", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.001, "seconds": 249.3, "cpu_seconds": 244.5}
+  {"val": 1.0, "test": 1.0, "best_epoch": 3, "epochs": 3, "params": 104480, "kind": "transformer", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.003, "seconds": 195.8, "cpu_seconds": 192.2}
+  {"val": 0.036, "test": 0.026, "best_epoch": 1, "epochs": 9, "params": 69856, "kind": "mamba", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.003, "seconds": 1053.4, "cpu_seconds": 972.9}
+picked learning rates: {'lstm D100': 0.001, 'lstm D1000': 0.0003, 'mamba D100': 0.001, 'mamba D1000': 0.0003, 'transformer D100': 0.003, 'transformer D1000': 0.003}
+12 jobs, symbols 32
+  {"val": 0.042, "test": 0.038, "best_epoch": 3, "epochs": 11, "params": 88608, "test_at_1000": 0.032, "kind": "lstm", "symbols": 32, "delay": 100, "seed": 73, "lr": 0.001, "seconds": 14.8, "cpu_seconds": 14.7}
+  {"val": 0.038, "test": 0.026, "best_epoch": 4, "epochs": 12, "params": 88608, "test_at_1000": 0.028, "kind": "lstm", "symbols": 32, "delay": 100, "seed": 72, "lr": 0.001, "seconds": 16.0, "cpu_seconds": 15.8}
+  {"val": 1.0, "test": 1.0, "best_epoch": 7, "epochs": 7, "params": 69856, "test_at_1000": 0.994, "kind": "mamba", "symbols": 32, "delay": 100, "seed": 72, "lr": 0.001, "seconds": 82.9, "cpu_seconds": 82.0}
+  {"val": 1.0, "test": 1.0, "best_epoch": 2, "epochs": 2, "params": 104480, "test_at_1000": 0.034, "kind": "transformer", "symbols": 32, "delay": 100, "seed": 72, "lr": 0.003, "seconds": 8.9, "cpu_seconds": 8.6}
+  {"val": 1.0, "test": 1.0, "best_epoch": 2, "epochs": 2, "params": 104480, "test_at_1000": 0.02, "kind": "transformer", "symbols": 32, "delay": 100, "seed": 73, "lr": 0.003, "seconds": 9.0, "cpu_seconds": 8.4}
+  {"val": 1.0, "test": 1.0, "best_epoch": 9, "epochs": 9, "params": 69856, "test_at_1000": 0.97, "kind": "mamba", "symbols": 32, "delay": 100, "seed": 73, "lr": 0.001, "seconds": 103.8, "cpu_seconds": 101.6}
+  {"val": 0.026, "test": 0.03, "best_epoch": 2, "epochs": 10, "params": 88608, "kind": "lstm", "symbols": 32, "delay": 1000, "seed": 73, "lr": 0.0003, "seconds": 117.9, "cpu_seconds": 119.2}
+  {"val": 0.032, "test": 0.032, "best_epoch": 3, "epochs": 11, "params": 88608, "kind": "lstm", "symbols": 32, "delay": 1000, "seed": 72, "lr": 0.0003, "seconds": 130.4, "cpu_seconds": 131.8}

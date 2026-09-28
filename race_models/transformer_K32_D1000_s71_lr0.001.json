@@ -1,0 +1,1 @@
+{"val": 1.0, "test": 1.0, "best_epoch": 4, "epochs": 4, "params": 104480, "kind": "transformer", "symbols": 32, "delay": 1000, "seed": 71, "lr": 0.001, "seconds": 249.3, "cpu_seconds": 244.5}

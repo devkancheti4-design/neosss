@@ -1,0 +1,1 @@
+{"val": 0.036, "test": 0.04, "best_epoch": 1, "epochs": 9, "params": 69856, "test_at_1000": 0.03, "kind": "mamba", "symbols": 32, "delay": 100, "seed": 71, "lr": 0.0003, "seconds": 343.6, "cpu_seconds": 183.9}

@@ -425,3 +425,37 @@ searches only free players' settings. Same seeds 61-63 as above.
 All 9 skills reached 100% (7/9 without the fixes), with zero forgetting and 0 alarms. Later
 skills claim about twice as many memory cells, so the pool fills faster (40-42 of 64 after
 three skills, was 25-30). 3 seeds; not yet replicated on fresh seeds.
+
+# Scale, rival models and cost, small scale (`replicate.py`, `race_models.py`, predictions in `PREDICTIONS_scale.md`)
+
+Predictions were written and committed before any run. Memory jar = all four laws, protocol v2,
+fresh seeds 71-73; success fixed in advance: recall >= 90% at delay 100.
+
+## More symbols and more players (`SYMBOLS=.. PLAYERS=.. PROTOCOL=v2 JAR=memory python3 replicate.py ...`)
+
+| symbols | players | success | recall 100 / 500 / 1,000 (mean) | controls (chance) | memory cells | training CPU-min per seed |
+|---|---|---|---|---|---|---|
+| 8 | 64 (earlier, 30 seeds) | 30/30 | 100.0 / 99.9 / 100.0% | 12.5% | 11-25 | ~28 |
+| 16 | 64 | **3/3** | 100.0 / 99.9 / 100.0% | 6.1-6.4% (6.3%) | 17-22 | 27 |
+| 32 | 64 | **3/3** | 99.9 / 100.0 / 100.0% | 2.9-3.3% (3.1%) | 16-25 | 29 |
+| 8 | 128 | **3/3** | 100.0 / 100.0 / 100.0% | 12.7-14.7% (12.5%) | 19-23 | 50 |
+| 32 | 128 | **3/3** | 99.9 / 99.9 / 100.0% | 2.7-3.1% (3.1%) | 34-36 | 53 |
+
+12/12 runs succeeded, lowest single score 99.8%. As predicted: 32 symbols needs >= 11 memory
+cells for a guaranteed linear readout, and the laws built 16-36. 128 players cost about 1.9x per
+seed. CPU minutes were measured with 12 runs sharing the machine, so they are inflated.
+
+## Rivals trained with backprop, same task and same test episodes
+
+Learning rate picked on seed 71's validation from {3e-4, 1e-3, 3e-3}, then fixed. Backprop
+models see each episode on its own; the jar and reservoir run all episodes back to back.
+
+| model | trained and tested at 100 | trained at 100, tested at 1,000 | trained and tested at 1,000 |
+|---|---|---|---|
+| **memory jar** (8, 16, 32 symbols) | **100%** | **100%** (every seed) | - (trained at 100 only) |
+| transformer, 8 / 32 symbols | 100% / 100% | **fails**: 15% / 3.7% | **100% / 100%** (3-8 epochs) |
+| Mamba-style, 8 / 32 symbols | 100% / 100% | 100% / 82.9% (52, 99, 97%) | **fails**: 12.2% / 3.4% (chance) |
+| LSTM, tuned, 8 / 32 symbols | chance | chance | chance |
+| reservoir, 8 / 32 symbols | 100% / 100% | - | chance |
+
+Seeds 72-73 for the transformer and Mamba at delay 1,000 were still running when this was written.

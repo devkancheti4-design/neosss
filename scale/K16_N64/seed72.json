@@ -1,0 +1,1 @@
+{"seed": 72, "recall_100": 1.0, "recall_500": 1.0, "recall_1000": 1.0, "control_shuffled": 0.064, "control_hidden": 0.066, "control_untrained": 0.064, "memory_cells": 22, "left_chase": 33, "ignore_noise": 37, "seconds": 3202, "cpu_seconds": 1779, "symbols": 16, "players": 64}

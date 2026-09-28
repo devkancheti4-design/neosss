@@ -46,6 +46,8 @@ memory above σ ≈ 0.17, and later skills form fewer memory cells.
 | Memory law makes working memory reliable | 30/30 fresh seeds ≥ 90% at delay 100 (95% CI 89–100%); mean recall 100.0 / 99.9 / 100.0% at 100 / 500 / 1,000 steps; controls at chance |
 | Without the memory law it was unreliable | protocol v1 6/10, protocol v2 7/10 |
 | Routing law gives zero forgetting | 9/9 re-tests of old skills with their original readout returned exactly their learned accuracy; without it skill A fell 100% → 13% |
+| Memory jar scales to 32 symbols and 128 players | 12/12 fresh seeds, 99.8-100% at 100 / 500 / 1,000 (section 11) |
+| Learns at 100, holds at 1,000, every seed, no gradients | transformer fails that (2-15%), Mamba is unreliable (52-100%) (section 11) |
 | Two fixes make new skills learn reliably | 9/9 skills 100% on seeds 61-63 (was 7/9), zero forgetting kept |
 | Forgetting without routing was a routing problem, not lost info | refitted readout recovered skill A 13% → 100% |
 | The math predicts the mixed-noise failure | predicted 19.3% / 12.5%, measured 16.3% / 12.2% at σ = 0.3 / 0.6 |
@@ -261,6 +263,8 @@ Success rates use the Wilson 95% interval:
   and sent dots exploring with shrinking steps.
 - Jar LM is 14 points behind an LSTM; nested jars are worse than one.
 - Mixed noise ≥ 0.3 destroys memory (flag detection).
+- A transformer trained at delay 1,000 also gets 100%, in 2-8 CPU-minutes, faster than the jar's ~28 (section 11).
+- The jar is not cheaper to train than transformer or Mamba on this task; the reservoir is far cheaper.
 - Later skills under the routing law formed fewer cells (2 of 6 below 90%); fixed by the two fixes (section 10).
 
 ## 8. Open problems and next steps
@@ -268,8 +272,8 @@ Success rates use the Wilson 95% interval:
 1. Two fixes worked (9/9, section 10): make them default; replicate on fresh seeds; test 5+ skills until the pool runs out.
 2. Flag-detector law: read the flag over several steps / by timing, to approach the P_dec ceiling.
 3. Routing law v2: HELPS_NOW as individual relevance, formally.
-4. Scale: 32 symbols, several items at once, 128+ players.
-5. Fair comparisons: tuned LSTM, a small transformer and a state-space model at matched compute.
+4. Scale: 32 symbols and 128 players done (12/12). Next: several items at once, 256+ symbols, real sequence data.
+5. Rivals done at small scale (section 11). Next: finish seeds 72-73 at delay 1,000, idle-machine cost benchmark, matched-compute comparison.
 6. Reddit post: drafted with honest numbers, **not posted**; needs the subreddit and explicit OK.
 
 ## 9. Reproduce
@@ -293,6 +297,16 @@ python3 routed.py 3 61 62 63
 FIXES=1 OUT=routed_fixes python3 routed.py 3 61 62 63
 ```
 
+```bash
+SYMBOLS=32 PLAYERS=128 PROTOCOL=v2 JAR=memory OUT=scale/K32_N128 python3 replicate.py 2 71 72 73
+```
+```bash
+SYMBOLS=32 OUT=race_models python3 race_models.py 2 100,1000 71,72,73
+```
+```bash
+python3 summarize_scale.py
+```
+
 Needs Python 3, numpy, torch, scikit-learn. All runs are seeded.
 
 ## 10. Two-fixes results (run 2026-09-28, 64 min, `routed_fixes/`)
@@ -312,7 +326,78 @@ Needs Python 3, numpy, torch, scikit-learn. All runs are seeded.
   exhaustion (POOL_LOW) becomes the next limit to test.
 - Caveat: 3 seeds. It is a paired comparison on the same seeds, but it is not a replication study.
 
-## 11. File map
+## 11. Scale, rival models and cost (2026-09-28, small scale)
+
+Predictions: `PREDICTIONS_scale.md`, committed (d4b7235) before any run. Code: `replicate.py`
+(env SYMBOLS, PLAYERS), `race_models.py`, `summarize_scale.py` (rebuilds every table below from
+the saved files), `cost_bench.py`. Results: `scale/K*_N*/`, `race_models/`.
+
+### 11.1 More symbols, more players (memory jar, protocol v2, seeds 71-73)
+
+| symbols | players | success | recall 100 / 500 / 1,000 | controls (chance) | cells | CPU-min/seed |
+|---|---|---|---|---|---|---|
+| 16 | 64 | 3/3 | 100.0 / 99.9 / 100.0% | 6.1-6.4% (6.3%) | 17-22 | 27 |
+| 32 | 64 | 3/3 | 99.9 / 100.0 / 100.0% | 2.9-3.3% (3.1%) | 16-25 | 29 |
+| 8 | 128 | 3/3 | 100.0 / 100.0 / 100.0% | 12.7-14.7% (12.5%) | 19-23 | 50 |
+| 32 | 128 | 3/3 | 99.9 / 99.9 / 100.0% | 2.7-3.1% (3.1%) | 34-36 | 53 |
+
+12/12 succeeded (Wilson 95% CI 76-100% pooled), lowest single score 99.8%.
+
+**Why it works (the math, checked):** after CLEAR then TAKE a cell sits exactly at
+TICKS * gain * tanh(W x_symbol), and HOLD keeps it there, so K symbols are K fixed points. K points
+in general position in d dimensions are linearly separable under every labelling when
+d >= K - 1; each cell gives 3 dimensions, so a readout is guaranteed once
+cells >= ceil((K - 1) / 3): 3 (K = 8), 5 (K = 16), 11 (K = 32). Measured cells: 16-36, all above
+the bound. TAKE is applied after the wall step, so held cells lose no dimension to the wall.
+
+### 11.2 Rivals trained with backprop (same task; seed s uses the jar's own test episodes)
+
+| model | at 100 | trained at 100, tested at 1,000 | trained at 1,000 |
+|---|---|---|---|
+| memory jar | 100% | 100% on every seed (8, 16, 32 symbols) | not needed |
+| transformer (2 layers, width 64, ~100k weights) | 100% | fails: 15% (8 sym), 3.7% (32 sym) | 100% (3-8 epochs) |
+| Mamba-style SSM (2 layers, ~67k weights) | 100% | 100% (8 sym); 52 / 99 / 97% (32 sym) | fails: chance |
+| LSTM, tuned (128 hidden) | chance | chance | chance |
+| reservoir (500 units) | 100% | - | chance |
+
+- The transformer solves the task outright when trained at the length it is tested on, quickly
+  (2-8 CPU-minutes at delay 1,000). It cannot carry a delay-100 skill to 1,000 (its positions
+  at 1,000 were never seen).
+- Mamba is the reverse: it cannot learn at 1,000 from scratch (gradient through 1,000 steps), but
+  a delay-100 skill mostly carries over; the carry-over depends on the learning rate (seed 71,
+  32 symbols: 52% at 1e-3, 98% at 3e-3), so it is not reliable.
+- The jar is the only model tested that learns at 100 and holds at 1,000 on every seed, with no
+  gradients. It is **not** the only model that can solve delay 1,000: the transformer can, if
+  trained there.
+- Fairness notes: backprop models reset per episode while the jar runs continuously (harder for
+  the jar); every backprop model got a learning-rate search, the jar used fixed settings.
+- Pending when written: seeds 72-73 of the transformer and Mamba at delay 1,000.
+
+### 11.3 Predictions vs results
+
+| prediction | result |
+|---|---|
+| jar 3/3 at 16 and 32 symbols (needs >= 5 / >= 11 cells) | correct: 3/3 and 3/3, 16-25 cells |
+| jar 3/3 at 128 players, ~2x cost | correct: 3/3 and 3/3, 1.9x CPU per seed |
+| transformer ~100% at 100 and 1,000 | correct when trained at that length |
+| transformer may fail trained at 100, tested at 1,000 | correct: fails (2-15%) |
+| Mamba ~100% at both delays | **wrong** at 1,000 from scratch: chance |
+| Mamba carries 100 -> 1,000 | mostly correct: 100% (8 sym), 52-99% (32 sym) |
+| tuned LSTM solves 100 | **wrong**: chance everywhere |
+| reservoir 100% at 100, lower with 32 symbols | half wrong: 100% with 32 symbols too |
+| reservoir chance at 1,000 | correct |
+| the jar will not be the only model that recalls at 1,000 | correct: the transformer does |
+
+### 11.4 Cost
+
+Training (CPU-seconds, single-threaded, 12 runs sharing the machine, so inflated):
+jar 27-29 CPU-min per seed (64 players), 50-53 (128 players); transformer at 1,000: 2-8 CPU-min;
+Mamba at 100: 1.4-5 CPU-min, at 1,000 (failed): 16-61 CPU-min; LSTM at 1,000: 2-11 CPU-min;
+reservoir: 0.1 (at 100) to 1 CPU-min (at 1,000). So the jar trains **slower** than the
+transformer and Mamba here, and the reservoir is the cheapest by far. Per-step running cost on an
+idle machine: `cost_bench.py` (pending).
+
+## 12. File map
 
 | path | what |
 |---|---|
@@ -325,6 +410,8 @@ Needs Python 3, numpy, torch, scikit-learn. All runs are seeded.
 | finetune.py, jar_law.py, jar_dir.py, jar_dir2.py | jar as fine-tuner with laws |
 | recall_*.py, memory_jar.py, replicate.py, pool_results.py, analyze_failures.py | recall, memory law, replication |
 | realistic.py, routed.py | realistic tests, routing law |
+| race_models.py, summarize_scale.py, cost_bench.py, PREDICTIONS_scale.md | scale, rival-model and cost tests |
+| scale/, race_models/ | their per-run results and saved jars |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

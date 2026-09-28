@@ -1,0 +1,1 @@
+{"val": 0.04, "test": 0.038, "radius": 0.95, "leak": 0.1, "params": 16000, "kind": "reservoir", "symbols": 32, "delay": 1000, "seed": 71, "lr": null, "seconds": 70.1, "cpu_seconds": 58.4}

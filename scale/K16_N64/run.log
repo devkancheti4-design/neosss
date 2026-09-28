@@ -1,0 +1,12 @@
+  seed 71: recall 100 100.0%  500 100.0%  1000 100.0% | controls: shuffled  6.6%  hidden  8.0%  untrained  5.0% | memory cells 21  (3192s)
+  seed 72: recall 100 100.0%  500 100.0%  1000 100.0% | controls: shuffled  6.4%  hidden  6.6%  untrained  6.4% | memory cells 22  (3202s)
+  seed 73: recall 100 100.0%  500  99.8%  1000 100.0% | controls: shuffled  5.2%  hidden  4.6%  untrained  7.2% | memory cells 17  (1999s)
+
+3 independent runs, identical settings; 5192s
+success (recall >= 90% at delay 100): 3/3  (95% CI 44%-100%)
+  recall_100         mean 100.0%  sd  0.0  min 100.0%  max 100.0%
+  recall_500         mean  99.9%  sd  0.1  min  99.8%  max 100.0%
+  recall_1000        mean 100.0%  sd  0.0  min 100.0%  max 100.0%
+  control_shuffled   mean   6.1%  sd  0.6  min   5.2%  max   6.6%
+  control_hidden     mean   6.4%  sd  1.4  min   4.6%  max   8.0%
+  control_untrained  mean   6.2%  sd  0.9  min   5.0%  max   7.2%
