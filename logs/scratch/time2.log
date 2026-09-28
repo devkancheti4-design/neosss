@@ -1,0 +1,15 @@
+test error, mean ± spread over 3 seeds (lower is better); 3412s
+
+model                                    Mackey-Glass, 1 ahead    Mackey-Glass, 20 ahead           Lorenz, 1 ahead          Lorenz, 10 ahead
+jar, energy output (your model)                0.0006 ± 0.0002           0.0178 ± 0.0077           0.0009 ± 0.0005           0.0876 ± 0.0427
+jar, positions output                          0.0002 ± 0.0001           0.0027 ± 0.0018           0.0003 ± 0.0002           0.0554 ± 0.0260
+LSTM, backprop through time                    0.0016 ± 0.0001           0.0036 ± 0.0004           0.0008 ± 0.0001           0.0031 ± 0.0005
+backprop network, last 20 values               0.0024 ± 0.0003           0.0034 ± 0.0006           0.0023 ± 0.0004           0.0114 ± 0.0034
+standard reservoir                             0.0001 ± 0.0000           0.0002 ± 0.0000           0.0000 ± 0.0000           0.0030 ± 0.0012
+linear, last 20 values                         0.0009 ± 0.0000           0.5178 ± 0.0024           0.0004 ± 0.0000           0.3276 ± 0.0063
+
+per seed, jar (energy) vs best backprop model:
+  Mackey-Glass, 1 ahead      jar wins 3 of 3
+  Mackey-Glass, 20 ahead     jar wins 0 of 3
+  Lorenz, 1 ahead            jar wins 1 of 3
+  Lorenz, 10 ahead           jar wins 0 of 3

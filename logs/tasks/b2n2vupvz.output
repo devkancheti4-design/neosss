@@ -1,0 +1,3 @@
+93:    width = {"mnist": 2048, "cifar10": 2048}[name]
+
+[exited with code 0]

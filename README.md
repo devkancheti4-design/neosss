@@ -1,0 +1,412 @@
+# Tag network
+
+A learning prototype where the weights are players moving on a ground (the data
+space) instead of fixed numbers. An input joins as a player and goes on a
+journey: it keeps with the group it's playing with and matches how it sees them
+move, while they play along with it. The answer comes from everyone it played
+with along the whole journey. Training is an endless loop of rounds; players
+move toward inputs they helped, away from ones they misled, and take on the
+labels of the inputs they played with. No backpropagation.
+
+```bash
+python3 experiments.py   # benchmark vs a backprop MLP and kNN, 3 seeds
+python3 visualize.py     # writes tagnet_live.html, an animated replay of training
+```
+
+Needs numpy and scikit-learn.
+
+## Results (test accuracy, mean of 3 seeds)
+
+| dataset | tag network | players frozen | endpoint only | MLP (backprop) | kNN |
+|---|---|---|---|---|---|
+| moons | 95.6% | 95.0% | 95.8% | 97.4% | 96.9% |
+| circles | 98.3% | 95.6% | 98.2% | 99.4% | 98.9% |
+| spirals | 99.3% | 98.3% | 99.3% | 97.0% | 99.9% |
+| digits (64-D) | 96.8% | 89.5% | 81.0%* | 97.2% | 97.3% |
+
+\*endpoint-only measured with carry-over on.
+
+What held up:
+- Moving players beat frozen ones everywhere (digits +7).
+- Reading the whole journey, not just the endpoint, matters in high dimensions.
+- Playing along helps a little on digits (+0.6).
+
+What didn't:
+- Aiming at where players will be, given their exact velocities, didn't help.
+- Players that wander at random wreck accuracy.
+- Learned "suggested moves" had no effect, and strong ones blew up.
+- Carrying the play over into momentum (`carry`) makes players clump; it's off by default.
+
+The learning rule is close to learning vector quantization and RBF networks;
+what's different is the moving players, the journeys, and the endless loop.
+
+# Recursive tag (`recursive_tag.py`)
+
+A normal neural network takes the input and gives the answer, but its weights
+are tag players. Whoever is "it" changes its value, keeps the move if the
+network got better or turns back if not, then passes the tag to a weight it's
+connected to. The endless passing settles the weights. No backprop.
+
+Each player thinks with a brain: a tiny neural network that decides how big a
+move to make and whom to pass the tag to. The brain's own weights are players in
+the same game, played with the same brain. Each recursion level, the brain
+replays the game on itself.
+
+```bash
+python3 recursive_experiments.py   # grows 3 brain levels (~4 min), then tests on held-out networks
+```
+
+Brains were grown on moons, circles and xor, then tested on fresh networks,
+including spirals, which the brain never saw. Each test ran 5000 tag passes;
+test accuracy is the mean of 3 seeds.
+
+| dataset | brain level 0 | level 1 | level 2 | random passing | backprop, 500 steps |
+|---|---|---|---|---|---|
+| moons | 95.7% | 95.4% | 95.6% | 95.7% | 95.7% |
+| circles | 99.3% | 99.3% | 99.1% | 98.9% | 99.3% |
+| xor | 96.9% | 96.3% | 96.9% | 96.7% | 96.9% |
+| spirals | 85.0% | 89.8% | 89.1% | 85.0% | 97.4% |
+
+- The grown brains lower the training loss on every dataset. On test accuracy
+  that shows up only on spirals (+4-5 points).
+- What the brain learned: re-energize stuck players, hold back players already
+  making big moves, and pass the tag to players making progress.
+- Recursion improved the brain for two levels, then stalled at level 3.
+- Hand-written "logical" passing (level 0) did no better than random passing;
+  only the learned logic helped.
+- Backprop is still better on the hard task (spirals) and needs less compute.
+
+# Reader + core (`core_tag.py`)
+
+A fixed neural network only reads the input. The core is in control: players
+stand on the ground the reader lays out, and the tag passes between them by
+their own logic (toward players the input involves and teammates who agree).
+The answer is where the tag keeps ending up. The core learns by its own rules,
+with no backprop and no controlling network, in one game that never restarts on
+never-repeating data.
+
+```bash
+python3 core_experiments.py   # about 1 minute per stream
+```
+
+| stream | reader + core | no passing | backprop |
+|---|---|---|---|
+| spirals, steady (whole run / end) | 99.9% / 99.9% | 99.8% / 99.8% | 95.0% / 99.6% (64 hidden) |
+| moons, rotating | 96.4% / 95.8% | 96.5% / 96.1% | 96.6% / 96.4% |
+| xor, rotating | 97.1% / 97.3% | 97.2% / 97.3% | 97.3% / 97.5% |
+| digits (test) | 96.7% | 96.5% | 97.2% |
+
+- It matches backprop everywhere to within about half a point, and learns
+  faster: on spirals it's near-perfect from early in the run.
+- It keeps up with data that keeps rotating as well as backprop does.
+- The tag passing itself adds nothing measurable yet: turning it off changes
+  accuracy by 0.3 points or less.
+
+# Real benchmarks (`bench_real.py`, GPU via `core_torch.py`)
+
+Every method used the same splits. Settings were picked on a 5k validation
+slice of the training set; the test set was used once. 5 epochs, 1 seed.
+
+| test accuracy | reader + core | no passing | same fixed reader + backprop last layer | backprop MLP (2048 hidden) | kNN (k=3) |
+|---|---|---|---|---|---|
+| MNIST | 96.4% | 96.4% | 94.9% | 97.9% | 97.0% |
+| CIFAR-10 | 32.5% | 30.8% | 43.8% | 43.3% | 32.9% |
+
+The core has about 8M learned numbers (4000 players × 2048 + values) against
+about 1.6M for the MNIST MLP. `animate.py` renders `progress.mp4`/`progress.gif`
+from `results.json` and `curves_mnist.json` (written by `record_curves.py`).
+
+# Chaotic signal prediction (`time_bench.py`, game in `chase_game.py`)
+
+The signal streams in one step at a time; nothing resets. Score is normalized
+test error (RMSE / std), lower is better. Settings picked on validation, 1 seed.
+
+| model | Mackey-Glass 1 ahead | Mackey-Glass 20 ahead | Lorenz 1 ahead | Lorenz 10 ahead |
+|---|---|---|---|---|
+| standard reservoir (echo state network) | **0.0001** | **0.0001** | **0.0000** | 0.0046 |
+| chase: everyone hunts one free (positions) | 0.0002 | 0.0022 | 0.0004 | 0.0811 |
+| chase: everyone hunts one free (energy only) | 0.0005 | 0.0151 | 0.0011 | 0.1060 |
+| LSTM, backprop through time | 0.0056 | 0.0061 | 0.0024 | **0.0044** |
+| linear, last 20 values | 0.0009 | 0.5212 | 0.0004 | 0.3190 |
+| game, chase switched off (energy) | 0.0132 | 0.0359 | 0.0262 | 0.1234 |
+| chase: one hunter (energy) | 0.0648 | 0.2243 | 0.1089 | 0.4933 |
+
+Everyone-hunts-one-free beats the LSTM on 3 of 4 tasks and the chase itself
+matters (15–60× better than the same game with the chase off). The standard
+reservoir is best on 3 of 4; the LSTM wins the hardest task. The LSTM had a
+fixed training budget and may be under-tuned.
+
+# Language model with the jar at its core (`jar_lm.py`, `nested_jar.py`)
+
+Character-level, real text (20 Newsgroups): 300k characters to train, 30k
+validation, 60k test. Each character shakes the jar; the jar never resets; a
+closed-form linear readout predicts the next character. 1 seed.
+
+| model | next-character accuracy | bits per character |
+|---|---|---|
+| LSTM, backprop through time | **48.5%** | **2.62** |
+| standard reservoir, same readout | 35.8% | 3.88 |
+| jar core | 34.2% | 3.97 |
+| two jars stacked | 33.8% | 3.98 |
+| jar, chase switched off | 33.6% | 3.99 |
+| jar inside every dot (default link) | 31.5% | 4.12 |
+| jar inside every dot (stronger link) | 29.9% | 4.20 |
+| current character only (no memory) | 24.0% | 4.54 |
+
+The jar carries memory of earlier text (+10 points over the current character
+alone), but the LSTM is 14 points ahead. Bits per character for the readout
+models come from softmax-calibrated linear scores, so they are rougher than the
+LSTM's exact figure; accuracy is the fairer comparison.
+
+# Learning from very few examples (`fewshot.py`)
+
+MNIST, k labelled examples per digit, scored on the full 10,000-image test set.
+Settings picked on practice draws; mean ± spread over 10 fresh draws.
+
+| model | k = 1 | k = 5 | k = 10 | k = 50 |
+|---|---|---|---|---|
+| backprop conv network | **52.4%** | **75.2%** | **82.7%** | **92.2%** |
+| random features, same readout | 48.1% | 69.6% | 76.1% | 88.0% |
+| backprop neural network | 47.7% | 69.1% | 76.6% | 87.7% |
+| linear on pixels | 47.3% | 65.6% | 72.2% | 80.3% |
+| nearest neighbour (pixels) | 45.2% | 64.3% | 72.7% | 85.5% |
+| jar, energy + positions output | 15.7% | 28.2% | 35.9% | 52.9% |
+| jar, energy output | 16.6% | 25.7% | 31.4% | 40.8% |
+
+The jar learns least from few examples of every model tested.
+
+# Tipping-point test (`tipping.py`)
+
+Sweep of chase strength (everyone hunts one free player), 3 seeds, fixed shake
+strength (push 0.05, 3 ticks per step). Memory capacity is out of 40.
+
+| chase strength | spread | flicker | catches/step | memory (positions) | MG 20 err (positions) | Lorenz 10 err (positions) |
+|---|---|---|---|---|---|---|
+| 0.000 | 0.793 | 0.0294 | 0.000 | 4.92 | 0.0170 | 0.0238 |
+| 0.005 | 0.758 | 0.0311 | 0.009 | 5.43 | 0.0087 | **0.0183** |
+| 0.020 (tipping point) | 0.630 | **0.0333** | 0.764 | **5.93** | 0.0574 | 0.0481 |
+| 0.040 (old default) | 0.457 | 0.0293 | 1.403 | 4.66 | 0.1957 | 0.1665 |
+| 0.120 | 0.122 | 0.0087 | 1.443 | 1.77 | 0.2212 | 0.2757 |
+
+Memory peaks at the tipping point, as swarm-computing research predicts, but
+stays small. Prediction is best with a light chase, just below the tipping
+point: 9x better on Lorenz 10 ahead than the old default, still behind the
+tuned LSTM (0.0031).
+
+# The jar as a fine-tuner (`finetune.py`)
+
+A network pretrained with backprop on MNIST digits 0-4 is fine-tuned to digits
+5-9 (fresh answer layer). Budget in network runs on a batch of 256; backprop's
+backward pass counts as two extra runs. Settings picked on validation, 3 seeds.
+
+| test accuracy after 30,000 runs | answer layer only (645 weights) | last two layers (33,541 weights) |
+|---|---|---|
+| backprop fine-tuning | **94.3%** | **98.3%** |
+| closed-form answer layer (reference) | 92.3% | – |
+| MeZO-style forward-only | 88.3% | 93.5% |
+| jar as optimizer | 84.8% | 89.6% |
+
+The jar fine-tunes without gradients (from chance, 20%, to 85-90%), but trails
+the standard forward-only method by about 4 points and backprop by about 9.
+It is slowest early: each of its steps costs 16 runs (one per player).
+
+## With the dot law (`jar_law.py`, law in `dotlaw/dot.c`)
+
+Every hunter's act (promote / chase / drift / restart) decided by the dot law from
+eight measured bits. Same task, budget, seeds and validation-based settings.
+
+| test accuracy after 30,000 runs | answer layer only | last two layers |
+|---|---|---|
+| backprop fine-tuning | **94.3%** | **98.3%** |
+| MeZO-style forward-only | 88.3% | 93.5% |
+| plain jar | 84.8% | 89.6% |
+| jar with the dot law | 84.7% | 88.2% |
+
+The law changes when a hunter chases, coasts or restarts (hunters drifted
+36-40% of the time; restarts almost never fired), but not which direction
+anyone moves, and accuracy stays at the plain jar's level.
+
+## With the dot law and the direction law v1 (`jar_dir.py`, law in `dotlaw/direction.c`)
+
+| test accuracy after 30,000 runs | answer layer only | last two layers |
+|---|---|---|
+| backprop fine-tuning | **94.3%** | **98.3%** |
+| MeZO-style forward-only | 88.3% | 93.5% |
+| plain jar | 84.8% | 89.6% |
+| jar + dot law | 84.7% | 88.2% |
+| jar + dot law + direction law v1 | 82.1% | 84.8% |
+
+Lanes taken on real steps: explore ~53%, contrast 24-29%, paired ~9%, chase 4-6%,
+repeat 4-7%, winner under 1%. Being near the free dot (the normal state) sent most
+dots exploring with shrinking steps, and the informative lanes rarely fired.
+
+## With the dot law and the direction law v2 (`jar_dir2.py`, law in `dotlaw/direction_v2.c`)
+
+| test accuracy after 30,000 runs | answer layer only | last two layers |
+|---|---|---|
+| backprop fine-tuning | **94.3%** | **98.3%** |
+| MeZO-style forward-only | 88.3% | 93.5% |
+| jar + dot law + direction v2 | 85.9% | 91.1% |
+| plain jar | 84.8% | 89.6% |
+| jar + dot law | 84.7% | 88.2% |
+| jar + dot law + direction v1 | 82.1% | 84.8% |
+
+v2 is the best jar so far (tier 1 met) but still below MeZO (tier 2 not met).
+Real lane shares vs the law's predictions: paired 59.8% (predicted 44.9%), explore
+17.3% (3.7%), chase 13.0% (5.4%), winner 6.1% (5.6%), repeat 3.9% (35.8%),
+contrast 0.0% (4.6%). Steps: shrink 87% (predicted 50%), grow 13% (23%), hold 0.1%
+(28%). STALE fired far more often than predicted, which drove both the explore
+share and the shrinking.
+
+# Long-delay recall (`recall_test.py`, `recall_trained.py`)
+
+One of 8 symbols, then D steps of noise, then a recall flag (chance 12.5%).
+Continuous streams, never reset; readout fit on 2,000 episodes, settings picked on
+500, scored on 500. "Told the goal": the jar's per-player bowl, friction, input
+strength and chase were tuned by the jar optimizer with both laws, with success =
+correct recall (no gradients). 1 seed.
+
+| delay (steps) | 5 | 20 | 100 | 500 | 1,000 |
+|---|---|---|---|---|---|
+| standard reservoir | 100% | 100% | **100%** | 14.0% | 12.2% |
+| LSTM, backprop through time | 100% | 100% | 15.0% | 12.2% | – |
+| jar told the goal (64 players) | 100% | 88.6% | 16.2% | – | – |
+| same jar, not told (64 players) | 99.0% | 13.4% | 11.2% | – | – |
+| jar, not told (300 players, earlier race) | 100% | 46.2% | 12.4% | 13.2% | – |
+
+Telling the jar the goal took it from chance to 88.6% at 20 steps, but at 100 steps
+it stays at chance, like the LSTM; only the reservoir holds there. No model tested
+keeps recall flat out to 500 steps.
+
+## Players allowed to opt out (`recall_optout.py`)
+
+Two more per-player settings the laws can tune: a noise gate (0 = ignores the noise)
+and "in the game" (below one half: neither chases nor can be caught). Everything
+else unchanged. 1 seed.
+
+| delay (steps) | 20 | 100 |
+|---|---|---|
+| standard reservoir | 100% | 100% |
+| **opt-out jar told the goal** | **100%** | **100%** |
+| jar told the goal, no opt-out | 88.6% | 16.2% |
+| LSTM, backprop through time (untuned) | 100% | 15.0% |
+| same opt-out jar, untrained | 22.4% | 15.2% |
+
+What the laws built at delay 100: 25 of 64 players left the chase, 25 ignore the
+noise, 6 did both; median friction went to 1.000 with a bowl pull of 0.074, so many
+players became undamped oscillators in the bowl rather than resting memory cells.
+
+# Replication study, protocol v1 (`replicate.py`)
+
+10 independent seeds (each seed sets the jar layout, input network, optimizer, practice
+and test episodes), identical settings: train at delay 100, 60 rounds, step 3.0.
+Success fixed in advance: test recall >= 90% at delay 100.
+
+- success: **6/10** (95% CI 31%-83%)
+- recall at 100 / 500 / 1,000: mean 89.6% / 84.7% / 82.4% (min 45.4%, max 100%)
+- controls (shuffled answers / symbol hidden / untrained): 12.0% / 12.6% / 11.9% (chance 12.5%)
+
+Every trained jar is far above chance and every control is at chance, so the memory is
+real, but the laws find it reliably only 6 times in 10 with this protocol.
+
+## Why seeds failed under protocol v1 (`analyze_failures.py`)
+
+Two failure modes, found by comparing the 10 saved jars:
+- old memories not cleared (seeds 2, 5, partly 3): 35-37% of wrong answers were the
+  previous episode's symbol (14% if unrelated); every failed seed had a weaker bowl pull on
+  its memory cells (0.025-0.029 vs >= 0.032 on every success);
+- no stable memory (seed 7): no player carried the symbol on its own, and its cells
+  drifted about twice as much as any other seed's.
+The number of memory cells did not separate success from failure.
+
+## Protocol v2: grow the delay (40 rounds at 20, then 40 at 100)
+
+Pilot on the four failed seeds: 4/4 pass (seed 7: 45.4% -> 99.4%; 3: 81.0 -> 97.4;
+5: 85.0 -> 100.0; 2: 87.6 -> 92.6), recall at 1,000 steps 88-100%, controls at chance,
+about 28 min per seed instead of 83. Confirmation on fresh seeds 11-20 is below.
+
+## Protocol v2 on fresh seeds 11-20 (no memory law)
+
+7/10 pass (95% CI 40%-89%); mean recall 92.3% / 83.5% / 80.8% at 100 / 500 / 1,000;
+controls at chance. Same two failure modes as before (seed 15: old memories not
+cleared, weakest bowl pull; seed 11: no stable memory).
+
+# The memory law (`memory_jar.py`, law in `dotlaw/memory.c`)
+
+A per-dot law running inside the jar: memory cells CLEAR on a new "remember" flag,
+TAKE the symbol, then HOLD; every other dot follows normal physics. The body keeps
+the symbol's input for 4 steps (the law's stated precondition). The optimizer and both
+other laws still decide which players become memory cells.
+
+Confirmation on 10 fresh seeds (21-30), protocol v2, settings fixed in advance:
+
+- success (recall >= 90% at delay 100): **10/10** (95% CI 72%-100%)
+- recall at 100 / 500 / 1,000: mean **100.0% / 99.9% / 100.0%** (lowest seed 99.4%)
+- controls (shuffled answers / symbol hidden / untrained): 12.8% / 12.8% / 12.8% (chance 12.5%)
+- memory cells per jar: 15-23
+
+What this shows and what it does not: the memory law supplies the clear/take/hold
+mechanism by design, so this measures how reliably the laws produce a working
+memory jar, not whether memory emerges with no mechanism. Every seed did.
+
+## Final replication: 30 fresh seeds (21-50), memory law, protocol v2
+
+Settings fixed in advance, identical for every seed; each seed sets the jar layout,
+input network, optimizer, practice and test episodes.
+
+- success (recall >= 90% at delay 100): **30/30** (95% CI 89%-100%)
+- recall at 100 / 500 / 1,000: mean **100.0% / 99.9% / 100.0%** (lowest single score 99.4%)
+- controls (shuffled / symbol hidden / untrained): 12.4% / 12.7% / 12.5% (chance 12.5%)
+- memory cells per jar: 11-25 (mean 17.2)
+
+`python3 pool_results.py replicate_mem 21 50` reproduces this summary from the saved
+per-seed files; every trained jar is saved as replicate_mem/jar_seed*.pt.
+
+# Realistic small-scale tests (`realistic.py`), with predictions made first
+
+Delay 50. Memory jar = jar + dot law + direction law v2 + memory law, protocol v2.
+
+## Noise mixed into every line (symbols and flags), recall accuracy
+
+| noise | 0.0 | 0.1 | 0.3 | 0.6 |
+|---|---|---|---|---|
+| best any system can do (theory) | 100% | 100% | 95.2% | 60.8% |
+| memory jar, predicted | 100% | 100% | 19.3% | 12.5% |
+| **memory jar, measured (2 seeds)** | **100%** | **100%** | **16.3%** | **12.2%** |
+| jar without memory law (1 seed) | 100% | 18.0% | 16.6% | 9.2% |
+| reservoir (2 seeds) | 100% | 100% | 18.7% | 12.7% |
+| LSTM, backprop, untuned (2 seeds) | 12.4% | 54.1% | 12.3% | 12.2% |
+
+The failure is false "remember" flags: with a flag threshold of 0.5 the memory law keeps
+>= 90% of memories only if noise <= 0.174 (delay 50), 0.162 (100), 0.135 (1,000).
+Holding itself is immune to noise; flag detection is the weak point.
+
+## Catastrophic forgetting: skill A (lines 0-7), then skill B (lines 8-15), 3 seeds
+
+| | A after A | A after B (A's old readout) | B after B | A after B, readout refit |
+|---|---|---|---|---|
+| **memory jar** | 100% | **13.0%** | 100% | **100%** |
+| LSTM, backprop, untuned | 41.9% | 9.1% | 39.5% | 41.1% |
+| reservoir (body never trains) | 100% | 100% | 100% | 100% |
+
+As predicted: the jar forgets completely with A's old readout (its shared per-player
+settings changed), but skill A is fully recoverable with a refitted readout.
+
+# The routing law: learning skills in sequence (`routed.py`, law in `dotlaw/routing.c`)
+
+Skills A (lines 0-7) -> B (8-15) -> C (16-23), delay 50, memory jar with all laws, protocol v2
+per skill, 3 fresh seeds (61-63). The optimizer may move only free players; each skill's
+readout reads only its owned players. HELPS_NOW is measured as individual relevance (a
+player alone decodes the skill above chance + 3 SE): the law's "drop it and see" measure
+claimed nothing, because many memory cells hold the same symbol (pilot: 17 cells, 0 claims).
+
+| seed | A after A | B after B | C after C | A after B / after C (original readout) | B after C (original readout) | claimed A/B/C | owned |
+|---|---|---|---|---|---|---|---|
+| 61 | 100% | 100% | 100% | 100% / 100% | 100% | 20 / 6 / 4 | 30/64 |
+| 62 | 100% | 73.8% | 100% | 100% / 100% | 73.8% | 16 / 8 / 3 | 27/64 |
+| 63 | 100% | 100% | 62.0% | 100% / 100% | 100% | 14 / 5 / 6 | 25/64 |
+
+Zero forgetting: every one of the 9 re-tests of an old skill with its original readout
+returned exactly the accuracy that skill had when it was learned (without the law, A fell
+100% -> 13%). Alarms: 0. Weak point: later skills form fewer memory cells (A 14-20, B 5-8,
+C 3-6), so 2 of 6 later skills stayed below 90%. The pool did not run out (25-30 of 64 owned).

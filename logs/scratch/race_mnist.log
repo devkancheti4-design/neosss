@@ -1,0 +1,4 @@
+mnist    live tag (your design)                 test 94.91%   val over time: 15s 93.8  30s 94.1  45s 94.4  60s 94.3  75s 94.3  90s 94.4  105s 94.7  120s 94.8   1441 players, reader 2304, 3681 instants
+mnist    backprop, same architecture            test 96.72%   val over time: 15s 96.2  30s 96.3  45s 96.3  60s 97.0  75s 96.1  90s 96.5  105s 96.7  120s 96.3   
+mnist    backprop, fixed reader + last layer    test 96.42%   val over time: 15s 96.2  30s 95.8  45s 96.0  60s 96.2  75s 96.1  90s 96.1  105s 96.3  120s 95.9   
+mnist    backprop MLP, end to end               test 98.37%   val over time: 15s 98.2  30s 98.1  45s 98.3  60s 97.6  75s 98.0  90s 98.0  105s 98.2  120s 98.1   

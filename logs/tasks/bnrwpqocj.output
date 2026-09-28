@@ -1,0 +1,18 @@
+  done {'test': 'mixed', 'kind': 'memory jar', 'sigma': 0.6, 'seed': 2, 'acc': 0.11, 'secs': 1633}
+
+(3515s)
+
+TEST 1, noise mixed into every line (recall at delay 50, test episodes; mean over seeds)
+noise strength              0.0      0.1      0.3      0.6
+memory jar               100.0%   100.0%    16.3%    12.2%
+jar, no memory law       100.0%    18.0%    16.6%     9.2%
+LSTM                      12.4%    54.1%    12.3%    12.2%
+reservoir                100.0%   100.0%    18.7%    12.7%
+
+TEST 2, catastrophic forgetting (mean over 3 seeds)
+                A after A  A after B  B after B   A, refit
+memory jar         100.0%      13.0%     100.0%     100.0%
+LSTM                41.9%       9.1%      39.5%      41.1%
+reservoir          100.0%     100.0%     100.0%     100.0%
+
+[exited with code 0]

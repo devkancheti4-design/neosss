@@ -1,0 +1,7 @@
+module routing table vs C: 0 mismatches
+  {"seed": 64, "skill": "A", "new": 0.125, "old": {}, "claimed": 0, "owned_total": 0, "secs": 746, "cells": 17, "helps_now": 0, "tol": 0.0, "alarms": 0, "keep_on_free": 0}
+
+summary (test recall; old skills with their ORIGINAL readouts)
+  seed 64 after A: new skill 12.5% | old: - | claimed 0, owned 0/64, alarms 0
+
+[exited with code 0]

@@ -1,0 +1,52 @@
+  done {'test': 'mixed', 'kind': 'memory jar', 'sigma': 0.0, 'seed': 1, 'acc': 1.0, 'secs': 1881}
+  done {'test': 'mixed', 'kind': 'memory jar', 'sigma': 0.0, 'seed': 2, 'acc': 1.0, 'secs': 1885}
+  done {'test': 'mixed', 'kind': 'memory jar', 'sigma': 0.1, 'seed': 2, 'acc': 1.0, 'secs': 1887}
+  done {'test': 'mixed', 'kind': 'memory jar', 'sigma': 0.1, 'seed': 1, 'acc': 1.0, 'secs': 1898}
+  done {'test': 'mixed', 'kind': 'memory jar', 'sigma': 0.6, 'seed': 1, 'acc': 0.134, 'secs': 2124}
+  done {'test': 'mixed', 'kind': 'memory jar', 'sigma': 0.3, 'seed': 1, 'acc': 0.148, 'secs': 2128}
+  done {'test': 'mixed', 'kind': 'memory jar', 'sigma': 0.3, 'seed': 2, 'acc': 0.178, 'secs': 2138}
+  done {'test': 'forget', 'kind': 'LSTM', 'seed': 1, 'a_before': 0.142, 'a_after': 0.134, 'b_after': 0.102, 'a_refit': 0.118, 'secs': 77}
+  done {'test': 'forget', 'kind': 'LSTM', 'seed': 2, 'a_before': 0.114, 'a_after': 0.138, 'b_after': 0.104, 'a_refit': 0.114, 'secs': 77}
+  done {'test': 'forget', 'kind': 'reservoir', 'seed': 1, 'a_before': np.float64(1.0), 'a_after': np.float64(1.0), 'b_after': np.float64(1.0), 'a_refit': np.float64(1.0), 'secs': 9}
+  done {'test': 'forget', 'kind': 'reservoir', 'seed': 2, 'a_before': np.float64(1.0), 'a_after': np.float64(1.0), 'b_after': np.float64(1.0), 'a_refit': np.float64(1.0), 'secs': 10}
+  done {'test': 'forget', 'kind': 'reservoir', 'seed': 3, 'a_before': np.float64(1.0), 'a_after': np.float64(1.0), 'b_after': np.float64(1.0), 'a_refit': np.float64(1.0), 'secs': 10}
+  done {'test': 'forget', 'kind': 'LSTM', 'seed': 3, 'a_before': 1.0, 'a_after': 0.0, 'b_after': 0.978, 'a_refit': 1.0, 'secs': 76}
+  done {'test': 'mixed', 'kind': 'LSTM', 'sigma': 0.0, 'seed': 1, 'acc': 0.11, 'secs': 38}
+  done {'test': 'mixed', 'kind': 'LSTM', 'sigma': 0.0, 'seed': 2, 'acc': 0.138, 'secs': 38}
+  done {'test': 'mixed', 'kind': 'LSTM', 'sigma': 0.1, 'seed': 1, 'acc': 0.97, 'secs': 38}
+  done {'test': 'mixed', 'kind': 'LSTM', 'sigma': 0.1, 'seed': 2, 'acc': 0.112, 'secs': 38}
+  done {'test': 'mixed', 'kind': 'LSTM', 'sigma': 0.3, 'seed': 1, 'acc': 0.122, 'secs': 37}
+  done {'test': 'mixed', 'kind': 'LSTM', 'sigma': 0.3, 'seed': 2, 'acc': 0.124, 'secs': 38}
+  done {'test': 'mixed', 'kind': 'LSTM', 'sigma': 0.6, 'seed': 1, 'acc': 0.136, 'secs': 38}
+  done {'test': 'mixed', 'kind': 'reservoir', 'sigma': 0.0, 'seed': 1, 'acc': np.float64(1.0), 'secs': 5}
+  done {'test': 'mixed', 'kind': 'reservoir', 'sigma': 0.0, 'seed': 2, 'acc': np.float64(1.0), 'secs': 5}
+  done {'test': 'mixed', 'kind': 'reservoir', 'sigma': 0.1, 'seed': 1, 'acc': np.float64(1.0), 'secs': 5}
+  done {'test': 'mixed', 'kind': 'reservoir', 'sigma': 0.1, 'seed': 2, 'acc': np.float64(1.0), 'secs': 5}
+  done {'test': 'mixed', 'kind': 'reservoir', 'sigma': 0.3, 'seed': 1, 'acc': np.float64(0.204), 'secs': 5}
+  done {'test': 'mixed', 'kind': 'reservoir', 'sigma': 0.3, 'seed': 2, 'acc': np.float64(0.17), 'secs': 5}
+  done {'test': 'mixed', 'kind': 'reservoir', 'sigma': 0.6, 'seed': 1, 'acc': np.float64(0.136), 'secs': 5}
+  done {'test': 'mixed', 'kind': 'LSTM', 'sigma': 0.6, 'seed': 2, 'acc': 0.108, 'secs': 37}
+  done {'test': 'mixed', 'kind': 'reservoir', 'sigma': 0.6, 'seed': 2, 'acc': np.float64(0.118), 'secs': 5}
+  done {'test': 'mixed', 'kind': 'jar, no memory law', 'sigma': 0.0, 'seed': 1, 'acc': 1.0, 'secs': 1415}
+  done {'test': 'mixed', 'kind': 'jar, no memory law', 'sigma': 0.1, 'seed': 1, 'acc': 0.18, 'secs': 1431}
+  done {'test': 'mixed', 'kind': 'jar, no memory law', 'sigma': 0.3, 'seed': 1, 'acc': 0.166, 'secs': 1432}
+  done {'test': 'forget', 'kind': 'memory jar', 'seed': 3, 'a_before': 1.0, 'a_after': 0.118, 'b_after': 1.0, 'a_refit': 1.0, 'secs': 3416}
+  done {'test': 'forget', 'kind': 'memory jar', 'seed': 2, 'a_before': 1.0, 'a_after': 0.124, 'b_after': 1.0, 'a_refit': 1.0, 'secs': 3418}
+  done {'test': 'forget', 'kind': 'memory jar', 'seed': 1, 'a_before': 1.0, 'a_after': 0.148, 'b_after': 1.0, 'a_refit': 1.0, 'secs': 3419}
+  done {'test': 'mixed', 'kind': 'jar, no memory law', 'sigma': 0.6, 'seed': 1, 'acc': 0.092, 'secs': 1323}
+  done {'test': 'mixed', 'kind': 'memory jar', 'sigma': 0.6, 'seed': 2, 'acc': 0.11, 'secs': 1633}
+
+(3515s)
+
+TEST 1, noise mixed into every line (recall at delay 50, test episodes; mean over seeds)
+noise strength              0.0      0.1      0.3      0.6
+memory jar               100.0%   100.0%    16.3%    12.2%
+jar, no memory law       100.0%    18.0%    16.6%     9.2%
+LSTM                      12.4%    54.1%    12.3%    12.2%
+reservoir                100.0%   100.0%    18.7%    12.7%
+
+TEST 2, catastrophic forgetting (mean over 3 seeds)
+                A after A  A after B  B after B   A, refit
+memory jar         100.0%      13.0%     100.0%     100.0%
+LSTM                41.9%       9.1%      39.5%      41.1%
+reservoir          100.0%     100.0%     100.0%     100.0%

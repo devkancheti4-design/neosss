@@ -1,0 +1,7 @@
+trained at 100 (348s): left the chase 24/64, ignore noise 27/64, memory cells 9/64, median bowl 0.084, friction 0.924
+  jar trained at 100, as is                    delay   100: recall val  99.0%  test  98.8%   (9s)
+  jar trained at 100, as is                    delay   500: recall val  92.8%  test  91.6%   (42s)
+  jar trained at 100, as is                    delay  1000: recall val  98.8%  test  98.6%   (85s)
+kept training at 500 (1454s): left the chase 24/64, ignore noise 27/64, memory cells 11/64, median bowl 0.083, friction 0.763
+  jar trained at 100, then 500                 delay   500: recall val  98.6%  test  98.4%   (43s)
+  jar trained at 100, then 500                 delay  1000: recall val  99.8%  test  99.6%   (85s)

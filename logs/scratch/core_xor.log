@@ -1,0 +1,3 @@
+xor, rotating    reader + core              over whole run  97.1%   at end  97.3%   (10s)
+xor, rotating    reader + core, no passing  over whole run  97.2%   at end  97.3%   (5s)
+xor, rotating    backprop                   over whole run  97.3%   at end  97.5%   (1s)

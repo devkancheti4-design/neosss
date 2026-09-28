@@ -1,0 +1,2 @@
+{"mnist":   {"ours": 0.9642, "backprop": 0.9794, "readout": 0.9494, "knn": 0.9696},
+ "cifar10": {"ours": 0.3245, "backprop": 0.4333, "readout": 0.4381, "knn": 0.3292}}

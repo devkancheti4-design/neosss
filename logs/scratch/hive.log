@@ -1,0 +1,7 @@
+tuning the 3D pass reach on MNIST validation (1000 players, 2 epochs):
+  space=0.05  val 93.24%  (13s)
+  space=0.1   val 95.46%  (12s)
+  space=0.2   val 95.72%  (12s)
+  space=0.4   val 95.14%  (12s)
+  mnist: tag network + hive (4000 players, space=0.2) val 96.10%   test 95.67%   (375s)
+  cifar10: tag network + hive (4000 players, space=0.2) val 26.22%   test 27.10%   (345s)

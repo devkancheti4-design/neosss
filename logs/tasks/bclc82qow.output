@@ -1,0 +1,5 @@
+(eval):1: no matches found: replicate/seed*.json
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-n7vy62tm', '/mp-umj_m2qg', '/mp-h6ms32mu', '/mp-8ltlmrlk', '/mp-pttidih8', '/mp-9ofait2y'}
+  warnings.warn(
+
+[exited with code 0]

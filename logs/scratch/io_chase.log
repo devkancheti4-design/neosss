@@ -1,0 +1,10 @@
+mnist: input network -> [middle] -> output network, 5 epochs
+  no game (networks joined directly)       val 97.45%  test 97.70%  (5s)
+  game, chase switched off                 val 97.55%  test 97.57%  (51s)
+  chase game, one hunter                   val 97.06%  test 97.72%  (104s)
+  chase game, everyone hunts one free      val 97.45%  test 97.54%  (123s)
+cifar10: input network -> [middle] -> output network, 5 epochs
+  no game (networks joined directly)       val 53.91%  test 52.56%  (5s)
+  game, chase switched off                 val 52.41%  test 51.85%  (49s)
+  chase game, one hunter                   val 51.36%  test 51.26%  (72s)
+  chase game, everyone hunts one free      val 51.93%  test 51.22%  (83s)

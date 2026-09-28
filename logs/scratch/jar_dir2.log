@@ -1,0 +1,11 @@
+
+answer layer: jar + dot law + direction v2   500 runs 59.0%  2,000 runs 73.4%  8,000 runs 81.7%  30,000 runs 85.9%   test 85.9%
+  base step picked per seed: [0.1, 0.03, 0.1]
+  real lane shares: chase 13.0%, winner 6.1%, paired 59.8%, contrast 0.0%, repeat 3.9%, explore 17.3%
+  real step shares: shrink 87.3%, hold 0.1%, grow 12.6%
+
+last two layers: jar + dot law + direction v2   500 runs 60.5%  2,000 runs 76.6%  8,000 runs 86.9%  30,000 runs 91.6%   test 91.1%
+  base step picked per seed: [0.3, 0.3, 0.3]
+  real lane shares: chase 12.6%, winner 6.3%, paired 59.8%, contrast 0.0%, repeat 3.9%, explore 17.4%
+  real step shares: shrink 86.2%, hold 0.1%, grow 13.8%
+(443s)

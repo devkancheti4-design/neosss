@@ -1,0 +1,3 @@
+spirals, steady  reader + core              over whole run  99.9%   at end  99.9%   (10s)
+spirals, steady  reader + core, no passing  over whole run  99.8%   at end  99.8%   (5s)
+spirals, steady  backprop                   over whole run  80.6%   at end  85.7%   (2s)

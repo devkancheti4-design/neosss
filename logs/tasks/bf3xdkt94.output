@@ -1,0 +1,21 @@
+  seed 16: recall 100  99.6%  500  99.2%  1000  98.0% | controls: shuffled 10.0%  hidden 11.8%  untrained 12.2% | memory cells 14  (3363s)
+  seed 13: recall 100  99.6%  500  95.8%  1000  94.4% | controls: shuffled 13.4%  hidden 11.2%  untrained 11.4% | memory cells 16  (3363s)
+  seed 11: recall 100  55.2%  500  30.6%  1000  42.6% | controls: shuffled 16.4%  hidden 14.2%  untrained 11.8% | memory cells 11  (3365s)
+  seed 17: recall 100 100.0%  500 100.0%  1000 100.0% | controls: shuffled 13.0%  hidden 11.4%  untrained 11.0% | memory cells 10  (3367s)
+  seed 20: recall 100  88.8%  500  48.6%  1000  35.4% | controls: shuffled 12.4%  hidden 12.8%  untrained 11.4% | memory cells 15  (3368s)
+  seed 18: recall 100 100.0%  500 100.0%  1000 100.0% | controls: shuffled 14.2%  hidden 13.2%  untrained 12.2% | memory cells 15  (3369s)
+  seed 15: recall 100  80.0%  500  99.6%  1000  97.8% | controls: shuffled 12.4%  hidden 13.6%  untrained 12.6% | memory cells 10  (3371s)
+  seed 14: recall 100 100.0%  500  77.8%  1000  73.2% | controls: shuffled 12.8%  hidden 11.2%  untrained 13.6% | memory cells 15  (3373s)
+  seed 19: recall 100  99.4%  500  83.2%  1000  67.0% | controls: shuffled 14.2%  hidden 10.6%  untrained 13.0% | memory cells 15  (3375s)
+  seed 12: recall 100 100.0%  500 100.0%  1000 100.0% | controls: shuffled 15.2%  hidden 11.6%  untrained 12.6% | memory cells 16  (3378s)
+
+10 independent runs, identical settings; 3379s
+success (recall >= 90% at delay 100): 7/10  (95% CI 40%-89%)
+  recall_100         mean  92.3%  sd 13.9  min  55.2%  max 100.0%
+  recall_500         mean  83.5%  sd 23.5  min  30.6%  max 100.0%
+  recall_1000        mean  80.8%  sd 23.8  min  35.4%  max 100.0%
+  control_shuffled   mean  13.4%  sd  1.7  min  10.0%  max  16.4%
+  control_hidden     mean  12.2%  sd  1.1  min  10.6%  max  14.2%
+  control_untrained  mean  12.2%  sd  0.8  min  11.0%  max  13.6%
+
+[exited with code 0]

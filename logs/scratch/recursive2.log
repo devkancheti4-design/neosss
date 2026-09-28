@@ -1,0 +1,37 @@
+[    1s] level 0: quality 0.1235
+[   82s] level 1: quality 0.0703
+[  164s] level 2: quality 0.0612
+[  246s] level 3: quality 0.0612
+
+Held-out networks, 5000 tag passes each (each pass = 1 forward run), 3 seeds
+dataset  method                     train loss  test acc
+moons    tag, brain level 0             0.0499     95.7%
+moons    tag, brain level 1             0.0409     95.4%
+moons    tag, brain level 2             0.0454     95.6%
+moons    tag, brain level 3             0.0454     95.6%
+moons    tag, no logic (random pass)     0.0455     95.7%
+moons    backprop, 500 steps            0.0499     95.7%
+moons    backprop, 2000 steps           0.0341     95.9%
+circles  tag, brain level 0             0.0361     99.3%
+circles  tag, brain level 1             0.0135     99.3%
+circles  tag, brain level 2             0.0126     99.1%
+circles  tag, brain level 3             0.0126     99.1%
+circles  tag, no logic (random pass)     0.0408     98.9%
+circles  backprop, 500 steps            0.0278     99.3%
+circles  backprop, 2000 steps           0.0064     98.7%
+xor      tag, brain level 0             0.0615     96.9%
+xor      tag, brain level 1             0.0509     96.3%
+xor      tag, brain level 2             0.0505     96.9%
+xor      tag, brain level 3             0.0505     96.9%
+xor      tag, no logic (random pass)     0.0622     96.7%
+xor      backprop, 500 steps            0.0637     96.9%
+xor      backprop, 2000 steps           0.0337     96.5%
+spirals  tag, brain level 0             0.3478     85.0%
+spirals  tag, brain level 1             0.2411     89.8%
+spirals  tag, brain level 2             0.2626     89.1%
+spirals  tag, brain level 3             0.2626     89.1%
+spirals  tag, no logic (random pass)     0.3290     85.0%
+spirals  backprop, 500 steps            0.0737     97.4%
+spirals  backprop, 2000 steps           0.0058     99.3%
+
+done in 285s

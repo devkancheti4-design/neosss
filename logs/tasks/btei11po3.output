@@ -1,0 +1,11 @@
+
+answer layer: jar with the dot law   500 runs 46.2%  2,000 runs 64.1%  8,000 runs 77.6%  30,000 runs 85.0%   test 84.7%
+  settings picked (speed, k) per seed: [(0.03, 8), (0.1, 8), (0.1, 8)]
+  what the hunters did: promote 34.1%, chase 25.7%, drift 40.3%, restart 0.0%
+
+last two layers: jar with the dot law   500 runs 38.0%  2,000 runs 67.7%  8,000 runs 83.2%  30,000 runs 88.3%   test 88.2%
+  settings picked (speed, k) per seed: [(0.3, 3), (0.3, 8), (0.3, 3)]
+  what the hunters did: promote 34.6%, chase 29.4%, drift 35.9%, restart 0.1%
+(417s)
+
+[exited with code 0]

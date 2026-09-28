@@ -1,0 +1,7 @@
+  nearest neighbours (k=3, raw pixels)         val 97.48%   test 96.96%   (2s)
+cifar10: train 45000, val 5000, test 10000, reader width 2048
+  reader + core (4000 players)                 val 31.84%   test 32.45%   (317s)
+  reader + core, no passing                    val 31.16%   test 30.84%   (282s)
+  same fixed reader + backprop last layer      val 43.76%   test 43.81%   (3s)
+  backprop MLP, 2048 hidden, end to end        val 44.64%   test 43.33%   (17s)
+  nearest neighbours (k=3, raw pixels)         val 34.32%   test 32.92%   (4s)
