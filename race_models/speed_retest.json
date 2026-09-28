@@ -1,0 +1,48 @@
+{
+ "check": {
+  "max_diff_eager": 0.0,
+  "max_diff_compiled": 1.99818754196167,
+  "recall_100_compiled": 1.0
+ },
+ "streaming_seconds_per_episode_per_stream": {
+  "jar, original code | batch 1": 0.32247249997453764,
+  "jar, fused (eager) | batch 1": 0.3529741249512881,
+  "jar, fused + compiled | batch 1": 0.04577870899811387,
+  "reservoir (eager) | batch 1": 0.012726665998343378,
+  "reservoir (compiled) | batch 1": 0.025278582994360477,
+  "LSTM (eager) | batch 1": 0.015076583018526435,
+  "LSTM (compiled) | batch 1": 0.031181874976027757,
+  "Mamba-style (eager) | batch 1": 0.13524341699667275,
+  "Mamba-style (compiled) | batch 1": 0.06564112502383068,
+  "transformer with cache (eager) | batch 1": 0.1245847080135718,
+  "jar, original code | batch 200": 0.011121913749957458,
+  "jar, fused (eager) | batch 200": 0.014123077500262298,
+  "jar, fused + compiled | batch 200": 0.0068002674999297595,
+  "reservoir (eager) | batch 200": 0.0017455858300672845,
+  "reservoir (compiled) | batch 200": 0.0017399654199834913,
+  "LSTM (eager) | batch 200": 0.0012117220848449507,
+  "LSTM (compiled) | batch 200": 0.0015109977099928074,
+  "Mamba-style (eager) | batch 200": 0.008042520624876488,
+  "Mamba-style (compiled) | batch 200": 0.005653801875014324,
+  "transformer with cache (eager) | batch 200": 0.02827793020493118
+ },
+ "whole_sequence_seconds_per_episode_per_stream": {
+  "lstm": 0.0015853106250870042,
+  "transformer": 0.006657093125104438,
+  "mamba": 0.011959151460032444
+ },
+ "training_seconds": {
+  "jar round D20, original": 3.5704569999943487,
+  "jar round D20, fused + compiled": 2.708747749973554,
+  "jar round D100, original": 16.449121583020315,
+  "jar round D100, fused + compiled": 12.600816999969538,
+  "lstm epoch D100": 0.8023900917964055,
+  "lstm epoch D1000": 8.715121137117968,
+  "mamba epoch D100": 6.840701083233579,
+  "mamba epoch D1000": 63.59514067897108,
+  "transformer epoch D100": 1.3191276417463085,
+  "transformer epoch D1000": 39.719960016675756,
+  "jar training (protocol v2), original": 800.7831433205865,
+  "jar training (protocol v2), fused + compiled": 612.3825899977237
+ }
+}

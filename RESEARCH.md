@@ -117,7 +117,7 @@ repeat 3.9%, contrast 0.0%; steps shrink 87%, grow 13%.
 
 Cost at delay 100, same CPU: jar training 5.8 min (~1e12 ops), LSTM 1 min (~3e12),
 reservoir 1 s (~1e9). Running cost per step: jar ~6,000 ops, reservoir ~25,000, LSTM ~140,000.
-**Corrected in section 11.4:** in measured real time the jar runs 7.6x slower than the LSTM.
+**Measured in section 11.5:** in real time, streaming, the compiled jar runs 3-6x slower than the LSTM (which fails the task) and 2.7-4.2x faster than a transformer with cache (which solves it).
 
 ### 4.5 Replication
 
@@ -265,7 +265,7 @@ Success rates use the Wilson 95% interval:
 - Jar LM is 14 points behind an LSTM; nested jars are worse than one.
 - Mixed noise ≥ 0.3 destroys memory (flag detection).
 - A transformer trained at delay 1,000 also gets 100%, in 80-120 s of one thread, 7-10x cheaper than the jar's 799 s (section 11).
-- The jar is neither cheap to train nor cheap to run in real time: 11.5 ms per 1,000-step episode vs 1.5 ms for an LSTM (section 11.4). The earlier "cheap to run" claim counted operations, not time.
+- The jar trains 5-8x slower than a transformer run at delay 1,000 (612 s compiled vs 80-120 s). Running, fairly measured (section 11.5), it is the fastest model that solves delay 1,000 but 3-6x slower than an LSTM, which cannot.
 - Later skills under the routing law formed fewer cells (2 of 6 below 90%); fixed by the two fixes (section 10).
 
 ## 8. Open problems and next steps
@@ -274,7 +274,7 @@ Success rates use the Wilson 95% interval:
 2. Flag-detector law: read the flag over several steps / by timing, to approach the P_dec ceiling.
 3. Routing law v2: HELPS_NOW as individual relevance, formally.
 4. Scale: 32 symbols and 128 players done (12/12). Next: several items at once, 256+ symbols, real sequence data.
-5. Rivals and clean cost done (section 11). Next: a fused jar kernel to see if running cost can drop; train-short/test-long on real sequence data.
+5. Rivals and fair speed test done (sections 11.4-11.5). Next: compile the jar's training loop end to end; a hand-written kernel; train-short/test-long on real sequence data.
 6. Reddit post: drafted with honest numbers, **not posted**; needs the subreddit and explicit OK.
 
 ## 9. Reproduce
@@ -389,7 +389,7 @@ All cells are 3 seeds (71-73); learning rate picked on seed 71's validation.
 | the jar will not be the only model that recalls at 1,000 | correct: the transformer does |
 | jar training costs about 1-2 epochs of LSTM or Mamba, less than the transformer at 1,000 | **wrong**: jar 799 s = ~12 Mamba epochs at 1,000, 7-10x a successful transformer run (80-120 s) |
 | reservoir 100-1,000x cheaper to train | correct: ~6 s at delay 100, ~130x cheaper than the jar |
-| jar cheapest to run once trained (fewest operations per step) | **wrong** in real time: jar 11.5 ms per 1,000-step episode vs LSTM 1.5, reservoir 1.8, transformer 6.5, Mamba 12.2 |
+| jar cheapest to run once trained (fewest operations per step) | **half right** (fair retest, 11.5): fastest of the models that solve delay 1,000 (45.8 ms vs transformer 124.6 at batch 1), but 3-6x slower than LSTM and reservoir, which fail |
 
 ### 11.4 Cost (clean: one CPU thread, idle machine, `cost_bench.py`)
 
@@ -405,18 +405,57 @@ Training, per unit and per run:
 | LSTM at 1,000 | 9.2 s per epoch | 9-19 | fails | fails |
 | reservoir | - | - | ~6 s at 100 | 4 settings |
 
-Running once trained (one 1,000-step episode per stream, batched, one thread):
-LSTM **1.5 ms**, reservoir 1.8 ms, transformer 6.5 ms, jar 11.5 ms, Mamba 12.2 ms.
+### 11.5 Speed retest (flaws fixed; `speed_retest.py`, `jar_fast.py`)
 
-Correction to section 4.4: the jar's per-step operation count is small (~6,000 for 64 players
-vs ~140,000 for the LSTM), but in real time it is 7.6x **slower** than the LSTM, because it is
-many small element-wise steps (3 physics ticks, catch checks, the memory law) instead of a few
-large fused matrix products. Counting operations flattered it. A fused kernel or hardware built
-for particle physics could change this; as implemented, the jar is neither cheap to train nor
-cheap to run.
+Flaws in the first cost test (`cost_bench.py`): (1) different jobs: LSTM, transformer and Mamba
+processed whole episodes in parallel while the jar stepped one input at a time in a Python loop;
+(2) different batch sizes (jar 200, rivals 50); (3) no warm-up and a single sample for training
+units; (4) unequal optimization: one jar step launches ~340 separate small tensor operations
+(331 us per step at batch 1, ~1 us each, almost all overhead), while the LSTM step is one fused
+kernel; (5) the Mamba-style model was also unfused.
 
-(The earlier CPU-minute figures, 27-53 per seed, were measured with 12 runs sharing the machine;
-the clean jar figure is 13.3 min at 64 players.)
+Fixes: every model runs STREAMING (one step at a time, state carried) at batch 1 and 200, plain
+and compiled with torch.compile, warm-up first, median of 3. The jar step was rewritten as one
+fixed tensor program (`jar_fast.py`) so it can be fused. Checks: plain fused jar vs original,
+300 steps x 200 streams: difference exactly 0 (bit-identical). Compiled: rounding differs by
+1e-7 at step 0, then a catch decision flips in 1% of games at step 1 and the chase diverges
+(chaotic), while memory cells stay exactly identical, so recall at delay 100 is unchanged (100%).
+
+Running cost, streaming, ms per 1,000-step episode per stream, one thread (best of plain and
+compiled for each model):
+
+| model | solves delay 1,000? | batch 1 | batch 200 |
+|---|---|---|---|
+| **jar, fused + compiled** | **yes, every seed** | **45.8** | **6.8** |
+| jar, original code | yes | 322 | 11.1 |
+| transformer with key/value cache | yes, if trained at 1,000 | 124.6 | 28.3 |
+| Mamba-style, compiled | unreliable (3 of 6) | 65.6 | 5.7 |
+| LSTM | no (chance) | 15.1 | 1.2 |
+| reservoir | no (chance) | 12.7 | 1.7 |
+
+Whole episode at once (offline reference, batch 50): LSTM 1.6, transformer 6.7, Mamba 12.0.
+
+- Among models that solve delay 1,000, the compiled jar is the fastest when streaming:
+  2.7x faster than the cached transformer at batch 1, 4.2x at batch 200. Offline, a transformer
+  processing whole episodes in parallel (6.7) matches it.
+- LSTM and reservoir are 3-6x faster than the jar but cannot do the task.
+- Compiling cut the jar's latency 7x (322 -> 45.8); the first test measured Python overhead.
+
+Training, re-timed with warm-up (seconds, one thread):
+
+| | jar, original | jar, fused + compiled | transformer at 1,000 | Mamba at 100 |
+|---|---|---|---|---|
+| unit | 3.57 / 16.45 per round (20 / 100) | 2.71 / 12.60 | 39.7 per epoch | 6.8 per epoch |
+| one working model | 800 | **612** | **80-120** (2-3 epochs) | 48 (carry-over unreliable) |
+| including learning-rate search | - | - | ~516 on the first seed | ~200 |
+
+Compiled practice losses match the original to within 1.1e-4. Training stays the jar's weak
+side: 5-8x a transformer run once its learning rate is known; about equal if the transformer's
+learning-rate search is counted (the jar used fixed settings).
+
+**Correction to 11.4 and to section 4.4:** "the jar runs 7.6x slower than an LSTM" came from the
+flawed test. Fairly measured, the jar runs 3-6x slower than an LSTM (which fails the task) and
+2.7-4.2x faster than the only model that reliably solves delay 1,000 (a transformer trained there).
 
 ## 12. File map
 
@@ -431,7 +470,7 @@ the clean jar figure is 13.3 min at 64 players.)
 | finetune.py, jar_law.py, jar_dir.py, jar_dir2.py | jar as fine-tuner with laws |
 | recall_*.py, memory_jar.py, replicate.py, pool_results.py, analyze_failures.py | recall, memory law, replication |
 | realistic.py, routed.py | realistic tests, routing law |
-| race_models.py, summarize_scale.py, cost_bench.py, PREDICTIONS_scale.md | scale, rival-model and cost tests |
+| race_models.py, summarize_scale.py, cost_bench.py, speed_retest.py, jar_fast.py, PREDICTIONS_scale.md | scale, rival-model and cost tests |
 | scale/, race_models/ | their per-run results and saved jars |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |

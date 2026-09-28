@@ -1,0 +1,33 @@
+fused jar vs original, 300 steps x 200 streams: max difference eager 0.00e+00, compiled 2.00e+00
+recall at delay 100 with the compiled fused jar: 100.0% (original: 100.0%)
+  streaming, batch   1: jar, original code                 322.472 ms per 1,000-step episode per stream
+  streaming, batch   1: jar, fused (eager)                 352.974 ms per 1,000-step episode per stream
+  streaming, batch   1: jar, fused + compiled               45.779 ms per 1,000-step episode per stream
+  streaming, batch   1: reservoir (eager)                   12.727 ms per 1,000-step episode per stream
+  streaming, batch   1: reservoir (compiled)                25.279 ms per 1,000-step episode per stream
+  streaming, batch   1: LSTM (eager)                        15.077 ms per 1,000-step episode per stream
+  streaming, batch   1: LSTM (compiled)                     31.182 ms per 1,000-step episode per stream
+  streaming, batch   1: Mamba-style (eager)                135.243 ms per 1,000-step episode per stream
+  streaming, batch   1: Mamba-style (compiled)              65.641 ms per 1,000-step episode per stream
+  streaming, batch   1: transformer with cache (eager)     124.585 ms per 1,000-step episode per stream
+  streaming, batch 200: jar, original code                  11.122 ms per 1,000-step episode per stream
+  streaming, batch 200: jar, fused (eager)                  14.123 ms per 1,000-step episode per stream
+  streaming, batch 200: jar, fused + compiled                6.800 ms per 1,000-step episode per stream
+  streaming, batch 200: reservoir (eager)                    1.746 ms per 1,000-step episode per stream
+  streaming, batch 200: reservoir (compiled)                 1.740 ms per 1,000-step episode per stream
+  streaming, batch 200: LSTM (eager)                         1.212 ms per 1,000-step episode per stream
+  streaming, batch 200: LSTM (compiled)                      1.511 ms per 1,000-step episode per stream
+  streaming, batch 200: Mamba-style (eager)                  8.043 ms per 1,000-step episode per stream
+  streaming, batch 200: Mamba-style (compiled)               5.654 ms per 1,000-step episode per stream
+  streaming, batch 200: transformer with cache (eager)      28.278 ms per 1,000-step episode per stream
+  whole episode at once (reference), batch 50: lstm            1.585 ms per episode per stream
+  whole episode at once (reference), batch 50: transformer     6.657 ms per episode per stream
+  whole episode at once (reference), batch 50: mamba          11.959 ms per episode per stream
+  jar round at 20: original 3.57s, fused + compiled 2.71s; practice losses differ by at most 1.1e-04
+  jar round at 100: original 16.45s, fused + compiled 12.60s; practice losses differ by at most 4.5e-05
+  lstm epoch at 100: 0.8s
+  lstm epoch at 1000: 8.7s
+  mamba epoch at 100: 6.8s
+  mamba epoch at 1000: 63.6s
+  transformer epoch at 100: 1.3s
+  transformer epoch at 1000: 39.7s

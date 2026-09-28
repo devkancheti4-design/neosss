@@ -458,14 +458,21 @@ models see each episode on its own; the jar and reservoir run all episodes back 
 | LSTM, tuned, 8 / 32 symbols | chance | chance | chance |
 | reservoir, 8 / 32 symbols | 100% / 100% | - | chance |
 
-## Cost, clean (one CPU thread, idle machine, `python3 cost_bench.py`)
+## Speed, fair retest (`python3 speed_retest.py`; one CPU thread, idle machine)
 
-| | memory jar | transformer | Mamba-style | LSTM | reservoir |
-|---|---|---|---|---|---|
-| training to a working model | 799 s (at 100, holds at 1,000) | 80-120 s (at 1,000) | 50 s at 100 (carry-over unreliable) | never works | ~6 s (at 100 only) |
-| running one 1,000-step episode | 11.5 ms | 6.5 ms | 12.2 ms | 1.5 ms | 1.8 ms |
+The first cost test was flawed (different jobs, batch sizes, no warm-up, and the jar's ~340 small
+operations per step measured Python overhead). Retest: every model streams one step at a time,
+same batch sizes, plain and compiled; the fused jar (`jar_fast.py`) is bit-identical to the
+original when not compiled and gives the same recall compiled.
 
-The jar is neither cheap to train nor cheap to run in real time. Its operation count per step is
-small, but it is many small element-wise steps, so it runs 7.6x slower than an LSTM here. Its
-distinguishing result is reliability: learn at 100 steps, hold at 1,000, on every seed, with no
-gradients.
+| ms per 1,000-step episode per stream | solves delay 1,000? | batch 1 | batch 200 |
+|---|---|---|---|
+| **jar, fused + compiled** | **yes, every seed** | **45.8** | **6.8** |
+| transformer with cache | yes, if trained at 1,000 | 124.6 | 28.3 |
+| Mamba-style, compiled | unreliable | 65.6 | 5.7 |
+| LSTM | no | 15.1 | 1.2 |
+| reservoir | no | 12.7 | 1.7 |
+
+Training one working model: jar 612 s compiled (800 s original), transformer at 1,000 80-120 s,
+reservoir ~6 s (at delay 100 only). The jar is the fastest model that solves delay 1,000 when
+streaming, but it still trains 5-8x slower than the transformer.
