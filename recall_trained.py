@@ -14,6 +14,7 @@ the laws see. No gradients anywhere.
 The final test is the same as recall_test.py: episodes back to back in continuous
 streams, never reset; readout fit on 2,000 episodes, settings picked on 500, scored on 500.
 """
+import os
 import sys
 import time
 
@@ -24,7 +25,8 @@ import finetune as ft
 import jar_dir2 as j2
 import recall_test as rt
 
-N, TICKS, SETTLE, LAM = 64, 3, 60, 30.0
+N = int(os.environ.get("PLAYERS", 64))       # players per jar (default 64)
+TICKS, SETTLE, LAM = 3, 60, 30.0
 LEAD, FLEE, FEAR, CATCH, V_HUNT, V_FREE = 3.0, 0.03, 0.3, 0.05, 0.07, 0.075
 
 

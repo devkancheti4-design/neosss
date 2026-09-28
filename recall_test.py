@@ -7,6 +7,7 @@ trained by backprop through time on the same 2,000 training episodes. 500 valida
 episodes pick settings; 500 test episodes are scored once.
 """
 import multiprocessing as mp
+import os
 import sys
 import time
 
@@ -15,7 +16,8 @@ import torch
 
 from chase_game import ChaseGame
 
-K, DIM = 8, 8 + 3                           # symbol one-hot, remember flag, recall flag, noise
+K = int(os.environ.get("SYMBOLS", 8))       # number of symbols (default 8)
+DIM = K + 3                                 # symbol one-hot, remember flag, recall flag, noise
 TRAIN, VAL, TEST = 2000, 500, 500
 DELAYS = (5, 20, 100, 500, 1000)
 GAMES = 200

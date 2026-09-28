@@ -62,7 +62,7 @@ def train_stage(theta_start, D, rounds, seed):
 
 def one_run(seed):
     torch.set_num_threads(1)
-    t0 = time.time()
+    t0, c0 = time.time(), time.process_time()
     theta = ro.theta0()
     for D, rounds in PROTOCOL:                       # grow the delay: easy first, then the target
         theta = train_stage(theta, D, rounds, seed)
@@ -80,6 +80,8 @@ def one_run(seed):
         "left_chase": int((p < 0.5).sum()),
         "ignore_noise": int((n < 0.5).sum()),
         "seconds": round(time.time() - t0),
+        "cpu_seconds": round(time.process_time() - c0),
+        "symbols": rt.K, "players": ro.N,
     }
     json.dump(res, open(f"{OUT}/seed{seed}.json", "w"))
     return res
