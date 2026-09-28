@@ -410,3 +410,18 @@ Zero forgetting: every one of the 9 re-tests of an old skill with its original r
 returned exactly the accuracy that skill had when it was learned (without the law, A fell
 100% -> 13%). Alarms: 0. Weak point: later skills form fewer memory cells (A 14-20, B 5-8,
 C 3-6), so 2 of 6 later skills stayed below 90%. The pool did not run out (25-30 of 64 owned).
+
+## Two fixes for learning new skills (`FIXES=1 OUT=routed_fixes python3 routed.py 3 61 62 63`)
+
+Fix 1: unowned players reset to fresh settings before each new skill. Fix 2: the optimizer
+searches only free players' settings. Same seeds 61-63 as above.
+
+| seed | A | B | C | old skills after C (original readouts) | claimed A/B/C | owned |
+|---|---|---|---|---|---|---|
+| 61 | 100% | 100% | 100% | A 100%, B 100% | 20 / 10 / 10 | 40/64 |
+| 62 | 100% | **100%** (was 73.8%) | 100% | A 100%, B 100% | 16 / 13 / 12 | 41/64 |
+| 63 | 100% | 100% | **100%** (was 62.0%) | A 100%, B 100% | 14 / 19 / 9 | 42/64 |
+
+All 9 skills reached 100% (7/9 without the fixes), with zero forgetting and 0 alarms. Later
+skills claim about twice as many memory cells, so the pool fills faster (40-42 of 64 after
+three skills, was 25-30). 3 seeds; not yet replicated on fresh seeds.

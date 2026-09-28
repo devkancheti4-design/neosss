@@ -46,6 +46,7 @@ memory above σ ≈ 0.17, and later skills form fewer memory cells.
 | Memory law makes working memory reliable | 30/30 fresh seeds ≥ 90% at delay 100 (95% CI 89–100%); mean recall 100.0 / 99.9 / 100.0% at 100 / 500 / 1,000 steps; controls at chance |
 | Without the memory law it was unreliable | protocol v1 6/10, protocol v2 7/10 |
 | Routing law gives zero forgetting | 9/9 re-tests of old skills with their original readout returned exactly their learned accuracy; without it skill A fell 100% → 13% |
+| Two fixes make new skills learn reliably | 9/9 skills 100% on seeds 61-63 (was 7/9), zero forgetting kept |
 | Forgetting without routing was a routing problem, not lost info | refitted readout recovered skill A 13% → 100% |
 | The math predicts the mixed-noise failure | predicted 19.3% / 12.5%, measured 16.3% / 12.2% at σ = 0.3 / 0.6 |
 | All five laws are exactly as written | each original compiles and passes its own exhaustive self-check (dot 0 violations, direction 0 violations, direction v2 / memory / routing CLEAN) |
@@ -157,7 +158,8 @@ Zero forgetting; alarms 0; pool never ran out. Weak point: later skills claim fe
 
 Fix 1: reset every unowned player to fresh settings before each new skill.
 Fix 2: the optimizer searches only free players' settings (owned coordinates never proposed).
-Results: see section 10 (filled in when the run finishes).
+Same seeds 61-63 as the baseline, so the comparison is paired. Result: **all 9 skills 100%**,
+zero forgetting kept, later skills claim 2x more cells. Details in section 10.
 
 ## 5. The five laws
 
@@ -259,11 +261,11 @@ Success rates use the Wilson 95% interval:
   and sent dots exploring with shrinking steps.
 - Jar LM is 14 points behind an LSTM; nested jars are worse than one.
 - Mixed noise ≥ 0.3 destroys memory (flag detection).
-- Later skills under the routing law formed fewer cells (2 of 6 below 90%).
+- Later skills under the routing law formed fewer cells (2 of 6 below 90%); fixed by the two fixes (section 10).
 
 ## 8. Open problems and next steps
 
-1. Report the two-fixes run (section 10), then decide whether fixes become default.
+1. Two fixes worked (9/9, section 10): make them default; replicate on fresh seeds; test 5+ skills until the pool runs out.
 2. Flag-detector law: read the flag over several steps / by timing, to approach the P_dec ceiling.
 3. Routing law v2: HELPS_NOW as individual relevance, formally.
 4. Scale: 32 symbols, several items at once, 128+ players.
@@ -293,10 +295,22 @@ FIXES=1 OUT=routed_fixes python3 routed.py 3 61 62 63
 
 Needs Python 3, numpy, torch, scikit-learn. All runs are seeded.
 
-## 10. Two-fixes results
+## 10. Two-fixes results (run 2026-09-28, 64 min, `routed_fixes/`)
 
-Pending: the run was started 2026-09-28 (`routed_fixes/run.log`). Baseline for comparison:
-B 100 / 73.8 / 100%, C 100 / 100 / 62.0% on seeds 61 / 62 / 63, zero forgetting.
+| seed | A | B | C | A after B / C (orig. readout) | B after C | claimed A/B/C | owned |
+|---|---|---|---|---|---|---|---|
+| 61 | 100% | 100% | 100% | 100 / 100% | 100% | 20 / 10 / 10 | 40/64 |
+| 62 | 100% | **100%** (was 73.8) | 100% | 100 / 100% | 100% | 16 / 13 / 12 | 41/64 |
+| 63 | 100% | 100% | **100%** (was 62.0) | 100 / 100% | 100% | 14 / 19 / 9 | 42/64 |
+
+- Every skill learned to 100%: 9/9, against 7/9 without the fixes. Both failures are gone.
+- Zero forgetting still holds: 9/9 re-tests with original readouts are exact. Alarms: 0.
+- Why it worked: later skills claim far more memory cells (B 10-19, was 5-8; C 9-12, was 3-6),
+  because free players start fresh and every optimizer move lands on a free player.
+- New cost: more players are used per skill (40-42 of 64 owned after 3 skills, was 25-30).
+  At about 10-13 cells per skill, a 64-player jar has room for roughly 2 more skills; pool
+  exhaustion (POOL_LOW) becomes the next limit to test.
+- Caveat: 3 seeds. It is a paired comparison on the same seeds, but it is not a replication study.
 
 ## 11. File map
 

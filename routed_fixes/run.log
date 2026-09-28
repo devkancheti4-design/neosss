@@ -1,0 +1,20 @@
+  {"seed": 62, "skill": "A", "new": 1.0, "old": {}, "claimed": 16, "owned_total": 16, "secs": 863, "cells": 16, "helps_now": 30, "tol": 0.0, "old_style_helps_in_first8": 0, "best_solo": 1.0, "alarms": 0, "keep_on_free": 0}
+  {"seed": 63, "skill": "A", "new": 1.0, "old": {}, "claimed": 14, "owned_total": 14, "secs": 863, "cells": 14, "helps_now": 37, "tol": 0.0, "old_style_helps_in_first8": 0, "best_solo": 1.0, "alarms": 0, "keep_on_free": 0}
+  {"seed": 61, "skill": "A", "new": 1.0, "old": {}, "claimed": 20, "owned_total": 20, "secs": 865, "cells": 20, "helps_now": 30, "tol": 0.0, "old_style_helps_in_first8": 0, "best_solo": 1.0, "alarms": 0, "keep_on_free": 0}
+  {"seed": 62, "skill": "B", "new": 1.0, "old": {"A": 1.0}, "claimed": 13, "owned_total": 29, "secs": 2096, "cells": 13, "helps_now": 45, "tol": 0.0, "old_style_helps_in_first8": 0, "best_solo": 1.0, "alarms": 0, "keep_on_free": 0}
+  {"seed": 63, "skill": "B", "new": 1.0, "old": {"A": 1.0}, "claimed": 19, "owned_total": 33, "secs": 2097, "cells": 19, "helps_now": 45, "tol": 0.0, "old_style_helps_in_first8": 0, "best_solo": 1.0, "alarms": 0, "keep_on_free": 0}
+  {"seed": 61, "skill": "B", "new": 1.0, "old": {"A": 1.0}, "claimed": 10, "owned_total": 30, "secs": 2102, "cells": 10, "helps_now": 18, "tol": 0.0, "old_style_helps_in_first8": 0, "best_solo": 1.0, "alarms": 0, "keep_on_free": 0}
+  {"seed": 63, "skill": "C", "new": 1.0, "old": {"A": 1.0, "B": 1.0}, "claimed": 9, "owned_total": 42, "secs": 3839, "cells": 9, "helps_now": 19, "tol": 0.0, "old_style_helps_in_first8": 0, "best_solo": 0.775, "alarms": 0, "keep_on_free": 0}
+  {"seed": 62, "skill": "C", "new": 1.0, "old": {"A": 1.0, "B": 1.0}, "claimed": 12, "owned_total": 41, "secs": 3839, "cells": 12, "helps_now": 33, "tol": 0.0, "old_style_helps_in_first8": 0, "best_solo": 1.0, "alarms": 0, "keep_on_free": 0}
+  {"seed": 61, "skill": "C", "new": 1.0, "old": {"A": 1.0, "B": 1.0}, "claimed": 10, "owned_total": 40, "secs": 3842, "cells": 10, "helps_now": 17, "tol": 0.0, "old_style_helps_in_first8": 0, "best_solo": 1.0, "alarms": 0, "keep_on_free": 0}
+
+summary (test recall; old skills with their ORIGINAL readouts)
+  seed 61 after A: new skill 100.0% | old: - | claimed 20, owned 20/64, alarms 0
+  seed 61 after B: new skill 100.0% | old: A 100.0% | claimed 10, owned 30/64, alarms 0
+  seed 61 after C: new skill 100.0% | old: A 100.0%  B 100.0% | claimed 10, owned 40/64, alarms 0
+  seed 62 after A: new skill 100.0% | old: - | claimed 16, owned 16/64, alarms 0
+  seed 62 after B: new skill 100.0% | old: A 100.0% | claimed 13, owned 29/64, alarms 0
+  seed 62 after C: new skill 100.0% | old: A 100.0%  B 100.0% | claimed 12, owned 41/64, alarms 0
+  seed 63 after A: new skill 100.0% | old: - | claimed 14, owned 14/64, alarms 0
+  seed 63 after B: new skill 100.0% | old: A 100.0% | claimed 19, owned 33/64, alarms 0
+  seed 63 after C: new skill 100.0% | old: A 100.0%  B 100.0% | claimed 9, owned 42/64, alarms 0
