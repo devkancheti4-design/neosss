@@ -1,0 +1,181 @@
+<!doctype html><html><head><meta charset='utf-8'><title>The Jar</title><style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1d1d1f; }
+svg text { font-family: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.slide { width: 1280px; height: 720px; padding: 60px 80px; position: relative; overflow: hidden;
+          page-break-after: always; background: #fcfcfb; }
+.slide:last-child { page-break-after: auto; }
+.bar { position: absolute; left: 0; top: 0; width: 100%; height: 8px; background: #2a78d6; }
+.foot { position: absolute; left: 80px; right: 80px; bottom: 28px; font-size: 13px; color: #52514e;
+         display: flex; justify-content: space-between; }
+h2 { font-size: 38px; margin: 6px 0 34px; letter-spacing: -0.5px; }
+.title { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.kicker { font-size: 20px; color: #2a78d6; font-weight: 600; letter-spacing: 0.3px; }
+.big { font-size: 96px; margin: 10px 0 18px; letter-spacing: -2px; }
+.sub { font-size: 30px; color: #52514e; line-height: 1.35; }
+.author { margin-top: 48px; font-size: 20px; font-weight: 600; }
+.cols { display: flex; gap: 56px; align-items: flex-start; }
+.col { flex: 1; }
+.col.chart { flex: 0 0 auto; }
+.col.wide2 { flex: 2.2; } .col.narrow { flex: 1; padding-top: 10px; }
+p, li { font-size: 22px; line-height: 1.45; }
+.lead { font-size: 26px; font-weight: 600; margin-top: 0; }
+ul { padding-left: 26px; margin: 0; } li { margin-bottom: 14px; }
+ul.wide li { margin-bottom: 18px; }
+.cards { display: flex; flex-direction: column; gap: 16px; }
+.card { background: white; border: 1px solid #e7e6e2; border-left: 5px solid #2a78d6; border-radius: 10px; padding: 16px 20px; }
+.ct { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
+.cd { font-size: 17px; color: #52514e; line-height: 1.35; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.grid4 .card { min-height: 170px; }
+.timeline { display: flex; align-items: center; margin: 10px 0 44px; }
+.tl-box { border: 2px solid #1d1d1f; border-radius: 10px; padding: 18px 24px; font-size: 22px; font-weight: 600; white-space: nowrap; }
+.tl-box.blue { border-color: #2a78d6; color: #2a78d6; }
+.tl-noise { flex: 1; margin: 0 14px; text-align: center; font-size: 18px; color: #52514e; padding: 20px 0;
+             background: repeating-linear-gradient(90deg, #e7e6e2 0 6px, transparent 6px 12px); border-radius: 6px; }
+.hero { font-size: 88px; font-weight: 800; color: #2a78d6; letter-spacing: -2px; line-height: 1; }
+.hero-sub { font-size: 20px; color: #52514e; margin: 8px 0 26px; }
+.cap { font-size: 14px; color: #52514e; margin-top: 8px; max-width: 600px; line-height: 1.4; }
+table { border-collapse: collapse; width: 100%; font-size: 19px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1d1d1f; padding: 10px 12px; }
+td { border-bottom: 1px solid #e7e6e2; padding: 11px 12px; }
+table.full td:first-child { color: #52514e; width: 270px; }
+table.full { font-size: 18px; }
+td.win { color: #2a78d6; font-weight: 700; }
+.note { font-size: 16px; color: #52514e; margin-top: 18px; }
+.small { font-size: 19px; color: #52514e; }
+.summary { font-size: 32px; line-height: 1.45; margin: 18px 0 30px; max-width: 1050px; }
+.next { font-size: 22px; color: #52514e; }
+</style></head><body><section class='slide'><div class='bar'></div>
+<div class="title">
+  <div class="kicker">Research update · September 2026</div>
+  <h1 class="big">The Jar</h1>
+  <div class="sub">A gradient-free model that keeps memories perfectly,<br>far beyond the delays it was trained on</div>
+  <div class="author">Devieswar Kancheti</div>
+</div></section><section class='slide'><div class='bar'></div>
+<h2>What it is</h2>
+<div class="cols">
+  <div class="col">
+    <p class="lead">A swarm of interacting particles that moves and reacts as data flows in.</p>
+    <ul>
+      <li>Its behaviour is set by a small number of <b>exact, verified rules</b>, not by backpropagation.</li>
+      <li>It learns by trying settings and keeping what works: <b>no gradients anywhere</b>.</li>
+      <li>A simple linear readout turns the swarm's state into an answer.</li>
+    </ul>
+  </div>
+  <div class="col cards">
+    <div class="card"><div class="ct">No gradients</div><div class="cd">Trained without backpropagation</div></div>
+    <div class="card"><div class="ct">Verified rules</div><div class="cd">Every decision rule checked on every possible input</div></div>
+    <div class="card"><div class="ct">Reproducible</div><div class="cd">Every run seeded, saved and re-runnable</div></div>
+  </div>
+</div><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>2 / 11</span></div></section><section class='slide'><div class='bar'></div>
+<h2>The challenge: long-delay memory</h2>
+<div class="timeline">
+  <div class="tl-box blue">One of 32 symbols</div>
+  <div class="tl-noise">1,000 steps of random noise</div>
+  <div class="tl-box">Which symbol was it?</div>
+</div>
+<ul class="wide">
+  <li><b>Train</b> with a 100-step gap, then <b>test</b> with a 1,000-step gap, 10 times longer than anything seen in training.</li>
+  <li>Hard for standard models: memories fade over long gaps, or the model cannot learn across them.</li>
+  <li>Compared against a transformer, a Mamba-style state-space model, an LSTM (all trained with backprop, learning rate tuned) and a reservoir computer.</li>
+</ul><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>3 / 11</span></div></section><section class='slide'><div class='bar'></div>
+<h2>Result 1: it remembers at 10× the training delay</h2>
+<div class="cols">
+  <div class="col chart"><svg width='600' height='380' viewBox='0 0 600 380'><line x1='56' x2='590' y1='336.0' y2='336.0' stroke='#e7e6e2'/><text x='46' y='341.0' text-anchor='end' font-size='14' fill='#52514e'>0%</text><line x1='56' x2='590' y1='258.0' y2='258.0' stroke='#e7e6e2'/><text x='46' y='263.0' text-anchor='end' font-size='14' fill='#52514e'>25%</text><line x1='56' x2='590' y1='180.0' y2='180.0' stroke='#e7e6e2'/><text x='46' y='185.0' text-anchor='end' font-size='14' fill='#52514e'>50%</text><line x1='56' x2='590' y1='102.0' y2='102.0' stroke='#e7e6e2'/><text x='46' y='107.0' text-anchor='end' font-size='14' fill='#52514e'>75%</text><line x1='56' x2='590' y1='24.0' y2='24.0' stroke='#e7e6e2'/><text x='46' y='29.0' text-anchor='end' font-size='14' fill='#52514e'>100%</text><path d='M85.37,336 v-308.0 q0,-4 4,-4 h66.76 q4,0 4,4 v308.0 z' fill='#2a78d6'/><text x='122.75' y='14.0' text-anchor='middle' font-size='20' font-weight='700' fill='#1d1d1f'>100%</text><text x='122.75' y='362' text-anchor='middle' font-size='16' fill='#1d1d1f'>Jar</text><path d='M218.87,336 v-254.64800000000002 q0,-4 4,-4 h66.76 q4,0 4,4 v254.64800000000002 z' fill='#8f8d87'/><text x='256.25' y='67.35199999999998' text-anchor='middle' font-size='20' font-weight='700' fill='#1d1d1f'>82.9%</text><text x='256.25' y='362' text-anchor='middle' font-size='16' fill='#1d1d1f'>Mamba-style</text><path d='M352.37,336 v-7.5440000000000005 q0,-4 4,-4 h66.76 q4,0 4,4 v7.5440000000000005 z' fill='#8f8d87'/><text x='389.75' y='314.456' text-anchor='middle' font-size='20' font-weight='700' fill='#1d1d1f'>3.7%</text><text x='389.75' y='362' text-anchor='middle' font-size='16' fill='#1d1d1f'>Transformer</text><path d='M485.87,336 v-4.735999999999999 q0,-4 4,-4 h66.76 q4,0 4,4 v4.735999999999999 z' fill='#8f8d87'/><text x='523.25' y='317.264' text-anchor='middle' font-size='20' font-weight='700' fill='#1d1d1f'>2.8%</text><text x='523.25' y='362' text-anchor='middle' font-size='16' fill='#1d1d1f'>LSTM</text><line x1='56' x2='590' y1='326.328' y2='326.328' stroke='#52514e' stroke-dasharray='5 4'/></svg>
+    <div class="cap">Recall of 1 of 32 symbols after 1,000 steps, trained with 100-step gaps. Average over fresh random runs. Dashed line: guessing (3.1%).</div></div>
+  <div class="col">
+    <div class="hero">100%</div>
+    <div class="hero-sub">recall at 1,000 steps, in every run</div>
+    <ul>
+      <li>The transformer falls to guessing when the gap grows beyond training.</li>
+      <li>The Mamba-style model carries over in only half its runs.</li>
+      <li>The LSTM never learns the task.</li>
+    </ul>
+  </div>
+</div><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>4 / 11</span></div></section><section class='slide'><div class='bar'></div>
+<h2>Result 2: reliable, and it scales</h2>
+<div class="cols">
+  <div class="col wide2">
+    <table>
+      <tr><th>Symbols</th><th>Particles</th><th>Runs passed</th><th>Recall at 100 / 500 / 1,000 steps</th></tr>
+      <tr><td>8</td><td>64</td><td>30 / 30</td><td>100.0% / 99.9% / 100.0%</td></tr>
+      <tr><td>16</td><td>64</td><td>3 / 3</td><td>100.0% / 99.9% / 100.0%</td></tr>
+      <tr><td>32</td><td>64</td><td>3 / 3</td><td>99.9% / 100.0% / 100.0%</td></tr>
+      <tr><td>8</td><td>128</td><td>3 / 3</td><td>100.0% / 100.0% / 100.0%</td></tr>
+      <tr><td>32</td><td>128</td><td>3 / 3</td><td>99.9% / 99.9% / 100.0%</td></tr>
+    </table>
+    <p class="note">Pass = at least 90% recall, fixed before the runs. Checks with the answers shuffled, the symbol hidden,
+    or an untrained jar all score at guessing level, so the memory is real.</p>
+  </div>
+  <div class="col narrow">
+    <div class="hero">42 / 42</div>
+    <div class="hero-sub">fresh random runs passed</div>
+    <p class="small">4× more symbols and 2× more particles, with no loss in accuracy.</p>
+  </div>
+</div><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>5 / 11</span></div></section><section class='slide'><div class='bar'></div>
+<h2>Result 3: learning new skills without forgetting</h2>
+<div class="cols">
+  <div class="col chart"><svg width='600' height='380' viewBox='0 0 600 380'><line x1='56' x2='590' y1='336.0' y2='336.0' stroke='#e7e6e2'/><text x='46' y='341.0' text-anchor='end' font-size='14' fill='#52514e'>0%</text><line x1='56' x2='590' y1='258.0' y2='258.0' stroke='#e7e6e2'/><text x='46' y='263.0' text-anchor='end' font-size='14' fill='#52514e'>25%</text><line x1='56' x2='590' y1='180.0' y2='180.0' stroke='#e7e6e2'/><text x='46' y='185.0' text-anchor='end' font-size='14' fill='#52514e'>50%</text><line x1='56' x2='590' y1='102.0' y2='102.0' stroke='#e7e6e2'/><text x='46' y='107.0' text-anchor='end' font-size='14' fill='#52514e'>75%</text><line x1='56' x2='590' y1='24.0' y2='24.0' stroke='#e7e6e2'/><text x='46' y='29.0' text-anchor='end' font-size='14' fill='#52514e'>100%</text><path d='M85.37,336 v-308.0 q0,-4 4,-4 h66.76 q4,0 4,4 v308.0 z' fill='#2a78d6'/><text x='122.75' y='14.0' text-anchor='middle' font-size='20' font-weight='700' fill='#1d1d1f'>100%</text><text x='122.75' y='362' text-anchor='middle' font-size='16' fill='#1d1d1f'>after skill A</text><path d='M218.87,336 v-308.0 q0,-4 4,-4 h66.76 q4,0 4,4 v308.0 z' fill='#2a78d6'/><text x='256.25' y='14.0' text-anchor='middle' font-size='20' font-weight='700' fill='#1d1d1f'>100%</text><text x='256.25' y='362' text-anchor='middle' font-size='16' fill='#1d1d1f'>after skill B</text><path d='M352.37,336 v-308.0 q0,-4 4,-4 h66.76 q4,0 4,4 v308.0 z' fill='#2a78d6'/><text x='389.75' y='14.0' text-anchor='middle' font-size='20' font-weight='700' fill='#1d1d1f'>100%</text><text x='389.75' y='362' text-anchor='middle' font-size='16' fill='#1d1d1f'>after skill C</text><path d='M485.87,336 v-36.56 q0,-4 4,-4 h66.76 q4,0 4,4 v36.56 z' fill='#8f8d87'/><text x='523.25' y='285.44' text-anchor='middle' font-size='20' font-weight='700' fill='#1d1d1f'>13%</text><text x='523.25' y='362' text-anchor='middle' font-size='16' fill='#1d1d1f'>after B, no protection</text><line x1='56' x2='590' y1='297.0' y2='297.0' stroke='#52514e' stroke-dasharray='5 4'/></svg>
+    <div class="cap">Accuracy on skill A, re-tested unchanged after each new skill is learned. Dashed line: guessing (12.5%).</div></div>
+  <div class="col">
+    <ul>
+      <li>Three skills learned one after another.</li>
+      <li>Every earlier skill re-tested afterwards returned <b>exactly</b> the accuracy it had when learned: 9 of 9 re-tests.</li>
+      <li>Without this protection, the first skill dropped from 100% to 13%.</li>
+      <li>Every new skill reached 100%: 9 of 9 across three runs.</li>
+    </ul>
+  </div>
+</div><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>6 / 11</span></div></section><section class='slide'><div class='bar'></div>
+<h2>Result 4: fastest of the models that solve it</h2>
+<div class="cols">
+  <div class="col chart"><svg width='660' height='330' viewBox='0 0 660 330'><text x='138' y='37.0' text-anchor='end' font-size='16' fill='#1d1d1f'>Jar</text><path d='M150,10 h113.77142857142857 q4,0 4,4 v34 q0,4 -4,4 h-113.77142857142857 z' fill='#2a78d6'/><text x='277.7714285714286' y='37.0' font-size='17' font-weight='700' fill='#1d1d1f'>46 ms<tspan font-weight='400' font-size='14' fill='#52514e'>  solves it</tspan></text><text x='138' y='101.0' text-anchor='end' font-size='16' fill='#1d1d1f'>Mamba-style</text><path d='M150,74 h164.68571428571425 q4,0 4,4 v34 q0,4 -4,4 h-164.68571428571425 z' fill='#8f8d87'/><text x='328.68571428571425' y='101.0' font-size='17' font-weight='700' fill='#1d1d1f'>66 ms<tspan font-weight='400' font-size='14' fill='#52514e'>  unreliable</tspan></text><text x='138' y='165.0' text-anchor='end' font-size='16' fill='#1d1d1f'>Transformer</text><path d='M150,138 h316.4 q4,0 4,4 v34 q0,4 -4,4 h-316.4 z' fill='#8f8d87'/><text x='480.4' y='165.0' font-size='17' font-weight='700' fill='#1d1d1f'>125 ms<tspan font-weight='400' font-size='14' fill='#52514e'>  solves it*</tspan></text><text x='138' y='229.0' text-anchor='end' font-size='16' fill='#1d1d1f'>LSTM</text><path d='M150,202 h34.82857142857143 q4,0 4,4 v34 q0,4 -4,4 h-34.82857142857143 z' fill='#cfcdc6'/><text x='198.82857142857142' y='229.0' font-size='17' font-weight='700' fill='#1d1d1f'>15 ms<tspan font-weight='400' font-size='14' fill='#52514e'>  fails the task</tspan></text><text x='138' y='293.0' text-anchor='end' font-size='16' fill='#1d1d1f'>Reservoir</text><path d='M150,266 h28.65714285714286 q4,0 4,4 v34 q0,4 -4,4 h-28.65714285714286 z' fill='#cfcdc6'/><text x='192.65714285714284' y='293.0' font-size='17' font-weight='700' fill='#1d1d1f'>13 ms<tspan font-weight='400' font-size='14' fill='#52514e'>  fails the task</tspan></text></svg>
+    <div class="cap">Time to process 1,000 steps, one step at a time, one CPU thread. Lower is better.<br>
+    * the transformer solves it only when trained directly at 1,000 steps.</div></div>
+  <div class="col">
+    <ul>
+      <li>Among models that solve the task, the jar runs <b>2.7× faster</b> than the transformer (4.2× with 200 streams at once).</li>
+      <li>The LSTM and reservoir run faster, but they fail the task.</li>
+      <li>Training is slower: about 10 minutes, against 1–2 minutes for a transformer.</li>
+    </ul>
+  </div>
+</div><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>7 / 11</span></div></section><section class='slide'><div class='bar'></div>
+<h2>Head to head</h2>
+<table class="full">
+  <tr><th></th><th>Jar</th><th>Transformer</th><th>Mamba-style</th><th>LSTM</th><th>Reservoir</th></tr>
+  <tr><td>Trained at 100 steps, tested at 1,000</td><td class="win">100%, every run</td><td>fails (4–18%)</td><td>unreliable (39–100%)</td><td>guessing</td><td>–</td></tr>
+  <tr><td>Trained directly at 1,000 steps</td><td>not needed</td><td class="win">100%</td><td>fails</td><td>fails</td><td>fails</td></tr>
+  <tr><td>Keeps old skills when learning new ones</td><td class="win">yes, exactly</td><td>not tested</td><td>not tested</td><td>no (42% → 9%, untuned)</td><td>yes (never trains)</td></tr>
+  <tr><td>Time for 1,000 steps (1 stream)</td><td>46 ms</td><td>125 ms</td><td>66 ms</td><td>15 ms</td><td class="win">13 ms</td></tr>
+  <tr><td>Time to train a working model</td><td>~10 min</td><td>1–2 min</td><td>~1 min (unreliable)</td><td>never works</td><td class="win">~6 s</td></tr>
+  <tr><td>Needs gradients</td><td class="win">no</td><td>yes</td><td>yes</td><td>yes</td><td class="win">no</td></tr>
+</table>
+<p class="note">All rivals trained with backprop except the reservoir; learning rates tuned for every backprop model. 3 fresh runs each.</p><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>8 / 11</span></div></section><section class='slide'><div class='bar'></div>
+<h2>Honest limits</h2>
+<ul class="wide">
+  <li><b>Training is slow:</b> 5–8× slower than a transformer on this task.</li>
+  <li><b>Not unique at 1,000 steps:</b> a transformer trained directly at that length also reaches 100%.</li>
+  <li><b>Behind backprop</b> on images, text prediction and learning from very few examples.</li>
+  <li><b>Sensitive to noisy control signals:</b> when noise is mixed into the signals themselves, memory drops to guessing at high noise.</li>
+  <li><b>Small scale:</b> one synthetic memory task, small models, a laptop CPU; 30 runs for the main setting, 3 per larger setting.</li>
+</ul><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>9 / 11</span></div></section><section class='slide'><div class='bar'></div>
+<h2>How the results were checked</h2>
+<div class="grid4">
+  <div class="card"><div class="ct">Predictions first</div><div class="cd">Written down and saved before every test, then scored against the results</div></div>
+  <div class="card"><div class="ct">Fixed pass mark</div><div class="cd">Success set in advance: at least 90% recall</div></div>
+  <div class="card"><div class="ct">Controls</div><div class="cd">Shuffled answers, hidden symbol and untrained jar must score at guessing level</div></div>
+  <div class="card"><div class="ct">Fair rivals</div><div class="cd">Same task and test data; every backprop model got learning-rate tuning</div></div>
+  <div class="card"><div class="ct">Fresh runs</div><div class="cd">New random seeds never used while developing</div></div>
+  <div class="card"><div class="ct">Fair timing</div><div class="cd">Same job, same batch size, warm-up, one CPU thread for every model</div></div>
+  <div class="card"><div class="ct">Mistakes corrected</div><div class="cd">A flawed speed test was found, fixed and re-run in the open</div></div>
+  <div class="card"><div class="ct">Everything saved</div><div class="cd">Every run, result and prediction kept and reproducible</div></div>
+</div><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>10 / 11</span></div></section><section class='slide'><div class='bar'></div>
+<div class="title">
+  <div class="kicker">Summary</div>
+  <p class="summary">A gradient-free swarm, governed by verified rules, that learns a memory at short delays and keeps it
+  <b>perfectly at 10× longer delays, in every run</b>, learns new skills <b>without forgetting</b>, and runs faster than
+  any other model tested that solves the task.</p>
+  <div class="next"><b>Next:</b> real sequence data · larger scale · faster training</div>
+  <div class="author">Devieswar Kancheti</div>
+</div><div class='foot'><span>Devieswar Kancheti · The Jar</span><span>11 / 11</span></div></section></body></html>
