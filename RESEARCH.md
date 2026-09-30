@@ -457,7 +457,40 @@ learning-rate search is counted (the jar used fixed settings).
 flawed test. Fairly measured, the jar runs 3-6x slower than an LSTM (which fails the task) and
 2.7-4.2x faster than the only model that reliably solves delay 1,000 (a transformer trained there).
 
-## 12. File map
+## 12. The jar as the memory part of a text-writing system (2026-09-30)
+
+Predictions: `PREDICTIONS_memory_module.md` (commit ca4364f, before the run). Test:
+`memory_module_test.py`, results in `memory_module_results.json`. Jar: trained 128-player,
+32-symbol memory jar (seed 71, 36 memory cells). A writing system would hand it a word
+embedding (unit vector in R^32) instead of a one-hot symbol; 50,000 random word embeddings.
+
+| test | prediction | result |
+|---|---|---|
+| keep: 1,000 words held 1,000 noisy steps | exactly unchanged | **max difference 0.0** |
+| store: nearest-template decode, exact reads | 100% at 32 / 1k / 10k / 50k words | **100% at all four** |
+| noisy reads, 50,000 words, r = 0.5 / 1.0 / 1.5 / 2.0 | fine to 0.5, failing near 1.0 | **100 / 100 / 90.9 / 56.0%** |
+| noisy reads, 1,000 words, r = 1.5 / 2.0 | - | 99.4 / 89.3% |
+| look up value by key, 4 pairs, jar + linear readout | ~25% (one fixed slot) | **31.8%** |
+| same, host compares query with stored keys | 100% | **100%** |
+
+Math that held: storage is exact (HOLD copies the cell), and nearest-template decoding is an
+affine linear readout, argmax_k (t_k . z - |t_k|^2 / 2), so any number of distinct stored words
+can be decoded; key -> value lookup is a selection, not an affine function, so the jar's linear
+readout cannot do it (memory cells never meet the query inside the jar).
+
+Math that was wrong: I predicted the stored words would span only 32 dimensions (the embedding
+size), making noisy reads fail near r = 1. The tanh bends the 32-dim embedding into all 108
+dimensions (matrix rank 108 of 108), so noise tolerance was better than predicted (100% at
+r = 1 with 50,000 words). The union bound using the full 108 dimensions is too optimistic at
+r >= 1.5 (predicted <= 2.4% error at 50k, measured 9.1%), because neighbouring words on the
+32-dim surface sit closer than typical pairs.
+
+Verdict: yes as exact, compact word storage (108 numbers per word, any delay, 50,000-word
+vocabulary, robust to read noise up to about one coordinate spread); no as a memory that can
+look things up by itself: a host model must do the lookup (as attention does). Untested: an
+actual writing model using it.
+
+## 13. File map
 
 | path | what |
 |---|---|
@@ -472,6 +505,8 @@ flawed test. Fairly measured, the jar runs 3-6x slower than an LSTM (which fails
 | realistic.py, routed.py | realistic tests, routing law |
 | race_models.py, summarize_scale.py, cost_bench.py, speed_retest.py, jar_fast.py, PREDICTIONS_scale.md | scale, rival-model and cost tests |
 | scale/, race_models/ | their per-run results and saved jars |
+| memory_module_test.py, PREDICTIONS_memory_module.md, memory_module_results.json | jar as a memory part for a writing system (section 12) |
+| presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

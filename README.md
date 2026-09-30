@@ -476,3 +476,19 @@ original when not compiled and gives the same recall compiled.
 Training one working model: jar 612 s compiled (800 s original), transformer at 1,000 80-120 s,
 reservoir ~6 s (at delay 100 only). The jar is the fastest model that solves delay 1,000 when
 streaming, but it still trains 5-8x slower than the transformer.
+
+# The jar as the memory part of a writing system (`memory_module_test.py`)
+
+Predictions in `PREDICTIONS_memory_module.md`, committed before the run. The trained 128-player
+jar stores word embeddings (50,000 random words) instead of one-hot symbols.
+
+| test | result |
+|---|---|
+| word held 1,000 noisy steps | exactly unchanged (difference 0.0) |
+| decode 1 of 50,000 words, exact read | 100% |
+| decode 1 of 50,000 words, read noise 1.0 / 1.5 / 2.0 | 100% / 90.9% / 56.0% |
+| look up a value by its key (4 pairs), jar alone | 31.8% (cannot look up) |
+| same, host model compares keys | 100% |
+
+Exact, compact storage (108 numbers per word) that a host model can read and search; it cannot
+do content lookup by itself. My prediction that noise would break it near 1.0 was too pessimistic.
