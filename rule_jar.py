@@ -31,6 +31,21 @@ def rule_act(x):
 
 RULE = torch.tensor([rule_act(x) for x in range(256)])
 
+HOLD_M, ABSORB, DISSOLVE = 1, 2, 3
+
+
+def merge_act(x):
+    """Exact port of merge_act() in dotlaw/originals/merge.c (checked on all 256 bytes)."""
+    x &= 0xFF
+    po, co, pa, cl, mu, ag, sm, pr = [(x >> i) & 1 for i in range(8)]
+    merge = po & co & pa & cl & mu & ag & (1 - pr)
+    m = (1 - po) | ((merge & (1 - sm)) << 1) | ((merge & sm) << 2) | 8
+    p = (m & -m).bit_length() - 1
+    return (p ^ (p + p)) - (p + (p >> 1))
+
+
+MERGE = torch.tensor([merge_act(x) for x in range(256)])
+
 
 class RulePool:
     def __init__(self, cap, dim, rho_r, rho_c, concepts):
@@ -40,6 +55,8 @@ class RulePool:
         self.rho_r, self.rho_c = rho_r, rho_c
         self.C = concepts / concepts.norm(dim=1, keepdim=True)     # committed concept prototypes (unit)
         self.acts = torch.zeros(5, dtype=torch.long)
+        self.sq = torch.zeros(cap)                     # sum of |d|^2 of the examples each cell took
+        self.protect = torch.zeros(cap, dtype=torch.bool)
 
     def _byte(self, d, query, x=None, exclude=None):
         cap = len(self.R)
@@ -79,11 +96,66 @@ class RulePool:
         for i in (act == LEARN).nonzero().flatten().tolist():
             self.n[i] += 1
             self.R[i] += (d - self.R[i]) / self.n[i]
+            self.sq[i] += float(d @ d)
             took = i
         for i in (act == RECRUIT).nonzero().flatten().tolist():
-            self.R[i], self.n[i], self.com[i] = d, 1, True
+            self.R[i], self.n[i], self.com[i], self.sq[i] = d, 1, True, float(d @ d)
             took = i
         return took
+
+    def consolidate(self, rho_m, agree="cos", c=1.5, max_rounds=10_000):
+        """THE MERGE LAW, round after round until a round changes nothing.
+        agree="cos":  AGREE as the prompt specified (the merged shift is within cosine rho_r of both).
+        agree="stat": AGREE when the two shifts differ no more than two samples of ONE rule would:
+                      |r_i - r_j|^2 <= c * s2 * (1/n_i + 1/n_j), s2 = pooled within-cell variance of
+                      example offsets (cells with n >= 2); before any such cell exists, the cos test.
+        Returns the list of (absorber, dissolved) merges in order."""
+        merges = []
+        cap = len(self.R)
+        unit = lambda X: X / (X.norm(dim=-1, keepdim=True) + 1e-12)
+        for _ in range(max_rounds):
+            com = self.com.nonzero().flatten()
+            if len(com) < 2:
+                break
+            S = unit(self.R[com]) @ unit(self.R[com]).T
+            S.fill_diagonal_(float("-inf"))
+            best, pj = S.max(1)
+            j = com[pj]
+            pos = torch.full((cap,), -1)
+            pos[com] = torch.arange(len(com))
+            mutual = com[pj[pos[j]]] == com
+            ni, nj = self.n[com], self.n[j]
+            rstar = (ni[:, None] * self.R[com] + nj[:, None] * self.R[j]) / (ni + nj)[:, None]
+            agree_cos = ((unit(rstar) * unit(self.R[com])).sum(1) >= self.rho_r) & \
+                        ((unit(rstar) * unit(self.R[j])).sum(1) >= self.rho_r)
+            two = self.com & (self.n >= 2)
+            if agree == "stat" and bool(two.any()):
+                s2 = float((self.sq[two] - self.n[two] * (self.R[two] ** 2).sum(1)).sum() / (self.n[two] - 1).sum())
+                agree_ = ((self.R[com] - self.R[j]) ** 2).sum(1) <= c * s2 * (1 / ni + 1 / nj)
+            else:
+                agree_ = agree_cos
+            smaller = (ni < nj) | ((ni == nj) & (com > j))
+            prot = self.protect[com] | self.protect[j]
+            b = lambda t: t.long()
+            bits = torch.ones(cap, dtype=torch.long)                   # POOL; uncommitted cells: only POOL
+            bits[com] = (1 | (1 << 1) | (1 << 2) | (b(best >= rho_m) << 3) | (b(mutual) << 4)
+                         | (b(agree_) << 5) | (b(smaller) << 6) | (b(prot) << 7))
+            act = MERGE[bits]
+            a = act[com]
+            absorb, dissolve = com[a == ABSORB], com[a == DISSOLVE]
+            # the body's promise: every merge has exactly one absorber and one dissolver
+            pa = j[a == ABSORB]
+            assert set(pa.tolist()) == set(dissolve.tolist()) and len(pa) == len(dissolve)
+            if len(absorb) == 0:
+                break
+            R0, n0, sq0 = self.R.clone(), self.n.clone(), self.sq.clone()
+            for i, jj in zip(absorb.tolist(), pa.tolist()):
+                self.R[i] = (n0[i] * R0[i] + n0[jj] * R0[jj]) / (n0[i] + n0[jj])
+                self.n[i], self.sq[i] = n0[i] + n0[jj], sq0[i] + sq0[jj]
+                merges.append((i, jj))
+            for jj in dissolve.tolist():
+                self.com[jj], self.R[jj], self.n[jj], self.sq[jj] = False, 0.0, 0.0, 0.0
+        return merges
 
     def query(self, x0, y0, x, exclude=None):
         """Returns the index of the answering concept, or -1 (abstain). Never changes the pool."""
