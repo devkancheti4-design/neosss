@@ -1,0 +1,186 @@
+"""Development law tests H1-H5 (targets: prompts/development_law_prompt.md; protocol and predictions:
+PREDICTIONS_develop.md).   python3 develop_test.py mnist|cifar10 [workers]
+"""
+import json
+import multiprocessing as mp
+import os
+import sys
+import time
+
+import numpy as np
+import torch
+
+import bench_real as br
+import concept_jar as cj
+import develop_jar as dj
+
+K1 = K2 = 128
+PASSES, EXTRA = 20, 5
+SHOTS, PRACTICE, DRAWS = (1, 5, 10, 50), (100, 101, 102), range(10)
+RHOS_FEW, PASSES_FEW = (0.0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.01), (1, 3)
+RHOS_FULL, PASSES_FULL = (0.5, 0.6, 0.7, 0.8, 0.9), (1, 2, 3)
+
+
+def train_pool(F, y, idx, rho, ps, seed, cap=2000):
+    pool = cj.ConceptPool(cap, F.shape[1], rho)
+    g = torch.Generator().manual_seed(seed)
+    for _ in range(ps):
+        for i in torch.as_tensor(idx)[torch.randperm(len(idx), generator=g)].tolist():
+            pool.present(F[i], int(y[i]))
+    return pool
+
+
+def grid_job(args):
+    path, rho, ps = args
+    torch.set_num_threads(1)
+    d = torch.load(path)
+    pool = train_pool(d["Rtr"], d["ytr"], np.arange(len(d["ytr"])), rho, ps, 0)
+    acc = lambda F, y: (pool.predict(F) == y).float().mean().item()
+    return rho, ps, acc(d["Rva"], d["yva"]), acc(d["Rte"], d["yte"]), int(pool.com.sum())
+
+
+if __name__ == "__main__":
+    DATA = sys.argv[1]
+    WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 6
+    torch.set_num_threads(2)
+    t0 = time.time()
+    log = lambda s: print(f"[develop {DATA}] {s}  ({time.time() - t0:.0f}s)", flush=True)
+    out = {"data": DATA}
+    shape = (1, 28, 28) if DATA == "mnist" else (3, 32, 32)
+    P = 7 if DATA == "mnist" else 5
+    (Xtr, ytr), (Xva, yva), (Xte, yte) = [(X.cpu().float().reshape(len(X), *shape), y.cpu()) for X, y in br.load(DATA)]
+    if os.environ.get("SMOKE"):                       # tiny run to catch bugs, not a result
+        PASSES, EXTRA = 2, 1
+        Xtr, ytr, Xva, yva, Xte, yte = Xtr[:3000], ytr[:3000], Xva[:500], yva[:500], Xte[:500], yte[:500]
+        SHOTS, RHOS_FULL, PASSES_FULL = (10,), (0.6,), (1,)
+    g = torch.Generator().manual_seed(0)
+    _, nsample = dj.patches(Xtr[torch.randperm(len(Xtr), generator=g)[:2000]], P)
+    THR = 0.1 * float(nsample.mean())
+
+    # layer 1 born as random valid patches
+    born = []
+    while len(born) < K1:
+        i = int(torch.randint(len(Xtr), (1,), generator=g))
+        Pt, n = dj.patches(Xtr[i:i + 1], P)
+        ok = (n[0] >= THR).nonzero().flatten()
+        if len(ok):
+            born.append(Pt[0, int(ok[torch.randint(len(ok), (1,), generator=g)])])
+    L1 = dj.DevLayer(torch.stack(born))
+    L2 = None
+    concept_P = None                                    # committed concept prototypes, once they exist
+
+    def dep1():
+        d = torch.zeros(K1, dtype=torch.bool)
+        if L2 is not None and bool(L2.locked.any()):
+            w = L2.W[L2.locked].abs().reshape(-1, K1, 4).amax(dim=(0, 2))
+            d |= w > 0.05
+        if concept_P is not None:
+            d |= concept_P[:, : 4 * K1].abs().reshape(-1, K1, 4).amax(dim=(0, 2)) > 1e-6
+        return d
+
+    def dep2():
+        if concept_P is None:
+            return torch.zeros(K2, dtype=torch.bool)
+        return concept_P[:, 4 * K1:].abs().amax(0) > 1e-6
+
+    ready_pass = None
+    early_l2 = 0
+
+    def run_pass(seed):
+        global L2, ready_pass
+        rng = torch.Generator().manual_seed(seed)
+        for i in torch.randperm(len(Xtr), generator=rng).tolist():
+            img = Xtr[i:i + 1]
+            Pt, n = dj.patches(img, P)
+            ok = (n[0] >= THR).nonzero().flatten()
+            for j in ok[torch.randperm(len(ok), generator=rng)[:4]].tolist():
+                L1.present(Pt[0, j], True, dep1)
+            ready = float(L1.locked.float().mean()) >= 0.95
+            if ready:
+                pooled = dj.layer1_pooled(L1, img, P, THR)
+                Q, qn = dj.layer2_inputs(pooled)
+                if L2 is None:                          # layer 2 is born when it becomes READY
+                    bornq = []
+                    for k in torch.randint(len(Xtr), (K2,), generator=rng).tolist():
+                        q, nn_ = dj.layer2_inputs(dj.layer1_pooled(L1, Xtr[k:k + 1], P, THR))
+                        bornq.append(q[0, int(torch.randint(9, (1,), generator=rng))])
+                    L2 = dj.DevLayer(torch.stack(bornq))
+                    ready_pass = seed
+                for j in torch.randperm(9, generator=rng)[:2].tolist():
+                    if float(qn[0, j]) > 1e-6:
+                        L2.present(Q[0, j], True, dep2)
+
+    passes = []
+    for p in range(PASSES):
+        run_pass(p + 1)
+        row = {"pass": p + 1, "l1_locked": float(L1.locked.float().mean()),
+               "l2_locked": float(L2.locked.float().mean()) if L2 is not None else None}
+        passes.append(row)
+        log(f"pass {p + 1}: layer 1 locked {100 * row['l1_locked']:.1f}%, layer 2 "
+            + (f"locked {100 * row['l2_locked']:.1f}%" if L2 is not None else "not ready"))
+    out["development"] = passes
+    out["layer2_ready_at_pass"] = ready_pass
+    out["H4_layer1_95pct_locked"] = passes[-1]["l1_locked"] >= 0.95
+    out["H5_used"] = {"layer1": float(L1.used_last.float().mean()),
+                      "layer2": float(L2.used_last.float().mean()) if L2 is not None else None}
+    out["acts"] = {"layer1_feature": L1.feat_acts.tolist(), "layer1_develop": L1.dev_acts.tolist(),
+                   "layer2_feature": L2.feat_acts.tolist() if L2 is not None else None,
+                   "layer2_develop": L2.dev_acts.tolist() if L2 is not None else None}
+    log(f"H4 layer 1 >= 95% locked: {out['H4_layer1_95pct_locked']} (layer 2 ready at pass {ready_pass});  "
+        f"H5 used: {out['H5_used']}")
+
+    L2use = L2 if L2 is not None else dj.DevLayer(torch.randn(K2, 4 * K1))
+
+    def reps(X):
+        return torch.cat([dj.represent(L1, L2use, X[i:i + 500], P, THR, L2 is not None) for i in range(0, len(X), 500)])
+
+    Rtr, Rva, Rte = reps(Xtr), reps(Xva), reps(Xte)
+    path = f"develop_reps_{DATA}.pt"
+    torch.save({"Rtr": Rtr, "ytr": ytr, "Rva": Rva, "yva": yva, "Rte": Rte, "yte": yte}, path)
+    log(f"representations: {Rtr.shape[1]} numbers per image")
+
+    if DATA == "mnist":
+        def draw(k, seed):
+            rng = np.random.default_rng(seed)
+            yy = ytr.numpy()
+            return np.concatenate([rng.choice(np.flatnonzero(yy == c), k, replace=False) for c in range(10)])
+        acc = lambda pool, F, y: (pool.predict(F) == y).float().mean().item()
+        few = {}
+        for k in SHOTS:
+            grid = [(r, ps) for r in RHOS_FEW for ps in PASSES_FEW]
+            vals = {c: np.mean([acc(train_pool(Rtr, ytr, draw(k, s), c[0], c[1], s), Rva, yva) for s in PRACTICE]) for c in grid}
+            r, ps = max(grid, key=lambda c: vals[c])
+            accs = np.array([acc(train_pool(Rtr, ytr, draw(k, s), r, ps, s), Rte, yte) for s in DRAWS])
+            few[k] = {"mean": float(accs.mean()), "spread": float(accs.std()), "rho": r, "passes": ps}
+            log(f"H2 few-shot k = {k:2d}: {100 * accs.mean():.1f}% +- {100 * accs.std():.1f}")
+        out["H2_fewshot"] = few
+
+    with mp.get_context("spawn").Pool(WORKERS) as pool_:
+        rows = list(pool_.imap_unordered(grid_job, [(path, r, ps) for r in RHOS_FULL for ps in PASSES_FULL]))
+    best = max(rows, key=lambda r: r[2])
+    out["full_grid"] = rows
+    out["full"] = {"rho": best[0], "passes": best[1], "val": best[2], "test": best[3], "cells": best[4]}
+    log(f"{'H2' if DATA == 'mnist' else 'H3'} full data: test {100 * best[3]:.1f}% with {best[4]} concept cells "
+        f"(rho {best[0]}, {best[1]} passes)")
+
+    # H1: 5 more passes with concepts reading the features
+    cpool = train_pool(Rtr, ytr, np.arange(len(ytr)), best[0], best[1], 0)
+    concept_P = cpool.P[cpool.com]
+    before = (cpool.predict(Rte) == yte).float().mean().item()
+    snap1 = (L1.locked.clone(), L1.W.clone(), L1.b.clone())
+    snap2 = (L2.locked.clone(), L2.W.clone(), L2.b.clone()) if L2 is not None else None
+    for p in range(EXTRA):
+        run_pass(1000 + p)
+    same1 = ((L1.W == snap1[1]).all(1) & (L1.b == snap1[2]))[snap1[0]]
+    same2 = ((L2.W == snap2[1]).all(1) & (L2.b == snap2[2]))[snap2[0]] if snap2 is not None else torch.ones(0, dtype=torch.bool)
+    Rte2 = reps(Xte)
+    after = (cpool.predict(Rte2) == yte).float().mean().item()
+    out["H1"] = {"locked_layer1_unchanged": float(same1.float().mean()) if len(same1) else None,
+                 "locked_layer2_unchanged": float(same2.float().mean()) if len(same2) else None,
+                 "concept_test_before": before, "concept_test_after": after,
+                 "representation_identical": bool(torch.equal(Rte, Rte2))}
+    log(f"H1 after {EXTRA} more passes: locked layer-1 cells unchanged {out['H1']['locked_layer1_unchanged']}, "
+        f"layer-2 {out['H1']['locked_layer2_unchanged']}; concept test {100 * before:.2f}% -> {100 * after:.2f}%; "
+        f"representation identical {out['H1']['representation_identical']}")
+    json.dump(out, open(f"develop_results_{DATA}.json", "w"), indent=1, default=str)
+    os.remove(path)
