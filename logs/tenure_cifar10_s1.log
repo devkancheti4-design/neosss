@@ -1,0 +1,29 @@
+[develop cifar10] pass 1: layer 1 locked 35.9% (locked-cell recycles so far 0), layer 2 not ready  (37s)
+[develop cifar10] pass 2: layer 1 locked 43.0% (locked-cell recycles so far 0), layer 2 not ready  (69s)
+[develop cifar10] pass 3: layer 1 locked 48.4% (locked-cell recycles so far 0), layer 2 not ready  (101s)
+[develop cifar10] pass 4: layer 1 locked 52.3% (locked-cell recycles so far 0), layer 2 not ready  (141s)
+[develop cifar10] pass 5: layer 1 locked 54.7% (locked-cell recycles so far 0), layer 2 not ready  (204s)
+[develop cifar10] pass 6: layer 1 locked 56.2% (locked-cell recycles so far 0), layer 2 not ready  (264s)
+[develop cifar10] pass 7: layer 1 locked 59.4% (locked-cell recycles so far 0), layer 2 not ready  (314s)
+[develop cifar10] pass 8: layer 1 locked 62.5% (locked-cell recycles so far 0), layer 2 not ready  (362s)
+[develop cifar10] pass 9: layer 1 locked 65.6% (locked-cell recycles so far 0), layer 2 not ready  (408s)
+[develop cifar10] pass 10: layer 1 locked 65.6% (locked-cell recycles so far 0), layer 2 not ready  (453s)
+[develop cifar10] pass 11: layer 1 locked 68.0% (locked-cell recycles so far 0), layer 2 not ready  (498s)
+[develop cifar10] pass 12: layer 1 locked 69.5% (locked-cell recycles so far 0), layer 2 not ready  (542s)
+[develop cifar10] pass 13: layer 1 locked 69.5% (locked-cell recycles so far 0), layer 2 not ready  (585s)
+[develop cifar10] pass 14: layer 1 locked 70.3% (locked-cell recycles so far 0), layer 2 not ready  (628s)
+[develop cifar10] pass 15: layer 1 locked 74.2% (locked-cell recycles so far 0), layer 2 not ready  (670s)
+[develop cifar10] pass 16: layer 1 locked 76.6% (locked-cell recycles so far 0), layer 2 not ready  (713s)
+[develop cifar10] pass 17: layer 1 locked 76.6% (locked-cell recycles so far 0), layer 2 not ready  (757s)
+[develop cifar10] pass 18: layer 1 locked 77.3% (locked-cell recycles so far 0), layer 2 not ready  (803s)
+[develop cifar10] pass 19: layer 1 locked 78.1% (locked-cell recycles so far 0), layer 2 not ready  (851s)
+[develop cifar10] pass 20: layer 1 locked 78.1% (locked-cell recycles so far 0), layer 2 not ready  (912s)
+[develop cifar10] H4 layer 1 >= 95% locked: False (layer 2 ready at pass None);  H5 used: {'layer1': 0.8671875, 'layer2': None}  (912s)
+[develop cifar10] representations: 640 numbers per image  (1001s)
+[develop cifar10] H3 full data: test 41.3% with 2000 concept cells (rho 0.9, 3 passes)  (2057s)
+[develop cifar10] H1 after 5 more passes: locked layer-1 cells unchanged 1.0, layer-2 None; concept test 41.27% -> 34.83%; representation identical False  (2535s)
+Traceback (most recent call last):
+  File "/Users/kanchetidevieswar/neosss/develop_test.py", line 195, in <module>
+    k2b = bool(((L2.W == snap2[1]).all(1) & (L2.b == snap2[2]))[dmask2].all()) if L2 is not None else None
+                         ~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable

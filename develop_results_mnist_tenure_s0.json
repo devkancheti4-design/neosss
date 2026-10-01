@@ -1,0 +1,120 @@
+{
+ "data": "mnist",
+ "tenure": true,
+ "seed": 0,
+ "reconstructed_from_log": "logs/tenure_mnist_s0.log (K2 bookkeeping bug stopped the run before saving)",
+ "development": [
+  {
+   "pass": 1,
+   "l1_locked": 0.531,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 2,
+   "l1_locked": 0.648,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 3,
+   "l1_locked": 0.7190000000000001,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 4,
+   "l1_locked": 0.75,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 5,
+   "l1_locked": 0.7809999999999999,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 6,
+   "l1_locked": 0.797,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 7,
+   "l1_locked": 0.8440000000000001,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 8,
+   "l1_locked": 0.8590000000000001,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 9,
+   "l1_locked": 0.875,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 10,
+   "l1_locked": 0.883,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 11,
+   "l1_locked": 0.8909999999999999,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 12,
+   "l1_locked": 0.8909999999999999,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 13,
+   "l1_locked": 0.9059999999999999,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 14,
+   "l1_locked": 0.914,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 15,
+   "l1_locked": 0.922,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 16,
+   "l1_locked": 0.922,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 17,
+   "l1_locked": 0.922,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 18,
+   "l1_locked": 0.922,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 19,
+   "l1_locked": 0.922,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 20,
+   "l1_locked": 0.922,
+   "l1_locked_recycles": 0
+  }
+ ],
+ "H5_used_layer1": 0.9375,
+ "fewshot": {
+  "1": 0.534,
+  "5": 0.76,
+  "10": 0.843,
+  "50": 0.922
+ },
+ "full_test": 0.972,
+ "H1_concept_before_after": [
+  0.972,
+  0.9695999999999999
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "data": "cifar10",
+ "tenure": true,
+ "seed": 1,
+ "reconstructed_from_log": "logs/tenure_cifar10_s1.log (K2 bookkeeping bug stopped the run before saving)",
+ "development": [
+  {
+   "pass": 1,
+   "l1_locked": 0.359,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 2,
+   "l1_locked": 0.43,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 3,
+   "l1_locked": 0.484,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 4,
+   "l1_locked": 0.523,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 5,
+   "l1_locked": 0.547,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 6,
+   "l1_locked": 0.562,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 7,
+   "l1_locked": 0.594,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 8,
+   "l1_locked": 0.625,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 9,
+   "l1_locked": 0.6559999999999999,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 10,
+   "l1_locked": 0.6559999999999999,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 11,
+   "l1_locked": 0.68,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 12,
+   "l1_locked": 0.695,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 13,
+   "l1_locked": 0.695,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 14,
+   "l1_locked": 0.703,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 15,
+   "l1_locked": 0.742,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 16,
+   "l1_locked": 0.7659999999999999,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 17,
+   "l1_locked": 0.7659999999999999,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 18,
+   "l1_locked": 0.773,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 19,
+   "l1_locked": 0.7809999999999999,
+   "l1_locked_recycles": 0
+  },
+  {
+   "pass": 20,
+   "l1_locked": 0.7809999999999999,
+   "l1_locked_recycles": 0
+  }
+ ],
+ "H5_used_layer1": 0.8671875,
+ "fewshot": {},
+ "full_test": 0.413,
+ "H1_concept_before_after": [
+  0.4127,
+  0.3483
+ ]
+}

@@ -192,7 +192,8 @@ if __name__ == "__main__":
         f"layer-2 {out['H1']['locked_layer2_unchanged']}; concept test {100 * before:.2f}% -> {100 * after:.2f}%; "
         f"representation identical {out['H1']['representation_identical']}")
     k2a = bool(((L1.W == snap1[1]).all(1) & (L1.b == snap1[2]))[dmask1].all())
-    k2b = bool(((L2.W == snap2[1]).all(1) & (L2.b == snap2[2]))[dmask2].all()) if L2 is not None else None
+    k2b = (bool(((L2.W == snap2[1]).all(1) & (L2.b == snap2[2]))[dmask2].all())
+           if (L2 is not None and snap2 is not None) else None)     # layer 2 may be born during the extra passes
     out["K2"] = {"depended_layer1_unchanged": k2a, "depended_layer2_unchanged": k2b,
                  "depended_layer1": int(dmask1.sum()), "depended_layer2": int(dmask2.sum()) if dmask2 is not None else None,
                  "concept_exactly_unchanged": before == after}

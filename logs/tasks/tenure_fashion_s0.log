@@ -1,0 +1,33 @@
+[develop fashion] pass 1: layer 1 locked 36.7% (locked-cell recycles so far 0), layer 2 not ready  (35s)
+[develop fashion] pass 2: layer 1 locked 43.0% (locked-cell recycles so far 0), layer 2 not ready  (65s)
+[develop fashion] pass 3: layer 1 locked 48.4% (locked-cell recycles so far 0), layer 2 not ready  (96s)
+[develop fashion] pass 4: layer 1 locked 50.0% (locked-cell recycles so far 0), layer 2 not ready  (131s)
+[develop fashion] pass 5: layer 1 locked 57.8% (locked-cell recycles so far 0), layer 2 not ready  (188s)
+[develop fashion] pass 6: layer 1 locked 58.6% (locked-cell recycles so far 0), layer 2 not ready  (250s)
+[develop fashion] pass 7: layer 1 locked 60.2% (locked-cell recycles so far 0), layer 2 not ready  (301s)
+[develop fashion] pass 8: layer 1 locked 61.7% (locked-cell recycles so far 0), layer 2 not ready  (349s)
+[develop fashion] pass 9: layer 1 locked 62.5% (locked-cell recycles so far 0), layer 2 not ready  (395s)
+[develop fashion] pass 10: layer 1 locked 65.6% (locked-cell recycles so far 0), layer 2 not ready  (440s)
+[develop fashion] pass 11: layer 1 locked 66.4% (locked-cell recycles so far 0), layer 2 not ready  (484s)
+[develop fashion] pass 12: layer 1 locked 71.1% (locked-cell recycles so far 0), layer 2 not ready  (528s)
+[develop fashion] pass 13: layer 1 locked 71.9% (locked-cell recycles so far 0), layer 2 not ready  (569s)
+[develop fashion] pass 14: layer 1 locked 71.9% (locked-cell recycles so far 0), layer 2 not ready  (611s)
+[develop fashion] pass 15: layer 1 locked 73.4% (locked-cell recycles so far 0), layer 2 not ready  (653s)
+[develop fashion] pass 16: layer 1 locked 74.2% (locked-cell recycles so far 0), layer 2 not ready  (694s)
+[develop fashion] pass 17: layer 1 locked 76.6% (locked-cell recycles so far 0), layer 2 not ready  (736s)
+[develop fashion] pass 18: layer 1 locked 77.3% (locked-cell recycles so far 0), layer 2 not ready  (779s)
+[develop fashion] pass 19: layer 1 locked 77.3% (locked-cell recycles so far 0), layer 2 not ready  (826s)
+[develop fashion] pass 20: layer 1 locked 78.1% (locked-cell recycles so far 0), layer 2 not ready  (877s)
+[develop fashion] H4 layer 1 >= 95% locked: False (layer 2 ready at pass None);  H5 used: {'layer1': 0.9140625, 'layer2': None}  (877s)
+[develop fashion] representations: 640 numbers per image  (935s)
+[develop fashion] H2 few-shot k =  1: 52.7% +- 4.4  (936s)
+[develop fashion] H2 few-shot k =  5: 67.7% +- 3.0  (938s)
+[develop fashion] H2 few-shot k = 10: 70.6% +- 1.8  (946s)
+[develop fashion] H2 few-shot k = 50: 76.4% +- 0.9  (984s)
+[develop fashion] H3 full data: test 85.3% with 2000 concept cells (rho 0.5, 3 passes)  (2202s)
+[develop fashion] H1 after 5 more passes: locked layer-1 cells unchanged 1.0, layer-2 None; concept test 85.33% -> 83.38%; representation identical False  (2781s)
+Traceback (most recent call last):
+  File "/Users/kanchetidevieswar/neosss/develop_test.py", line 195, in <module>
+    k2b = bool(((L2.W == snap2[1]).all(1) & (L2.b == snap2[2]))[dmask2].all()) if L2 is not None else None
+                         ~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable

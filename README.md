@@ -605,3 +605,11 @@ CIFAR-10: 45.6% (backprop MLP 43.3%). Word relations on fresh splits: BATS 29.5%
 the classic method (wrong answers 60.8% vs 73.7%); MSR 68.2% vs 59.3% (wrong 27.7% vs 40.7%).
 Open problem: the critical period never fully closes (55-70% of cells lock), so a second layer never
 starts.
+
+# Tenure law: locked cells stay in the competition (`TENURE=1 python3 develop_test.py ...`)
+
+Locked cells keep only their eagerness adjustable. Churn vanished (locked-cell recycles 873 -> 0),
+far more cells lock (MNIST up to 95%, and a second layer started for the first time), but accuracy
+fell (MNIST 10 examples 88.7% -> 84-86%, CIFAR-10 45.6% -> 40-41%): cells now lock too early and stay
+locked. The churn had been doing useful relearning. Next: a statistical "stopped improving" test so
+cells lock only when learning has truly stopped.

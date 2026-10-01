@@ -879,7 +879,50 @@ concept); they were run as task pipelines, not yet packaged as one literal jar o
   10.9%); MSR 3CosAdd 55-65% (right: 59.3%); jar +0-6 (wrong: +8.9, better); Fashion all five ranges
   right.
 
-## 23. File map
+## 23. The tenure law: keeping locked cells in the competition (experiment branch, 2026-10-01)
+
+Law: `dotlaw/originals/tenure.c` (user's superoptimizer, from `prompts/tenure_law_prompt.md`),
+self-check CLEAN. The law proved my rules contradict each other only on 12 unreachable words, and
+reported its EMPTY bit as inert (STARVED subsumes it), proposing a RISING bit instead (not
+implemented; the law runs as written). Port in `develop_jar.py` matches the compiled C on all 256
+bytes; it replaces the development law's HOLD/RECYCLE for locked cells. Predictions:
+`PREDICTIONS_tenure.md` (commit 127be4a, before any run). Six runs: MNIST, Fashion-MNIST,
+CIFAR-10 x seed 0 (as the development-law runs) and seed 1 (fresh check). A bookkeeping bug in my
+K2 code stopped three runs after all other measurements were logged (layer 2 was born during the
+extra passes, after the snapshot); their result files were rebuilt from the logs and are marked so.
+
+| | development law (seed 0) | tenure seed 0 | tenure seed 1 | target |
+|---|---|---|---|---|
+| MNIST layer 1 locked after 20 passes | ~68% | 92.2% | **95.3%** (layer 2 started at pass 15; 26.6% of it locked) | >= 95%; layer 2 >= 80% |
+| Fashion layer 1 locked | 69.5% | 78.1% | 82.0% | >= 95% |
+| CIFAR-10 layer 1 locked | 55.5% | 70.3% | 78.1% | >= 95% |
+| locked-cell recycles | 873 (Fashion) | **0** | **0** | -90% |
+| cells used, layer 1 (MNIST / Fashion / CIFAR) | 84 / 85 / 72% | 94 / 91 / 90% | 97 / 91 / 87% | >= 90% |
+| MNIST 10 examples / full | 88.7% / 98.3% | 84.3% / 97.2% | 86.0% / 97.5% | >= 88.7% / >= 98.3% |
+| Fashion 10 examples / full | 71.9% / 86.2% | 70.6% / 85.3% | 69.9% / 85.0% | >= 71.9% / >= 86.2% |
+| CIFAR-10 full | 45.6% | 40.0% | 41.3% | >= 45.6% |
+| concept test before -> after 5 more passes (MNIST / Fashion / CIFAR) | Fashion 86.19 -> 84.98% | 97.20 -> 96.96 / 85.33 -> 83.38 / 40.00 -> 37.33% | 97.51 -> 97.18 / 85.00 -> 83.09 / 41.27 -> 34.83% | exactly unchanged |
+
+- Churn is gone: zero locked-cell recycles (K5 met), and far more cells lock (MNIST 68% -> 92-95%,
+  Fashion 69.5% -> 78-82%, CIFAR 55.5% -> 70-78%); cells used rose to ~90% (K4 met on MNIST and
+  Fashion, CIFAR 87-90%). On one MNIST seed, layer 2 started for the first time.
+- But accuracy FELL (K3 fails everywhere): the churn had been doing useful work. Recycled cells were
+  relearning from fresh data; with tenure, cells lock early and stay locked with features frozen at
+  a less refined state. Root cause: STALLED is noisy (fit wobbles ~0.025 per window against a 0.001
+  threshold, as computed before the development-law run), so cells cool and lock prematurely, and
+  tenure now makes premature locks permanent.
+- K2 fails: locked cells never changed, but concepts also read cells that are still unlocked, which
+  keep learning (the development law does not freeze an unlocked cell that is read), so the
+  representation shifts (-0.3 to -6.4 points; the CIFAR seed-1 drop also includes layer 2 being
+  born during the extra passes).
+- K6: seeds agree within 1.5 points except MNIST 10 examples (84.3% vs 86.0%).
+- Predictions: right on K5, K4 (MNIST, Fashion), K2 failing; wrong on K1 (predicted 90-100% locked,
+  got 70-95%) and on K3 (predicted roughly equal; accuracy fell).
+- Next: measure STALLED statistically (a fit change smaller than its own noise over several
+  windows) so cells lock only when learning has truly stopped, and let a read, unlocked cell freeze
+  (or lock) before concepts depend on it.
+
+## 24. File map
 
 | path | what |
 |---|---|
@@ -906,6 +949,7 @@ concept); they were run as task pipelines, not yet packaged as one literal jar o
 | feature_jar.py, feature_test.py, PREDICTIONS_feature.md, feature_results_*.json | feature law (section 20) |
 | develop_jar.py, develop_test.py, develop_eval.py, PREDICTIONS_develop.md, develop_*.json | development law (section 21) |
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
+| PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |
