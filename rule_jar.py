@@ -60,6 +60,23 @@ def merge2_act(x):
 
 MERGE2 = torch.tensor([merge2_act(x) for x in range(256)])
 
+KEEP, TAKE, RELEASE, DISSOLVE_R = 1, 2, 3, 4
+
+
+def replay_act(x):
+    """Exact port of replay_act() in dotlaw/originals/replay.c (checked on all 256 bytes)."""
+    x &= 0xFF
+    po, co, ow, be, rs, mv, la, pr = [(x >> i) & 1 for i in range(8)]
+    base = po & co & mv & (1 - pr)
+    give = base & ow
+    take = base & (1 - ow) & be & rs
+    m = (1 - po) | (take << 1) | ((give & (1 - la)) << 2) | ((give & la) << 3) | 16
+    p = (m & -m).bit_length() - 1
+    return (p & 3) + ((p + 3) >> 2)
+
+
+REPLAY = torch.tensor([replay_act(x) for x in range(256)])
+
 
 class RulePool:
     def __init__(self, cap, dim, rho_r, rho_c, concepts):
@@ -241,3 +258,63 @@ class RulePool:
             for jj in dissolve.tolist():
                 self.com[jj], self.R[jj], self.n[jj], self.sq[jj] = False, 0.0, 0.0, 0.0
         return merges
+
+    def replay(self, D, owner, max_sweeps=20):
+        """THE REPLAY LAW. D: (E, m) stored example offsets; owner: list of owning cells (modified in
+        place). Each sweep replays every example once, comparing it with every rule's leave-one-out
+        mean. Returns (sweeps run, converged, moves per sweep). Checks conservation after every sweep."""
+        cap = len(self.R)
+        unit = lambda v: v / (v.norm(dim=-1, keepdim=True) + 1e-12)
+        moves_log = []
+        for sweep in range(max_sweeps):
+            moved = 0
+            for e in range(len(D)):
+                d, o = D[e], owner[e]
+                com = self.com.nonzero().flatten()
+                M = self.R[com].clone()
+                defined = torch.ones(len(com), dtype=torch.bool)
+                k = (com == o).nonzero().flatten()
+                if len(k):
+                    k = int(k[0])
+                    if self.n[o] >= 2:
+                        M[k] = (self.n[o] * self.R[o] - d) / (self.n[o] - 1)
+                    else:
+                        defined[k] = False
+                cos = torch.full((len(com),), float("-inf"))
+                cos[defined] = unit(M[defined]) @ unit(d)
+                best = int(com[int(cos.argmax())]) if bool(defined.any()) else -1
+                res = torch.zeros(cap, dtype=torch.bool)
+                res[com] = cos >= self.rho_r
+                moves = (best >= 0 and best != o and bool(res[best])
+                         and not bool(self.protect[best]) and not bool(self.protect[o]))
+                b = lambda t: t.long()
+                ar = torch.arange(cap)
+                bits = (1 | (b(self.com) << 1) | (b(ar == o) << 2) | (b(ar == best) << 3) | (b(res) << 4)
+                        | (int(moves) << 5) | (b(self.n == 1) << 6) | (b(self.protect) << 7))
+                bits = torch.where(self.com, bits, torch.ones_like(bits))      # uncommitted: POOL only
+                act = REPLAY[bits]
+                takers, givers = (act == TAKE).nonzero().flatten(), ((act == RELEASE) | (act == DISSOLVE_R)).nonzero().flatten()
+                assert (len(takers), len(givers)) == ((1, 1) if moves else (0, 0)), "Y5 conservation violated"
+                if not moves:
+                    continue
+                t, g = int(takers[0]), int(givers[0])
+                assert t == best and g == o
+                dd = float(d @ d)
+                self.n[t] += 1
+                self.R[t] += (d - self.R[t]) / self.n[t]
+                self.sq[t] += dd
+                if int(act[g]) == DISSOLVE_R:
+                    self.com[g], self.R[g], self.n[g], self.sq[g] = False, 0.0, 0.0, 0.0
+                else:
+                    self.R[g] = (self.n[g] * self.R[g] - d) / (self.n[g] - 1)
+                    self.n[g] -= 1
+                    self.sq[g] -= dd
+                owner[e] = t
+                moved += 1
+            moves_log.append(moved)
+            counts = torch.bincount(torch.tensor(owner), minlength=cap).float()
+            assert bool(torch.equal(counts[self.com], self.n[self.com])) and int(self.n[self.com].sum()) == len(D) \
+                and bool(self.com[torch.tensor(owner)].all()), "P5 conservation violated"
+            if moved == 0:
+                return sweep + 1, True, moves_log
+        return max_sweeps, False, moves_log
