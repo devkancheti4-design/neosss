@@ -643,7 +643,57 @@ jar best effort right 50-70% (65.4%, right), wrong 25-45% (19.8%, wrong: better)
 31.0% / 1.3%). Whether the jar beats 3CosAdd on right answers: no, it ties; it beats it on wrong
 answers.
 
-## 17. File map
+## 17. The merge law: consolidating fragmented rules (experiment branch, 2026-10-01)
+
+Why: on real analogies the rule law split 14 categories into 48 rule cells. The merge law runs in
+a consolidation ("sleep") phase: each rule cell looks at its most similar rule; mutual nearest,
+close, agreeing, unprotected pairs merge, the larger ABSORBing (exact pooled mean) and the smaller
+DISSOLVing. Law: `dotlaw/originals/merge.c` (user's superoptimizer, from
+`prompts/merge_law_prompt.md`), self-check CLEAN; "one absorber, one dissolver" is a source
+identity (both acts are one shared condition times SMALLER / not SMALLER). Port in `rule_jar.py`
+matches the compiled C on all 256 bytes; body `RulePool.consolidate`. Predictions:
+`PREDICTIONS_merge.md` (commit ec1b681, before any run). Test: `merge_test.py`, results
+`merge_results.json`.
+
+A flaw in my prompt, found before running: with AGREE as specified (merged shift within cosine
+rho_r of both parts), M2 and M3 conflict: at 75% noise two examples of ONE rule have cosine ~0.64,
+below the 0.7 of M3's two DIFFERENT rules, and that AGREE passes any pair above cosine ~0.28. Both
+versions were run (law identical): cos (as specified) and stat (the two shifts differ no more than
+two samples of one rule would, using the pooled within-cell spread).
+
+| test (target) | cos AGREE | stat AGREE |
+|---|---|---|
+| M2 noise 75%: cells (<= 10) | 100 -> 32 | 100 -> 71 |
+| M2 right / wrong (>= 80% / <= 2%) | 0% -> **70.0%** / 0% | 0% -> 23.0% / 0% |
+| M3 close rules (cos 0.7) kept apart, each >= 95% | merged: 61% / 39% right | **kept apart: 100% / 100%** |
+| M4 protected cells bit-for-bit unchanged | yes | yes |
+| M1 real analogies, best effort (>= 72% right, <= 20% wrong) | **70.6% / 15.9%** | 65.4% / 19.8% (1 merge) |
+| M1 cells (<= 25), category purity (>= 90%) | 41, 81% | 47, 91% |
+| M1 careful (>= 35% right, <= 2% wrong) | 30.7% / 2.3% | 31.0% / 1.3% |
+
+Reference, no merging: 65.4% / 19.8%, 48 cells, purity 92%; careful 31.0% / 1.3%. Classic 3CosAdd:
+65.9% / 34.1%.
+
+- The as-specified merge improves the jar on real data: +5.2 points right and -3.9 points wrong,
+  so it now beats the classic method on right answers too (70.6% vs 65.9%, ~2 standard errors),
+  with half its wrong answers. The price: some categories over-merge (purity 92% -> 81%).
+- The statistical version never false-merges (M3 perfect) but barely merges at all. Diagnosed
+  cause: the first merges are the closest pairs, so the pooled spread they give underestimates
+  the real noise, and the test then refuses most later merges (selection bias in my estimator).
+- Why M2 stalls at 32 cells (cos): once a rule's fragments have merged, single stray examples sit
+  at cosine ~0.8 from it, exactly the AGREE threshold, so about a quarter of them stay unmerged and
+  unconfirmed; queries whose context is such a stray abstain (30%). Wrong answers stayed 0%.
+- Targets met: M4 (both), M3 (stat). Not met: M2 (both), M1 cells / 72% / careful (both).
+
+Predictions vs results: correct on M3 (both), M4 (both), M1 best effort ranges and careful ranges;
+wrong on M2 cell counts (predicted 5-8: got 32 / 71), M2 right (predicted 40-60%: got 70% / 23%),
+M1 cells (predicted <= 25: got 41 / 47), and the stat version's behaviour on real data (predicted
+permissive: it was strict).
+
+Next: an unbiased noise estimate for the statistical AGREE (so it can merge like the cos version
+while keeping M3's protection), which would combine both versions' strengths.
+
+## 18. File map
 
 | path | what |
 |---|---|
@@ -664,6 +714,7 @@ answers.
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
 | rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
 | analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
+| merge_test.py, PREDICTIONS_merge.md, merge_results.json | merge law (section 17) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

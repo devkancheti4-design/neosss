@@ -556,3 +556,18 @@ about words never used in training (384 test queries):
 Same right answers as the classic method with 42% fewer wrong ones; it found the categories by
 itself (92% purity); careful mode answers a third of questions at 96% precision. It does not reach
 the oracle that is told the category.
+
+# Merging fragmented rules (`merge_test.py`, law in `dotlaw/originals/merge.c`)
+
+After learning, rule cells that agree merge in a consolidation phase. Two ways of measuring
+"agree" were run (the law is the same):
+
+| test | as specified | statistical |
+|---|---|---|
+| real analogies, best effort | **70.6% right / 15.9% wrong** (was 65.4% / 19.8%) | 65.4% / 19.8% (barely merged) |
+| two close but different rules kept apart | no (merged) | **yes, 100%** |
+| protected rules unchanged | yes | yes |
+
+The as-specified merge now beats the classic analogy method on right answers (70.6% vs 65.9%) with
+half its wrong answers, but over-merges some categories; the statistical version never merges
+different rules but is too cautious. Combining the two is the next step.

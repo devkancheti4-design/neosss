@@ -1,0 +1,11 @@
+M2 [cos] noise 75%: cells 100 -> 32;  right 0.0% -> 70.0%, wrong 0.0%, abstain 30.0%  (targets <= 10 cells, >= 80% right, <= 2% wrong)
+M4 [cos] 20 protected cells bit-for-bit unchanged: True
+M3 [cos] close rules (cos 0.7) merged: True;  rule 0 right 61% wrong 39%, rule 1 right 39% wrong 61%, all rules right 80.0%  (target: kept apart, each >= 95%)
+M2 [stat] noise 75%: cells 100 -> 71;  right 0.0% -> 23.0%, wrong 0.0%, abstain 77.0%  (targets <= 10 cells, >= 80% right, <= 2% wrong)
+M4 [stat] 20 protected cells bit-for-bit unchanged: True
+M3 [stat] close rules (cos 0.7) merged: False;  rule 0 right 100% wrong 0%, rule 1 right 100% wrong 0%, all rules right 100.0%  (target: kept apart, each >= 95%)
+M1 [cos] best effort (rho_r 0.4, rho_m 0.5, lands 0.0): right 70.6%  wrong 15.9%  abstain 13.5%  | 41 rule cells (12 confirmed), purity 81%
+M1 [cos] careful     (rho_r 0.6, rho_m 0.3, lands 0.85): right 30.7%  wrong 2.3%  abstain 66.9%  | 56 rule cells (16 confirmed), purity 90%
+M1 [stat] best effort (rho_r 0.4, rho_m 0.3, lands 0.0): right 65.4%  wrong 19.8%  abstain 14.8%  | 47 rule cells (16 confirmed), purity 91%
+M1 [stat] careful     (rho_r 0.4, rho_m 0.3, lands 0.85): right 31.0%  wrong 1.3%  abstain 67.7%  | 47 rule cells (16 confirmed), purity 91%
+reference without merging (analogy_test.py): best effort 65.4% right / 19.8% wrong, 48 cells, purity 92%; careful 31.0% / 1.3%
