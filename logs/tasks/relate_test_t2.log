@@ -1,0 +1,5 @@
+   top concept cells: 2000 (31s)
+   bottom concept cells: 2000 (61s)
+   fixed classifier (1-NN on full training images): true test images 96.8%, average-bottom fill 79.6% (pixel error 0.753), nearest-neighbour fill 89.6% (error 0.713)
+T2 [global] completion recognized  80.0% (target >= 85%), bottom pixel error 0.750 vs average fill 0.753; test tops with a link 4.9%
+T2 [own   ] completion recognized  85.1% (target >= 85%), bottom pixel error 0.749 vs average fill 0.753; test tops with a link 100.0%

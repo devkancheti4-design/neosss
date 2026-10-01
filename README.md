@@ -509,3 +509,16 @@ are answered by the nearest concept. MNIST, k labelled examples per digit, 10 fr
 Full MNIST: 95.8% with 2,000 concept cells (27x fewer than the training images). Learning digits
 5-9 after 0-4: the old concepts keep 99.4% exactly; overall 0-4 accuracy goes 99.4% -> 97.3%
 because new digits resemble old ones, not because old concepts drift.
+
+# Generalization step 2: relations between concepts (`relate_jar.py`, law in `dotlaw/originals/relate.c`)
+
+Each concept cell keeps up to 8 directed links that strengthen when concepts occur together and
+fade when unused. Unused links fade by the cell's own activity ("use it or lose it"); the fade
+over all windows that the prompt first specified erased everything not recently rehearsed.
+
+| test | result | target |
+|---|---|---|
+| key -> value, 1,000 pairs | **100%** (31.8% without relations) | >= 90% |
+| chains A->B->C->D learned as separate pairs, 2 / 3 hops | **100% / 100%** | 90% / 80% |
+| 500 old pairs kept after 500 new | **100% -> 100%** | kept |
+| complete a digit from its top half | 85.1% (nearest-neighbour completion: 89.6%) | >= 85% |

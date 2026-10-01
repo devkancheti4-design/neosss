@@ -532,7 +532,43 @@ level with a backprop network (75.5% vs 76.6% at k = 10), above nearest neighbou
 behind a convolutional network. This is prototype learning (in the family of LVQ / ART), now as
 an exhaustively verified per-cell law.
 
-## 14. File map
+## 14. Generalization, step 2: the relate law (experiment branch, 2026-10-01)
+
+Concept cells recognize; this law lets them RELATE through sparse directed links (8 per cell).
+Law: `dotlaw/originals/relate.c` (user's superoptimizer, from `prompts/relate_law_prompt.md`),
+self-check CLEAN with no dead rung (range by construction); Python port `relate_jar.py` matches
+the compiled C on all 256 bytes. Predictions: `PREDICTIONS_relate.md` (commit 4bace66, before any
+run). Test: `relate_test.py`, results `relate_results.json`.
+
+A flaw in my prompt, found before running: STALE = "unused for 50 windows". Counted over all
+windows, a pair rehearsed every ~1,000 windows is pruned between showings (its link reaches only
+0.657, never STRONG). Both versions were run; the law is identical, only the body's count differs:
+global (as specified) and own (counted only in windows where the cell itself is active).
+
+| test (target) | global fade | own fade |
+|---|---|---|
+| T1 key -> value, 1,000 word pairs (>= 90%; chance 0.1%) | 4.9% (predicted ~5%) | **100%** |
+| T3 chains A->B->C->D from separate pairs, 2 / 3 hops (90% / 80%) | 0.5% / 0% | **100% / 100%** |
+| T4 500 old pairs kept after 500 new (>= earlier) | 9.8% -> 9.8% | **100% -> 100%** |
+| T2 top half -> completed digit recognized (>= 85%) | 80.0% (only 4.9% of tops kept a link) | **85.1%** |
+| T2 bottom-half pixel error (< average fill 0.753) | 0.750 | 0.749 |
+
+T2 references (same fixed classifier, 1-NN on full training images): true test images 96.8%;
+filling with the average bottom half 79.6% (error 0.753); nearest-neighbour completion (the
+training image with the closest top half) 89.6% (error 0.713).
+
+Predictions vs results: 7 of 8 cells correct. Wrong: T2 with global fade. I predicted top cells
+are active often enough for their links to become STRONG and survive; but each individual
+top -> bottom pairing recurs rarely (2,000 x 2,000 possible pairs), so those links were pruned
+too (80.0%, mostly the average-fill fallback).
+
+Verdict: with use-it-or-lose-it fading, the relate law gives the jar exact associative memory
+(key -> value 100%, up from 31.8% without relations), multi-step chains it was never shown
+(A -> C, A -> D: 100%), and protected old relations (100% kept). Partial-cue completion passes its
+targets only barely (85.1%; error 0.749 vs 0.753) and loses to plain nearest-neighbour completion
+(89.6%, 0.713): a link to an averaged bottom-half prototype is a blurry completion.
+
+## 15. File map
 
 | path | what |
 |---|---|
@@ -550,6 +586,7 @@ an exhaustively verified per-cell law.
 | memory_module_test.py, PREDICTIONS_memory_module.md, memory_module_results.json | jar as a memory part for a writing system (section 12) |
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
+| relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

@@ -1,0 +1,6 @@
+T1 [global] key -> value, 1,000 pairs:   4.9%  (target >= 90%; chance 0.1%)
+T3 [global] chains from A: 2 hops   0.5%  3 hops   0.0%  (targets 90% / 80%)
+T4 [global] old 500 pairs   9.8% ->   9.8% after 500 new pairs (new pairs   9.8%)
+T1 [own   ] key -> value, 1,000 pairs: 100.0%  (target >= 90%; chance 0.1%)
+T3 [own   ] chains from A: 2 hops 100.0%  3 hops 100.0%  (targets 90% / 80%)
+T4 [own   ] old 500 pairs 100.0% -> 100.0% after 500 new pairs (new pairs 100.0%)
