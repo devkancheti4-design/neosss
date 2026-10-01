@@ -1,0 +1,113 @@
+{
+ "U1": {
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstain": 0.0,
+  "rule_cells": 5,
+  "support": [
+   20,
+   20,
+   20,
+   20,
+   20
+  ]
+ },
+ "U2": {
+  "abstain": 1.0
+ },
+ "U3": {
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstain": 0.0,
+  "rule_cells": 5,
+  "support": [
+   20,
+   20,
+   20,
+   20,
+   20
+  ]
+ },
+ "U4": {
+  "exceptions_own_partner": 1.0,
+  "regular": {
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstain": 0.0
+  },
+  "one_example_rule_cells": 50,
+  "max_support_of_extra_cells": 1
+ },
+ "U5": {
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstain": 0.0
+ },
+ "sweep": {
+  "0.3": {
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstain": 0.0,
+   "rule_cells": 5,
+   "support": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ]
+  },
+  "0.5": {
+   "right": 0.98,
+   "wrong": 1.734723475976807e-17,
+   "abstain": 0.02,
+   "rule_cells": 6,
+   "support": [
+    20,
+    20,
+    20,
+    20,
+    18
+   ]
+  },
+  "0.75": {
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstain": 1.0,
+   "rule_cells": 100,
+   "support": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "1.0": {
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstain": 1.0,
+   "rule_cells": 100,
+   "support": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "1.5": {
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstain": 1.0,
+   "rule_cells": 100,
+   "support": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+3200 concepts, each its own concept cell
+U1 unseen cues, 500 queries: right 100.0%  wrong 0.0%  abstain 0.0%   (rule cells 5, support [20, 20, 20, 20, 20])
+U2 unlearned context, 500 queries: abstain 100.0%
+U3 noise 10%: right 100.0%  wrong 0.0%  abstain 0.0%
+U4 exceptions answered with their own partner: 100.0%; regular cues: right 100.0% wrong 0.0%; extra one-example rule cells 50 (none confirmed: True)
+U5 two rules in a row, 500 queries: right 100.0%  wrong 0.0%  abstain 0.0%
+   sweep noise  30%: right 100.0%  wrong  0.0%  abstain   0.0%  (rule cells 5)
+   sweep noise  50%: right  98.0%  wrong  0.0%  abstain   2.0%  (rule cells 6)
+   sweep noise  75%: right   0.0%  wrong  0.0%  abstain 100.0%  (rule cells 100)
+   sweep noise 100%: right   0.0%  wrong  0.0%  abstain 100.0%  (rule cells 100)
+   sweep noise 150%: right   0.0%  wrong  0.0%  abstain 100.0%  (rule cells 100)

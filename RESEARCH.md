@@ -568,7 +568,45 @@ Verdict: with use-it-or-lose-it fading, the relate law gives the jar exact assoc
 targets only barely (85.1%; error 0.749 vs 0.753) and loses to plain nearest-neighbour completion
 (89.6%, 0.713): a link to an averaged bottom-half prototype is a blurry completion.
 
-## 15. File map
+## 15. Generalization, step 3: the rule law (experiment branch, 2026-10-01)
+
+A rule is what many pairs share: the same shift in concept space. A rule cell holds that shift
+(the mean offset of the examples it won) and applies it to inputs it never saw, answering only
+on evidence: the rule must fit the context, have >= 3 supporting examples, and land on a known
+concept; otherwise the jar abstains. Law: `dotlaw/originals/rule.c` (user's superoptimizer, from
+`prompts/rule_law_prompt.md`), self-check CLEAN, every rung live, range by construction; port
+`rule_jar.py` matches the compiled C on all 256 bytes. Predictions: `PREDICTIONS_rule.md`
+(commit 451f6bc, before any run). Test: `rule_test.py`, results `rule_results.json`.
+
+Setup (synthetic, as the targets specify): 200 base concepts in R^64, 5 hidden rules (random
+shifts of length 1); vocabulary of 3,200 concepts (bases, one-step and two-step targets), each
+its own concept cell; 20 example pairs per rule, shuffled, rule identity never given; test cues
+are 100 bases never in any pair. rho_r = 0.8, rho_c = 0.9, fixed.
+
+| test (target) | predicted | result |
+|---|---|---|
+| U1 unseen cues, 500 queries (>= 90% right, <= 2% wrong) | >= 99%, 0% wrong | **100% right, 0% wrong**; exactly 5 rule cells, 20 examples each |
+| U2 context fits no learned rule (>= 95% abstain) | ~100% | **100% abstain** |
+| U3 example noise 10% (>= 85% right) | >= 99% | **100%** |
+| U4 50 exceptions (>= 95% own partner), regular cues still U1 | ~100% / ~100% | **100% / 100%**; the 50 exceptions made 50 one-example rule cells, none confirmed, none ever answered |
+| U5 two rules in a row, never shown (>= 80%) | ~100% | **100%** |
+
+Noise sweep (not a target): right 100 / 98 / 0 / 0 / 0% at noise 30 / 50 / 75 / 100 / 150%, and
+**wrong 0% at every level**: past ~75% noise (where offset cosines fall to the 0.8 vigilance, as
+the math predicted) examples stop agreeing, each makes its own unconfirmed rule cell, and the jar
+falls silent instead of answering wrongly.
+
+Predictions vs results: all correct. Honest caveat: these tests are idealized, because the rules
+are exact shifts, so near-perfect scores were the mathematical expectation; they confirm the
+machinery and the no-hallucination guarantee. Real data, where relations are only approximately
+shifts (for example word analogies), is the real test and has not been run.
+
+Steps 1-3 together: concept cells generalize to unseen inputs (few-shot 35.9% -> 75.5%), relate
+links connect concepts and chain them (key -> value 100%, 3-hop chains 100%), and rule cells
+abstract shifts and apply them to new inputs, compose them, honour exceptions, and abstain rather
+than hallucinate. Each is one exhaustively verified per-cell law.
+
+## 16. File map
 
 | path | what |
 |---|---|
@@ -587,6 +625,7 @@ targets only barely (85.1%; error 0.749 vs 0.753) and loses to plain nearest-nei
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

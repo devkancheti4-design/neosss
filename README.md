@@ -522,3 +522,20 @@ over all windows that the prompt first specified erased everything not recently 
 | chains A->B->C->D learned as separate pairs, 2 / 3 hops | **100% / 100%** | 90% / 80% |
 | 500 old pairs kept after 500 new | **100% -> 100%** | kept |
 | complete a digit from its top half | 85.1% (nearest-neighbour completion: 89.6%) | >= 85% |
+
+# Generalization step 3: rules (`rule_jar.py`, law in `dotlaw/originals/rule.c`)
+
+A rule cell learns the shift that many example pairs share and applies it to inputs it never
+saw; it answers only on evidence (fits the context, >= 3 examples, lands on a known concept) and
+otherwise says "I don't know". Synthetic concept space, 5 hidden rules, 20 examples each:
+
+| test | result |
+|---|---|
+| rule applied to unseen inputs | 100% right, 0% wrong |
+| context that fits no rule | 100% abstain |
+| 10% noise | 100% right |
+| exceptions (specific beats general) | 100% own partner; regular cues 100% |
+| two rules in a row, never shown | 100% right |
+| noise 75-150% | abstains on everything, 0% wrong |
+
+Idealized (rules are exact shifts); real data such as word analogies is the next test.
