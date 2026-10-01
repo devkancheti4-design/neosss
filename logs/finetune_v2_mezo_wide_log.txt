@@ -1,0 +1,8 @@
+[answer layer] seed 0: MeZO wide grid best lr 0.003: test 89.9%  1e-05:64.7 0.0001:80.6 0.001:89.0 0.003:89.9 0.01:89.1 0.03:86.9  (27s)
+[answer layer] seed 1: MeZO wide grid best lr 0.003: test 88.7%  1e-05:65.9 0.0001:77.2 0.001:86.9 0.003:88.6 0.01:85.8 0.03:82.4  (49s)
+[answer layer] seed 2: MeZO wide grid best lr 0.003: test 90.7%  1e-05:69.9 0.0001:80.8 0.001:89.3 0.003:90.4 0.01:88.2 0.03:86.8  (75s)
+[answer layer] MeZO wide grid, TEST mean of 3 seeds: 89.7%
+[last two layers] seed 0: MeZO wide grid best lr 0.001: test 93.4%  1e-05:65.8 0.0001:84.8 0.001:93.8 0.003:16.7 0.01:22.9 0.03:17.0  (183s)
+[last two layers] seed 1: MeZO wide grid best lr 0.001: test 93.0%  1e-05:66.7 0.0001:80.8 0.001:93.1 0.003:18.1 0.01:24.1 0.03:18.0  (282s)
+[last two layers] seed 2: MeZO wide grid best lr 0.001: test 93.6%  1e-05:70.9 0.0001:84.0 0.001:94.2 0.003:14.3 0.01:27.5 0.03:15.4  (378s)
+[last two layers] MeZO wide grid, TEST mean of 3 seeds: 93.3%

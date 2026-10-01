@@ -1,0 +1,8 @@
+[answer layer] seed 0: concept 89.9% (budget 194 run-equivalents), MeZO 89.0%, backprop 94.2%  (216s)
+[answer layer] seed 1: concept 89.7% (budget 198 run-equivalents), MeZO 87.2%, backprop 93.9%  (446s)
+[answer layer] seed 2: concept 90.1% (budget 424 run-equivalents), MeZO 89.1%, backprop 94.4%  (662s)
+[answer layer] TEST, mean of 3 seeds: concept law (newer laws) 89.9%, MeZO-style forward-only 88.4%, backprop fine-tuning 94.2%   (earlier jar optimizer with dot + direction laws: 85.9%)
+[last two layers] seed 0: concept 95.9% (budget 402 run-equivalents), MeZO 93.5%, backprop 98.5%  (957s)
+[last two layers] seed 1: concept 95.6% (budget 436 run-equivalents), MeZO 93.0%, backprop 98.3%  (1269s)
+[last two layers] seed 2: concept 96.3% (budget 533 run-equivalents), MeZO 93.4%, backprop 98.4%  (1611s)
+[last two layers] TEST, mean of 3 seeds: concept law (newer laws) 95.9%, MeZO-style forward-only 93.3%, backprop fine-tuning 98.4%   (earlier jar optimizer with dot + direction laws: 91.1%)
