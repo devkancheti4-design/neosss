@@ -964,7 +964,73 @@ CIFAR 45.6%; tenure alone: MNIST 84.3-86.0% / 97.2-97.5%, Fashion 69.9-70.6% / 8
   examples, 88.7 vs 86.9); wrong on CIFAR locking (predicted >= 80%: 77-78%), Fashion and CIFAR
   accuracy (predicted back near the development-law levels: they were not).
 
-## 25. File map
+## 25. Rematch vs MeZO with the newer laws, and Forward-Forward (Hinton 2022) (experiment branch, 2026-10-01)
+
+Predictions: `PREDICTIONS_rivals2.md` (commit 44776a5, before any run), plus an addendum written
+before any TEST run (commit ac4759f) correcting the Forward-Forward setup (see B).
+
+### A. Fine-tuning rematch: concept law vs MeZO (finetune_v2.py, finetune_v2_mezo_wide.py)
+Same task, splits, seeds (0-2) and budget (30,000 network runs) as finetune.py: a backprop network
+(784-256-128) pretrained on MNIST digits 0-4, adapted to digits 5-9. The concept law replaces the
+tuned part on frozen features (no gradients, no weight changes; rho and passes picked on validation;
+cap 2,000 cells). Concept-cell budget = feature runs + all concept multiply-adds / 59.9 M.
+
+| test, mean of 3 seeds | answer layer | last two layers |
+|---|---|---|
+| **concept law (newer laws)** | **89.9%** (89.9 / 89.7 / 90.1) | **95.9%** (95.9 / 95.6 / 96.3) |
+| budget used by concept cells (of 30,000) | 194 / 198 / 424 runs | 402 / 436 / 533 runs |
+| MeZO, committed grid (1e-5 .. 1e-3) | 88.4% | 93.3% |
+| MeZO, wide grid (1e-5 .. 3e-2), follow-up | 89.7% (89.9 / 88.7 / 90.7) | 93.3% (93.4 / 93.0 / 93.6) |
+| backprop fine-tuning | 94.2% | 98.4% |
+| earlier jar optimizer (dot + direction laws) | 85.9% | 91.1% |
+
+- Follow-up (not in the predictions, labelled): MeZO's best rate was the top edge of its committed
+  grid, so it was rerun with rates up to 3e-2. On the answer layer MeZO improves to 89.7% (best 3e-3):
+  the jar's win there shrinks to a TIE (+0.2 points; per seed 0.0 / +1.0 / -0.6). On the last two
+  layers rates above 1e-3 blow up (14-28%), MeZO stays at 93.3%: the jar WINS by 2.6 points on every
+  seed. (The 1e-3 rerun differs by up to 0.2 points from the first run: CPU thread nondeterminism.)
+- The jar uses 1-2% of the budget (194-533 of 30,000 run-equivalents), MeZO and backprop all of it.
+- On the answer layer the concept cells hit the 2,000-cell cap; best rho 0.5-0.9.
+- Predictions: answer layer "90-94%, jar wins": 89.9%, wins only against the committed grid, ties a
+  fully tuned MeZO (miss). Last two layers "93-96%, coin flip": 95.9%, jar wins (right). Backprop
+  still best: right. Budget far below 30,000: right.
+
+### B. Forward-Forward, a strong supervised version (ff_test.py)
+4 hidden layers x 2,000 ReLU units, layer-normalized inputs, label in the first 10 inputs, goodness =
+mean squared activity, softplus loss per layer, its own Adam per layer (no backprop between layers),
+prediction = label with the highest goodness summed over layers 2-4 (Hinton's rule).
+Correction (addendum, before any test run): with the committed rates (<= 3e-3) FF sat BELOW chance on
+validation (0.7%; deeper layers first prefer wrong labels and climb out slowly). On validation only,
+Adam lr 0.03-0.1 (as in the widely used public FF code) and Hinton's hard negatives fixed it. Final
+setup: hard negatives, batch 100; full data: lr {0.03, 0.1, 0.3} x theta {1, 2} judged after 2
+epochs, then 60 epochs (Hinton's MNIST run) with his schedule (constant, then linear decay), best
+validation epoch kept; few-shot: lr {0.03, 0.1} x theta {1, 2} x {300, 1000, 2000} steps on 3 practice
+draws (validation), then 10 fresh test draws.
+
+| test | Forward-Forward | jar (patch features + concept cells, no gradients) | winner |
+|---|---|---|---|
+| MNIST full | 97.5% (epoch 47, lr 0.1, theta 2) | **98.2-98.3%** | **jar** |
+| Fashion full | **88.0%** (epoch 47, lr 0.1, theta 2) | 84.0-86.2% | FF |
+| CIFAR-10 full (fully connected) | **50.0%** (epoch 37, lr 0.1, theta 1) | 40.0-45.6% | FF |
+| MNIST 1 / 5 / 10 / 50 per class | 34.9 / 58.0 / 68.1 / 83.3% | **59.9 / 82.1 / 88.7 / 94.8%** | **jar, all four** (+25 / +24 / +21 / +11) |
+| Fashion 1 / 5 / 10 / 50 per class | 34.1 / 59.8 / 65.8 / 73.9% | **53.6 / 67.9 / 71.9 / 77.5%** | **jar, all four** (+20 / +8 / +6 / +4) |
+
+Few-shot spreads over 10 draws: FF 0.9-4.4 points.
+- The jar wins all 8 few-shot points and MNIST full; Forward-Forward wins the harder full-data
+  image sets (Fashion +1.8, CIFAR-10 +4.4 points).
+- Fairness notes: our FF MNIST (97.5%) is below Hinton's reported 98.6% (his code adds extras such as
+  peer normalization); for Fashion few-shot and 1-shot MNIST, FF's best step count was the top of its
+  grid (2,000), so more steps might narrow those gaps. FF uses gradients inside each layer (it removes
+  backprop only BETWEEN layers); the jar uses none.
+- Predictions: MNIST full coin flip (97.5-98.6%): 97.5%, jar wins. Fashion full "85-89%, FF": 88.0%,
+  right. CIFAR-10 "45-52%, FF": 50.0%, right. MNIST 10-shot "60-75%, jar": 68.1%, right. Fashion
+  10-shot "55-68%, jar": 65.8%, right. All five right (the FF setup itself needed the addendum).
+
+Reading: with few examples the jar is the stronger learner (beats Forward-Forward by 4-25 points
+everywhere, beats or ties MeZO at 1-2% of its compute); with lots of data, gradient learning (even
+layer-local, as in FF) still wins on harder images, and backprop wins every fine-tuning race.
+
+## 26. File map
 
 | path | what |
 |---|---|
@@ -993,6 +1059,7 @@ CIFAR 45.6%; tenure alone: MNIST 84.3-86.0% / 97.2-97.5%, Fashion 69.9-70.6% / 8
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| PREDICTIONS_rivals2.md, finetune_v2.py, finetune_v2_mezo_wide.py, ff_test.py, finetune_v2*_results.json, ff_results_*.json, logs/ff_log_*.txt, logs/finetune_v2*_log.txt | MeZO rematch and Forward-Forward (section 25) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

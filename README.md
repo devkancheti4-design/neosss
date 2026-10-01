@@ -621,3 +621,22 @@ six runs (MNIST, Fashion-MNIST, CIFAR-10, two seeds) concept accuracy was EXACTL
 more passes of learning; MNIST and Fashion lock 95-96% and start a second layer; zero churn. MNIST is
 back at its best (88.7% with 10 examples, 98.2% full), but Fashion (84%) and CIFAR-10 (40%) stay below
 the churning version (86.2%, 45.6%): a stability-plasticity trade-off.
+
+# Rematch vs MeZO and vs Forward-Forward (`finetune_v2.py`, `ff_test.py`)
+
+Fine-tuning a pretrained network to new digits (3 seeds, 30,000-run budget): with the newer laws the
+jar reaches 89.9% (answer layer) and 95.9% (last two layers), up from 85.9% / 91.1%, using only 1-2%
+of the budget. MeZO, fully tuned: 89.7% / 93.3% (a tie, then a jar win on every seed). Backprop:
+94.2% / 98.4%.
+
+Forward-Forward (Hinton 2022; 4 x 2,000 units, hard negatives, 60 epochs, settings on validation):
+
+| | 1 | 5 | 10 | 50 per class | full data |
+|---|---|---|---|---|---|
+| **jar, MNIST** | **59.9%** | **82.1%** | **88.7%** | **94.8%** | **98.3%** |
+| Forward-Forward, MNIST | 34.9% | 58.0% | 68.1% | 83.3% | 97.5% |
+| **jar, Fashion-MNIST** | **53.6%** | **67.9%** | **71.9%** | **77.5%** | 86.2% |
+| Forward-Forward, Fashion-MNIST | 34.1% | 59.8% | 65.8% | 73.9% | **88.0%** |
+
+CIFAR-10: Forward-Forward 50.0%, jar 45.6%. The jar wins every few-shot point and MNIST; FF wins full
+Fashion and CIFAR-10.
