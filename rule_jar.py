@@ -41,7 +41,7 @@ class RulePool:
         self.C = concepts / concepts.norm(dim=1, keepdim=True)     # committed concept prototypes (unit)
         self.acts = torch.zeros(5, dtype=torch.long)
 
-    def _byte(self, d, query, x=None):
+    def _byte(self, d, query, x=None, exclude=None):
         cap = len(self.R)
         cos = torch.full((cap,), float("-inf"))
         if bool(self.com.any()):
@@ -55,9 +55,13 @@ class RulePool:
         lands = torch.zeros(cap, dtype=torch.bool)
         newrule = torch.zeros(cap, dtype=torch.bool)
         if query:
-            P = x[None] + self.R
-            sims = (P / (P.norm(dim=1, keepdim=True) + 1e-12)) @ self.C.T
-            lands = (sims.max(1).values >= self.rho_c) & self.com
+            if bool(self.com.any()):
+                idx = self.com.nonzero().flatten()
+                P = x[None] + self.R[idx]
+                sims = (P / (P.norm(dim=1, keepdim=True) + 1e-12)) @ self.C.T
+                if exclude is not None:
+                    sims[:, exclude] = float("-inf")   # cue and context words are not answers
+                lands[idx] = sims.max(1).values >= self.rho_c
         else:
             free = (~self.com).nonzero().flatten()
             if len(free) and not bool(res[self.com].any()):
@@ -67,21 +71,29 @@ class RulePool:
                 | (b(conf) << 5) | (b(lands) << 6) | (b(newrule) << 7))
 
     def learn(self, x, y):
+        """Returns the rule cell that took this example (LEARN or RECRUIT), or -1."""
         d = y - x
         act = RULE[self._byte(d, False)]
         self.acts += torch.bincount(act, minlength=5)
+        took = -1
         for i in (act == LEARN).nonzero().flatten().tolist():
             self.n[i] += 1
             self.R[i] += (d - self.R[i]) / self.n[i]
+            took = i
         for i in (act == RECRUIT).nonzero().flatten().tolist():
             self.R[i], self.n[i], self.com[i] = d, 1, True
+            took = i
+        return took
 
-    def query(self, x0, y0, x):
+    def query(self, x0, y0, x, exclude=None):
         """Returns the index of the answering concept, or -1 (abstain). Never changes the pool."""
-        act = RULE[self._byte(y0 - x0, True, x)]
+        act = RULE[self._byte(y0 - x0, True, x, exclude)]
         self.acts += torch.bincount(act, minlength=5)
         who = (act == APPLY).nonzero().flatten()
         if len(who) == 0:
             return -1
         p = x + self.R[int(who[0])]
-        return int(((p / p.norm()) @ self.C.T).argmax())
+        sims = (p / p.norm()) @ self.C.T
+        if exclude is not None:
+            sims[exclude] = float("-inf")
+        return int(sims.argmax())

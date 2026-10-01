@@ -606,7 +606,44 @@ links connect concepts and chain them (key -> value 100%, 3-hop chains 100%), an
 abstract shifts and apply them to new inputs, compose them, honour exceptions, and abstain rather
 than hallucinate. Each is one exhaustively verified per-cell law.
 
-## 16. File map
+## 16. The rule law on real data: word analogies (experiment branch, 2026-10-01)
+
+Data (downloaded with the user's permission, kept out of git in data/): GloVe 100-d vectors
+(Wikipedia + Gigaword; 30,000 most frequent words, unit length) and Google's analogy set (14
+categories). Every word is its own concept cell. Each category's distinct pairs: 50% train /
+25% validation / 25% test (231 train pairs; 336 validation and 384 test queries, each test pair
+asked 3 times with different context pairs). The jar learns rules from all training pairs mixed
+together, never told the category; cue and context words are excluded from answers (standard).
+Predictions: `PREDICTIONS_analogy.md` (commit df35e84, before any run). Test: `analogy_test.py`,
+results `analogy_results.json`. The rule law and body are unchanged (the body gained the answer
+exclusion and records which cell took each example).
+
+| test set, 384 queries | right | wrong | abstain |
+|---|---|---|---|
+| **jar, best effort** (rho_r 0.4, picked on validation) | **65.4%** | **19.8%** | 14.8% |
+| 3CosAdd, the classic method (one context pair) | 65.9% | 34.1% | 0 |
+| **jar, careful** (rho_r 0.4, landing 0.85; follow-up grid) | 31.0% | **1.3%** | 67.7% |
+| 3CosAvg, mean offset of the category, category GIVEN (oracle) | 78.9% | 21.1% | 0 |
+
+- Same right answers as the classic method (65.4% vs 65.9%, within noise: ~2.4 points standard
+  error) with 42% fewer wrong answers: precision when answering 76.8% vs 65.9%.
+- The jar discovered the categories by itself: 48 rule cells (16 confirmed), and 92% of training
+  pairs sit in a cell whose majority category is their own.
+- Careful mode answers a third of the questions at 96% precision (31.0% right, 1.3% wrong).
+- It does not reach the oracle that is told the category (78.9%): its rules fragment (48 cells
+  for 14 categories, only 16 with >= 3 examples), so fewer examples back each rule.
+
+Pre-registration note: the planned grid had NO setting with <= 2% wrong on validation (lowest
+6.0%), so "careful" did not exist as planned. A stricter landing grid (0.75-0.9) was added
+afterwards, chosen on validation only, and the test was run once; it is labelled a follow-up.
+
+Predictions vs results: 3CosAdd 55-70% (65.9%, right); 3CosAvg 60-75% (78.9%, wrong: higher);
+jar best effort right 50-70% (65.4%, right), wrong 25-45% (19.8%, wrong: better), abstain <= 10%
+(14.8%, wrong); jar careful 5-25% right, <= 3% wrong (planned grid: no such setting; follow-up
+31.0% / 1.3%). Whether the jar beats 3CosAdd on right answers: no, it ties; it beats it on wrong
+answers.
+
+## 17. File map
 
 | path | what |
 |---|---|
@@ -626,6 +663,7 @@ than hallucinate. Each is one exhaustively verified per-cell law.
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
 | rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
+| analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

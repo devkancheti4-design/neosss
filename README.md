@@ -539,3 +539,20 @@ otherwise says "I don't know". Synthetic concept space, 5 hidden rules, 20 examp
 | noise 75-150% | abstains on everything, 0% wrong |
 
 Idealized (rules are exact shifts); real data such as word analogies is the next test.
+
+# Rules on real data: word analogies (`analogy_test.py`)
+
+GloVe word vectors and Google's analogy questions (14 categories). The jar learns rules from
+example pairs of all categories mixed together, never told the category, then answers questions
+about words never used in training (384 test queries):
+
+| method | right | wrong | abstain |
+|---|---|---|---|
+| **jar, best effort** | **65.4%** | **19.8%** | 14.8% |
+| classic method (king - man + woman, one pair) | 65.9% | 34.1% | 0% |
+| **jar, careful** | 31.0% | **1.3%** | 67.7% |
+| mean offset with the category given (oracle) | 78.9% | 21.1% | 0% |
+
+Same right answers as the classic method with 42% fewer wrong ones; it found the categories by
+itself (92% purity); careful mode answers a third of questions at 96% precision. It does not reach
+the oracle that is told the category.

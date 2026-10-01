@@ -1,0 +1,26 @@
+pairs per category (train/val/test): capital-common-countries 11/5/7, capital-world 33/16/18, currency 8/4/4, city-in-state 32/16/16, family 9/4/6, gram1-adjective-to-adverb 15/7/8, gram2-opposite 10/5/5, gram3-comparative 18/9/10, gram4-superlative 12/6/7, gram5-present-participle 15/7/9, gram6-nationality-adjective 19/9/11, gram7-past-tense 20/10/10, gram8-plural 16/8/9, gram9-plural-verbs 13/6/8
+231 training pairs, 336 validation queries, 384 test queries
+pre-registered grid: NO setting reaches <= 2% wrong on validation (lowest 6.0%)
+  follow-up val rho_r 0.4 lands 0.75: right  51.2%  wrong  12.2%  abstain  36.6%
+  follow-up val rho_r 0.4 lands 0.8: right  44.6%  wrong   6.0%  abstain  49.4%
+  follow-up val rho_r 0.4 lands 0.85: right  28.6%  wrong   1.8%  abstain  69.6%
+  follow-up val rho_r 0.4 lands 0.9: right  17.0%  wrong   0.0%  abstain  83.0%
+  follow-up val rho_r 0.5 lands 0.75: right  44.9%  wrong   8.6%  abstain  46.4%
+  follow-up val rho_r 0.5 lands 0.8: right  37.2%  wrong   3.9%  abstain  58.9%
+  follow-up val rho_r 0.5 lands 0.85: right  27.1%  wrong   1.2%  abstain  71.7%
+  follow-up val rho_r 0.5 lands 0.9: right  15.5%  wrong   0.0%  abstain  84.5%
+  follow-up val rho_r 0.6 lands 0.75: right  37.8%  wrong   3.9%  abstain  58.3%
+  follow-up val rho_r 0.6 lands 0.8: right  32.4%  wrong   2.4%  abstain  65.2%
+  follow-up val rho_r 0.6 lands 0.85: right  25.3%  wrong   1.2%  abstain  73.5%
+  follow-up val rho_r 0.6 lands 0.9: right  14.9%  wrong   0.0%  abstain  85.1%
+  follow-up val rho_r 0.7 lands 0.75: right  25.3%  wrong   1.2%  abstain  73.5%
+  follow-up val rho_r 0.7 lands 0.8: right  23.5%  wrong   1.2%  abstain  75.3%
+  follow-up val rho_r 0.7 lands 0.85: right  19.9%  wrong   1.2%  abstain  78.9%
+  follow-up val rho_r 0.7 lands 0.9: right  12.8%  wrong   0.0%  abstain  87.2%
+validation baselines: 3CosAdd 60.1%  3CosAvg (oracle category) 71.4%
+
+TEST (384 queries), settings picked on validation:
+  jar careful     (rho_r 0.4, lands 0.85): right  31.0%  wrong   1.3%  abstain  67.7%   | semantic right 35.3% wrong 2.0%, syntactic right 28.1% wrong 0.9% | 48 rule cells (16 confirmed), category purity 92%
+  jar best effort (rho_r 0.4, lands 0.0): right  65.4%  wrong  19.8%  abstain  14.8%   | semantic right 68.6% wrong 28.8%, syntactic right 63.2% wrong 13.9% | 48 rule cells (16 confirmed), category purity 92%
+  3CosAdd (one pair):          right  65.9%  (always answers)
+  3CosAvg (oracle category):   right  78.9%  (always answers)
