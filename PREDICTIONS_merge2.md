@@ -28,3 +28,13 @@ landing) picked on validation, test run once. Synthetic: rho_r 0.8, landing 0.9.
 | N3 best effort right / wrong | >= 72% / <= 16% | 68-73% / 14-18% (coin flip) |
 | N3 purity / cells | >= 88% / <= 30 | 85-92% / 20-35 (coin flip) |
 | N3 careful right / wrong | >= 35% / <= 2% | 30-38% / <= 2% (coin flip) |
+
+## Follow-up, written after the v2 run and before the follow-up run
+v2 as specified merged nothing at 75% noise (100 -> 100 cells) and once on real data. Diagnosis:
+same-rule example cosines are 0.631 with spread 0.055 (I assumed ~0.1), so the closest pairs reach
+only 0.786 < rho_r = 0.8, while every cell's nearest neighbour is the same rule (100%). For two
+single examples FITS asked them to pass the very vigilance they failed when they became fragments.
+Follow-up (law unchanged, one measurement changed): for a pair with n_L = 1, FITS = their cosine
+lies far above the background of all rule-pair cosines: >= median + 4 x 1.4826 x MAD.
+Predicted: N1 cells <= 10 (pass), right ~65-75%, wrong ~0; N2 still kept apart (the confirmed path
+is unchanged); N4 unchanged; N3 more merges than v2, right 67-72%, purity 85-92%.
