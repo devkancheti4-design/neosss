@@ -492,3 +492,20 @@ jar stores word embeddings (50,000 random words) instead of one-hot symbols.
 
 Exact, compact storage (108 numbers per word) that a host model can read and search; it cannot
 do content lookup by itself. My prediction that noise would break it near 1.0 was too pessimistic.
+
+# Generalization step 1: concept cells (`concept_jar.py`, law in `dotlaw/originals/concept.c`)
+
+Each concept cell holds a vector that becomes the average of the inputs it wins, so new inputs
+are answered by the nearest concept. MNIST, k labelled examples per digit, 10 fresh draws:
+
+| model | k = 1 | k = 5 | k = 10 | k = 50 |
+|---|---|---|---|---|
+| **jar with concept cells** | **48.3%** | **67.8%** | **75.5%** | **86.9%** |
+| nearest neighbour | 45.2% | 64.3% | 72.7% | 85.5% |
+| backprop neural network | 47.7% | 69.1% | 76.6% | 87.7% |
+| backprop conv network | 52.4% | 75.2% | 82.7% | 92.2% |
+| jar before | 15.7% | 28.2% | 35.9% | 52.9% |
+
+Full MNIST: 95.8% with 2,000 concept cells (27x fewer than the training images). Learning digits
+5-9 after 0-4: the old concepts keep 99.4% exactly; overall 0-4 accuracy goes 99.4% -> 97.3%
+because new digits resemble old ones, not because old concepts drift.

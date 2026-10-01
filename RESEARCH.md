@@ -490,7 +490,49 @@ vocabulary, robust to read noise up to about one coordinate spread); no as a mem
 look things up by itself: a host model must do the lookup (as attention does). Untested: an
 actual writing model using it.
 
-## 13. File map
+## 13. Generalization, step 1: the concept law (experiment branch, 2026-10-01)
+
+The user's idea: treat the jar like a brain and give each cell more laws, so cells form
+concepts (vector generalization) instead of exact copies. Step 1 of 3 (then partial-cue recall,
+then rule generalization). Law: `dotlaw/originals/concept.c`, written by the user's
+superoptimizer from `prompts/concept_law_prompt.md`; self-check CLEAN (all 2^32 inputs);
+Python port `concept_jar.py` matches the compiled C on all 256 bytes. Predictions:
+`PREDICTIONS_concept.md` (commit 6b9c3e2, before any run). Test: `concept_test.py`, results in
+`concept_results.json`. MNIST pixels centred by the mean unlabelled training image; the
+fewshot.py protocol (settings on 3 practice draws, 10 fresh test draws, all 10,000 test images).
+
+S1, learning from k examples per digit (test accuracy, mean of 10 draws):
+
+| model | k = 1 | k = 5 | k = 10 | k = 50 |
+|---|---|---|---|---|
+| **jar with concept cells** | **48.3%** | **67.8%** | **75.5%** | **86.9%** |
+| nearest neighbour (pixels) | 45.2% | 64.3% | 72.7% | 85.5% |
+| backprop neural network | 47.7% | 69.1% | 76.6% | 87.7% |
+| backprop conv network | 52.4% | 75.2% | 82.7% | 92.2% |
+| jar before (energy + positions) | 15.7% | 28.2% | 35.9% | 52.9% |
+
+S2, full data: picked on validation (rho 0.6, 3 passes): **95.8% test with 2,000 cells**,
+27x fewer cells than the 55,000 training images (target >= 95% with <= 2,000: met).
+
+S3, digits 0-4 then 5-9 (follow-up with room for both phases, 4,000 cells):
+- digits 0-4: 99.4% -> 97.3% overall; reading only the old concepts: 99.4% -> **99.4%**;
+- digits 5-9 learned to 95.7%; 661 of 1,974 old concepts moved (REPEL); frozen variant: 0
+  moved, same 97.3%, so the drop is not drift: new digits that resemble old ones (4/9, 3/8)
+  capture some old test images, as with any classifier given new classes.
+- In the run as first specified (2,000 cells shared), digits 0-4 used 1,974 cells, so 5-9 only
+  reached 62.4%: a pool-size limit, not forgetting (0-4: 99.4% -> 99.1%).
+
+Predictions vs results: P1 (72-78% at k = 10, about NN at k = 1): correct (75.5%, 48.3%). P2
+(93-96% with <= 2,000 cells): correct (95.8%). P3 (S3 not exactly unchanged; drift > 0; a few
+points lost; freezing gives zero drift but keeps the competition): correct, and the law's own
+claim that S3 follows from the ladder was not right, because REPEL moves old winners.
+
+Verdict: concept cells turn the jar from the worst few-shot learner tested (35.9%) into one
+level with a backprop network (75.5% vs 76.6% at k = 10), above nearest neighbour at every k,
+behind a convolutional network. This is prototype learning (in the family of LVQ / ART), now as
+an exhaustively verified per-cell law.
+
+## 14. File map
 
 | path | what |
 |---|---|
@@ -507,6 +549,7 @@ actual writing model using it.
 | scale/, race_models/ | their per-run results and saved jars |
 | memory_module_test.py, PREDICTIONS_memory_module.md, memory_module_results.json | jar as a memory part for a writing system (section 12) |
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
+| concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |
