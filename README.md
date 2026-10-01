@@ -579,3 +579,12 @@ rules (100% / 100%) and protected rules stayed unchanged, but it barely merged a
 analogies 65.9% right, no gain; v1 reached 70.6%). Cause: the noise of small fragments is estimated
 from the closest pairs, so it comes out too small and merging stalls. An unbiased noise estimate is
 the open problem.
+
+# Replay: re-homing every example in "sleep" (`replay_test.py`, law in `dotlaw/originals/replay.c`)
+
+Every stored example is replayed and moved to the rule that fits it best, judged against each
+rule's average without that example. Fresh synthetic worlds: at 75% noise right answers went
+15% -> 84% with 0% wrong, and two close but different rules stayed apart in 5 of 5 worlds. On a
+fresh split of real word analogies: 68.8% right vs 61.7% for the classic method and 66.1% without
+replay, but with more wrong answers (29.4%), and the careful mode's 2% guarantee did not hold on
+the fresh test (5.2% wrong).

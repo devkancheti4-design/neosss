@@ -1,0 +1,18 @@
+  dev rho_r 0.6: mean right 93.3%, worst task wrong 20.0%
+  dev rho_r 0.65: mean right 93.3%, worst task wrong 20.0%
+  dev rho_r 0.7: mean right 95.6%, worst task wrong 13.3%
+  dev rho_r 0.75: mean right 91.5%, worst task wrong 0.0%
+  dev rho_r 0.8: mean right 67.0%, worst task wrong 0.0%
+picked on development worlds: rho_r = 0.75
+P1/P2 fresh noise 50%  : cells 5 -> 5 (replay) -> 5 (merge);  right 99.9% -> 100.0% -> 100.0%, wrong 0.0%, abstain 0.0%;  sweeps <= 2, converged True
+P1/P2 fresh noise 75%  : cells 81 -> 30 (replay) -> 20 (merge);  right 15.3% -> 74.5% -> 84.3%, wrong 0.0%, abstain 15.7%;  sweeps <= 5, converged True
+P1/P2 fresh close rules: cells 5 -> 5 (replay) -> 5 (merge);  right 100.0% -> 100.0% -> 100.0%, wrong 0.0%, abstain 0.0%;  sweeps <= 1, converged True;  kept apart in 5/5 worlds, rule0 100% rule1 100%
+P6 protected cells and their examples unchanged: True
+P3 fresh split learn+replay+merge best effort (rho_r 0.2, lands 0.0): right  68.8%  wrong  29.4%  abstain   1.8%  | 15 cells (13 confirmed), purity 86%, sweeps 7, converged True
+P3 fresh split learn+replay+merge careful     (rho_r 0.3, lands 0.85): right  38.3%  wrong   5.2%  abstain  56.5%  | 25 cells (17 confirmed), purity 93%, sweeps 5, converged True
+P3 fresh split learn only         best effort (rho_r 0.3, lands 0.0): right  66.1%  wrong  27.3%  abstain   6.5%  | 29 cells (18 confirmed), purity 84%, sweeps 0, converged True
+P3 fresh split learn only         careful     (rho_r 0.3, lands 0.85): right  35.4%  wrong   4.7%  abstain  59.9%  | 29 cells (18 confirmed), purity 84%, sweeps 0, converged True
+P3 fresh split 3CosAdd: right 61.7%  (231 train pairs, 336 val, 384 test queries)
+P3 old split   learn+replay+merge best effort (rho_r 0.4, lands 0.0): right  68.5%  wrong  19.8%  abstain  11.7%  | 42 cells (16 confirmed), purity 93%, sweeps 3, converged True
+P3 old split   learn+replay+merge careful     (rho_r 0.4, lands 0.85): right  31.0%  wrong   1.8%  abstain  67.2%  | 42 cells (16 confirmed), purity 93%, sweeps 3, converged True
+P3 old split   3CosAdd: right 65.9%  (231 train pairs, 336 val, 384 test queries)

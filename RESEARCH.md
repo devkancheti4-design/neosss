@@ -732,7 +732,59 @@ selected fragments (for example a shrinkage prior across rules); further measure
 after seeing these tests risk tuning to them, so the next attempt should be pre-registered with a
 fresh check.
 
-## 19. File map
+## 19. The replay law: sleep replay with leave-one-out (experiment branch, 2026-10-01)
+
+Rules fragmented for two reasons the merge laws could not reach: ORDER (early examples split off
+from half-formed rules and are never re-checked) and SELF (a fragment matches its own example
+perfectly). The replay law re-homes every stored example in sleep-like sweeps, comparing it with
+every rule's average WITHOUT that example; examples move to the best-fitting rule, emptied
+fragments dissolve. Law: `dotlaw/originals/replay.c` (user's superoptimizer, from
+`prompts/replay_law_prompt.md`), self-check CLEAN; "no example lost or duplicated" is a source
+identity. Port in `rule_jar.py` matches the compiled C on all 256 bytes; body `RulePool.replay`
+asserts conservation on every example and after every sweep. Protocol and predictions:
+`PREDICTIONS_replay.md` (commit 1c58ff6, before any run), including FRESH synthetic worlds
+(seeds 200-204) and a FRESH split of the analogy pairs, with settings chosen only on separate
+development worlds / the fresh split's validation. Test: `replay_test.py`, results
+`replay_results.json`. Pipeline: learn (rule law) -> replay -> merge (merge law v2).
+
+Synthetic, fresh worlds (rho_r = 0.75, picked on development worlds; mean of 5 worlds):
+
+| task | cells learn -> replay -> merge | right learn -> replay -> merge | wrong | target |
+|---|---|---|---|---|
+| 5 rules, 50% noise | 5 -> 5 -> 5 | 99.9% -> 100% -> **100%** | 0% | met |
+| 5 rules, 75% noise | 81 -> 30 -> 20 | 15.3% -> 74.5% -> **84.3%** | **0%** | right / wrong met; cells (<= 10) not |
+| two rules at cosine 0.7 | 5 -> 5 -> 5 | **100%** each | 0% | met: kept apart in 5/5 worlds |
+
+Converged in <= 5 sweeps (synthetic) and <= 7 (real); conservation held on every example and sweep;
+protected cells and their examples unchanged. At 75% noise the jar went from answering 15% to 84%
+with zero wrong answers and never merged the close rules: the fragmentation problem that merge v1
+(false merges) and v2 (no merges) could not solve is largely solved by replay plus merge v2.
+
+Real analogies (384 test queries each split):
+
+| split | method | right | wrong | abstain | cells, purity |
+|---|---|---|---|---|---|
+| fresh | **learn + replay + merge, best effort** | **68.8%** | 29.4% | 1.8% | 15, 86% |
+| fresh | learn only, best effort | 66.1% | 27.3% | 6.5% | 29, 84% |
+| fresh | 3CosAdd | 61.7% | 38.3% | 0 | - |
+| fresh | learn + replay + merge, careful | 38.3% | 5.2% | 56.5% | 25, 93% |
+| old | learn + replay + merge, best effort | 68.5% | 19.8% | 11.7% | 42, 93% |
+| old | learn + replay + merge, careful | 31.0% | 1.8% | 67.2% | 42, 93% |
+
+- On the fresh split the jar beats the classic method by 7.1 points and its own no-replay version
+  by 2.7 points; on the old split replay + merge v2 gives 68.5% (no merging: 65.4%; merge v1:
+  70.6% with false-merge risk).
+- But P3's targets were not met: validation picked a loose vigilance (0.2) that answers almost
+  everything, so wrong answers rose to 29.4%; and the careful setting, <= 2% wrong on validation,
+  was 5.2% wrong on the fresh test: with ~100 validation pairs, a 2% guarantee does not transfer.
+- The two splits differ a lot (3CosAdd 61.7% vs 65.9%), so comparisons are only fair within a split.
+
+Predictions vs results: right on the picked vigilance (0.75), P1 at 50% noise, P2, P4, P5, P6, and
+the fresh best-effort right (68.8% in 66-72%) and purity (86% in 85-92%). Wrong on 75%-noise cells
+(predicted 5-12: 20) and right (predicted 60-80%: 84.3%, better), fresh best-effort wrong
+(predicted 15-19%: 29.4%) and careful (predicted <= 2% wrong: 5.2%).
+
+## 20. File map
 
 | path | what |
 |---|---|
@@ -755,6 +807,7 @@ fresh check.
 | analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
 | merge_test.py, PREDICTIONS_merge.md, merge_results.json | merge law (section 17) |
 | merge2_test.py, PREDICTIONS_merge2.md, merge2_results*.json | merge law v2 (section 18) |
+| replay_test.py, PREDICTIONS_replay.md, replay_results.json | replay law (section 19) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |
