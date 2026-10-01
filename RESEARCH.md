@@ -693,7 +693,46 @@ permissive: it was strict).
 Next: an unbiased noise estimate for the statistical AGREE (so it can merge like the cos version
 while keeping M3's protection), which would combine both versions' strengths.
 
-## 18. File map
+## 18. Merge law v2: each rule's own spread decides (experiment branch, 2026-10-01)
+
+v2 replaces v1's fixed merge threshold with each rule's own measured spread: a fragment joins a rule
+if it FITS the larger rule's scatter; two confirmed rules merge only if CONSISTENT (their
+difference explained by their spreads). Law: `dotlaw/originals/merge2.c` (user's superoptimizer,
+from `prompts/merge_law_v2_prompt.md`), self-check CLEAN; "no false merges" (K5) is structural (with
+both rules confirmed the law's mux reads only CONSISTENT). Port in `rule_jar.py` matches the
+compiled C on all 256 bytes. Predictions: `PREDICTIONS_merge2.md` (commit 075d272, before the run;
+follow-up prediction committed before the follow-up). Test: `merge2_test.py` (same tests and data
+as v1).
+
+| test (target) | v2 as specified | follow-up (singleton fit vs background) | v1 (cos) for reference |
+|---|---|---|---|
+| N1 75% noise: cells (<= 10) | 100 -> 100 (no merge) | 100 -> 48 | 100 -> 32 |
+| N1 right / wrong (>= 70% / <= 2%) | 0% / 0% | 25.8% / 0% | 70.0% / 0% |
+| N2 close rules kept apart (each >= 95%) | **yes, 100% / 100%** | **yes, 100% / 100%** | no, merged |
+| N4 protected cells unchanged | yes | yes | yes |
+| N3 real analogies best effort (>= 72% / <= 16%) | 65.9% / 19.8% (1 merge) | 65.9% / 19.8% | **70.6% / 15.9%** |
+| N3 careful (>= 35% / <= 2%) | 31.0% / 1.3% | 31.0% / 1.3% | 30.7% / 2.3% |
+
+Diagnosis (measured, not assumed): at 75% noise, same-rule examples have cosine 0.631 with spread
+0.055 (I had assumed ~0.1), so the closest pairs reach only 0.786; yet every fragment's nearest
+neighbour is the same rule (100%): the information to merge is there. v2 as specified asked two
+single examples to pass the very vigilance (0.8) they failed when they became fragments, so
+merging could never start. The follow-up let singletons merge against the background of
+unrelated-rule cosines; pairs then formed (48 cells), but the next step uses the variance of
+those two-example cells, which is biased low because they were formed from the closest pairs, so
+growth stopped again. The same selection bias stalled v1's statistical version.
+
+Predictions vs results: N2 and N4 right (both runs); N1 wrong (predicted 15-40 cells and 55-75%
+right as specified; 65-75% for the follow-up); N3 wrong (predicted 68-73%: no gain).
+
+Where this leaves merging: v1 as specified gives the real-data gain (70.6% / 15.9%, beating the
+classic method) with a known risk of merging close but different rules; v2 gives the safety
+guarantee with no gain. The open problem is an unbiased estimate of a rule's noise from small,
+selected fragments (for example a shrinkage prior across rules); further measurement tweaks
+after seeing these tests risk tuning to them, so the next attempt should be pre-registered with a
+fresh check.
+
+## 19. File map
 
 | path | what |
 |---|---|
@@ -715,6 +754,7 @@ while keeping M3's protection), which would combine both versions' strengths.
 | rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
 | analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
 | merge_test.py, PREDICTIONS_merge.md, merge_results.json | merge law (section 17) |
+| merge2_test.py, PREDICTIONS_merge2.md, merge2_results*.json | merge law v2 (section 18) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

@@ -184,10 +184,13 @@ class RulePool:
             sims[exclude] = float("-inf")
         return int(sims.argmax())
 
-    def consolidate_v2(self, max_rounds=10_000):
+    def consolidate_v2(self, max_rounds=10_000, singleton="cos"):
         """THE MERGE LAW v2, round after round until a round changes nothing. Each cell's own spread
         decides: FITS (a fragment within the larger cell's scatter) and CONSISTENT (two confirmed
-        rules whose difference their spreads explain). Returns the list of (absorber, dissolved)."""
+        rules whose difference their spreads explain). For a pair whose larger cell has one example,
+        FITS is cos >= rho_r as the prompt specified (singleton="cos"), or the follow-up measurement
+        (singleton="robust"): cos far above the background of all rule-pair cosines,
+        >= median + 4 x 1.4826 x MAD. Returns the list of (absorber, dissolved)."""
         merges = []
         cap = len(self.R)
         unit = lambda X: X / (X.norm(dim=-1, keepdim=True) + 1e-12)
@@ -209,7 +212,13 @@ class RulePool:
             nL, nS = torch.where(smaller, nj, ni), torch.where(smaller, ni, nj)
             vL = torch.where(smaller, vj, vi)
             d2 = ((self.R[com] - self.R[j]) ** 2).sum(1)
-            fits = torch.where(nL >= 2, d2 <= 1.5 * vL * (1 / nS + 1 / nL), cosij >= self.rho_r)
+            if singleton == "robust":
+                bg = S[torch.isfinite(S)]
+                med = bg.median()
+                thr = med + 4 * 1.4826 * (bg - med).abs().median()
+            else:
+                thr = self.rho_r
+            fits = torch.where(nL >= 2, d2 <= 1.5 * vL * (1 / nS + 1 / nL), cosij >= thr)
             consistent = (ni >= 2) & (nj >= 2) & (d2 <= 1.5 * (vi / ni + vj / nj))
             bothconf = (ni >= 3) & (nj >= 3)
             prot = self.protect[com] | self.protect[j]

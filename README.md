@@ -571,3 +571,11 @@ After learning, rule cells that agree merge in a consolidation phase. Two ways o
 The as-specified merge now beats the classic analogy method on right answers (70.6% vs 65.9%) with
 half its wrong answers, but over-merges some categories; the statistical version never merges
 different rules but is too cautious. Combining the two is the next step.
+
+# Merge law v2 (`merge2_test.py`, law in `dotlaw/originals/merge2.c`)
+
+Each rule's own spread decides merges instead of a fixed threshold. It never merged two different
+rules (100% / 100%) and protected rules stayed unchanged, but it barely merged at all (real
+analogies 65.9% right, no gain; v1 reached 70.6%). Cause: the noise of small fragments is estimated
+from the closest pairs, so it comes out too small and merging stalls. An unbiased noise estimate is
+the open problem.
