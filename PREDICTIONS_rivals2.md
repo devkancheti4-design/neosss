@@ -41,3 +41,19 @@ CIFAR-10 40.0-45.6%.
 | Fashion 10 examples per class | 55-68% | jar (71.9%) |
 Honest framing: Forward-Forward uses gradients inside each layer (it removes backprop BETWEEN layers);
 the jar uses none.
+
+## Addendum, written before any TEST run (2026-10-01): Forward-Forward correction
+Debugging on the training set and VALIDATION only (no test image touched): with the committed
+learning rates (<= 3e-3) and random wrong labels, Forward-Forward sat BELOW chance on validation
+(0.7%; deeper layers first learn to prefer wrong labels, and climb out only slowly: 0.4 / 2.9 / 4.5%
+after 1 / 3 / 6 epochs on 20,000 images). Validation checks: Adam lr 0.03-0.1 (the value used by the
+widely used public FF code) and Hinton's hard negatives fix it (92.4% validation after 3 short
+epochs on 20,000 images). Changes, to make Forward-Forward strong and fair:
+- negatives: Hinton's hard negatives (wrong label sampled in proportion to the network's own
+  current preference among wrong labels), batch 100
+- full data: lr {0.03, 0.1, 0.3} x theta {1, 2} judged after 2 epochs, then 60 epochs (Hinton's MNIST
+  run) with his schedule (constant, then linear decay in the second half), best validation epoch
+- few-shot: lr {0.03, 0.1} x theta {1, 2} x {300, 1000, 2000} steps (constant lr) on the 3 practice
+  draws (validation), then 10 test draws. 100 epochs on 10 images per class was still at 5%: few-shot
+  Forward-Forward needs ~10x more steps than the committed grid.
+The predicted numbers in the table above are unchanged.
