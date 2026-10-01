@@ -1,0 +1,5 @@
+[fashion baselines] concept cells, raw pixels    k=1: 46.5%  k=5: 62.4%  k=10: 66.3%  k=50: 74.1%
+[fashion baselines] nearest neighbour (pixels)   k=1: 44.9%  k=5: 59.1%  k=10: 62.9%  k=50: 71.8%
+[fashion baselines] backprop neural network      k=1: 47.4%  k=5: 65.9%  k=10: 70.8%  k=50: 77.6%
+[fashion baselines] backprop conv network        k=1: 47.4%  k=5: 63.4%  k=10: 69.0%  k=50: 78.0%
+[fashion baselines] concept cells on raw pixels, full data: test 84.0% with 2000 cells

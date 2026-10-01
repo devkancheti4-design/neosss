@@ -816,9 +816,70 @@ cells on the top-20 response codes; steps "as specified" (constant) and "decayin
   Real features are small (patches) and built in layers, each locking before the next learns.
   This led to the development law (section 21).
 - Predictions: right on maturity (0%), G1/G2 ranges, G3 failing, G5, G6; G4 failing as predicted.
-- CIFAR-10 raw-pixel concept baseline: pending when this was written.
+- CIFAR-10 raw-pixel concept baseline: not completed (the run was stopped by a session restart).
 
-## 21. File map
+## 21. The development law: patch features in layers with a critical period (experiment branch, 2026-10-01)
+
+Law: `dotlaw/originals/develop.c` (user's superoptimizer, from `prompts/development_law_prompt.md`),
+self-check CLEAN; HOLD/RECYCLE and LOCK/COOL are each one shared condition times a bit; RECYCLE (the
+only act that raises a step) provably never touches a cell anything reads. Port in `develop_jar.py`
+matches the compiled C on all 256 bytes. Predictions: `PREDICTIONS_develop.md` (commit 12c19c1,
+before any run). Test: `develop_test.py` (+ `develop_eval.py`, which finished the concept
+evaluations from saved representations after a session restart killed the first runs).
+Architecture: 128 layer-1 feature cells (feature law, unchanged) on 7x7 patches (CIFAR 5x5x3),
+pooled codes; layer 2 waits until layer 1 is >= 95% locked; concept cells on top (640 numbers).
+
+| result | MNIST | Fashion-MNIST | CIFAR-10 |
+|---|---|---|---|
+| layer 1 locked after 20 passes (H4 target >= 95%) | ~68% | 69.5% | 55.5% |
+| layer 2 started | never | never | never |
+| cells used at the end (H5 target >= 90%) | 84% | 85% | 72% |
+| 1 / 5 / 10 / 50 examples per class | **59.9 / 82.1 / 88.7 / 94.8%** | **53.6 / 67.9 / 71.9 / 77.5%** | - |
+| backprop CNN, same protocol | 52.4 / 75.2 / 82.7 / 92.2% | 47.4 / 63.4 / 69.0 / 78.0% | - |
+| backprop MLP, same protocol | 47.7 / 69.1 / 76.6 / 87.7% | 47.4 / 65.9 / 70.8 / 77.6% | - |
+| concept cells on raw pixels | 48.3 / 67.8 / 75.5 / 86.9% | 46.5 / 62.4 / 66.3 / 74.1% | - |
+| full data, concept cells | **98.3%** (1,776 cells; pixels 95.8%) | **86.2%** (pixels 84.0%) | **45.6%** (whole-image 35.1%; backprop MLP 43.3%) |
+| H1: 5 more passes (Fashion) | - | locked cells unchanged (100%); concept test 86.19% -> 84.98% | - |
+
+- Small patch features are the breakthrough the feature law alone was not: with no labels and no
+  gradients, concept cells on them beat a backprop convolutional network at every few-shot size on
+  MNIST and at 1-10 examples on Fashion-MNIST, reach 98.3% on full MNIST and 45.6% on CIFAR-10.
+- The critical period did not close: layer 1 plateaued at 55-70% locked, so layer 2 never started
+  (H4, H5 fail). Cause: a locked cell's threshold freezes too, so still-plastic cells out-compete
+  it; it wins nothing in a window, is recycled (nothing read it yet), relearns, locks, and loses
+  again. Locked cells never changed (H1 part met), but the ~30% still learning shifted the
+  representation (86.19% -> 84.98%), so H1 as a whole fails.
+- Predictions: right on full MNIST (96-98.5%: 98.3%), CIFAR (38-48%: 45.6%); k = 10 above the range
+  (75-85%: 88.7%); wrong on staging (predicted lock within 1-2 passes), H1 and H5.
+
+## 22. Big tests on bigger datasets (experiment branch, 2026-10-01)
+
+Downloaded with permission (data/, not in git): BATS 3.0 (40 relation types), MSR (grammar
+analogies), Fashion-MNIST. Predictions: `PREDICTIONS_big.md` (commit ab0202a, before any run).
+Tests: `big_words_test.py` (fresh split seed 1, GloVe 100k vocabulary, settings on validation, test
+once), Fashion through `develop_test.py` and `fashion_baselines.py`. The laws ran together where a
+dataset gives them work (words: concept, rule, replay, merge v2; images: feature, development,
+concept); they were run as task pipelines, not yet packaged as one literal jar object.
+
+| words, test | jar (learn + replay + merge), best effort | jar careful | jar learn only | 3CosAdd | 3CosAvg, category given |
+|---|---|---|---|---|---|
+| BATS (1,443 queries) right / wrong | **29.5% / 60.8%** | 10.9% / 1.0% | 25.4% / 40.8% | 26.3% / 73.7% | 33.5% |
+| BATS by group (inflectional / derivational / encyclopedic / lexicographic) | 69 / 7 / 34 / 7% | 32 / 1 / 11 / 0% | 58 / 8 / 33 / 2% | 61 / 11 / 24 / 9% | - |
+| MSR (1,014 queries) right / wrong | **68.2% / 27.7%** | 26.6% / 3.2% | 63.7% / 30.1% | 59.3% / 40.7% | 74.3% |
+
+- The jar beats the classic analogy method on both big sets (BATS +3.2, MSR +8.9 points) with far
+  fewer wrong answers, and replay + merge add 4-5 points over learning alone. It does not reach the
+  oracle that is told the category (BATS 33.5%, MSR 74.3%).
+- Where offsets are consistent (inflections, encyclopedic facts) the jar gains most (69% vs 61%, 34%
+  vs 24%); derivational and lexicographic relations (synonyms, antonyms, hypernyms) are not
+  consistent shifts, and every method stays near 10% there.
+- The careful mode's 2% promise again did not fully transfer to fresh test data (MSR 3.2%).
+- Fashion-MNIST: in section 21 (patch features beat backprop at 1-10 examples, tie at 50; full 86.2%).
+- Predictions: BATS 3CosAdd 30-40% (wrong: 26.3%); jar +2-8 (right: +3.2); careful 15-30% (wrong:
+  10.9%); MSR 3CosAdd 55-65% (right: 59.3%); jar +0-6 (wrong: +8.9, better); Fashion all five ranges
+  right.
+
+## 23. File map
 
 | path | what |
 |---|---|
@@ -843,6 +904,8 @@ cells on the top-20 response codes; steps "as specified" (constant) and "decayin
 | merge2_test.py, PREDICTIONS_merge2.md, merge2_results*.json | merge law v2 (section 18) |
 | replay_test.py, PREDICTIONS_replay.md, replay_results.json | replay law (section 19) |
 | feature_jar.py, feature_test.py, PREDICTIONS_feature.md, feature_results_*.json | feature law (section 20) |
+| develop_jar.py, develop_test.py, develop_eval.py, PREDICTIONS_develop.md, develop_*.json | development law (section 21) |
+| big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

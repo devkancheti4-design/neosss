@@ -10,3 +10,5 @@
 [cifar10 | decaying] pass 10: mature 0.1%, cells that won 100.0%  (175s)
 [cifar10 | decaying] G5 cells that won in the last pass 100.0%;  G6 mean |cos| 0.158;  mature 0.1%  (175s)
 [cifar10 | decaying] G3 full data on learned features: test 35.3% with 2000 concept cells (rho 0.5, 3 passes)  (879s)
+[cifar10 | decaying] G3 baseline, concept cells on raw pixels: test 39.3% with 2000 cells  (2672s)
+[cifar10 | decaying] G4 after 5 more passes: 0.1% of features bit-for-bit unchanged; concept test 35.3% -> 10.4%  (2752s)

@@ -588,3 +588,20 @@ rule's average without that example. Fresh synthetic worlds: at 75% noise right 
 fresh split of real word analogies: 68.8% right vs 61.7% for the classic method and 66.1% without
 replay, but with more wrong answers (29.4%), and the careful mode's 2% guarantee did not hold on
 the fresh test (5.2% wrong).
+
+# Patch features and bigger datasets (`develop_test.py`, `big_words_test.py`)
+
+Feature cells on small image patches (feature + development laws, no labels, no gradients), with
+concept cells on top:
+
+| examples per class | 1 | 5 | 10 | 50 | full data |
+|---|---|---|---|---|---|
+| **jar, MNIST** | **59.9%** | **82.1%** | **88.7%** | **94.8%** | **98.3%** |
+| backprop CNN, MNIST | 52.4% | 75.2% | 82.7% | 92.2% | - |
+| **jar, Fashion-MNIST** | **53.6%** | **67.9%** | **71.9%** | 77.5% | **86.2%** |
+| backprop CNN, Fashion-MNIST | 47.4% | 63.4% | 69.0% | 78.0% | - |
+
+CIFAR-10: 45.6% (backprop MLP 43.3%). Word relations on fresh splits: BATS 29.5% right vs 26.3% for
+the classic method (wrong answers 60.8% vs 73.7%); MSR 68.2% vs 59.3% (wrong 27.7% vs 40.7%).
+Open problem: the critical period never fully closes (55-70% of cells lock), so a second layer never
+starts.

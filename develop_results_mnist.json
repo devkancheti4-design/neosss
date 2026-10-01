@@ -1,0 +1,74 @@
+{
+ "data": "mnist",
+ "development": [
+  {
+   "pass": 1,
+   "l1_locked": 0.0,
+   "l2_locked": null
+  },
+  {
+   "pass": 2,
+   "l1_locked": 0.046875,
+   "l2_locked": null
+  }
+ ],
+ "layer2_ready_at_pass": null,
+ "H4_layer1_95pct_locked": false,
+ "H5_used": {
+  "layer1": 0.0,
+  "layer2": null
+ },
+ "acts": {
+  "layer1_feature": [
+   0,
+   2904420,
+   22233,
+   143478,
+   1590,
+   0,
+   279
+  ],
+  "layer1_develop": [
+   0,
+   0,
+   1113,
+   411,
+   6,
+   0,
+   6
+  ],
+  "layer2_feature": null,
+  "layer2_develop": null
+ },
+ "H2_fewshot": {
+  "10": {
+   "mean": 0.8421999990940094,
+   "spread": 0.019564254163888243,
+   "rho": 1.01,
+   "passes": 1
+  }
+ },
+ "full_grid": [
+  [
+   0.6,
+   1,
+   0.949999988079071,
+   0.9520000219345093,
+   213
+  ]
+ ],
+ "full": {
+  "rho": 0.6,
+  "passes": 1,
+  "val": 0.949999988079071,
+  "test": 0.9520000219345093,
+  "cells": 213
+ },
+ "H1": {
+  "locked_layer1_unchanged": 1.0,
+  "locked_layer2_unchanged": null,
+  "concept_test_before": 0.9520000219345093,
+  "concept_test_after": 0.828000009059906,
+  "representation_identical": false
+ }
+}

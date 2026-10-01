@@ -1,0 +1,141 @@
+{
+ "data": "bats",
+ "categories": 40,
+ "train_pairs": 905,
+ "val_queries": 1317,
+ "test_queries": 1443,
+ "jar: learn + replay + merge | best effort": {
+  "setting": {
+   "rho_r": 0.3,
+   "lands": 0.0
+  },
+  "right": 0.29521829521829523,
+  "wrong": 0.6077616077616078,
+  "abstain": 0.09702009702009702,
+  "by_group": {
+   "Inflectional_morphology": {
+    "right": 0.6916666666666667,
+    "wrong": 0.26944444444444443
+   },
+   "Derivational_morphology": {
+    "right": 0.06853582554517133,
+    "wrong": 0.9065420560747663
+   },
+   "Encyclopedic_semantics": {
+    "right": 0.33866666666666667,
+    "wrong": 0.5786666666666667
+   },
+   "Lexicographic_semantics": {
+    "right": 0.07235142118863049,
+    "wrong": 0.7028423772609819
+   }
+  },
+  "cells_learned": 155,
+  "sweeps": 8,
+  "converged": true,
+  "cells_replayed": 136,
+  "cells": 131,
+  "purity": 0.6430939226519337
+ },
+ "jar: learn + replay + merge | careful": {
+  "setting": {
+   "rho_r": 0.4,
+   "lands": 0.85
+  },
+  "right": 0.1094941094941095,
+  "wrong": 0.009702009702009701,
+  "abstain": 0.8808038808038808,
+  "by_group": {
+   "Inflectional_morphology": {
+    "right": 0.31666666666666665,
+    "wrong": 0.027777777777777776
+   },
+   "Derivational_morphology": {
+    "right": 0.006230529595015576,
+    "wrong": 0.006230529595015576
+   },
+   "Encyclopedic_semantics": {
+    "right": 0.10933333333333334,
+    "wrong": 0.0026666666666666666
+   },
+   "Lexicographic_semantics": {
+    "right": 0.002583979328165375,
+    "wrong": 0.002583979328165375
+   }
+  },
+  "cells_learned": 318,
+  "sweeps": 5,
+  "converged": true,
+  "cells_replayed": 283,
+  "cells": 278,
+  "purity": 0.8033149171270718
+ },
+ "jar: learn only | best effort": {
+  "setting": {
+   "rho_r": 0.4,
+   "lands": 0.0
+  },
+  "right": 0.2543312543312543,
+  "wrong": 0.40817740817740816,
+  "abstain": 0.3374913374913375,
+  "by_group": {
+   "Inflectional_morphology": {
+    "right": 0.5833333333333334,
+    "wrong": 0.25277777777777777
+   },
+   "Derivational_morphology": {
+    "right": 0.0778816199376947,
+    "wrong": 0.6728971962616822
+   },
+   "Encyclopedic_semantics": {
+    "right": 0.328,
+    "wrong": 0.45066666666666666
+   },
+   "Lexicographic_semantics": {
+    "right": 0.023255813953488372,
+    "wrong": 0.29198966408268734
+   }
+  },
+  "cells_learned": 318,
+  "cells": 318,
+  "purity": 0.8154696132596685
+ },
+ "jar: learn only | careful": {
+  "setting": {
+   "rho_r": 0.4,
+   "lands": 0.85
+  },
+  "right": 0.10464310464310464,
+  "wrong": 0.009009009009009009,
+  "abstain": 0.8863478863478863,
+  "by_group": {
+   "Inflectional_morphology": {
+    "right": 0.3,
+    "wrong": 0.030555555555555555
+   },
+   "Derivational_morphology": {
+    "right": 0.0,
+    "wrong": 0.003115264797507788
+   },
+   "Encyclopedic_semantics": {
+    "right": 0.11466666666666667,
+    "wrong": 0.0026666666666666666
+   },
+   "Lexicographic_semantics": {
+    "right": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "cells_learned": 318,
+  "cells": 318,
+  "purity": 0.8154696132596685
+ },
+ "3CosAdd": 0.26334026334026334,
+ "3CosAvg_oracle": 0.33471933471933474,
+ "3CosAdd_by_group": {
+  "Inflectional_morphology": 0.6111111111111112,
+  "Derivational_morphology": 0.11214953271028037,
+  "Encyclopedic_semantics": 0.23733333333333334,
+  "Lexicographic_semantics": 0.09043927648578812
+ }
+}

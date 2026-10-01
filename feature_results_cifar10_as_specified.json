@@ -1,0 +1,90 @@
+{
+ "data": "cifar10",
+ "step": "as specified",
+ "cells": 1000,
+ "development": [
+  {
+   "pass": 1,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 2,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 3,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 4,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 5,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 6,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 7,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 8,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 9,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 10,
+   "mature": 0.0,
+   "won": 1.0
+  }
+ ],
+ "acts": {
+  "FOLLOW": 0,
+  "REST": 446733295,
+  "GROW": 397061,
+  "INHIBIT": 2699542,
+  "QUIET": 52939,
+  "EAGER": 0,
+  "REBIRTH": 117163
+ },
+ "G5_won_last_pass": 1.0,
+ "G6_mean_abs_cos": 0.15600447356700897,
+ "mature": 0.0,
+ "G2G3_full_on_features": {
+  "rho": 0.5,
+  "passes": 3,
+  "val": 0.3497999906539917,
+  "test": 0.350600004196167,
+  "cells": 2000
+ },
+ "G3_full_on_raw_pixels": {
+  "rho": 0.5,
+  "passes": 2,
+  "val": 0.39660000801086426,
+  "test": 0.39320001006126404,
+  "cells": 2000
+ },
+ "G4": {
+  "features_unchanged": 0.0,
+  "all_unchanged": false,
+  "mature_cells_unchanged": null,
+  "concept_test_before": 0.350600004196167,
+  "concept_test_after": 0.10719999670982361
+ }
+}
