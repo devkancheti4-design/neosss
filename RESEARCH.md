@@ -784,7 +784,41 @@ the fresh best-effort right (68.8% in 66-72%) and purity (86% in 85-92%). Wrong 
 (predicted 5-12: 20) and right (predicted 60-80%: 84.3%, better), fresh best-effort wrong
 (predicted 15-19%: 29.4%) and careful (predicted <= 2% wrong: 5.2%).
 
-## 20. File map
+## 20. The feature law: cells born with feature learning (experiment branch, 2026-10-01)
+
+Main problem found by then: the jar cannot learn its own features. Design: a memory jar keeps
+experiences exactly; a thinking jar's cells are BORN with the feature law (Hebbian growth, lateral
+inhibition, homeostasis, rebirth, critical period) and learn features from replay, no labels.
+Law: `dotlaw/originals/feature.c` (user's superoptimizer, from `prompts/feature_law_prompt.md`),
+self-check CLEAN; it resolved an overlap the prompt did not name (rebirth beats inhibition for the
+one newborn cell) and made lateral inhibition hold on all 256 words. Port `feature_jar.py` matches
+the compiled C on all 256 bytes. Protocol and predictions: `PREDICTIONS_feature.md` (commit e8e8e1e,
+before any run). Test: `feature_test.py` (1,000 cells, each looking at the WHOLE image; concept
+cells on the top-20 response codes; steps "as specified" (constant) and "decaying").
+
+| target | as specified | decaying |
+|---|---|---|
+| G1 MNIST, 10 examples per digit (>= 82%; raw pixels 75.5%) | 78.1% | 77.8% |
+| G1 k = 1 / 5 / 50 (raw pixels 48.3 / 67.8 / 86.9%) | 50.7 / 70.3 / 86.9% | 50.6 / 70.4 / 86.9% |
+| G2 full MNIST, <= 2,000 concepts (>= 97.5%; raw pixels 95.8%) | 94.2% | 94.1% |
+| G3 CIFAR-10 (>= 42%) | 35.1% | 35.3% |
+| G4 5 more passes: features unchanged / concept test | 0% / 94.2% -> 10.2% | 5.1% / 94.1% -> 26.6% |
+| G5 cells that won in the last pass (>= 95%) | 100% | 100% |
+| G6 mean abs cosine between features (<= 0.3) | 0.111 (MNIST), 0.156 (CIFAR) | 0.113, 0.158 |
+| cells matured | 0% | 5.1% (MNIST), 0.1% (CIFAR) |
+
+- Homeostasis and diversity worked (every cell used, features distinct).
+- Learned whole-image features help a little with few examples (+2.6 points at k = 10) but hurt on
+  full data (94.2% vs 95.8%) and stay far below target on CIFAR-10 (35%).
+- The critical period is essential: features that keep moving destroy the concepts built on them
+  (94% -> 10%). As flagged before the run, the constant step made maturity impossible (my prompt).
+- Diagnosis: a cell looking at a whole image learns another whole-image template, not a feature.
+  Real features are small (patches) and built in layers, each locking before the next learns.
+  This led to the development law (section 21).
+- Predictions: right on maturity (0%), G1/G2 ranges, G3 failing, G5, G6; G4 failing as predicted.
+- CIFAR-10 raw-pixel concept baseline: pending when this was written.
+
+## 21. File map
 
 | path | what |
 |---|---|
@@ -808,6 +842,7 @@ the fresh best-effort right (68.8% in 66-72%) and purity (86% in 85-92%). Wrong 
 | merge_test.py, PREDICTIONS_merge.md, merge_results.json | merge law (section 17) |
 | merge2_test.py, PREDICTIONS_merge2.md, merge2_results*.json | merge law v2 (section 18) |
 | replay_test.py, PREDICTIONS_replay.md, replay_results.json | replay law (section 19) |
+| feature_jar.py, feature_test.py, PREDICTIONS_feature.md, feature_results_*.json | feature law (section 20) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |

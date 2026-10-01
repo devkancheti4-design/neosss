@@ -1,0 +1,159 @@
+{
+ "data": "mnist",
+ "step": "as specified",
+ "cells": 1000,
+ "development": [
+  {
+   "pass": 1,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 2,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 3,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 4,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 5,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 6,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 7,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 8,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 9,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 10,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 11,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 12,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 13,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 14,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 15,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 16,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 17,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 18,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 19,
+   "mature": 0.0,
+   "won": 1.0
+  },
+  {
+   "pass": 20,
+   "mature": 0.0,
+   "won": 1.0
+  }
+ ],
+ "acts": {
+  "FOLLOW": 0,
+  "REST": 1092228158,
+  "GROW": 925480,
+  "INHIBIT": 6599620,
+  "QUIET": 174520,
+  "EAGER": 0,
+  "REBIRTH": 72222
+ },
+ "G5_won_last_pass": 1.0,
+ "G6_mean_abs_cos": 0.1109214499592781,
+ "mature": 0.0,
+ "G1_fewshot": {
+  "1": {
+   "mean": 0.5069499999284744,
+   "spread": 0.03212906210519219,
+   "rho": 1.01,
+   "passes": 3
+  },
+  "5": {
+   "mean": 0.7033199965953827,
+   "spread": 0.016598055896456906,
+   "rho": 0.6,
+   "passes": 1
+  },
+  "10": {
+   "mean": 0.78125,
+   "spread": 0.012440032467606754,
+   "rho": 1.01,
+   "passes": 3
+  },
+  "50": {
+   "mean": 0.8685099959373475,
+   "spread": 0.00493020090622658,
+   "rho": 1.01,
+   "passes": 3
+  }
+ },
+ "G2G3_full_on_features": {
+  "rho": 0.5,
+  "passes": 2,
+  "val": 0.9480000138282776,
+  "test": 0.9423999786376953,
+  "cells": 2000
+ },
+ "G4": {
+  "features_unchanged": 0.0,
+  "all_unchanged": false,
+  "mature_cells_unchanged": null,
+  "concept_test_before": 0.9423999786376953,
+  "concept_test_after": 0.10180000215768814
+ }
+}
