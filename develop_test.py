@@ -41,6 +41,9 @@ def grid_job(args):
 
 if __name__ == "__main__":
     DATA = sys.argv[1]
+    TENURE = os.environ.get("TENURE") == "1"
+    SEED = int(os.environ.get("SEED", 0))
+    TAG = (f"_tenure_s{SEED}" if TENURE else (f"_s{SEED}" if SEED else ""))
     WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 6
     torch.set_num_threads(2)
     t0 = time.time()
@@ -53,7 +56,7 @@ if __name__ == "__main__":
         PASSES, EXTRA = 2, 1
         Xtr, ytr, Xva, yva, Xte, yte = Xtr[:3000], ytr[:3000], Xva[:500], yva[:500], Xte[:500], yte[:500]
         SHOTS, RHOS_FULL, PASSES_FULL = (10,), (0.6,), (1,)
-    g = torch.Generator().manual_seed(0)
+    g = torch.Generator().manual_seed(SEED)
     _, nsample = dj.patches(Xtr[torch.randperm(len(Xtr), generator=g)[:2000]], P)
     THR = 0.1 * float(nsample.mean())
 
@@ -65,7 +68,7 @@ if __name__ == "__main__":
         ok = (n[0] >= THR).nonzero().flatten()
         if len(ok):
             born.append(Pt[0, int(ok[torch.randint(len(ok), (1,), generator=g)])])
-    L1 = dj.DevLayer(torch.stack(born))
+    L1 = dj.DevLayer(torch.stack(born), tenure=TENURE)
     L2 = None
     concept_P = None                                    # committed concept prototypes, once they exist
 
@@ -104,7 +107,7 @@ if __name__ == "__main__":
                     for k in torch.randint(len(Xtr), (K2,), generator=rng).tolist():
                         q, nn_ = dj.layer2_inputs(dj.layer1_pooled(L1, Xtr[k:k + 1], P, THR))
                         bornq.append(q[0, int(torch.randint(9, (1,), generator=rng))])
-                    L2 = dj.DevLayer(torch.stack(bornq))
+                    L2 = dj.DevLayer(torch.stack(bornq), tenure=TENURE)
                     ready_pass = seed
                 for j in torch.randperm(9, generator=rng)[:2].tolist():
                     if float(qn[0, j]) > 1e-6:
@@ -112,31 +115,35 @@ if __name__ == "__main__":
 
     passes = []
     for p in range(PASSES):
-        run_pass(p + 1)
-        row = {"pass": p + 1, "l1_locked": float(L1.locked.float().mean()),
+        run_pass(100 * SEED + p + 1)
+        row = {"pass": p + 1, "l1_locked": float(L1.locked.float().mean()), "l1_locked_recycles": L1.locked_recycles,
+               "l2_locked_recycles": L2.locked_recycles if L2 is not None else 0,
                "l2_locked": float(L2.locked.float().mean()) if L2 is not None else None}
         passes.append(row)
-        log(f"pass {p + 1}: layer 1 locked {100 * row['l1_locked']:.1f}%, layer 2 "
+        log(f"pass {p + 1}: layer 1 locked {100 * row['l1_locked']:.1f}% (locked-cell recycles so far {L1.locked_recycles}), layer 2 "
             + (f"locked {100 * row['l2_locked']:.1f}%" if L2 is not None else "not ready"))
     out["development"] = passes
     out["layer2_ready_at_pass"] = ready_pass
     out["H4_layer1_95pct_locked"] = passes[-1]["l1_locked"] >= 0.95
     out["H5_used"] = {"layer1": float(L1.used_last.float().mean()),
                       "layer2": float(L2.used_last.float().mean()) if L2 is not None else None}
+    out["tenure"] = TENURE
+    out["seed"] = SEED
+    out["acts_tenure"] = {"layer1": L1.ten_acts.tolist(), "layer2": L2.ten_acts.tolist() if L2 is not None else None}
     out["acts"] = {"layer1_feature": L1.feat_acts.tolist(), "layer1_develop": L1.dev_acts.tolist(),
                    "layer2_feature": L2.feat_acts.tolist() if L2 is not None else None,
                    "layer2_develop": L2.dev_acts.tolist() if L2 is not None else None}
     log(f"H4 layer 1 >= 95% locked: {out['H4_layer1_95pct_locked']} (layer 2 ready at pass {ready_pass});  "
         f"H5 used: {out['H5_used']}")
 
-    torch.save({"L1": L1, "L2": L2, "THR": THR}, f"develop_state_{DATA}.pt")    # survives a session restart
+    torch.save({"L1": L1, "L2": L2, "THR": THR}, f"develop_state_{DATA}{TAG}.pt")    # survives a session restart
     L2use = L2 if L2 is not None else dj.DevLayer(torch.randn(K2, 4 * K1))
 
     def reps(X):
         return torch.cat([dj.represent(L1, L2use, X[i:i + 500], P, THR, L2 is not None) for i in range(0, len(X), 500)])
 
     Rtr, Rva, Rte = reps(Xtr), reps(Xva), reps(Xte)
-    path = f"develop_reps_{DATA}.pt"
+    path = f"develop_reps_{DATA}{TAG}.pt"
     torch.save({"Rtr": Rtr, "ytr": ytr, "Rva": Rva, "yva": yva, "Rte": Rte, "yte": yte}, path)
     log(f"representations: {Rtr.shape[1]} numbers per image")
 
@@ -170,8 +177,9 @@ if __name__ == "__main__":
     before = (cpool.predict(Rte) == yte).float().mean().item()
     snap1 = (L1.locked.clone(), L1.W.clone(), L1.b.clone())
     snap2 = (L2.locked.clone(), L2.W.clone(), L2.b.clone()) if L2 is not None else None
+    dmask1, dmask2 = dep1().clone(), (dep2().clone() if L2 is not None else None)
     for p in range(EXTRA):
-        run_pass(1000 + p)
+        run_pass(1000 + 100 * SEED + p)
     same1 = ((L1.W == snap1[1]).all(1) & (L1.b == snap1[2]))[snap1[0]]
     same2 = ((L2.W == snap2[1]).all(1) & (L2.b == snap2[2]))[snap2[0]] if snap2 is not None else torch.ones(0, dtype=torch.bool)
     Rte2 = reps(Xte)
@@ -183,5 +191,12 @@ if __name__ == "__main__":
     log(f"H1 after {EXTRA} more passes: locked layer-1 cells unchanged {out['H1']['locked_layer1_unchanged']}, "
         f"layer-2 {out['H1']['locked_layer2_unchanged']}; concept test {100 * before:.2f}% -> {100 * after:.2f}%; "
         f"representation identical {out['H1']['representation_identical']}")
-    json.dump(out, open(f"develop_results_{DATA}.json", "w"), indent=1, default=str)
+    k2a = bool(((L1.W == snap1[1]).all(1) & (L1.b == snap1[2]))[dmask1].all())
+    k2b = bool(((L2.W == snap2[1]).all(1) & (L2.b == snap2[2]))[dmask2].all()) if L2 is not None else None
+    out["K2"] = {"depended_layer1_unchanged": k2a, "depended_layer2_unchanged": k2b,
+                 "depended_layer1": int(dmask1.sum()), "depended_layer2": int(dmask2.sum()) if dmask2 is not None else None,
+                 "concept_exactly_unchanged": before == after}
+    log(f"K2 depended cells unchanged: layer 1 {k2a} ({int(dmask1.sum())} cells), layer 2 {k2b}; concept accuracy "
+        f"exactly unchanged: {before == after}")
+    json.dump(out, open(f"develop_results_{DATA}{TAG}.json", "w"), indent=1, default=str)
     os.remove(path)

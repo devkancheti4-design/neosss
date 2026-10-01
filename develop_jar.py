@@ -32,10 +32,30 @@ def develop_act(x):
 
 DEV = torch.tensor([develop_act(x) for x in range(256)])
 
+PASS, KEEP_T, QUIETER, EAGER_T, RETIRE = range(5)
+B_MIN = -0.5
+
+
+def tenure_act(x):
+    """Exact port of tenure_act() in dotlaw/originals/tenure.c (checked on all 256 bytes)."""
+    x &= 0xFF
+    ce, lo, bu, idl, em, st, fl, de = [(x >> i) & 1 for i in range(8)]
+    terms = [1 - (ce & lo), de, bu, st & fl, st, idl & (1 - fl)]
+    m = sum(t << k for k, t in enumerate(terms)) | 64
+    p = (m & -m).bit_length() - 1
+    return (p & (6 - (p >> 1))) + (p | (0 - (p >> 2)))
+
+
+TEN = torch.tensor([tenure_act(x) for x in range(256)])
+
 
 class DevLayer:
-    def __init__(self, born, alpha=1e-4, topk=20):
+    def __init__(self, born, alpha=1e-4, topk=20, tenure=False):
         K, d = born.shape
+        self.tenure = tenure
+        self.empty_streak = torch.zeros(K)
+        self.locked_recycles = 0
+        self.ten_acts = torch.zeros(5, dtype=torch.long)
         self.K, self.topk, self.alpha = K, topk, alpha
         self.W = born / born.norm(dim=1, keepdim=True)
         self.b = torch.zeros(K)
@@ -56,6 +76,7 @@ class DevLayer:
         self.W[i], self.b[i], self.rate[i], self.age[i] = x, 0.0, 1.0 / self.K, 0.0
         self.step[i], self.windows[i] = S0, 0.0
         self.fit_sum[i], self.fit_n[i], self.fit_prev[i] = 0.0, 0.0, float("nan")
+        self.empty_streak[i] = 0.0
 
     def present(self, x, ready, depended):
         K = self.K
@@ -112,10 +133,27 @@ class DevLayer:
                 | (b_(used) << 5) | (b_(dep) << 6) | (b_(young) << 7))
         act = DEV[bits]
         self.dev_acts += torch.bincount(act, minlength=7)
+        self.empty_streak = torch.where(self.wins_window == 0, self.empty_streak + 1, torch.zeros_like(self.empty_streak))
+        if self.tenure:
+            # THE TENURE LAW decides for every locked cell (it replaces the development law's HOLD/RECYCLE)
+            target = WINDOW / self.K
+            tb = (1 | (b_(self.locked) << 1) | (b_(self.wins_window > 2 * target) << 2)
+                  | (b_(self.wins_window < 0.5 * target) << 3) | (b_(self.wins_window == 0) << 4)
+                  | (b_(self.empty_streak >= 3) << 5) | (b_(self.b <= B_MIN) << 6) | (b_(dep) << 7))
+            tact = TEN[tb]
+            self.ten_acts += torch.bincount(tact, minlength=5)
+            act = torch.where(self.locked, torch.full_like(act, HOLD), act)   # locked: no development act
+            self.b[tact == QUIETER] += 0.02
+            eager = tact == EAGER_T
+            self.b[eager] = torch.clamp(self.b[eager] - 0.02, min=B_MIN)
+            retire = (tact == RETIRE).nonzero().flatten().tolist()
+        else:
+            retire = []
         self.step[act == COOL] /= 2
         self.locked[act == LOCK] = True
-        for i in (act == RECYCLE).nonzero().flatten().tolist():
+        for i in (act == RECYCLE).nonzero().flatten().tolist() + retire:
             self.locked[i] = False
+            self.locked_recycles += 1
             x = self.last_unexplained if self.last_unexplained is not None else self.W[i]
             self.newborn(i, x)
         self.used_last = used.clone()
