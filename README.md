@@ -613,3 +613,11 @@ far more cells lock (MNIST up to 95%, and a second layer started for the first t
 fell (MNIST 10 examples 88.7% -> 84-86%, CIFAR-10 45.6% -> 40-41%): cells now lock too early and stay
 locked. The churn had been doing useful relearning. Next: a statistical "stopped improving" test so
 cells lock only when learning has truly stopped.
+
+# Exact stability (`TENURE=1 STALL=stat FREEZE=1 python3 develop_test.py ...`)
+
+Cells lock only when their feature merely jitters, and a cell freezes once anything reads it. On all
+six runs (MNIST, Fashion-MNIST, CIFAR-10, two seeds) concept accuracy was EXACTLY unchanged after 5
+more passes of learning; MNIST and Fashion lock 95-96% and start a second layer; zero churn. MNIST is
+back at its best (88.7% with 10 examples, 98.2% full), but Fashion (84%) and CIFAR-10 (40%) stay below
+the churning version (86.2%, 45.6%): a stability-plasticity trade-off.

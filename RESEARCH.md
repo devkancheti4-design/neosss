@@ -927,7 +927,44 @@ extra passes, after the snapshot); their result files were rebuilt from the logs
   windows) so cells lock only when learning has truly stopped, and let a read, unlocked cell freeze
   (or lock) before concepts depend on it.
 
-## 24. File map
+## 24. Two measurement fixes: statistical STALLED and freezing read cells (experiment branch, 2026-10-01)
+
+No law changed. Fix 1: STALLED = the cell's feature only jitters (net movement over the window
+<= 2 x random-walk jitter, >= 10 updates), instead of "fit rose by <= 0.001". Fix 2: an unlocked
+cell that something reads is measured as not READY, so the development law gives it WAIT (frozen),
+evaluated as soon as concepts form; concepts read only the representation that existed when they
+formed. Also fixed: the placeholder-layer-2 bug in my test code (section 23 correction).
+Predictions: `PREDICTIONS_tenure_fix.md` (commit 9904630, before any run). Six runs as in
+section 23 (TENURE=1 STALL=stat FREEZE=1, seeds 0 and 1).
+
+| | MNIST s0 / s1 | Fashion s0 / s1 | CIFAR-10 s0 / s1 | target |
+|---|---|---|---|---|
+| layer 1 locked after 20 passes | **96.1 / 95.3%** | **95.3 / 95.3%** | 78.1 / 76.6% | >= 95% |
+| layer 2 started (pass) / locked | 4 / 39%; 9 / 45% | 11 / 23%; 15 / 18% | never | starts; >= 80% |
+| K2: 5 more passes, depended cells / concept accuracy | **unchanged / exactly unchanged** | **unchanged / exactly unchanged** | **unchanged / exactly unchanged** | exact |
+| locked-cell recycles | 0 / 0 | 0 / 0 | 0 / 0 | -90% |
+| cells used, layer 1 | 96.9 / 97.7% | 96.9 / 95.3% | 85.9 / 86.7% | >= 90% |
+| 10 examples per class | **88.7** / 86.9% | 70.4 / 69.4% | - | MNIST >= 88.7, Fashion >= 71.9 |
+| full data | 98.2 / 97.8% | 84.0 / 83.8% | 40.0 / 40.1% | 98.3 / 86.2 / 45.6 |
+
+Reference, best earlier (development law, with churn): MNIST 88.7% / 98.3%, Fashion 71.9% / 86.2%,
+CIFAR 45.6%; tenure alone: MNIST 84.3-86.0% / 97.2-97.5%, Fashion 69.9-70.6% / 85.0-85.3%, CIFAR
+40.0-41.3%.
+
+- Stability is now exact everywhere: after 5 more replay passes every read cell is bit-for-bit
+  unchanged and concept accuracy is exactly the same, on all six runs (first time: K2 met).
+- The critical period now closes on MNIST and Fashion (95-96% locked), layer 2 starts on all four of
+  those runs, and churn stays at zero.
+- Accuracy: MNIST seed 0 is back at the best level (88.7% with 10 examples; 98.2% full), but Fashion
+  (84%) and CIFAR (40%) stay below the churning development-law run (86.2%, 45.6%), and layer 2,
+  only 18-45% locked within the budget, has not added accuracy. CIFAR still locks only ~77%.
+- Reading: a stability-plasticity trade-off. The churn that the tenure law removed acted as extra
+  relearning that produced better features for natural images; exact stability costs some of it.
+- Predictions: right on K2 (exact), K5, K1 for MNIST/Fashion, K6 (one miss allowed: MNIST 10
+  examples, 88.7 vs 86.9); wrong on CIFAR locking (predicted >= 80%: 77-78%), Fashion and CIFAR
+  accuracy (predicted back near the development-law levels: they were not).
+
+## 25. File map
 
 | path | what |
 |---|---|
@@ -955,6 +992,7 @@ extra passes, after the snapshot); their result files were rebuilt from the logs
 | develop_jar.py, develop_test.py, develop_eval.py, PREDICTIONS_develop.md, develop_*.json | development law (section 21) |
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
+| PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |
 | logs/transcript/ | the full session transcript |
