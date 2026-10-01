@@ -50,8 +50,11 @@ TEN = torch.tensor([tenure_act(x) for x in range(256)])
 
 
 class DevLayer:
-    def __init__(self, born, alpha=1e-4, topk=20, tenure=False):
+    def __init__(self, born, alpha=1e-4, topk=20, tenure=False, stall="fit", freeze=False):
         K, d = born.shape
+        self.stall, self.freeze = stall, freeze
+        self.jit, self.nupd = torch.zeros(K), torch.zeros(K)       # sum |dw|^2 and update count in the window
+        self.waiting = torch.zeros(K, dtype=torch.bool)
         self.tenure = tenure
         self.empty_streak = torch.zeros(K)
         self.locked_recycles = 0
@@ -71,12 +74,14 @@ class DevLayer:
         self.count = 0
         self.last_unexplained = None
         self.feat_acts, self.dev_acts = torch.zeros(7, dtype=torch.long), torch.zeros(7, dtype=torch.long)
+        self.w_start = self.W.clone()
 
     def newborn(self, i, x):
         self.W[i], self.b[i], self.rate[i], self.age[i] = x, 0.0, 1.0 / self.K, 0.0
         self.step[i], self.windows[i] = S0, 0.0
         self.fit_sum[i], self.fit_n[i], self.fit_prev[i] = 0.0, 0.0, float("nan")
         self.empty_streak[i] = 0.0
+        self.w_start[i], self.jit[i], self.nupd[i], self.waiting[i] = x, 0.0, 0.0, False
 
     def present(self, x, ready, depended):
         K = self.K
@@ -94,15 +99,18 @@ class DevLayer:
         b_ = lambda t: t.long()
         bits = (1 | (b_(winner) << 1) | (b_(rival) << 2) | (b_(self.rate > 2 * target) << 3)
                 | (b_(self.rate < 0.1 * target) << 4) | (int(cos_win < 0.5) << 5) | (b_(nextborn) << 6)
-                | (b_(self.locked) << 7))
+                | (b_(self.locked | self.waiting) << 7))                 # a waiting cell is not learning
         act = fj.FEAT[bits]
         self.feat_acts += torch.bincount(act, minlength=7)
         for code, frac in ((fj.GROW, 1.0), (fj.INHIBIT, -0.25)):
             idx = (act == code).nonzero().flatten()
             if len(idx):
-                w = self.W[idx]
-                w = w + (frac * self.step[idx])[:, None] * (x[None] - (w @ x)[:, None] * w)
-                self.W[idx] = w / w.norm(dim=1, keepdim=True)
+                w0 = self.W[idx]
+                w = w0 + (frac * self.step[idx])[:, None] * (x[None] - (w0 @ x)[:, None] * w0)
+                w = w / w.norm(dim=1, keepdim=True)
+                self.W[idx] = w
+                self.jit[idx] += ((w - w0) ** 2).sum(1)
+                self.nupd[idx] += 1
         self.b[act == fj.QUIET] += 0.01
         self.b[act == fj.EAGER] -= 0.01
         born = (act == fj.REBIRTH).nonzero().flatten()
@@ -123,13 +131,20 @@ class DevLayer:
     def checkpoint(self, ready, depended):
         fit = torch.where(self.fit_n > 0, self.fit_sum / self.fit_n.clamp(min=1), torch.full_like(self.fit_sum, float("nan")))
         both = ~torch.isnan(fit) & ~torch.isnan(self.fit_prev)
-        stalled = both & ((fit - self.fit_prev) <= 0.001)
+        if self.stall == "stat":    # jittering, not drifting: net movement no larger than random-walk jitter
+            net = (self.W - self.w_start).norm(dim=1)
+            stalled = (self.nupd >= 10) & (net <= 2 * self.jit.sqrt())
+        else:
+            stalled = both & ((fit - self.fit_prev) <= 0.001)
         young = self.windows < 2
         tiny = self.step <= S0 / 64
         used = self.wins_window >= 1
         dep = depended() if callable(depended) else depended
         b_ = lambda t: t.long()
-        bits = (1 | (int(ready) << 1) | (b_(self.locked) << 2) | (b_(stalled) << 3) | (b_(tiny) << 4)
+        rdy = torch.full((self.K,), bool(ready))
+        if self.freeze:             # an unlocked cell that something reads is not READY: the law gives WAIT
+            rdy = rdy & ~(dep & ~self.locked)
+        bits = (1 | (b_(rdy) << 1) | (b_(self.locked) << 2) | (b_(stalled) << 3) | (b_(tiny) << 4)
                 | (b_(used) << 5) | (b_(dep) << 6) | (b_(young) << 7))
         act = DEV[bits]
         self.dev_acts += torch.bincount(act, minlength=7)
@@ -156,10 +171,25 @@ class DevLayer:
             self.locked_recycles += 1
             x = self.last_unexplained if self.last_unexplained is not None else self.W[i]
             self.newborn(i, x)
+        self.waiting = (act == WAIT) & ~self.locked
         self.used_last = used.clone()
+        self.w_start = self.W.clone(); self.jit.zero_(); self.nupd.zero_()
         self.fit_prev = torch.where(torch.isnan(fit), self.fit_prev, fit)
         self.fit_sum.zero_(); self.fit_n.zero_(); self.wins_window.zero_()
         self.windows += 1
+
+    def freeze_read(self, dep):
+        """An extra checkpoint for unlocked cells that something now reads: measured not READY, so the
+        development law decides WAIT for them (D2). Other cells are not evaluated."""
+        sel = dep & ~self.locked
+        if not bool(sel.any()):
+            return 0
+        b_ = lambda t: t.long()
+        bits = 1 | (0 << 1) | (b_(self.locked) << 2) | (b_(dep) << 6) | (b_(self.windows < 2) << 7)
+        act = DEV[bits]
+        self.dev_acts += torch.bincount(act[sel], minlength=7)
+        self.waiting = self.waiting | (sel & (act == WAIT))
+        return int((sel & (act == WAIT)).sum())
 
     def code(self, P, valid):
         """Top-k response code for patches P (..., d); invalid (blank) patches give a zero code."""

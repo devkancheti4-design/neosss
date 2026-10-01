@@ -43,7 +43,8 @@ if __name__ == "__main__":
     DATA = sys.argv[1]
     TENURE = os.environ.get("TENURE") == "1"
     SEED = int(os.environ.get("SEED", 0))
-    TAG = (f"_tenure_s{SEED}" if TENURE else (f"_s{SEED}" if SEED else ""))
+    STALL, FREEZE = os.environ.get("STALL", "fit"), os.environ.get("FREEZE") == "1"
+    TAG = (f"_tenure_s{SEED}" if TENURE else (f"_s{SEED}" if SEED else "")) + ("_fix" if (STALL == "stat" or FREEZE) else "")
     WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 6
     torch.set_num_threads(2)
     t0 = time.time()
@@ -68,7 +69,7 @@ if __name__ == "__main__":
         ok = (n[0] >= THR).nonzero().flatten()
         if len(ok):
             born.append(Pt[0, int(ok[torch.randint(len(ok), (1,), generator=g)])])
-    L1 = dj.DevLayer(torch.stack(born), tenure=TENURE)
+    L1 = dj.DevLayer(torch.stack(born), tenure=TENURE, stall=STALL, freeze=FREEZE)
     L2 = None
     concept_P = None                                    # committed concept prototypes, once they exist
 
@@ -98,7 +99,7 @@ if __name__ == "__main__":
             ok = (n[0] >= THR).nonzero().flatten()
             for j in ok[torch.randperm(len(ok), generator=rng)[:4]].tolist():
                 L1.present(Pt[0, j], True, dep1)
-            ready = float(L1.locked.float().mean()) >= 0.95
+            ready = float((L1.locked | L1.waiting).float().mean()) >= 0.95     # stable: locked or frozen
             if ready:
                 pooled = dj.layer1_pooled(L1, img, P, THR)
                 Q, qn = dj.layer2_inputs(pooled)
@@ -107,7 +108,7 @@ if __name__ == "__main__":
                     for k in torch.randint(len(Xtr), (K2,), generator=rng).tolist():
                         q, nn_ = dj.layer2_inputs(dj.layer1_pooled(L1, Xtr[k:k + 1], P, THR))
                         bornq.append(q[0, int(torch.randint(9, (1,), generator=rng))])
-                    L2 = dj.DevLayer(torch.stack(bornq), tenure=TENURE)
+                    L2 = dj.DevLayer(torch.stack(bornq), tenure=TENURE, stall=STALL, freeze=FREEZE)
                     ready_pass = seed
                 for j in torch.randperm(9, generator=rng)[:2].tolist():
                     if float(qn[0, j]) > 1e-6:
@@ -137,12 +138,14 @@ if __name__ == "__main__":
         f"H5 used: {out['H5_used']}")
 
     torch.save({"L1": L1, "L2": L2, "THR": THR}, f"develop_state_{DATA}{TAG}.pt")    # survives a session restart
-    L2use = L2 if L2 is not None else dj.DevLayer(torch.randn(K2, 4 * K1))
+    placeholder = dj.DevLayer(torch.randn(K2, 4 * K1))      # never read: only fills the layer-2 slot when unused
 
-    def reps(X):
-        return torch.cat([dj.represent(L1, L2use, X[i:i + 500], P, THR, L2 is not None) for i in range(0, len(X), 500)])
+    def reps(X, use_l2):
+        L2r = L2 if (use_l2 and L2 is not None) else placeholder
+        return torch.cat([dj.represent(L1, L2r, X[i:i + 500], P, THR, use_l2 and L2 is not None) for i in range(0, len(X), 500)])
 
-    Rtr, Rva, Rte = reps(Xtr), reps(Xva), reps(Xte)
+    use_l2_c = L2 is not None                              # what the concepts will read, fixed now
+    Rtr, Rva, Rte = reps(Xtr, use_l2_c), reps(Xva, use_l2_c), reps(Xte, use_l2_c)
     path = f"develop_reps_{DATA}{TAG}.pt"
     torch.save({"Rtr": Rtr, "ytr": ytr, "Rva": Rva, "yva": yva, "Rte": Rte, "yte": yte}, path)
     log(f"representations: {Rtr.shape[1]} numbers per image")
@@ -174,6 +177,11 @@ if __name__ == "__main__":
     # H1: 5 more passes with concepts reading the features
     cpool = train_pool(Rtr, ytr, np.arange(len(ytr)), best[0], best[1], 0)
     concept_P = cpool.P[cpool.com]
+    if FREEZE:
+        f1 = L1.freeze_read(dep1())
+        f2 = L2.freeze_read(dep2()) if L2 is not None else 0
+        log(f"concepts formed: read, unlocked cells frozen (WAIT): layer 1 {f1}, layer 2 {f2}; "
+            f"layer 1 locked {100 * float(L1.locked.float().mean()):.1f}%")
     before = (cpool.predict(Rte) == yte).float().mean().item()
     snap1 = (L1.locked.clone(), L1.W.clone(), L1.b.clone())
     snap2 = (L2.locked.clone(), L2.W.clone(), L2.b.clone()) if L2 is not None else None
@@ -182,7 +190,7 @@ if __name__ == "__main__":
         run_pass(1000 + 100 * SEED + p)
     same1 = ((L1.W == snap1[1]).all(1) & (L1.b == snap1[2]))[snap1[0]]
     same2 = ((L2.W == snap2[1]).all(1) & (L2.b == snap2[2]))[snap2[0]] if snap2 is not None else torch.ones(0, dtype=torch.bool)
-    Rte2 = reps(Xte)
+    Rte2 = reps(Xte, use_l2_c)
     after = (cpool.predict(Rte2) == yte).float().mean().item()
     out["H1"] = {"locked_layer1_unchanged": float(same1.float().mean()) if len(same1) else None,
                  "locked_layer2_unchanged": float(same2.float().mean()) if len(same2) else None,

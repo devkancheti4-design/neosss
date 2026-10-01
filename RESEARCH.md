@@ -915,6 +915,11 @@ extra passes, after the snapshot); their result files were rebuilt from the logs
   keep learning (the development law does not freeze an unlocked cell that is read), so the
   representation shifts (-0.3 to -6.4 points; the CIFAR seed-1 drop also includes layer 2 being
   born during the extra passes).
+- CORRECTION (found while preparing the next run): in the three runs where layer 2 was born during
+  the extra passes (MNIST s0, Fashion s0, CIFAR s1), my test code built the "after" representation
+  with a RANDOM placeholder layer 2 instead of the real one, so their drops (-0.24, -1.95, -6.44
+  points) are partly my bug. The other three drops (MNIST s1 -0.33, Fashion s1 -1.91, CIFAR s0
+  -2.67 points) are genuine (unlocked cells kept learning). The bug is fixed in develop_test.py.
 - K6: seeds agree within 1.5 points except MNIST 10 examples (84.3% vs 86.0%).
 - Predictions: right on K5, K4 (MNIST, Fashion), K2 failing; wrong on K1 (predicted 90-100% locked,
   got 70-95%) and on K3 (predicted roughly equal; accuracy fell).
