@@ -15,7 +15,7 @@ if __name__ == "__main__":
     path = f"develop_reps_{DATA}.pt"
     d = torch.load(path)
     out = {"data": DATA, "from": path}
-    if DATA == "mnist":
+    if DATA in ("mnist", "fashion"):
         Rtr, ytr, Rva, yva, Rte, yte = d["Rtr"], d["ytr"], d["Rva"], d["yva"], d["Rte"], d["yte"]
         def draw(k, seed):
             rng = np.random.default_rng(seed)

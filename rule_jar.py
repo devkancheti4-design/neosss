@@ -259,6 +259,30 @@ class RulePool:
                 self.com[jj], self.R[jj], self.n[jj], self.sq[jj] = False, 0.0, 0.0, 0.0
         return merges
 
+    def query_multi(self, x0, y0, x, exclude, thresholds):
+        """One query scored at several landing thresholds. LANDS is measured for the WIN cell only
+        (no other cell can APPLY without WIN, so their acts are HOLD whatever LANDS is). Returns the
+        answer (concept index) or -1 for each threshold; never changes the pool."""
+        cap = len(self.R)
+        com = self.com.nonzero().flatten()
+        if len(com) == 0:
+            return [-1] * len(thresholds)
+        d = y0 - x0
+        Rn = self.R[com] / (self.R[com].norm(dim=1, keepdim=True) + 1e-12)
+        cos = torch.full((cap,), float("-inf"))
+        cos[com] = Rn @ (d / (d.norm() + 1e-12))
+        w = int(cos.argmax())
+        p = x + self.R[w]
+        sims = (p / (p.norm() + 1e-12)) @ self.C.T
+        sims[exclude] = float("-inf")
+        best, ans = float(sims.max()), int(sims.argmax())
+        out = []
+        for t in thresholds:
+            bits = (1 | (1 << 1) | (1 << 2) | (1 << 3) | (int(float(cos[w]) >= self.rho_r) << 4)
+                    | (int(float(self.n[w]) >= 3) << 5) | (int(best >= t) << 6))
+            out.append(ans if int(RULE[bits]) == APPLY else -1)
+        return out
+
     def replay(self, D, owner, max_sweeps=20):
         """THE REPLAY LAW. D: (E, m) stored example offsets; owner: list of owning cells (modified in
         place). Each sweep replays every example once, comparing it with every rule's leave-one-out

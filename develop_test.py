@@ -46,9 +46,9 @@ if __name__ == "__main__":
     t0 = time.time()
     log = lambda s: print(f"[develop {DATA}] {s}  ({time.time() - t0:.0f}s)", flush=True)
     out = {"data": DATA}
-    shape = (1, 28, 28) if DATA == "mnist" else (3, 32, 32)
-    P = 7 if DATA == "mnist" else 5
-    (Xtr, ytr), (Xva, yva), (Xte, yte) = [(X.cpu().float().reshape(len(X), *shape), y.cpu()) for X, y in br.load(DATA)]
+    shape = (3, 32, 32) if DATA == "cifar10" else (1, 28, 28)
+    P = 5 if DATA == "cifar10" else 7
+    (Xtr, ytr), (Xva, yva), (Xte, yte) = [(X.cpu().float().reshape(len(X), *shape), y.cpu()) for X, y in (__import__("fashion_data").load() if DATA == "fashion" else br.load(DATA))]
     if os.environ.get("SMOKE"):                       # tiny run to catch bugs, not a result
         PASSES, EXTRA = 2, 1
         Xtr, ytr, Xva, yva, Xte, yte = Xtr[:3000], ytr[:3000], Xva[:500], yva[:500], Xte[:500], yte[:500]
@@ -129,6 +129,7 @@ if __name__ == "__main__":
     log(f"H4 layer 1 >= 95% locked: {out['H4_layer1_95pct_locked']} (layer 2 ready at pass {ready_pass});  "
         f"H5 used: {out['H5_used']}")
 
+    torch.save({"L1": L1, "L2": L2, "THR": THR}, f"develop_state_{DATA}.pt")    # survives a session restart
     L2use = L2 if L2 is not None else dj.DevLayer(torch.randn(K2, 4 * K1))
 
     def reps(X):
@@ -139,7 +140,7 @@ if __name__ == "__main__":
     torch.save({"Rtr": Rtr, "ytr": ytr, "Rva": Rva, "yva": yva, "Rte": Rte, "yte": yte}, path)
     log(f"representations: {Rtr.shape[1]} numbers per image")
 
-    if DATA == "mnist":
+    if DATA in ("mnist", "fashion"):
         def draw(k, seed):
             rng = np.random.default_rng(seed)
             yy = ytr.numpy()
