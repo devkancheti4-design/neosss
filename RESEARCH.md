@@ -1067,7 +1067,34 @@ this law, seeds 0 and 1.
   (Fashion 83.5-86 predicted: 83.2 / 84.3; CIFAR 39-44: 40.7); wrong on K3 (layer 1 >= 95% on MNIST
   and Fashion: only 2 of 4 runs).
 
-## 27. File map
+## 27. The hybrid: churn while developing, freeze on read (experiment branch, 2026-10-02)
+
+No new law: the development law exactly as in section 21 (locked cells recycled when they lose a
+window; original STALLED) plus fix 2 of section 24 (an unlocked cell that something reads is
+measured as not READY, so it WAITs; evaluated as soon as concepts form). No tenure, no reopen law.
+Idea: the churn helped only while nothing depended on the cells; exact stability matters only once
+something reads them. Predictions: `PREDICTIONS_hybrid.md` (commit 56b119c, before any run).
+Runs: STALL=fit FREEZE=1 SEED=s python3 develop_test.py (results develop_results_*_fix_hybrid.json).
+
+| | MNIST s0 / s1 | Fashion s0 / s1 | CIFAR-10 s0 / s1 |
+|---|---|---|---|
+| layer 1 locked after 20 passes / locked-cell recycles | 68.0% / 923; 73.4% / 1,104 | 69.5% / 873; 57.8% / 1,100 | 55.5% / 638; 53.9% / 504 |
+| 1 / 5 / 10 / 50 per class | **59.9 / 82.1 / 88.7 / 94.8%**; 59.1 / 81.7 / 88.3 / 94.5% | **53.6 / 67.9 / 71.9 / 77.5%**; **53.8 / 69.0 / 72.0 / 77.5%** | - |
+| full data | **98.3%**; 98.0% | **86.2%**; **86.5%** | **45.6%**; 44.9% |
+| 5 more passes: read cells / concept accuracy | **unchanged / exactly unchanged** (98.27 -> 98.27; 97.96 -> 97.96) | **unchanged / exactly unchanged** (86.19 -> 86.19; 86.51 -> 86.51) | **unchanged / exactly unchanged** (45.62 -> 45.62; 44.92 -> 44.92) |
+
+- The stability-plasticity trade-off of sections 23-26 is gone for this setting: best accuracy AND
+  exact stability on all six runs. Seed 0 reproduces section 21 exactly (Fashion: 69.5% locked,
+  873 recycles, 71.9%, 86.19%), and where section 21 lost accuracy after 5 more passes (86.19% ->
+  84.98%) the hybrid stays exactly at 86.19%. Seed 1 agrees within 0.7 points (Fashion 86.5%, a new
+  best).
+- Limitation: every layer-1 cell is read by concepts, so after concept formation the whole layer is
+  frozen; the jar no longer learns new features (addressed next by the online law). The critical
+  period still does not close (54-73% locked) and layer 2 never starts during development.
+- Predictions: all right (K2 exact on six runs; seed 0 = section 21 within 0.5; seed 1 within 1.5;
+  locking 55-70%: 53.9-73.4%, slightly outside on both ends; no layer 2; hundreds of recycles).
+
+## 28. File map
 
 | path | what |
 |---|---|
@@ -1096,6 +1123,7 @@ this law, seeds 0 and 1.
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| PREDICTIONS_hybrid.md, develop_results_*_fix_hybrid.json, logs/hybrid_*.log | hybrid (section 27) |
 | prompts/reopen_law_prompt.md, dotlaw/originals/reopen*.c, PREDICTIONS_reopen.md, develop_results_*_fix_reopen.json, logs/reopen_*.log, logs/reopen_bug/ | reopen law (section 26) |
 | PREDICTIONS_rivals2.md, finetune_v2.py, finetune_v2_mezo_wide.py, ff_test.py, finetune_v2*_results.json, ff_results_*.json, logs/ff_log_*.txt, logs/finetune_v2*_log.txt | MeZO rematch and Forward-Forward (section 25) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |

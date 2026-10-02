@@ -648,3 +648,11 @@ poorly, or starve while the layer is short of features. Exact stability held on 
 churn stayed bounded (184-208 unlocks per layer), but accuracy did not come back: Fashion 83.2-84.3%
 (target 86.2%), CIFAR-10 40.7% (target 45.6%). The unlock budget is spent in the first ~5 passes,
 while the useful churn of the best run lasted all 20 passes.
+
+# Hybrid: churn while developing, freeze on read (`STALL=fit FREEZE=1 python3 develop_test.py ...`)
+
+Cells relearn freely while they develop and freeze the moment a concept reads them. Best accuracy
+and exact stability together, on all six runs: MNIST 88.7% (10 per class) / 98.3% full, Fashion
+71.9-72.0% / 86.2-86.5%, CIFAR-10 44.9-45.6%; after 5 more passes of learning every read cell is bit
+for bit unchanged and accuracy is exactly the same. Limit: once concepts read every cell, the layer
+stops learning new features (next: the online law).
