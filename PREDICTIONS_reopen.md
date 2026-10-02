@@ -43,3 +43,12 @@ whereas the churning run's recycles were spread over all 20 passes.
 | K2 MNIST full >= 98.2% / 10 examples >= 88.7% (seed 0) | 97.8-98.4% / 86-89%: coin flips |
 | K5 seeds within 1.5 points | likely |
 | Stretch: Fashion >= 88.0%, CIFAR-10 >= 50.0% (Forward-Forward) | no |
+
+## Addendum (before any valid result): body bug in the first launch
+The first launch (commit a02a081) had a bug in my body code, not in the law: the per-window sum of
+squared fits was never reset, so each cell's standard error grew without bound and POORFIT could
+never fire (pass 1 of all six runs: 0-1 unlocks, lock fractions identical to the two-fix runs).
+All six runs were stopped after pass 1; their logs are kept in logs/reopen_bug/. Fixed (reset with
+the other window statistics) and checked on a fresh MNIST trace: after 50 checkpoints, 27 REOPEN and
+67 RESEED, 22 cells already spent, layer 1 at 20 locked cells instead of ~74. The predictions above
+are unchanged.

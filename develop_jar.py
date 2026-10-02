@@ -209,7 +209,7 @@ class DevLayer:
         self.used_last = used.clone()
         self.w_start = self.W.clone(); self.jit.zero_(); self.nupd.zero_()
         self.fit_prev = torch.where(torch.isnan(fit), self.fit_prev, fit)
-        self.fit_sum.zero_(); self.fit_n.zero_(); self.wins_window.zero_()
+        self.fit_sum.zero_(); self.fit_n.zero_(); self.fit_sq.zero_(); self.wins_window.zero_()
         self.windows += 1
 
     def reopen_checkpoint(self, fit, dep):

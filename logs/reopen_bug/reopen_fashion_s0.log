@@ -1,0 +1,4 @@
+[develop fashion] pass 1: layer 1 locked 65.6% (locked-cell recycles so far 0), layer 2 not ready; reopen law layer 1 REOPEN 0 RESEED 0  (38s)
+[develop fashion] pass 2: layer 1 locked 72.7% (locked-cell recycles so far 0), layer 2 not ready; reopen law layer 1 REOPEN 0 RESEED 1  (72s)
+[develop fashion] pass 3: layer 1 locked 80.5% (locked-cell recycles so far 0), layer 2 not ready; reopen law layer 1 REOPEN 0 RESEED 4  (104s)
+[develop fashion] pass 4: layer 1 locked 83.6% (locked-cell recycles so far 0), layer 2 not ready; reopen law layer 1 REOPEN 0 RESEED 7  (135s)

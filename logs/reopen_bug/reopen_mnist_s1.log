@@ -1,0 +1,4 @@
+[develop mnist] pass 1: layer 1 locked 64.8% (locked-cell recycles so far 0), layer 2 not ready; reopen law layer 1 REOPEN 0 RESEED 0  (38s)
+[develop mnist] pass 2: layer 1 locked 75.0% (locked-cell recycles so far 0), layer 2 not ready; reopen law layer 1 REOPEN 0 RESEED 0  (71s)
+[develop mnist] pass 3: layer 1 locked 79.7% (locked-cell recycles so far 0), layer 2 not ready; reopen law layer 1 REOPEN 0 RESEED 0  (103s)
+[develop mnist] pass 4: layer 1 locked 85.2% (locked-cell recycles so far 0), layer 2 not ready; reopen law layer 1 REOPEN 0 RESEED 0  (134s)
