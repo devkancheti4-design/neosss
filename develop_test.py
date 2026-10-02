@@ -46,7 +46,7 @@ if __name__ == "__main__":
     STALL, FREEZE = os.environ.get("STALL", "fit"), os.environ.get("FREEZE") == "1"
     REOPEN = os.environ.get("REOPEN") == "1"
     TAG = ((f"_tenure_s{SEED}" if TENURE else (f"_s{SEED}" if SEED else "")) + ("_fix" if (STALL == "stat" or FREEZE) else "")
-           + ("_reopen" if REOPEN else ""))
+           + ("_reopen" if REOPEN else "") + ("_hybrid" if (FREEZE and not TENURE) else ""))
     WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 6
     torch.set_num_threads(2)
     t0 = time.time()
