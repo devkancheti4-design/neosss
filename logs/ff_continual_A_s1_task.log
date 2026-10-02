@@ -1,0 +1,5 @@
+[FF continual A s1] after the old data: old test 98.83% (old labels only)  (465s)
+[FF continual A s1] phase-2 lr 0.01: new validation 94.94%  (892s)
+[FF continual A s1] phase-2 lr 0.03: new validation 96.31%  (1287s)
+[FF continual A s1] phase-2 lr 0.1: new validation 96.93%  (1635s)
+[FF continual A s1] after the new data: old test 60.87% (old labels only; was 98.83%), new test 97.14%, everything together 50.48% (old test with all labels 8.17%)  [phase-2 lr 0.1]  (1635s)
