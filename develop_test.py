@@ -44,7 +44,9 @@ if __name__ == "__main__":
     TENURE = os.environ.get("TENURE") == "1"
     SEED = int(os.environ.get("SEED", 0))
     STALL, FREEZE = os.environ.get("STALL", "fit"), os.environ.get("FREEZE") == "1"
-    TAG = (f"_tenure_s{SEED}" if TENURE else (f"_s{SEED}" if SEED else "")) + ("_fix" if (STALL == "stat" or FREEZE) else "")
+    REOPEN = os.environ.get("REOPEN") == "1"
+    TAG = ((f"_tenure_s{SEED}" if TENURE else (f"_s{SEED}" if SEED else "")) + ("_fix" if (STALL == "stat" or FREEZE) else "")
+           + ("_reopen" if REOPEN else ""))
     WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 6
     torch.set_num_threads(2)
     t0 = time.time()
@@ -69,7 +71,7 @@ if __name__ == "__main__":
         ok = (n[0] >= THR).nonzero().flatten()
         if len(ok):
             born.append(Pt[0, int(ok[torch.randint(len(ok), (1,), generator=g)])])
-    L1 = dj.DevLayer(torch.stack(born), tenure=TENURE, stall=STALL, freeze=FREEZE)
+    L1 = dj.DevLayer(torch.stack(born), tenure=TENURE, stall=STALL, freeze=FREEZE, reopen=REOPEN)
     L2 = None
     concept_P = None                                    # committed concept prototypes, once they exist
 
@@ -108,7 +110,7 @@ if __name__ == "__main__":
                     for k in torch.randint(len(Xtr), (K2,), generator=rng).tolist():
                         q, nn_ = dj.layer2_inputs(dj.layer1_pooled(L1, Xtr[k:k + 1], P, THR))
                         bornq.append(q[0, int(torch.randint(9, (1,), generator=rng))])
-                    L2 = dj.DevLayer(torch.stack(bornq), tenure=TENURE, stall=STALL, freeze=FREEZE)
+                    L2 = dj.DevLayer(torch.stack(bornq), tenure=TENURE, stall=STALL, freeze=FREEZE, reopen=REOPEN)
                     ready_pass = seed
                 for j in torch.randperm(9, generator=rng)[:2].tolist():
                     if float(qn[0, j]) > 1e-6:
@@ -119,10 +121,13 @@ if __name__ == "__main__":
         run_pass(100 * SEED + p + 1)
         row = {"pass": p + 1, "l1_locked": float(L1.locked.float().mean()), "l1_locked_recycles": L1.locked_recycles,
                "l2_locked_recycles": L2.locked_recycles if L2 is not None else 0,
-               "l2_locked": float(L2.locked.float().mean()) if L2 is not None else None}
+               "l2_locked": float(L2.locked.float().mean()) if L2 is not None else None,
+               "l1_reopen_acts": L1.ro_acts.tolist(), "l2_reopen_acts": L2.ro_acts.tolist() if L2 is not None else None}
         passes.append(row)
         log(f"pass {p + 1}: layer 1 locked {100 * row['l1_locked']:.1f}% (locked-cell recycles so far {L1.locked_recycles}), layer 2 "
-            + (f"locked {100 * row['l2_locked']:.1f}%" if L2 is not None else "not ready"))
+            + (f"locked {100 * row['l2_locked']:.1f}%" if L2 is not None else "not ready")
+            + (f"; reopen law layer 1 REOPEN {int(L1.ro_acts[1])} RESEED {int(L1.ro_acts[2])}"
+               + (f", layer 2 REOPEN {int(L2.ro_acts[1])} RESEED {int(L2.ro_acts[2])}" if L2 is not None else "") if REOPEN else ""))
     out["development"] = passes
     out["layer2_ready_at_pass"] = ready_pass
     out["H4_layer1_95pct_locked"] = passes[-1]["l1_locked"] >= 0.95
@@ -130,6 +135,11 @@ if __name__ == "__main__":
                       "layer2": float(L2.used_last.float().mean()) if L2 is not None else None}
     out["tenure"] = TENURE
     out["seed"] = SEED
+    out["reopen"] = REOPEN
+    out["reopen_law"] = {"layer1": {"acts": L1.ro_acts.tolist(), "unlocks": int(L1.reopens.sum()), "cells_spent": int((L1.reopens >= 2).sum()),
+                                    "need_windows": L1.need_windows, "reseed_fallback": L1.reseed_fallback},
+                         "layer2": ({"acts": L2.ro_acts.tolist(), "unlocks": int(L2.reopens.sum()), "cells_spent": int((L2.reopens >= 2).sum()),
+                                     "need_windows": L2.need_windows, "reseed_fallback": L2.reseed_fallback} if L2 is not None else None)}
     out["acts_tenure"] = {"layer1": L1.ten_acts.tolist(), "layer2": L2.ten_acts.tolist() if L2 is not None else None}
     out["acts"] = {"layer1_feature": L1.feat_acts.tolist(), "layer1_develop": L1.dev_acts.tolist(),
                    "layer2_feature": L2.feat_acts.tolist() if L2 is not None else None,

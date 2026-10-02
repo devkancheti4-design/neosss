@@ -9,6 +9,8 @@ At a checkpoint (every WINDOW experiences of a layer) every cell measures, per t
 Acts: WAIT, LEARN, COOL (step / 2), LOCK, RECYCLE (unlock, newborn at s_0), HOLD.
 Between checkpoints every experience runs the feature law with MATURE = LOCKED and the cell's step.
 """
+from collections import deque
+
 import torch
 import torch.nn.functional as F
 
@@ -48,10 +50,32 @@ def tenure_act(x):
 
 TEN = torch.tensor([tenure_act(x) for x in range(256)])
 
+R_PASS, REOPEN, RESEED = range(3)
+
+
+def reopen_act(x):
+    """Exact port of reopen_act() in dotlaw/originals/reopen.c (checked on all 256 bytes)."""
+    x &= 0xFF
+    ce, lo, de, sp, rd, pf, ne, st = [(x >> i) & 1 for i in range(8)]
+    terms = [1 - (ce & lo), de, sp, rd, st & ne, pf & ne, pf]
+    m = sum(t << k for k, t in enumerate(terms)) | 128
+    p = (m & -m).bit_length() - 1
+    return (1 ^ ((p + 5) >> 2)) - ((p + (p + p)) >> 3)
+
+
+REO = torch.tensor([reopen_act(x) for x in range(256)])
+
 
 class DevLayer:
-    def __init__(self, born, alpha=1e-4, topk=20, tenure=False, stall="fit", freeze=False):
+    def __init__(self, born, alpha=1e-4, topk=20, tenure=False, stall="fit", freeze=False, reopen=False):
         K, d = born.shape
+        self.reopen = reopen                                      # THE REOPEN LAW, run first for locked cells
+        self.reopens = torch.zeros(K)                             # times each cell was reopened or reseeded
+        self.ro_acts = torch.zeros(3, dtype=torch.long)
+        self.fit_sq = torch.zeros(K)
+        self.unexpl_window, self.need_windows, self.reseed_fallback = 0, 0, 0
+        self.unexpl_buf = deque(maxlen=256)                       # recent poorly explained experiences
+        self.last_x = None
         self.stall, self.freeze = stall, freeze
         self.jit, self.nupd = torch.zeros(K), torch.zeros(K)       # sum |dw|^2 and update count in the window
         self.waiting = torch.zeros(K, dtype=torch.bool)
@@ -80,6 +104,7 @@ class DevLayer:
         self.W[i], self.b[i], self.rate[i], self.age[i] = x, 0.0, 1.0 / self.K, 0.0
         self.step[i], self.windows[i] = S0, 0.0
         self.fit_sum[i], self.fit_n[i], self.fit_prev[i] = 0.0, 0.0, float("nan")
+        self.fit_sq[i] = 0.0
         self.empty_streak[i] = 0.0
         self.w_start[i], self.jit[i], self.nupd[i], self.waiting[i] = x, 0.0, 0.0, False
 
@@ -122,8 +147,14 @@ class DevLayer:
         self.wins_window[win] += 1
         self.fit_sum[win] += cos_win
         self.fit_n[win] += 1
+        self.fit_sq[win] += cos_win * cos_win
         if cos_win < 0.5:
             self.last_unexplained = x.clone()
+            if self.reopen:
+                self.unexpl_window += 1
+                self.unexpl_buf.append(self.last_unexplained)
+        if self.reopen:
+            self.last_x = x
         self.count += 1
         if self.count % WINDOW == 0:
             self.checkpoint(ready, depended)
@@ -149,6 +180,9 @@ class DevLayer:
         act = DEV[bits]
         self.dev_acts += torch.bincount(act, minlength=7)
         self.empty_streak = torch.where(self.wins_window == 0, self.empty_streak + 1, torch.zeros_like(self.empty_streak))
+        locked0 = self.locked.clone()                             # the development act was decided on this
+        if self.reopen:
+            self.reopen_checkpoint(fit, dep)
         if self.tenure:
             # THE TENURE LAW decides for every locked cell (it replaces the development law's HOLD/RECYCLE)
             target = WINDOW / self.K
@@ -157,7 +191,7 @@ class DevLayer:
                   | (b_(self.empty_streak >= 3) << 5) | (b_(self.b <= B_MIN) << 6) | (b_(dep) << 7))
             tact = TEN[tb]
             self.ten_acts += torch.bincount(tact, minlength=5)
-            act = torch.where(self.locked, torch.full_like(act, HOLD), act)   # locked: no development act
+            act = torch.where(locked0, torch.full_like(act, HOLD), act)       # locked: no development act
             self.b[tact == QUIETER] += 0.02
             eager = tact == EAGER_T
             self.b[eager] = torch.clamp(self.b[eager] - 0.02, min=B_MIN)
@@ -177,6 +211,46 @@ class DevLayer:
         self.fit_prev = torch.where(torch.isnan(fit), self.fit_prev, fit)
         self.fit_sum.zero_(); self.fit_n.zero_(); self.wins_window.zero_()
         self.windows += 1
+
+    def reopen_checkpoint(self, fit, dep):
+        """THE REOPEN LAW for every cell (it acts only on locked cells nothing reads); runs before the tenure law."""
+        K, n = self.K, self.fit_n
+        mean = torch.where(n > 0, self.fit_sum / n.clamp(min=1), torch.zeros(K))
+        var = torch.where(n > 1, (self.fit_sq - n * mean ** 2).clamp(min=0) / (n - 1).clamp(min=1), torch.zeros(K))
+        se = (var / n.clamp(min=1)).sqrt()
+        ref = self.locked & (n > 0)
+        med = float(mean[ref].median()) if bool(ref.any()) else float("-inf")
+        poorfit = (n >= 10) & (mean < med - 2 * se)
+        C = self.W @ self.W.T
+        idx = torch.arange(K)
+        stronger = (self.wins_window[None, :] > self.wins_window[:, None]) | (
+            (self.wins_window[None, :] == self.wins_window[:, None]) & (idx[None, :] < idx[:, None]))
+        redundant = ((C >= 0.95) & stronger & self.locked[None, :] & (idx[None, :] != idx[:, None])).any(1)
+        need = self.unexpl_window >= 0.05 * WINDOW
+        self.need_windows += int(need)
+        b_ = lambda t: t.long()
+        bits = (1 | (b_(self.locked) << 1) | (b_(dep) << 2) | (b_(self.reopens >= 2) << 3) | (b_(redundant) << 4)
+                | (b_(poorfit) << 5) | (int(need) << 6) | (b_(self.empty_streak >= 3) << 7))
+        ract = REO[bits]
+        self.ro_acts += torch.bincount(ract, minlength=3)
+        for i in (ract == REOPEN).nonzero().flatten().tolist():
+            self.locked[i], self.waiting[i] = False, False
+            self.step[i] = S0 / 2
+            self.reopens[i] += 1
+        reseed = (ract == RESEED).nonzero().flatten().tolist()
+        if reseed:
+            bmed = float(self.b.median())
+            for i in reseed:
+                if self.unexpl_buf:
+                    x = self.unexpl_buf.pop()                     # the most recent one not yet used
+                else:
+                    self.reseed_fallback += 1
+                    x = self.last_x.clone() if self.last_x is not None else self.W[i].clone()
+                self.locked[i] = False
+                self.newborn(i, x)
+                self.b[i] = bmed
+                self.reopens[i] += 1
+        self.unexpl_window = 0
 
     def freeze_read(self, dep):
         """An extra checkpoint for unlocked cells that something now reads: measured not READY, so the
