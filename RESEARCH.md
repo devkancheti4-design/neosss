@@ -1140,7 +1140,49 @@ the hybrid MNIST jar of section 27, then 20 passes of Fashion-MNIST. Seeds 0 / 1
   FIXED (84.5-85.5 vs 86.2-86.5: within 2 on both seeds); wrong that FIXED forks dominate on
   Fashion (GROW dominates) and on SPEC fork/prune churn (it is GROW/PRUNE churn).
 
-## 29. File map
+## 29. Forward-Forward vs the jar on learning new data without forgetting (experiment branch, 2026-10-02)
+
+Test: `ff_continual.py`, sequential, no replay, the jar's online scenarios: A = digits 0-4 then 5-9;
+B = MNIST then Fashion-MNIST (Fashion as labels 10-19, so labels never collide). Forward-Forward as
+in section 25 (4 x 2,000, hard negatives, its validation-picked full-data settings lr 0.1, theta 2),
+20 epochs per phase (the jar: 20 passes), schedule restarted per phase. Note on the premise:
+Forward-Forward uses gradients inside each layer; the jar uses none. Predictions:
+`PREDICTIONS_ff_continual.md` (commit 008aac8, before any run) and two addenda written before each
+follow-up ran (commits 5ee657c, 88bd7e5).
+
+How the protocol evolved (all recorded, all labelled):
+1. As committed (wrong labels from ALL labels, phase-2 lr 0.1 restarted): scenario A collapsed on
+   both seeds: old 98.50 / 98.54% -> 19.91 / 19.44%, new 18.35% = the share of the digit 5 (one label
+   for everything). B was stopped (same setting).
+2. Follow-up, phase-2 lr picked on NEW-data validation from {0.003, 0.01, 0.03}: still fails (new
+   validation 0.33-29%, often BELOW chance: in phase 1 every label 5-9 was a negative, so the network
+   learned "labels 5-9 are bad" before seeing such a digit). Final A: old 4.61 / 19.40%, new 29.09 /
+   18.35%. B stopped after phase 1 (MNIST 95.90 / 96.36%).
+3. Fair mirror of the jar (its concept pools never compete across tasks): wrong labels only from the
+   current task's labels; phase-2 lr from {0.01, 0.03, 0.1} on new-data validation. This is the
+   comparison below.
+
+| after learning the new data | Forward-Forward (task-only negatives) | jar (section 28) |
+|---|---|---|
+| A: old digits 0-4 (old labels only) | **62.35 / 60.87%** (was 99.05 / 98.83%) | **99.47 / 99.59%, exactly unchanged** |
+| A: new digits 5-9 | 97.47 / 97.14% | 98.60-99.05 / 98.66-98.85% |
+| A: all ten digits | 47.95 / 50.48% | 97.64-97.72% (frozen; fixed s0); 84-90% when many cells are added |
+| B: old MNIST (MNIST labels only) | **42.21 / 80.10%** (was 96.53 / 96.34%) | **98.27 / 97.96%, exactly unchanged** |
+| B: Fashion | 63.28 / 37.72% (lr 0.1 / 0.03; at 0.1 seed 1 collapsed) | 84.54-86.09% |
+| B: everything together | 48.66 / 54.87% | - |
+
+- Forward-Forward forgets heavily (A: -37 to -38 points; B: -16 to -54 points) and, after MNIST,
+  learns Fashion poorly (38-63% vs 88.0% from scratch in section 25). The jar forgets nothing,
+  exactly, by construction, and still learns the new data (98.6-99.1% new digits; 84.5-86.1% Fashion).
+- Forward-Forward is fragile under sequential training: a restarted high rate kills it, low rates
+  leave it below chance, and which label set its negatives come from decides whether it learns at
+  all.
+- Predictions: right on A old (60-95%: 60.9-62.4%, at the low edge), A all ten (45-75%: 48-50%), B
+  old (30-90%: 42-80%), the jar winning on keeping old knowledge; wrong on B Fashion (predicted
+  86-89% for Forward-Forward: 38-63%) and on "Forward-Forward ahead on the new data by 1-3 points"
+  (the jar is ahead: A by ~1.5, B by 22-48 points); A new slightly below the predicted 98-99%.
+
+## 30. File map
 
 | path | what |
 |---|---|
@@ -1169,6 +1211,7 @@ the hybrid MNIST jar of section 27, then 20 passes of Fashion-MNIST. Seeds 0 / 1
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| ff_continual.py, PREDICTIONS_ff_continual.md, ff_continual_*.json, logs/ff_continual_*.log | Forward-Forward forgetting test (section 29) |
 | prompts/online_law_prompt.md, dotlaw/originals/online.c, online_jar.py, online_test.py, PREDICTIONS_online.md, online_results_*.json, logs/online_*.log | online law (section 28) |
 | PREDICTIONS_hybrid.md, develop_results_*_fix_hybrid.json, logs/hybrid_*.log | hybrid (section 27) |
 | prompts/reopen_law_prompt.md, dotlaw/originals/reopen*.c, PREDICTIONS_reopen.md, develop_results_*_fix_reopen.json, logs/reopen_*.log, logs/reopen_bug/ | reopen law (section 26) |

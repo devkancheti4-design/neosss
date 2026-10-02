@@ -666,3 +666,11 @@ learning Fashion). But the frozen features already handled the new data nearly a
 (digits 5-9: 98.6-98.7% vs 98.7-98.8%; Fashion on MNIST features: 85.4-86.1% vs 86.2-86.5%), so the
 new cells added little (best +0.45) and judging all ten digits together dropped when many cells were
 added (84-90%), likely from comparing scores across two views.
+
+# Forgetting: Forward-Forward vs the jar (`ff_continual.py`)
+
+Learn old data, then new data, no replay. Forward-Forward (fairest version: wrong labels only from the
+current task): old digits 99% -> 61-62% after learning 5-9; MNIST 96% -> 42-80% after learning Fashion,
+and Fashion only 38-63%. The jar: old digits and MNIST EXACTLY unchanged (99.47/99.59%, 98.27/97.96%),
+new digits 98.6-99.1%, Fashion 84.5-86.1%. (Forward-Forward's first two protocols collapsed or learned
+backwards; all recorded in RESEARCH.md section 29.)
