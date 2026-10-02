@@ -1030,7 +1030,44 @@ Reading: with few examples the jar is the stronger learner (beats Forward-Forwar
 everywhere, beats or ties MeZO at 1-2% of its compute); with lots of data, gradient learning (even
 layer-local, as in FF) still wins on harder images, and backprop wins every fine-tuning race.
 
-## 26. File map
+## 26. The reopen law: plasticity on evidence for locked cells nothing reads (experiment branch, 2026-10-02)
+
+Law: `dotlaw/originals/reopen.c` (from `prompts/reopen_law_prompt.md`), self-check CLEAN; a 3-line
+fragment of its header comment had landed above the file in the paste (kept verbatim in
+`reopen_as_pasted.c`; moved back into the comment in `reopen.c`, no code changed). Ladder: PASS for
+~(CELL & LOCKED), DEPENDED, SPENT; RESEED for REDUNDANT, STARVED & NEED, POORFIT & NEED; REOPEN for
+POORFIT; PASS otherwise. The law proves its spec consistent on all 256 words, exact stability
+(no DEPENDED word unlocks) and bounded churn (<= 2 unlocks per cell) by construction. Port in
+`develop_jar.py` matches the compiled C on all 256 bytes. Predictions: `PREDICTIONS_reopen.md`
+(commit a02a081, before any run). First launch: a bug in my body code (the per-window sum of
+squared fits was never reset, so POORFIT never fired); stopped after pass 1, logs in
+`logs/reopen_bug/`, fixed (commit a2d4f36), relaunched. Runs: the two-fix setup (section 24) plus
+this law, seeds 0 and 1.
+
+| | MNIST s0 / s1 | Fashion s0 / s1 | CIFAR-10 s0 / s1 |
+|---|---|---|---|
+| layer-1 unlocks (REOPEN + RESEED) | 52+156 / 169+25 | 0+207 / 0+197 | 16+168 / 18+171 |
+| layer 1 locked after 20 passes | 95.3 / 88.3% | 92.2 / 96.1% | 67.2 / 69.5% |
+| layer 2 started (pass) | 20 / never | never / 7 | never |
+| K1: 5 more passes, read cells / concept accuracy | **unchanged / exactly unchanged** | **unchanged / exactly unchanged** | **unchanged / exactly unchanged** |
+| 1 / 5 / 10 / 50 per class | 55.3 / 78.1 / 85.4 / 92.5%; 56.5 / 79.4 / 86.6 / 93.5% | 50.8 / 65.3 / 68.7 / 74.5%; 54.2 / 68.5 / 70.8 / 76.5% | - |
+| full data | 97.5 / 97.8% | 83.2 / 84.3% | 40.7 / 40.7% |
+| two fixes without this law (section 24) | 10 per class 88.7 / 86.9%; full 98.2 / 97.8% | 70.4 / 69.4%; 84.0 / 83.8% | 40.0 / 40.1% |
+
+- The law works as written: it unlocks only locked cells nothing reads (exact stability held on all
+  six runs, K1), never more than twice each (184-208 layer-1 unlocks, at most 256; K4), and NEED was
+  on in almost every window on Fashion and CIFAR (so REOPEN never fired there: all RESEEDs).
+- It did not bring the accuracy back (K2 fails): full Fashion 83.2 / 84.3% (target 86.2%), CIFAR-10
+  40.7 / 40.7% (target 45.6%), MNIST slightly worse on seed 0 (97.5%, 10 per class 85.4%). Fewer
+  cells end locked (CIFAR 67-70% vs 77-78%), and layer 2 started on only two of six runs.
+- Why (as predicted): POORFIT is relative to the median, so many cells qualify at once; the budget
+  of 2 unlocks per cell is spent in the first ~5 passes, after which the law is quiet. The churning
+  run's useful relearning was spread over all 20 passes.
+- Predictions: right on K1, K4, the early spending of the budget, REOPEN rarely firing, K2 failing
+  (Fashion 83.5-86 predicted: 83.2 / 84.3; CIFAR 39-44: 40.7); wrong on K3 (layer 1 >= 95% on MNIST
+  and Fashion: only 2 of 4 runs).
+
+## 27. File map
 
 | path | what |
 |---|---|
@@ -1059,6 +1096,7 @@ layer-local, as in FF) still wins on harder images, and backprop wins every fine
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| prompts/reopen_law_prompt.md, dotlaw/originals/reopen*.c, PREDICTIONS_reopen.md, develop_results_*_fix_reopen.json, logs/reopen_*.log, logs/reopen_bug/ | reopen law (section 26) |
 | PREDICTIONS_rivals2.md, finetune_v2.py, finetune_v2_mezo_wide.py, ff_test.py, finetune_v2*_results.json, ff_results_*.json, logs/ff_log_*.txt, logs/finetune_v2*_log.txt | MeZO rematch and Forward-Forward (section 25) |
 | replicate*/, routed*/, realistic/, recall_long/ | per-seed results and saved jars (.pt) |
 | logs/scratch/, logs/tasks/ | every run log and helper script from the session |

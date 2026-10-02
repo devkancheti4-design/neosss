@@ -640,3 +640,11 @@ Forward-Forward (Hinton 2022; 4 x 2,000 units, hard negatives, 60 epochs, settin
 
 CIFAR-10: Forward-Forward 50.0%, jar 45.6%. The jar wins every few-shot point and MNIST; FF wins full
 Fashion and CIFAR-10.
+
+# Reopen law (`TENURE=1 STALL=stat FREEZE=1 REOPEN=1 python3 develop_test.py ...`)
+
+Locked cells that nothing reads may be unlocked (at most twice each) when they are duplicates, fit
+poorly, or starve while the layer is short of features. Exact stability held on all six runs, and
+churn stayed bounded (184-208 unlocks per layer), but accuracy did not come back: Fashion 83.2-84.3%
+(target 86.2%), CIFAR-10 40.7% (target 45.6%). The unlock budget is spent in the first ~5 passes,
+while the useful churn of the best run lasted all 20 passes.
