@@ -55,10 +55,12 @@ class FF:
                     good[:, j] += h.pow(2).mean(1)
         return good
 
-    def step(self, X, y, g):
-        gd = self.goodness(X, list(range(NLAB)))
-        gd[torch.arange(len(y)), y] = float("-inf")
-        wrong = torch.multinomial(torch.softmax(gd, 1), 1, generator=g).squeeze(1)
+    def step(self, X, y, g, cand=None):
+        cand = list(range(NLAB)) if cand is None else cand      # NEG=task: only the current task's labels
+        lab = torch.tensor(cand)
+        gd = self.goodness(X, cand)
+        gd[y[:, None] == lab[None, :]] = float("-inf")
+        wrong = lab[torch.multinomial(torch.softmax(gd, 1), 1, generator=g).squeeze(1)]
         hp, hn = embed(X, y), embed(X, wrong)
         for layer, opt in zip(self.layers, self.opts):
             hp = hp / (hp.norm(dim=1, keepdim=True) + 1e-8)
@@ -77,6 +79,7 @@ class FF:
 
 def phase(m, X, y, g, lr=None):
     lr = LR if lr is None else lr
+    cand = sorted(set(y.tolist())) if os.environ.get("NEG") == "task" else None
     for ep in range(EPOCHS):
         for opt in m.opts:
             for group in opt.param_groups:
@@ -84,7 +87,7 @@ def phase(m, X, y, g, lr=None):
         perm = torch.randperm(len(X), generator=g)
         for i in range(0, len(X), BATCH):
             b = perm[i:i + BATCH]
-            m.step(X[b], y[b], g)
+            m.step(X[b], y[b], g, cand)
 
 
 acc = lambda m, X, y, labels: (m.predict(X, labels) == y).float().mean().item()
@@ -139,4 +142,5 @@ log(f"after the new data: old test {100 * a['old']:.2f}% (old labels only; was {
     f"new test {100 * a['new']:.2f}%, everything together {100 * a['all']:.2f}% "
     f"(old test with all labels {100 * a['old_all_labels']:.2f}%)" + (f"  [phase-2 lr {out['phase2_lr']}]" if LR2 else ""))
 if not os.environ.get("SMOKE"):
-    json.dump(out, open(f"ff_continual_{MODE}_s{SEED}{'_lr2' if LR2 else ''}.json", "w"), indent=1)
+    out["negatives"] = os.environ.get("NEG", "all")
+    json.dump(out, open(f"ff_continual_{MODE}_s{SEED}{'_lr2' if LR2 else ''}{'_task' if os.environ.get('NEG') == 'task' else ''}.json", "w"), indent=1)

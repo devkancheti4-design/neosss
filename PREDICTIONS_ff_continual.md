@@ -29,3 +29,14 @@ Follow-up (labelled, written before it runs): the phase-2 learning rate is picke
 {0.003, 0.01, 0.03} on NEW-data validation only (the old data is never consulted, as a continual
 learner would have to), branching from the same phase-1 network. Predictions for the follow-up are
 the same as the table above.
+
+## Second addendum (before it runs): wrong labels only from the current task
+Follow-up results so far (scenario A): with wrong labels drawn from all 10 labels, phase 2 fails at
+every rate (new-digit validation 0.33-19.4%; seed 1 final: old 19.40%, new 18.35% = one label for
+everything). Likely cause, in my protocol: in phase 1 every wrong label 5-9 was a negative, so the
+network learned "labels 5-9 are bad" before seeing a 5-9 digit. The jar's concept pools never compete
+across tasks (old concepts know only old labels; new concepts only new ones). Mirror of that for
+Forward-Forward (labelled, NEG=task): hard negatives drawn only from the current task's labels in
+each phase; everything else as the follow-up (phase-2 rate from {0.01, 0.03, 0.1} on new-data
+validation). Predicted: new digits learned (97-99%); old digits (old labels only) fall to 60-95%;
+all ten together 45-75%.
