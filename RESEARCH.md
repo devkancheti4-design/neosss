@@ -1182,7 +1182,39 @@ How the protocol evolved (all recorded, all labelled):
   86-89% for Forward-Forward: 38-63%) and on "Forward-Forward ahead on the new data by 1-3 points"
   (the jar is ahead: A by ~1.5, B by 22-48 points); A new slightly below the predicted 98-99%.
 
-## 30. File map
+## 30. Judging old and new concepts together: appended view and two stages (experiment branch, 2026-10-02)
+
+Follow-up to section 28 (labelled; law, streams and seeds unchanged, so the same new cells). Problem:
+"all ten digits" fell to 84-90% when many cells were added, because old and new concepts were scored
+in different views and raw cosines were compared across them. Change (VIEW=union): new cells get
+their OWN top-20 code block, appended to the old view; new concepts form on [old view, new block].
+Two judging rules: SINGLE SPACE (every concept on the appended vector) and TWO STAGES (stage 1: old
+task or new task, compared in the old view that every concept contains; stage 2: the chosen pool
+decides in its own space, so old concepts decide exactly as before). Two stages was designed on smoke
+runs only. Predictions: `PREDICTIONS_online_union.md` (commit 96ebcbc, before any run).
+
+| | A: new digits | A: all ten digits, two stages | A: single space | B: Fashion | B: MNIST + Fashion together, two stages | B: single space |
+|---|---|---|---|---|---|---|
+| FROZEN | 98.60 / 98.70% | 97.72 / 97.72% | 97.72 / 97.72% | 86.09 / 85.41% | 92.15 / 91.65% | 92.15 / 91.66% |
+| SPEC | 98.83 / 98.75% | **97.96 / 97.89%** | 48.04 / 48.00% | 85.46 / 85.65% | **91.83 / 91.76%** | 42.73 / 42.83% |
+| FIXED | 98.85 / 98.64% | **97.85 / 97.78%** | 48.05 / 47.95% | 85.94 / 85.81% | **92.07 / 91.86%** | 42.97 / 42.90% |
+| reference | FRESH 98.70 / 98.81% | JOINT 98.27 / 97.96%; section 28: 84.09-97.64% | - | FRESH 86.19 / 86.51% | Forward-Forward 48.66 / 54.87% | - |
+
+- Two stages fixes it: with the new cells, all ten digits are back at 97.78-97.96%, above FROZEN
+  (97.72%) and within 0.4 of a jar trained on all ten at once; MNIST + Fashion judged together
+  91.76-92.07% (Forward-Forward after the same sequence: 48.66 / 54.87%).
+- K1 again exact in all 8 law runs (old concepts 99.47 / 99.59 / 98.27 / 97.96% unchanged). In A the
+  old pool's decisions on the appended vector equal its old-view decisions (checked); in B they do
+  not, only because the appended vector is computed with Fashion's patch threshold, so the two-stage
+  rule always lets the old pool decide on its own old view.
+- A single shared space fails badly (42-48%): the new block is active for every image, so new
+  concepts gain on every image and take the old classes.
+- The appended view also slightly helps the new data itself compared with section 28's view (Fashion
+  85.5-85.9% vs 84.5-85.5%), but the gain over FROZEN stays within about +/-0.5 points.
+- Predictions: right on A two stages (97.0-98.3%), A new digits (98.5-99.2%), B together (85-92%: at
+  the top), K1; single space fell further than predicted (predicted 80-95%: 42-48%).
+
+## 31. File map
 
 | path | what |
 |---|---|
@@ -1211,6 +1243,7 @@ How the protocol evolved (all recorded, all labelled):
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| PREDICTIONS_online_union.md, online_results_*_union.json, online_state_*.pt, logs/online_union_*.log | appended view and two-stage judging (section 30) |
 | ff_continual.py, PREDICTIONS_ff_continual.md, ff_continual_*.json, logs/ff_continual_*.log | Forward-Forward forgetting test (section 29) |
 | prompts/online_law_prompt.md, dotlaw/originals/online.c, online_jar.py, online_test.py, PREDICTIONS_online.md, online_results_*.json, logs/online_*.log | online law (section 28) |
 | PREDICTIONS_hybrid.md, develop_results_*_fix_hybrid.json, logs/hybrid_*.log | hybrid (section 27) |

@@ -1,0 +1,116 @@
+{
+ "mode": "A",
+ "seed": 1,
+ "passes_new": 20,
+ "free_slots": 128,
+ "old_cells_with_concept_weight": 128,
+ "frozen_moment": {
+  "p0": 0.07473132014274597,
+  "patches": 112028
+ },
+ "old": {
+  "rho": 0.5,
+  "passes": 3,
+  "val": 0.9957512617111206,
+  "test": 0.9959136247634888,
+  "cells": 392,
+  "test_before": 0.9959136247634888
+ },
+ "arms": {
+  "FROZEN": {
+   "new": {
+    "rho": 0.9,
+    "passes": 3,
+    "val": 0.9883865714073181,
+    "test": 0.9870396852493286,
+    "cells": 709
+   },
+   "ten_digits_single_space": 0.9771999716758728,
+   "ten_digits_two_stage": 0.9771999716758728,
+   "old_labels_on_union_same_as_old_view": true,
+   "ten_digits": 0.9771999716758728
+  },
+  "SPEC": {
+   "K4_old_data": {
+    "acts": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "drift_windows": 0,
+    "novel_windows": 0,
+    "windows": 0
+   },
+   "new_cells": 85,
+   "new_cells_locked": 71,
+   "acts": [
+    204051,
+    990,
+    57,
+    962,
+    70420
+   ],
+   "drift_windows": 57,
+   "novel_windows": 1011,
+   "windows": 1080,
+   "K1_old_cells_unchanged": true,
+   "K1_old_view_identical": true,
+   "K1_old_test_after": 0.9959136247634888,
+   "K1_exact": true,
+   "new": {
+    "rho": 0.9,
+    "passes": 2,
+    "val": 0.984653651714325,
+    "test": 0.9874511361122131,
+    "cells": 656
+   },
+   "ten_digits_single_space": 0.47999998927116394,
+   "ten_digits_two_stage": 0.9789000153541565,
+   "old_labels_on_union_same_as_old_view": true,
+   "ten_digits": 0.47999998927116394
+  },
+  "FIXED": {
+   "K4_old_data": {
+    "acts": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "drift_windows": 0,
+    "novel_windows": 0,
+    "windows": 0
+   },
+   "new_cells": 71,
+   "new_cells_locked": 58,
+   "acts": [
+    192119,
+    1056,
+    6,
+    991,
+    82308
+   ],
+   "drift_windows": 6,
+   "novel_windows": 1059,
+   "windows": 1080,
+   "K1_old_cells_unchanged": true,
+   "K1_old_view_identical": true,
+   "K1_old_test_after": 0.9959136247634888,
+   "K1_exact": true,
+   "new": {
+    "rho": 0.5,
+    "passes": 3,
+    "val": 0.9867274761199951,
+    "test": 0.9864225387573242,
+    "cells": 723
+   },
+   "ten_digits_single_space": 0.4794999957084656,
+   "ten_digits_two_stage": 0.9778000116348267,
+   "old_labels_on_union_same_as_old_view": true,
+   "ten_digits": 0.4794999957084656
+  }
+ }
+}

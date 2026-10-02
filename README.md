@@ -674,3 +674,11 @@ current task): old digits 99% -> 61-62% after learning 5-9; MNIST 96% -> 42-80% 
 and Fashion only 38-63%. The jar: old digits and MNIST EXACTLY unchanged (99.47/99.59%, 98.27/97.96%),
 new digits 98.6-99.1%, Fashion 84.5-86.1%. (Forward-Forward's first two protocols collapsed or learned
 backwards; all recorded in RESEARCH.md section 29.)
+
+# Judging old and new together (`VIEW=union python3 online_test.py A|B`)
+
+New cells get their own code block appended to the old view, and a two-stage judge first picks old
+task vs new task in the shared old view, then lets that pool decide. All ten digits learned in two
+steps: 97.8-98.0% (a jar trained on all ten at once: 98.0-98.3%); MNIST + Fashion judged together:
+91.8-92.1% (Forward-Forward after the same sequence: 48.7-54.9%). Old knowledge still exactly
+unchanged in every run.
