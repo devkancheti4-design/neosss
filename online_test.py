@@ -27,12 +27,12 @@ import online_jar as oj
 PASSES1, PASSES2, K4_PASSES, FREE, P = 20, 20, 3, 128, 7
 
 
-def view_rep(W, b, X, THR):
+def view_rep(W, b, X, THR, topk=20):
     out = []
     for i in range(0, len(X), 500):
         Pt, n = dj.patches(X[i:i + 500], P)
         A = Pt @ W.T - b
-        top = torch.topk(A, 20, dim=-1)
+        top = torch.topk(A, min(topk, W.shape[0]), dim=-1)
         H = torch.zeros_like(A).scatter_(-1, top.indices, top.values) * (n >= THR).float()[..., None]
         side = int(round(H.shape[1] ** 0.5))
         H = H.transpose(1, 2).reshape(len(Pt), W.shape[0], side, side)
@@ -98,6 +98,7 @@ def acc(pool, R, y):
 
 if __name__ == "__main__":
     MODE = sys.argv[1]
+    UNION = os.environ.get("VIEW") == "union"     # labelled follow-up: one shared space for old and new concepts
     WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     SEED = int(os.environ.get("SEED", 0))
     SMOKE = os.environ.get("SMOKE") == "1"
@@ -185,7 +186,8 @@ if __name__ == "__main__":
             # K4: more passes of OLD data with the law on (on a copy): nothing should be created
             Q = copy.deepcopy(O)
             Q.variant, Q.online_on = arm.lower(), True
-            stream(Q, Xo_tr, THR_o, 5000 + SEED, K4_PASSES, Q.read)
+            if not UNION:
+                stream(Q, Xo_tr, THR_o, 5000 + SEED, K4_PASSES, Q.read)
             res["K4_old_data"] = {"acts": Q.on_acts.tolist(), "drift_windows": Q.drift_windows,
                                   "novel_windows": Q.novel_windows, "windows": Q.windows_seen}
             log(f"{arm} K4 ({K4_PASSES} passes of old data): PASS/GROW/FORK/PRUNE/EMPTY {Q.on_acts.tolist()}; "
@@ -200,6 +202,11 @@ if __name__ == "__main__":
                     f"acts PASS/GROW/FORK/PRUNE/EMPTY {OV.on_acts.tolist()}; DRIFT {OV.drift_windows}, NOVEL {OV.novel_windows} of {OV.windows_seen} windows")
             mask = OV.born.clone()
             Wv, bv = OV.W[mask].clone(), OV.b[mask].clone()
+            if UNION:
+                torch.save({"OV": OV, "THR_o": THR_o, "THR_n": THR_n}, f"online_state_{MODE}_s{SEED}_{arm}.pt")
+                newm = mask.clone()
+                newm[:n_old] = False
+                Wnew, bnew = OV.W[newm].clone(), OV.b[newm].clone()
             res["new_cells"] = int(mask.sum()) - n_old
             res["new_cells_locked"] = int((OV.locked & mask)[n_old:].sum())
             res["acts"] = OV.on_acts.tolist()
@@ -212,17 +219,51 @@ if __name__ == "__main__":
             res["K1_exact"] = res["K1_old_test_after"] == old_before
             log(f"{arm} K1: old cells unchanged {res['K1_old_cells_unchanged']}, old view identical {res['K1_old_view_identical']}, "
                 f"old concepts {100 * old_before:.2f}% -> {100 * res['K1_old_test_after']:.2f}%")
-        Rn = [view_rep(Wv, bv, X, THR_n) for X in (Xn_tr, Xn_va, Xn_te)]
+        rep = lambda X: view_rep(Wv, bv, X, THR_n)
+        if UNION:
+            rep = ((lambda X: view_rep(Wo, bo, X, THR_n)) if (arm == "FROZEN" or len(Wnew) == 0) else
+                   (lambda X: torch.cat([view_rep(Wo, bo, X, THR_n), view_rep(Wnew, bnew, X, THR_n)], 1)))
+        Rn = [rep(X) for X in (Xn_tr, Xn_va, Xn_te)]
         best_new, pool_new = grid_pool([Rn[0], yn_tr, Rn[1], yn_va, Rn[2], yn_te], f"{MODE}_s{SEED}_{arm}", WORKERS)
         res["new"] = best_new
         log(f"{arm}: new data test {100 * best_new['test']:.2f}% ({best_new['cells']} cells, rho {best_new['rho']})")
-        if MODE == "A":
-            # all ten digits: the old concepts on the old view, the new concepts on this arm's view
-            X10, y10 = mnist[2]
-            co, lo = best_cos(pool_old, view_rep(Wo, bo, X10, THR_o))
-            cn, ln = best_cos(pool_new, view_rep(Wv, bv, X10, THR_n))
+        if MODE == "A" or UNION:
+            # everything together: the old concepts on the old view, the new concepts on this arm's view
+            if MODE == "A":
+                X10, y10, off = mnist[2][0], mnist[2][1], 0
+            else:                                   # B: MNIST test + Fashion test (Fashion as labels 10-19)
+                X10, y10, off = torch.cat([Xo_te, Xn_te]), torch.cat([yo_te, yn_te + 10]), 10
+            if UNION:
+                # one shared space: old concepts (zero on the new block) and new concepts on the same vector
+                yo_mask10 = (y10 < 5) if MODE == "A" else (torch.arange(len(y10)) < len(yo_te))
+                R10 = rep(X10)
+                no = 4 * n_old
+                Rn10 = R10 / (R10.norm(dim=1, keepdim=True) + 1e-12)
+                io = pool_old.com.nonzero().flatten()
+                So = Rn10[:, :no] @ pool_old.U[io].T
+                co, j = So.max(1)
+                lo = pool_old.label[io][j]
+                cn, ln = best_cos(pool_new, R10)
+                ln = ln + off
+                res["ten_digits_single_space"] = (torch.where(cn > co, ln, lo) == y10).float().mean().item()
+                # two stages: old task or new task, judged in the old view that every concept shares;
+                # then the chosen pool decides in its own space (old concepts: exactly as before)
+                Ro10 = view_rep(Wo, bo, X10, THR_o)
+                co2, lo2 = best_cos(pool_old, Ro10)
+                inn = pool_new.com.nonzero().flatten()
+                Pn = pool_new.P[inn][:, :no]
+                Un = Pn / (Pn.norm(dim=1, keepdim=True) + 1e-12)
+                cn2 = ((Ro10 / (Ro10.norm(dim=1, keepdim=True) + 1e-12)) @ Un.T).max(1).values
+                res["ten_digits_two_stage"] = (torch.where(cn2 > co2, ln, lo2) == y10).float().mean().item()
+                res["old_labels_on_union_same_as_old_view"] = bool(torch.equal(
+                    pool_old.label[io][So[yo_mask10].argmax(1)], pool_old.predict(view_rep(Wo, bo, X10[yo_mask10], THR_o))))
+            else:
+                co, lo = best_cos(pool_old, view_rep(Wo, bo, X10, THR_o))
+                cn, ln = best_cos(pool_new, view_rep(Wv, bv, X10, THR_n))
+                ln = ln + off
             res["ten_digits"] = (torch.where(cn > co, ln, lo) == y10).float().mean().item()
-            log(f"{arm}: all ten digits {100 * res['ten_digits']:.2f}%")
+            log(f"{arm}: all ten digits {100 * res['ten_digits']:.2f}%"
+                + (f" (single space; two stages {100 * res['ten_digits_two_stage']:.2f}%)" if UNION else ""))
         out["arms"][arm] = res
-        json.dump(out, open(f"online_results_{MODE}_s{SEED}{'_smoke' if SMOKE else ''}.json", "w"), indent=1, default=str)
+        json.dump(out, open(f"online_results_{MODE}_s{SEED}{'_union' if UNION else ''}{'_smoke' if SMOKE else ''}.json", "w"), indent=1, default=str)
     log("done")
