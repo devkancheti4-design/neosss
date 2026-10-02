@@ -1,0 +1,18 @@
+Subject: Exact local "laws" with no gradients vs Forward-Forward: wins few-shot, loses on harder full-data images
+
+Dear Professor Hinton,
+
+I am an independent researcher building a learning system with no gradients at all. Every cell follows a few exact "laws": each law reads 8 locally measured yes/no facts about the cell and returns one action (learn, wait, lock, recruit, ...), and every law is checked exhaustively over all of its inputs. So far there are laws for memory, routing, concepts, relations, rules, merging, replay, feature learning, development (a critical period) and tenure.
+
+I compared it with Forward-Forward (my implementation: 4 x 2,000 units, hard negatives, your learning-rate schedule, settings picked on validation data). Test accuracy:
+- MNIST, 1 / 5 / 10 / 50 examples per class (mean of 10 draws): laws 59.9 / 82.1 / 88.7 / 94.8% vs FF 34.9 / 58.0 / 68.1 / 83.3%
+- Fashion-MNIST, same: 53.6 / 67.9 / 71.9 / 77.5% vs 34.1 / 59.8 / 65.8 / 73.9%
+- Full data: MNIST 98.3% vs 97.5% (my FF is below your reported 98.6%), but FF wins on Fashion-MNIST (88.0% vs 86.2%) and CIFAR-10 (50.0% vs 45.6%).
+
+Also: once cells lock, five more passes of learning leave accuracy exactly unchanged (no forgetting), and as a fine-tuner the laws tie or beat MeZO using 1-2% of its compute.
+
+My open problem is stability versus plasticity: exact stability costs 2-6 points on the harder image sets. I would be grateful for your view on whether this direction is worth pursuing, or where you expect it to break. I wrote down predictions before every run; the code and the full record are available on request.
+
+Best regards,
+Devieswar Kancheti
+https://www.linkedin.com/in/devieswar-kancheti-267016391/
