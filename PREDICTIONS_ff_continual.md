@@ -19,3 +19,13 @@ A all ten digits: 97.6-97.7% with the frozen layer.
 | B: Fashion | 86-89% (as in its full-data run) |
 | winner on keeping old knowledge | the jar, in both (exactly 0 forgetting vs some) |
 | winner on the new data | A: tie; B: Forward-Forward by ~1-3 points |
+
+## Addendum after the first runs (before the follow-up): Forward-Forward collapsed in phase 2
+Scenario A, both seeds: after digits 0-4, old test 98.50% / 98.54%; after 20 epochs of digits 5-9 at
+the restarted lr 0.1, old test 19.91% / 19.44% and new test 18.35% / 18.35%, which is exactly the share
+of the digit 5 among the new test digits: the network predicts one label for everything (dead
+units), it did not merely forget. Scenario B runs were stopped (same setting, same risk).
+Follow-up (labelled, written before it runs): the phase-2 learning rate is picked from
+{0.003, 0.01, 0.03} on NEW-data validation only (the old data is never consulted, as a continual
+learner would have to), branching from the same phase-1 network. Predictions for the follow-up are
+the same as the table above.

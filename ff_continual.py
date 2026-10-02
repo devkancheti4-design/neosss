@@ -75,11 +75,12 @@ class FF:
         return torch.cat([lab[self.goodness(X[i:i + 1000], labels).argmax(1)] for i in range(0, len(X), 1000)])
 
 
-def phase(m, X, y, g):
+def phase(m, X, y, g, lr=None):
+    lr = LR if lr is None else lr
     for ep in range(EPOCHS):
         for opt in m.opts:
             for group in opt.param_groups:
-                group["lr"] = LR * min(1.0, 2 * (EPOCHS - ep) / EPOCHS)
+                group["lr"] = lr * min(1.0, 2 * (EPOCHS - ep) / EPOCHS)
         perm = torch.randperm(len(X), generator=g)
         for i in range(0, len(X), BATCH):
             b = perm[i:i + BATCH]
@@ -112,12 +113,30 @@ out = {"mode": MODE, "seed": SEED, "epochs_per_phase": EPOCHS, "lr": LR, "theta"
 phase(m, Xo, yo, g)
 out["after_old"] = {"old": acc(m, Xo_te, yo_te, old_lab)}
 log(f"after the old data: old test {100 * out['after_old']['old']:.2f}% (old labels only)")
-phase(m, Xn, yn, g)
-out["after_new"] = {"old": acc(m, Xo_te, yo_te, old_lab), "new": acc(m, Xn_te, yn_te, new_lab),
-                    "all": acc(m, X_all, y_all, all_lab), "old_all_labels": acc(m, Xo_te, yo_te, all_lab)}
+LR2 = [float(v) for v in os.environ.get("LR2", "").split(",") if v]
+if not LR2:
+    phase(m, Xn, yn, g)
+    out["after_new"] = {"old": acc(m, Xo_te, yo_te, old_lab), "new": acc(m, Xn_te, yn_te, new_lab),
+                        "all": acc(m, X_all, y_all, all_lab), "old_all_labels": acc(m, Xo_te, yo_te, all_lab)}
+else:
+    # follow-up: the phase-2 learning rate picked on NEW-data validation only (the old data is never consulted)
+    import copy
+    Xn_va, yn_va = (mn[1][0][mn[1][1] >= 5], mn[1][1][mn[1][1] >= 5]) if MODE == "A" else (fa[1][0], fa[1][1])
+    runs = {}
+    for lr2 in LR2:
+        m2, g2 = copy.deepcopy(m), torch.Generator().manual_seed(SEED * 100 + 7)
+        phase(m2, Xn, yn, g2, lr2)
+        runs[lr2] = {"new_val": acc(m2, Xn_va, yn_va, new_lab), "old": acc(m2, Xo_te, yo_te, old_lab),
+                     "new": acc(m2, Xn_te, yn_te, new_lab), "all": acc(m2, X_all, y_all, all_lab),
+                     "old_all_labels": acc(m2, Xo_te, yo_te, all_lab)}
+        log(f"phase-2 lr {lr2}: new validation {100 * runs[lr2]['new_val']:.2f}%")
+    best = max(LR2, key=lambda v: runs[v]["new_val"])
+    out["phase2_lr_grid"] = {str(k): v for k, v in runs.items()}
+    out["phase2_lr"] = best
+    out["after_new"] = runs[best]
 a = out["after_new"]
 log(f"after the new data: old test {100 * a['old']:.2f}% (old labels only; was {100 * out['after_old']['old']:.2f}%), "
     f"new test {100 * a['new']:.2f}%, everything together {100 * a['all']:.2f}% "
-    f"(old test with all labels {100 * a['old_all_labels']:.2f}%)")
+    f"(old test with all labels {100 * a['old_all_labels']:.2f}%)" + (f"  [phase-2 lr {out['phase2_lr']}]" if LR2 else ""))
 if not os.environ.get("SMOKE"):
-    json.dump(out, open(f"ff_continual_{MODE}_s{SEED}.json", "w"), indent=1)
+    json.dump(out, open(f"ff_continual_{MODE}_s{SEED}{'_lr2' if LR2 else ''}.json", "w"), indent=1)
