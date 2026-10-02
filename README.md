@@ -656,3 +656,13 @@ and exact stability together, on all six runs: MNIST 88.7% (10 per class) / 98.3
 71.9-72.0% / 86.2-86.5%, CIFAR-10 44.9-45.6%; after 5 more passes of learning every read cell is bit
 for bit unchanged and accuracy is exactly the same. Limit: once concepts read every cell, the layer
 stops learning new features (next: the online law).
+
+# Online law (`online_test.py A|B|freshA`)
+
+The hybrid jar gets free slots; when new data arrives, new cells are grown (or copied from drifted
+cells), while every cell the old concepts read stays frozen. Old knowledge stayed EXACTLY unchanged
+in all eight runs (digits 0-4 at 99.47/99.59% after learning 5-9; MNIST at 98.27/97.96% after
+learning Fashion). But the frozen features already handled the new data nearly as well as a fresh jar
+(digits 5-9: 98.6-98.7% vs 98.7-98.8%; Fashion on MNIST features: 85.4-86.1% vs 86.2-86.5%), so the
+new cells added little (best +0.45) and judging all ten digits together dropped when many cells were
+added (84-90%), likely from comparing scores across two views.

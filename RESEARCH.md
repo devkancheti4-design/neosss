@@ -1094,7 +1094,53 @@ Runs: STALL=fit FREEZE=1 SEED=s python3 develop_test.py (results develop_results
 - Predictions: all right (K2 exact on six runs; seed 0 = section 21 within 0.5; seed 1 within 1.5;
   locking 55-70%: 53.9-73.4%, slightly outside on both ends; no layer 2; hundreds of recycles).
 
-## 28. File map
+## 28. The online law: new cells for new data, read cells frozen (experiment branch, 2026-10-02)
+
+Law: `dotlaw/originals/online.c` (from `prompts/online_law_prompt.md`), self-check CLEAN (its 32
+conflicting words are all unreachable); ladder PASS ~SLOT / READ / LOCKED, FORK ~BORN & NEXT & DRIFT,
+GROW ~BORN & NEXT & NOVEL, PRUNE BORN & STARVED, PASS BORN, EMPTY floor. Port in `online_jar.py`
+matches the compiled C on all 256 bytes. Predictions: `PREDICTIONS_online.md` (commit e07376a, before
+any run). Test: `online_test.py`. The hybrid layer (section 27) gets 128 free slots; old concepts read
+the OLD VIEW (the top-20 code among the old cells only, so every old cell counts as read); new
+concepts read the view of every cell born when they form. Arms: FROZEN (no new cells), SPEC (body as
+specified), FIXED (labelled follow-up decided before any run: family-wise DRIFT test, fork one EAGER
+step lower than its parent). Scenario A: hybrid on digits 0-4, then 20 passes of 5-9. Scenario B:
+the hybrid MNIST jar of section 27, then 20 passes of Fashion-MNIST. Seeds 0 / 1.
+
+| | A: old digits 0-4 | A: new digits 5-9 | A: all ten digits | B: old MNIST | B: Fashion |
+|---|---|---|---|---|---|
+| before the new data | 99.47 / 99.59% | - | - | 98.27 / 97.96% | - |
+| FROZEN | unchanged | 98.60 / 98.70% | **97.72 / 97.72%** | unchanged | **86.09** / 85.41% |
+| SPEC | **exactly unchanged** | **99.05** / 98.85% | 84.09 / 86.33% | **exactly unchanged** | 85.50 / 84.98% |
+| FIXED | **exactly unchanged** | 98.79 / 98.66% | 97.64 / 89.77% | **exactly unchanged** | 85.52 / 84.54% |
+| FRESH (new data alone) / JOINT | - | 98.70 / 98.81% | JOINT 98.27 / 97.96% | - | FRESH 86.19 / 86.51% |
+
+| creations | SPEC A | FIXED A | SPEC B | FIXED B |
+|---|---|---|---|---|
+| K4: 3 passes of OLD data, GROW / FORK | 105 / 59; 109 / 42 | **2 / 4; 1 / 5** | 258 / 53; 281 / 48 | **1 / 10; 0 / 8** |
+| new cells at the end (locked) | 90 (77); 85 (71) | 19 (15); 71 (58) | 93 (82); 88 (77) | 77 (67); 86 (75) |
+| GROW / PRUNE over the 20 passes | ~1,000 / ~970 | 29 / 37; 1,056 / 991 | ~2,130 / ~2,110 | ~2,140 / ~2,120 |
+
+- K1 holds everywhere (8 of 8 law runs): every old cell bit for bit unchanged, the old view
+  identical, the old concepts EXACTLY as before (99.47, 99.59, 98.27, 97.96%).
+- The law adds features that help a little on new digits (SPEC 99.05% vs FROZEN 98.60% and FRESH
+  98.70%, seed 0), but K2 fails: the frozen layer already describes the new data almost as well as a
+  fresh jar (digits 5-9 98.6-98.7% vs 98.7-98.8%; MNIST features on Fashion 85.4-86.1% vs 86.2-86.5%),
+  so there was little to gain; on Fashion the new cells even cost 0.4-0.9 points.
+- All ten digits (K3) fails when many cells are added (84-90%), passes only when few are (FIXED s0,
+  19 cells: 97.64%). Likely cause, my combination rule rather than the law: old concepts score in the
+  old view and new concepts in the larger new view, and raw cosines are compared across the two.
+- K4: SPEC is not quiet on old data (as predicted: chance DRIFT across ~128 cells -> stray forks,
+  then growth cascades as new cells win patches they fit poorly and push the poorly-explained rate
+  up). FIXED is nearly quiet (1-10 creations in 168-330 windows) but not exactly zero.
+- GROW and PRUNE churn heavily on genuinely new data (~1,000-2,100 each over 20 passes): NOVEL stays
+  on because winners are chosen by response (w.x - b), so eager new cells keep winning patches
+  they fit poorly.
+- Predictions: right on K1, on SPEC failing K4, on K2 failing (no room), on B within 2 of FRESH for
+  FIXED (84.5-85.5 vs 86.2-86.5: within 2 on both seeds); wrong that FIXED forks dominate on
+  Fashion (GROW dominates) and on SPEC fork/prune churn (it is GROW/PRUNE churn).
+
+## 29. File map
 
 | path | what |
 |---|---|
@@ -1123,6 +1169,7 @@ Runs: STALL=fit FREEZE=1 SEED=s python3 develop_test.py (results develop_results
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| prompts/online_law_prompt.md, dotlaw/originals/online.c, online_jar.py, online_test.py, PREDICTIONS_online.md, online_results_*.json, logs/online_*.log | online law (section 28) |
 | PREDICTIONS_hybrid.md, develop_results_*_fix_hybrid.json, logs/hybrid_*.log | hybrid (section 27) |
 | prompts/reopen_law_prompt.md, dotlaw/originals/reopen*.c, PREDICTIONS_reopen.md, develop_results_*_fix_reopen.json, logs/reopen_*.log, logs/reopen_bug/ | reopen law (section 26) |
 | PREDICTIONS_rivals2.md, finetune_v2.py, finetune_v2_mezo_wide.py, ff_test.py, finetune_v2*_results.json, ff_results_*.json, logs/ff_log_*.txt, logs/finetune_v2*_log.txt | MeZO rematch and Forward-Forward (section 25) |

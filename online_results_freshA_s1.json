@@ -1,0 +1,13 @@
+{
+ "mode": "freshA",
+ "seed": 1,
+ "passes_new": 20,
+ "free_slots": 128,
+ "fresh_new": {
+  "rho": 0.5,
+  "passes": 2,
+  "val": 0.9838241338729858,
+  "test": 0.9880682826042175,
+  "cells": 700
+ }
+}
