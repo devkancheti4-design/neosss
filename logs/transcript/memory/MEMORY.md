@@ -1,0 +1,2 @@
+- [Jar research state](jar-research-state.md) — where the full record lives (RESEARCH.md, git, backup) and what is still open
+- [Short answers, live work](user-prefers-short-answers.md) — one-line answers, no Workflow tool, build the user's design strictly

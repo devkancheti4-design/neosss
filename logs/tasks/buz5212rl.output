@@ -1,0 +1,12 @@
+[develop mnist] H1 after 5 more passes: locked layer-1 cells unchanged 1.0, layer-2 None; concept test 97.96% -> 97.96%; representation identical True  (1832s)
+[develop mnist] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 None; concept accuracy exactly unchanged: True  (1832s)
+[develop fashion] H1 after 5 more passes: locked layer-1 cells unchanged 1.0, layer-2 None; concept test 86.19% -> 86.19%; representation identical True  (1953s)
+[develop fashion] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 None; concept accuracy exactly unchanged: True  (1953s)
+[develop fashion] H1 after 5 more passes: locked layer-1 cells unchanged 1.0, layer-2 None; concept test 86.51% -> 86.51%; representation identical True  (1956s)
+[develop fashion] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 None; concept accuracy exactly unchanged: True  (1956s)
+[develop cifar10] H1 after 5 more passes: locked layer-1 cells unchanged 1.0, layer-2 None; concept test 45.62% -> 45.62%; representation identical True  (2062s)
+[develop cifar10] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 None; concept accuracy exactly unchanged: True  (2062s)
+[develop cifar10] H1 after 5 more passes: locked layer-1 cells unchanged 1.0, layer-2 None; concept test 44.92% -> 44.92%; representation identical True  (2083s)
+[develop cifar10] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 None; concept accuracy exactly unchanged: True  (2083s)
+
+[killed]

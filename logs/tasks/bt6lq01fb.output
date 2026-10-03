@@ -1,0 +1,38 @@
+=== logs/big_bats.log
+[bats] TEST jar: learn + replay + merge best effort (rho_r 0.3, lands 0.0): right 29.5%  wrong 60.8%  abstain 9.7%  | 131 cells, purity 64%  | Derivational_morphology 7%, Encyclopedic_semantics 34%, Inflectional_morphology 69%, Lexicographic_semantics 7%  (614
+[bats] TEST jar: learn + replay + merge careful (rho_r 0.4, lands 0.85): right 10.9%  wrong 1.0%  abstain 88.1%  | 278 cells, purity 80%  | Derivational_morphology 1%, Encyclopedic_semantics 11%, Inflectional_morphology 32%, Lexicographic_semantics 0%  (697s)
+[bats] TEST jar: learn only best effort (rho_r 0.4, lands 0.0): right 25.4%  wrong 40.8%  abstain 33.7%  | 318 cells, purity 82%  | Derivational_morphology 8%, Encyclopedic_semantics 33%, Inflectional_morphology 58%, Lexicographic_semantics 2%  (1025s)
+[bats] TEST jar: learn only careful (rho_r 0.4, lands 0.85): right 10.5%  wrong 0.9%  abstain 88.6%  | 318 cells, purity 82%  | Derivational_morphology 0%, Encyclopedic_semantics 11%, Inflectional_morphology 30%, Lexicographic_semantics 0%  (1081s)
+[bats] TEST 3CosAdd: right 26.3%  | Derivational_morphology 11%, Encyclopedic_semantics 24%, Inflectional_morphology 61%, Lexicographic_semantics 9%  (1120s)
+[bats] TEST 3CosAvg (category given, oracle): right 33.5%  (1120s)
+=== logs/big_msr.log
+[msr] TEST jar: learn + replay + merge best effort (rho_r 0.3, lands 0.0): right 68.2%  wrong 27.7%  abstain 4.0%  | 45 cells, purity 87%  | msr 68%  (400s)
+[msr] TEST jar: learn + replay + merge careful (rho_r 0.5, lands 0.85): right 26.6%  wrong 3.2%  abstain 70.2%  | 126 cells, purity 96%  | msr 27%  (459s)
+[msr] TEST jar: learn only best effort (rho_r 0.3, lands 0.0): right 63.7%  wrong 30.1%  abstain 6.2%  | 50 cells, purity 77%  | msr 64%  (659s)
+[msr] TEST jar: learn only careful (rho_r 0.6, lands 0.85): right 18.5%  wrong 1.6%  abstain 79.9%  | 290 cells, purity 97%  | msr 19%  (697s)
+[msr] TEST 3CosAdd: right 59.3%  | msr 59%  (731s)
+[msr] TEST 3CosAvg (category given, oracle): right 74.3%  (731s)
+=== logs/develop_fashion.log
+[develop fashion] H4 layer 1 >= 95% locked: False (layer 2 ready at pass None);  H5 used: {'layer1': 0.8515625, 'layer2': None}  (6645s)
+[develop fashion] H2 few-shot k =  1: 53.6% +- 3.9  (6697s)
+[develop fashion] H2 few-shot k =  5: 67.9% +- 3.2  (6699s)
+[develop fashion] H2 few-shot k = 10: 71.9% +- 1.5  (6701s)
+[develop fashion] H2 few-shot k = 50: 77.5% +- 1.0  (6716s)
+[develop fashion] H3 full data: test 86.2% with 2000 concept cells (rho 0.5, 3 passes)  (7615s)
+[develop fashion] H1 after 5 more passes: locked layer-1 cells unchanged 1.0, layer-2 None; concept test 86.19% -> 84.98%; representation identical False  (8181s)
+=== logs/fashion_baselines.log
+[fashion baselines] concept cells, raw pixels    k=1: 46.5%  k=5: 62.4%  k=10: 66.3%  k=50: 74.1%
+[fashion baselines] nearest neighbour (pixels)   k=1: 44.9%  k=5: 59.1%  k=10: 62.9%  k=50: 71.8%
+[fashion baselines] backprop neural network      k=1: 47.4%  k=5: 65.9%  k=10: 70.8%  k=50: 77.6%
+[fashion baselines] backprop conv network        k=1: 47.4%  k=5: 63.4%  k=10: 69.0%  k=50: 78.0%
+[fashion baselines] concept cells on raw pixels, full data: test 84.0% with 2000 cells
+=== logs/develop_eval_mnist.log
+[eval mnist] few-shot k =  1: 59.9% +- 3.0
+[eval mnist] few-shot k =  5: 82.1% +- 3.3
+[eval mnist] few-shot k = 10: 88.7% +- 0.7
+[eval mnist] few-shot k = 50: 94.8% +- 0.3
+[eval mnist] full data: test 98.3% with 1776 concept cells (rho 0.5, 2 passes)
+=== logs/develop_eval_cifar.log
+[eval cifar10] full data: test 45.6% with 2000 concept cells (rho 0.9, 3 passes)
+
+[exited with code 0]

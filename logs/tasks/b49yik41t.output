@@ -1,0 +1,4 @@
+[FF continual A s0] after the new data: old test 19.91% (old labels only; was 98.50%), new test 18.35%, everything together 10.23% (old test with all labels 19.91%)  (1356s)
+[FF continual A s1] after the new data: old test 19.44% (old labels only; was 98.54%), new test 18.35%, everything together 9.99% (old test with all labels 19.44%)  (1356s)
+
+[killed]

@@ -1,0 +1,45 @@
+=== logs/tenure_cifar10_s0.log
+[develop cifar10] pass 20: layer 1 locked 70.3% (locked-cell recycles so far 0), layer 2 not ready  (1667s)
+[develop cifar10] H4 layer 1 >= 95% locked: False (layer 2 ready at pass None);  H5 used: {'layer1': 0.8984375, 'layer2': None}  (1667s)
+[develop cifar10] H3 full data: test 40.0% with 2000 concept cells (rho 0.8, 3 passes)  (2497s)
+[develop cifar10] K2 depended cells unchanged: layer 1 False (128 cells), layer 2 None; concept accuracy exactly unchanged: False  (2746s)
+=== logs/tenure_cifar10_s1.log
+[develop cifar10] pass 20: layer 1 locked 78.1% (locked-cell recycles so far 0), layer 2 not ready  (912s)
+[develop cifar10] H4 layer 1 >= 95% locked: False (layer 2 ready at pass None);  H5 used: {'layer1': 0.8671875, 'layer2': None}  (912s)
+[develop cifar10] H3 full data: test 41.3% with 2000 concept cells (rho 0.9, 3 passes)  (2057s)
+=== logs/tenure_fashion_s0.log
+[develop fashion] pass 20: layer 1 locked 78.1% (locked-cell recycles so far 0), layer 2 not ready  (877s)
+[develop fashion] H4 layer 1 >= 95% locked: False (layer 2 ready at pass None);  H5 used: {'layer1': 0.9140625, 'layer2': None}  (877s)
+[develop fashion] H2 few-shot k =  1: 52.7% +- 4.4  (936s)
+[develop fashion] H2 few-shot k =  5: 67.7% +- 3.0  (938s)
+[develop fashion] H2 few-shot k = 10: 70.6% +- 1.8  (946s)
+[develop fashion] H2 few-shot k = 50: 76.4% +- 0.9  (984s)
+[develop fashion] H3 full data: test 85.3% with 2000 concept cells (rho 0.5, 3 passes)  (2202s)
+=== logs/tenure_fashion_s1.log
+[develop fashion] pass 20: layer 1 locked 82.0% (locked-cell recycles so far 0), layer 2 not ready  (844s)
+[develop fashion] H4 layer 1 >= 95% locked: False (layer 2 ready at pass None);  H5 used: {'layer1': 0.90625, 'layer2': None}  (844s)
+[develop fashion] H2 few-shot k =  1: 52.3% +- 4.0  (900s)
+[develop fashion] H2 few-shot k =  5: 67.3% +- 2.8  (903s)
+[develop fashion] H2 few-shot k = 10: 69.9% +- 1.4  (907s)
+[develop fashion] H2 few-shot k = 50: 75.8% +- 0.8  (935s)
+[develop fashion] H3 full data: test 85.0% with 2000 concept cells (rho 0.9, 3 passes)  (2147s)
+[develop fashion] K2 depended cells unchanged: layer 1 False (128 cells), layer 2 None; concept accuracy exactly unchanged: False  (2524s)
+=== logs/tenure_mnist_s0.log
+[develop mnist] pass 20: layer 1 locked 92.2% (locked-cell recycles so far 0), layer 2 not ready  (777s)
+[develop mnist] H4 layer 1 >= 95% locked: False (layer 2 ready at pass None);  H5 used: {'layer1': 0.9375, 'layer2': None}  (777s)
+[develop mnist] H2 few-shot k =  1: 53.4% +- 3.3  (818s)
+[develop mnist] H2 few-shot k =  5: 76.0% +- 2.6  (819s)
+[develop mnist] H2 few-shot k = 10: 84.3% +- 1.4  (823s)
+[develop mnist] H2 few-shot k = 50: 92.2% +- 0.5  (838s)
+[develop mnist] H2 full data: test 97.2% with 2000 concept cells (rho 0.5, 3 passes)  (1911s)
+=== logs/tenure_mnist_s1.log
+[develop mnist] pass 20: layer 1 locked 95.3% (locked-cell recycles so far 0), layer 2 locked 26.6%  (2411s)
+[develop mnist] H4 layer 1 >= 95% locked: True (layer 2 ready at pass 115);  H5 used: {'layer1': 0.96875, 'layer2': 0.796875}  (2411s)
+[develop mnist] H2 few-shot k =  1: 56.8% +- 2.8  (2453s)
+[develop mnist] H2 few-shot k =  5: 78.8% +- 2.7  (2455s)
+[develop mnist] H2 few-shot k = 10: 86.0% +- 1.1  (2458s)
+[develop mnist] H2 few-shot k = 50: 92.9% +- 0.4  (2472s)
+[develop mnist] H2 full data: test 97.5% with 2000 concept cells (rho 0.9, 3 passes)  (2839s)
+[develop mnist] K2 depended cells unchanged: layer 1 False (128 cells), layer 2 False; concept accuracy exactly unchanged: False  (3179s)
+
+[exited with code 0]

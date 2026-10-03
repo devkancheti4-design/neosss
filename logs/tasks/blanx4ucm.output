@@ -1,0 +1,8 @@
+[online B s1] FIXED: new data test 85.81% (2000 cells, rho 0.9)  (3743s)
+[online B s1] FIXED: all ten digits 42.90% (single space; two stages 91.86%)  (3796s)
+[online B s1] done  (3796s)
+[online B s0] FIXED: new data test 85.94% (2000 cells, rho 0.5)  (3823s)
+[online B s0] FIXED: all ten digits 42.97% (single space; two stages 92.07%)  (3856s)
+[online B s0] done  (3856s)
+
+[killed]

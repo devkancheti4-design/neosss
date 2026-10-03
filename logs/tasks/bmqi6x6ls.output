@@ -1,0 +1,4 @@
+[FF fashion] few-shot k =  1: 34.1% +- 2.9 (lr 0.03, theta 1.0, 2000 steps)  (5122s)
+[FF mnist] few-shot k =  1: 34.9% +- 4.4 (lr 0.03, theta 1.0, 2000 steps)  (5139s)
+
+[killed]

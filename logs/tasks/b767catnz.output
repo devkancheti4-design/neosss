@@ -1,0 +1,11 @@
+[develop fashion] pass 20: layer 1 locked 96.1% (locked-cell recycles so far 0), layer 2 locked 15.6%; reopen law layer 1 REOPEN 0 RESEED 197, layer 2 REOPEN 42 RESEED 37  (1736s)
+[develop mnist] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 True; concept accuracy exactly unchanged: True  (1737s)
+[develop fashion] H2 few-shot k = 10: 70.8% +- 1.6  (1771s)
+[develop mnist] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 None; concept accuracy exactly unchanged: True  (1844s)
+[develop fashion] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 None; concept accuracy exactly unchanged: True  (1877s)
+[develop cifar10] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 None; concept accuracy exactly unchanged: True  (1979s)
+[develop cifar10] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 None; concept accuracy exactly unchanged: True  (2012s)
+[develop fashion] H3 full data: test 84.3% with 2000 concept cells (rho 0.5, 3 passes)  (2097s)
+[develop fashion] K2 depended cells unchanged: layer 1 True (128 cells), layer 2 True; concept accuracy exactly unchanged: True  (2452s)
+
+[killed]

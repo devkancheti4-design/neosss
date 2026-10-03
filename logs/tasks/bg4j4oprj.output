@@ -1,0 +1,12 @@
+[online B s1] FIXED K1: old cells unchanged True, old view identical True, old concepts 97.96% -> 97.96%  (3352s)
+[online B s0] FIXED K1: old cells unchanged True, old view identical True, old concepts 98.27% -> 98.27%  (3361s)
+[FF continual A s1] after the old data: old test 98.50% (old labels only)  (792s)
+[FF continual A s0] after the old data: old test 98.54% (old labels only)  (882s)
+[online B s1] FIXED: new data test 84.54% (2000 cells, rho 0.5)  (4536s)
+[online B s1] done  (4536s)
+[online B s0] FIXED: new data test 85.52% (2000 cells, rho 0.9)  (4585s)
+[online B s0] done  (4585s)
+[FF continual A s1] phase-2 lr 0.003: new validation 19.08%  (1612s)
+[FF continual A s0] phase-2 lr 0.003: new validation 4.60%  (1723s)
+
+[killed]

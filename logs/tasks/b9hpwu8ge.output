@@ -1,0 +1,4 @@
+[FF fashion] few-shot k = 50: 73.9% +- 0.9 (lr 0.03, theta 2.0, 2000 steps)  (11819s)
+[FF fashion] done  (11819s)
+
+[killed]

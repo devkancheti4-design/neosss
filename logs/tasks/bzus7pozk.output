@@ -1,0 +1,14 @@
+[FF continual A s0] phase-2 lr 0.03: new validation 29.08%  (2951s)
+[FF continual A s0] after the new data: old test 4.61% (old labels only; was 98.54%), new test 29.09%, everything together 13.36% (old test with all labels 0.68%)  [phase-2 lr 0.03]  (2951s)
+[FF continual A s0] after the old data: old test 99.05% (old labels only)  (464s)
+[FF continual A s1] after the old data: old test 98.83% (old labels only)  (465s)
+[FF continual A s0] phase-2 lr 0.01: new validation 95.11%  (890s)
+[FF continual A s1] phase-2 lr 0.01: new validation 94.94%  (892s)
+[FF continual A s0] phase-2 lr 0.03: new validation 96.43%  (1285s)
+[FF continual A s1] phase-2 lr 0.03: new validation 96.31%  (1287s)
+[FF continual A s0] phase-2 lr 0.1: new validation 97.43%  (1633s)
+[FF continual A s0] after the new data: old test 62.35% (old labels only; was 99.05%), new test 97.47%, everything together 47.95% (old test with all labels 1.71%)  [phase-2 lr 0.1]  (1633s)
+[FF continual A s1] phase-2 lr 0.1: new validation 96.93%  (1635s)
+[FF continual A s1] after the new data: old test 60.87% (old labels only; was 98.83%), new test 97.14%, everything together 50.48% (old test with all labels 8.17%)  [phase-2 lr 0.1]  (1635s)
+
+[killed]

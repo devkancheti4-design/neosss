@@ -1,0 +1,6 @@
+[FF continual B s0] phase-2 lr 0.01: new validation 10.04%  (1495s)
+[FF continual B s1] phase-2 lr 0.01: new validation 10.06%  (1499s)
+[FF continual B s0] phase-2 lr 0.03: new validation 32.52%  (2156s)
+[FF continual B s1] phase-2 lr 0.03: new validation 37.98%  (2161s)
+
+[killed]

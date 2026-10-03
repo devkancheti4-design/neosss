@@ -1,0 +1,6 @@
+[FF mnist] FULL DATA: test 97.51% (best validation epoch 47, lr 0.1, theta 2.0)  (3601s)
+[FF fashion] FULL DATA: test 87.96% (best validation epoch 47, lr 0.1, theta 2.0)  (3610s)
+[FF cifar10] FULL DATA: test 50.00% (best validation epoch 37, lr 0.1, theta 1.0)  (3625s)
+[FF cifar10] done  (3625s)
+
+[killed]

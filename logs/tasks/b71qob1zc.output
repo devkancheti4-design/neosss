@@ -1,0 +1,16 @@
+[online B s1] SPEC: new data test 84.98% (2000 cells, rho 0.5)  (2333s)
+[online B s0] SPEC: new data test 85.50% (2000 cells, rho 0.9)  (2373s)
+[FF continual A s1] after the old data: old test 98.54% (old labels only)  (802s)
+[FF continual A s0] after the old data: old test 98.50% (old labels only)  (802s)
+[online B s1] FIXED K4 (3 passes of old data): PASS/GROW/FORK/PRUNE/EMPTY [42655, 0, 8, 7, 41810]; DRIFT on 8, NOVEL on 0 of 330 windows  (2457s)
+[online B s0] FIXED K4 (3 passes of old data): PASS/GROW/FORK/PRUNE/EMPTY [42598, 1, 10, 8, 41863]; DRIFT on 10, NOVEL on 1 of 330 windows  (2487s)
+[online B s1] FIXED new data pass 1: new cells 40 (locked 28); acts PASS/GROW/FORK/PRUNE/EMPTY [16781, 56, 54, 70, 11199]; DRIFT 54, NOVEL 110 of 110 windows  (2501s)
+[online B s0] FIXED new data pass 1: new cells 49 (locked 35); acts PASS/GROW/FORK/PRUNE/EMPTY [17100, 64, 46, 61, 10889]; DRIFT 46, NOVEL 110 of 110 windows  (2530s)
+[online B s1] FIXED new data pass 2: new cells 52 (locked 38); acts PASS/GROW/FORK/PRUNE/EMPTY [36291, 161, 59, 168, 19641]; DRIFT 59, NOVEL 220 of 220 windows  (2545s)
+[online B s0] FIXED new data pass 2: new cells 62 (locked 47); acts PASS/GROW/FORK/PRUNE/EMPTY [37013, 171, 49, 158, 18929]; DRIFT 49, NOVEL 220 of 220 windows  (2572s)
+[online B s1] FIXED new data pass 3: new cells 55 (locked 44); acts PASS/GROW/FORK/PRUNE/EMPTY [56204, 269, 61, 275, 27671]; DRIFT 61, NOVEL 330 of 330 windows  (2589s)
+[online B s0] FIXED new data pass 3: new cells 67 (locked 52); acts PASS/GROW/FORK/PRUNE/EMPTY [57843, 279, 51, 263, 26044]; DRIFT 51, NOVEL 330 of 330 windows  (2616s)
+[online B s1] FIXED new data pass 4: new cells 59 (locked 48); acts PASS/GROW/FORK/PRUNE/EMPTY [76527, 379, 61, 381, 35292]; DRIFT 61, NOVEL 440 of 440 windows  (2636s)
+[online B s0] FIXED new data pass 4: new cells 70 (locked 56); acts PASS/GROW/FORK/PRUNE/EMPTY [79096, 389, 51, 370, 32734]; DRIFT 51, NOVEL 440 of 440 windows  (2658s)
+
+[killed]

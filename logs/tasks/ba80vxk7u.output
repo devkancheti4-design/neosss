@@ -1,0 +1,12 @@
+==> ff_log_cifar10.txt <==
+[FF cifar10] full-data setting lr 0.03 theta 1.0: val after 2 epochs 38.24%  (92s)
+
+==> ff_log_fashion.txt <==
+[FF fashion] full-data setting lr 0.03 theta 1.0: val after 2 epochs 77.12%  (93s)
+
+==> ff_log_mnist.txt <==
+[FF mnist] full-data setting lr 0.03 theta 1.0: val after 2 epochs 90.02%  (91s)
+
+==> finetune_v2_log.txt <==
+
+[exited with code 0]

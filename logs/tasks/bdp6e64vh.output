@@ -1,0 +1,8 @@
+[online B s1] SPEC: new data test 85.65% (2000 cells, rho 0.9)  (2031s)
+[online B s1] SPEC: all ten digits 42.83% (single space; two stages 91.76%)  (2056s)
+[online B s0] SPEC: new data test 85.46% (2000 cells, rho 0.9)  (2083s)
+[online B s0] SPEC: all ten digits 42.73% (single space; two stages 91.83%)  (2107s)
+[online B s1] FIXED K1: old cells unchanged True, old view identical True, old concepts 97.96% -> 97.96%  (2598s)
+[online B s0] FIXED K1: old cells unchanged True, old view identical True, old concepts 98.27% -> 98.27%  (2654s)
+
+[killed]
