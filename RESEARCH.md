@@ -1214,7 +1214,21 @@ runs only. Predictions: `PREDICTIONS_online_union.md` (commit 96ebcbc, before an
 - Predictions: right on A two stages (97.0-98.3%), A new digits (98.5-99.2%), B together (85-92%: at
   the top), K1; single space fell further than predicted (predicted 80-95%: 42-48%).
 
-## 31. File map
+## 31. The memory jar as its own product: memjar (2026-10-08)
+
+The user's request: manufacture memory jars (memory law only: hold exactly) and keep the full jar
+private. Built as a standalone package in a separate PRIVATE repo,
+https://github.com/devkancheti4-design/memjar (commit 734294b): the memory law (verbatim law/memory.c,
+self-check CLEAN, Python port matching the compiled C on all 256 bytes), the jar physics it runs in,
+and three pretrained jars (K32_N128 seeds 71-73, theta and W_in copied from scale/). Nothing from the
+concept, relate, rule, merge, replay, feature, development, tenure, reopen, online or routing laws,
+and no training code. API: MemoryJar(batch).write / idle / read / template / recall.
+Verified against this repo's memory_jar.MemoryJar: same 322-step sequence -> every player's position
+and velocity identical, identical memory-law act counts. Package tests (6, all pass): law vs C table;
+held state unchanged bit for bit over 1,000 noisy steps; held = template exactly; overwrite exact;
+jars independent; 1,000 items held 1,000 steps recalled 100% among 50,000 candidates.
+
+## 32. File map
 
 | path | what |
 |---|---|
