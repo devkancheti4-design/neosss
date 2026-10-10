@@ -1,0 +1,96 @@
+{
+ "machine": {
+  "chip": "Apple M4 Pro",
+  "cores": "12",
+  "macos": "26.5.2",
+  "torch": "2.12.0",
+  "threads": 8,
+  "power": "Now drawing from 'AC Power'"
+ },
+ "methods": {
+  "jar": {
+   "development": {
+    "wall_s": 553.9055925409775,
+    "cpu_s": 600.516575,
+    "presentations": 4400000,
+    "macs": 28456487752
+   },
+   "representations": {
+    "wall_s": 14.059069041046314,
+    "macs": 197317120000
+   },
+   "full": {
+    "accuracy": 0.9818999767303467,
+    "concept_cells": 1783,
+    "concept_wall_s": 40.272484291985165,
+    "concept_macs": 88349076480,
+    "train_wall_s": 606.0742121753865,
+    "train_macs": 283766204232,
+    "inference_macs_per_image": 4176768,
+    "latency": {
+     "one_image_ms": 1.8163540225941688,
+     "10000_images_s": 4.167556624975987
+    }
+   },
+   "ten_per_class": {
+    "accuracy": 0.8892500042915344,
+    "labelled_train_wall_s": 0.11568254180601797,
+    "labelled_train_macs": 332308224.0,
+    "plus_unlabelled_feature_learning_macs": 28456487752,
+    "inference_macs_per_image": 3099648
+   }
+  },
+  "MLP": {
+   "full": {
+    "accuracy": 0.9799000024795532,
+    "train_wall_s": 8.02843208401464,
+    "train_cpu_s": 12.015007000000082,
+    "train_macs": 387340800000,
+    "inference_macs_per_image": 234752,
+    "latency": {
+     "one_image_ms": 0.03781248233281076,
+     "10000_images_s": 0.005779540981166065
+    }
+   }
+  },
+  "CNN": {
+   "full": {
+    "accuracy": 0.9876999855041504,
+    "train_wall_s": 36.08390316698933,
+    "train_cpu_s": 76.35773600000005,
+    "train_macs": 546902400000,
+    "inference_macs_per_image": 662912,
+    "latency": {
+     "one_image_ms": 0.21841650595888495,
+     "10000_images_s": 0.21351108403177932
+    }
+   },
+   "ten_per_class": {
+    "accuracy": 0.8281600058078766,
+    "labelled_train_wall_s": 2.1270149166055488,
+    "labelled_train_macs": 29831040000,
+    "inference_macs_per_image": 662912
+   }
+  },
+  "Forward-Forward": {
+   "full": {
+    "accuracy": 0.9767000079154968,
+    "best_epoch": 59,
+    "train_wall_s": 1661.0909684170038,
+    "train_cpu_s": 3900.2792610000006,
+    "train_macs": 694681600000000,
+    "inference_macs_per_image": 135680000,
+    "latency": {
+     "one_image_ms": 4.207479010801762,
+     "10000_images_s": 1.2454222079832107
+    }
+   },
+   "ten_per_class": {
+    "accuracy": 0.6932900071144104,
+    "labelled_train_wall_s": 13.44122934160987,
+    "labelled_train_macs": 5698560000000,
+    "inference_macs_per_image": 135680000
+   }
+  }
+ }
+}

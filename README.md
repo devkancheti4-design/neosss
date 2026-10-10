@@ -42,6 +42,18 @@ Forward-Forward wins the harder image sets when it trains on everything at once.
 CIFAR-10 (full data): jar 44.9-45.6%, backprop MLP 43.3%. Features are learned with no labels
 and no gradients (feature + development laws); concept cells name them.
 
+### Compute on a CPU (Apple M4 Pro, 8 threads; `bench_cpu.py`, MNIST)
+
+| full data | jar | backprop MLP | backprop CNN | Forward-Forward |
+|---|---|---|---|---|
+| test accuracy | 98.19% | 97.99% | **98.77%** | 97.67% |
+| training multiply-adds | **0.28 T** | 0.39 T | 0.55 T | 694.7 T |
+| training time | 606 s | **8 s** | 36 s | 1,661 s |
+
+With 10 examples per class the jar is the most accurate (88.9% vs CNN 82.8%, Forward-Forward 69.3%)
+with 90x less labelled compute than the CNN. Its wall-clock is slow because the current code is
+per-sample Python, not because it does more work; per image at inference it costs more than an MLP.
+
 ### Learning new data without forgetting
 - **Hybrid** (cells relearn freely while developing; a cell freezes the moment anything reads it):
   best accuracy AND exact stability on 6 of 6 runs; after 5 more passes of learning, every read

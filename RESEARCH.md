@@ -1228,7 +1228,45 @@ and velocity identical, identical memory-law act counts. Package tests (6, all p
 held state unchanged bit for bit over 1,000 noisy steps; held = template exactly; overwrite exact;
 jars independent; 1,000 items held 1,000 steps recalled 100% among 50,000 candidates.
 
-## 32. File map
+## 32. CPU benchmark: compute and time on this Mac (experiment branch, 2026-10-10)
+
+Predictions: `PREDICTIONS_cpu_bench.md` (commit 417ca3a, before any run). Script `bench_cpu.py`,
+results `bench_cpu_results.json`, log `logs/bench_cpu.log`. Apple M4 Pro (12 cores), macOS 26.5.2,
+torch 2.12.0, 8 threads, AC power, nothing else running. MNIST; settings picked on validation earlier
+(no tuning here). Multiply-adds counted from the work done (backprop backward = 2 x forward;
+Forward-Forward weight gradients = 1 x forward plus the 10-label passes that pick hard negatives;
+jar: every response, update, code and concept comparison).
+
+| full data | jar (no gradients) | backprop MLP | backprop CNN | Forward-Forward |
+|---|---|---|---|---|
+| test accuracy | 98.19% | 97.99% | **98.77%** | 97.67% |
+| training multiply-adds | **0.284 T** | 0.387 T | 0.547 T | 694.7 T |
+| training wall-clock | 606 s | **8 s** | 36 s | 1,661 s |
+| inference multiply-adds per image | 4.18 M | **0.23 M** | 0.66 M | 135.7 M |
+| latency: 1 image / 10,000 images | 1.82 ms / 4.17 s | **0.04 ms / 0.01 s** | 0.22 ms / 0.21 s | 4.21 ms / 1.25 s |
+
+| 10 examples per class (10 draws) | jar | backprop CNN | Forward-Forward |
+|---|---|---|---|
+| test accuracy | **88.93%** | 82.82% | 69.33% |
+| labelled training multiply-adds | **0.33 G** | 29.8 G | 5,699 G |
+| labelled training wall-clock | **0.12 s** | 2.13 s | 13.4 s |
+| unlabelled feature learning (once, no labels) | 28.5 G (554 s) | - | - |
+
+- Fewest training multiply-adds of all four on full data: 2,448x fewer than Forward-Forward at higher
+  accuracy, 1.4x fewer than the MLP, 1.9x fewer than the CNN (which is 0.6 points more accurate).
+- With 10 examples per class: 90x fewer labelled multiply-adds than the CNN and ~17,000x fewer than
+  Forward-Forward, 18x faster than the CNN, and 6.1 / 19.6 points more accurate; even counting the
+  one-off unlabelled feature learning (28.8 G total) it uses no more than the CNN.
+- Wall-clock is the jar's weakness: 606 s vs 8 s (MLP) and 36 s (CNN), because its code presents one
+  patch at a time in Python (4.4 M presentations), not because it does more work. Inference costs
+  more per image than the MLP/CNN (4.18 M vs 0.23 / 0.66 M multiply-adds).
+- Predictions: right on all accuracies (jar 98.19 vs 98.27 reproduced within 0.1: thread count changes
+  float order; 69.5% locked vs 68.0%), MLP / CNN / FF multiply-adds, FF time, inference costs; the jar
+  was faster than predicted (10 min vs 15-30) and its multiply-adds a little lower (0.28 vs 0.3-0.5 T);
+  its 10-per-class labelled cost was 0.33 G, above the predicted < 0.1 G (the 100 images' feature codes
+  count too).
+
+## 33. File map
 
 | path | what |
 |---|---|
@@ -1257,6 +1295,7 @@ jars independent; 1,000 items held 1,000 steps recalled 100% among 50,000 candid
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| PREDICTIONS_cpu_bench.md, bench_cpu.py, bench_cpu_results.json, logs/bench_cpu.log | CPU benchmark (section 32) |
 | PREDICTIONS_online_union.md, online_results_*_union.json, online_state_*.pt, logs/online_union_*.log | appended view and two-stage judging (section 30) |
 | ff_continual.py, PREDICTIONS_ff_continual.md, ff_continual_*.json, logs/ff_continual_*.log | Forward-Forward forgetting test (section 29) |
 | prompts/online_law_prompt.md, dotlaw/originals/online.c, online_jar.py, online_test.py, PREDICTIONS_online.md, online_results_*.json, logs/online_*.log | online law (section 28) |
