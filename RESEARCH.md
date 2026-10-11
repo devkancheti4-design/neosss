@@ -1728,7 +1728,58 @@ Seed 0 / seed 1 (maze: reached the goal; arm: steps balanced of 200):
   (right on the verdict, wrong on the level: the arm reached Q-learning's level); K4 fail (right);
   K5 pass (right); K6 fail (right; better than predicted, 92% / 100%).
 
-## 45. File map
+## 45. The drone wind tunnel: continuous states (experiment branch, 2026-10-11)
+
+The user's continuous-state test, made small and fast. A drone holds a hover; 12 continuous readings
+(position error, velocity, angles, turn rates) at 100 Hz; 9 pushes; Ornstein-Uhlenbeck gusts. Day 1
+calm air, Day 2 crosswinds (steady 3 m/s, 2 m/s gusts, drag 1.0 instead of 0.3), Day 3 calm air again;
+30,000 steps (5 minutes of flight) each. An episode ends at a crash or after 1,000 steps (10 s).
+- Files: world `drone_env.py`, test `drone_test.py`, predictions `PREDICTIONS_drone.md` (commit 9b3bbc4,
+  after a smoke run, before the full runs), results `drone_results_s*.json` and `logs/drone_s*.log`.
+- Learners (settings fixed before any run):
+  - the main jar with THE ULTIMATE LAW v2 (the body of `ultimate2_test.py`, generalized; its sandbox
+    results stayed identical), reading each number through 5 Gaussian bumps (60 inputs), rho 0.9;
+  - tabular Q-learning on the binned readings (5^12 states);
+  - a small DQN trained by backprop (12-64-64-9);
+  - random.
+- Checked first: random flies ~128 steps (calm) and ~98 (crosswind). A hand-written controller flies
+  1,000 / 1,000 in calm air and 639 in crosswinds, using an integral term; the wind was lowered from
+  4 to 3 m/s before any learner ran, because at 4 even that controller failed.
+
+Mean flight in steps (of 1,000), seed 0 / seed 1:
+
+| | jar (ultimate v2) | Q-table | DQN (backprop) | random |
+|---|---|---|---|---|
+| Day 1 calm, last quarter | **213** / 178 | 108 / 102 | 153 / **201** | 129 / 128 |
+| Day 2 crosswind, last quarter | 111 / 100 | 83 / 88 | **142 / 139** | 113 / 117 |
+| Day 3 calm, first 10 episodes | 177 / 196 | 90 / 85 | 166 / 114 | 121 / 127 |
+| Day 3 calm, last quarter | **224 / 192** | 95 / 110 | 96 / 126 | 131 / 127 |
+| time per step | 31 us | 28 us | 146 us | 10 us |
+
+- Nobody learned to fly. The best is ~2 of the 10 seconds; the hand controller holds all 10. In
+  crosswinds no learner beat random by much (DQN 142 / 139 vs 113 / 117).
+- Among the learners, the jar did best in calm air:
+  - Day 1: 213 / 178 vs DQN 153 / 201.
+  - Day 3: 224 / 192 vs DQN 96 / 126; the DQN got worse on its return to calm air.
+  - It came back to Day-1 level at once on Day 3 (first 10 episodes 177 / 196 vs Day 1's 213 / 178).
+  - It cost about a fifth of the DQN's time per step.
+- The tabular Q-learner, which won the small grid worlds, is below random here (95-110): with 5^12
+  binned states its table never fills (6,800-6,900 states seen). That was the point of this test.
+- Day-1 VERIFIED cells (8 / 12): their actions were all unchanged, and none was released. But their
+  prototypes moved slightly (cosine >= 0.97 to the old ones), because REINFORCE refines a proven cell
+  toward close readings it answers, which the law allows. So "bit for bit" does not hold on
+  continuous readings.
+- Predictions:
+  - jar Day 1 100-300: right;
+  - Q-table 100-200: right;
+  - DQN best on Day 1 at 200-600: wrong (best only on seed 1, 153 / 201);
+  - Day 2 all low: right;
+  - Day 3, the jar about equal to Day 1: right;
+  - DQN lower on Day 3, then recovering: wrong (it got worse, not better);
+  - Day-1 cells bit for bit: wrong (prototypes refined);
+  - none near the hand controller: right.
+
+## 46. File map
 
 | path | what |
 |---|---|
@@ -1739,6 +1790,7 @@ Seed 0 / seed 1 (maze: reached the goal; arm: steps balanced of 200):
 | sandbox_env.py, sandbox_test.py, PREDICTIONS_sandbox.md, sandbox_results_s*.json, run_sandbox_power.sh, sandbox_power_results.json, logs/sandbox_* (variant: variant_jar/sandbox_variant.py and its predictions, results, logs) | the Blind Sandbox Grid (section 42) |
 | prompts/ultimate_law_prompt.md, dotlaw/originals/ultimate.c (+ ultimate_paste.txt), dotlaw/ultimate_table.txt, ultimate_law.py, ultimate_test.py, PREDICTIONS_ultimate.md, ultimate_results_*.json, logs/ultimate_*, run_ultimate_power.sh | THE ULTIMATE LAW (section 43) |
 | prompts/ultimate_law_v2_prompt.md, dotlaw/originals/ultimate2.c, dotlaw/ultimate2_table.txt, ultimate_law.py (ultimate2_act), ultimate2_test.py, PREDICTIONS_ultimate2.md, ultimate2_results_*.json, logs/ultimate2_* | THE ULTIMATE LAW v2 (section 44) |
+| drone_env.py, drone_test.py, PREDICTIONS_drone.md, drone_results_s*.json, logs/drone_s*.log | the drone wind tunnel (section 45) |
 | variant_jar/ | the variant jar: the main jar + RELABEL and BIND laws (verbatim laws, ports, tests, prompts, predictions, results, logs; section 41) |
 | tagnet.py, recursive_tag.py, core_tag.py, core_torch.py, live_tag.py, fluid_tag.py, hive_tag.py, progressive_tag.py | early tag-network learners |
 | chase_game.py, io_chase.py, time_bench*.py, tipping.py, jar_lm.py, nested_jar.py, fewshot.py, small_real.py | jar as reservoir / learner |

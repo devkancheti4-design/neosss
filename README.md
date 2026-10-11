@@ -87,6 +87,11 @@ relearning); the learned maze was never disturbed afterwards. The arm reached Q-
 85, 44 vs 40). It still fails reversed controls (0%): shelved cells wake too early, so new cells never
 form.
 
+**The drone wind tunnel (RESEARCH section 45).** 12 continuous readings at 100 Hz; calm, crosswinds,
+calm. No learner learned to fly (best ~2 of 10 s; a hand controller holds 10 s). Among the learners the
+jar did best in calm air (Day 3: 224 / 192 steps vs DQN 96 / 126; Q-table below random at 95-110 because
+its table never fills) and returned to its Day-1 level at once. Crosswinds: no learner beat random by much.
+
 **The variant jar (kept separate, `variant_jar/`).** The same jar plus two extra laws, RELABEL (Test 2)
 and BIND (Test 4). It is another jar, not a change to this one; see `variant_jar/README.md`.
 
