@@ -1,0 +1,38 @@
+{
+ "idle": {
+  "samples": 18,
+  "cpu_mw_mean": 111.77777777777777,
+  "cpu_mw_min": 19,
+  "cpu_mw_max": 325,
+  "start": 1791712626.867,
+  "end": 1791712646.871,
+  "steps": 0,
+  "ns": 0.0
+ },
+ "jar": {
+  "samples": 17,
+  "cpu_mw_mean": 5242.058823529412,
+  "cpu_mw_min": 5063,
+  "cpu_mw_max": 5992,
+  "start": 1791712646.891,
+  "end": 1791712666.892,
+  "steps": 31980000,
+  "ns": 625.4,
+  "above_idle_mw": 5130.281045751634,
+  "energy_per_step_uJ_total": 3.2783835882352945,
+  "energy_per_step_uJ_above_idle": 3.2084777660130723
+ },
+ "mlp": {
+  "samples": 18,
+  "cpu_mw_mean": 5365.333333333333,
+  "cpu_mw_min": 5238,
+  "cpu_mw_max": 5565,
+  "start": 1791712666.898,
+  "end": 1791712686.9,
+  "steps": 31272000,
+  "ns": 639.6,
+  "above_idle_mw": 5253.555555555556,
+  "energy_per_step_uJ_total": 3.4316672,
+  "energy_per_step_uJ_above_idle": 3.360174133333334
+ }
+}

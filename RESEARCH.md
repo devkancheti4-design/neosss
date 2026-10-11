@@ -1414,7 +1414,20 @@ The concept law's online learning step in plain C (float32, fixed arrays), learn
 | multiply-adds per step (predict + learn) | **2,093** | 5,632 |
 | time per step, one core | 663 ns | 698 ns |
 | memory | 50 KB (20 of 128 cells used) | 7 KB |
-Power and energy per step: pending the user's `sudo sh run_power.sh` (powermetrics).
+Power, measured by the user with `sudo sh run_power.sh` (powermetrics, 1-second samples; results
+`power_results.json`, logs `logs/power_metrics.txt`, `logs/power_phases.txt`):
+
+| one core, 20 s each | CPU power | time per step | energy per learning step |
+|---|---|---|---|
+| idle (baseline) | 0.11 W | - | - |
+| jar learning | **5.24 W** | 625 ns | **3.28 uJ** (3.21 uJ above idle) |
+| MLP learning (backprop) | 5.37 W | 640 ns | 3.43 uJ |
+
+- PASSED as specified: the jar learns on the fly within a 10 W cap (5.2 W on one laptop core), in
+  50 KB, using about 3 micro-joules per learning step; predictions right (memory < 100 KB, 1-50 uJ,
+  under 10 W, same order as the MLP). But it is only ~4% less energy per step than a small backprop MLP:
+  its 2.7x fewer multiply-adds do not show up as 2.7x less energy at this tiny size (fixed per-step
+  costs dominate). Measured on a laptop core, not on a microcontroller.
 
 ## 37. File map
 

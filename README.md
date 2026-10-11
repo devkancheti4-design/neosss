@@ -61,6 +61,14 @@ per-sample Python, not because it does more work; per image at inference it cost
   (ridge on words) keeps 97% of the big model's accuracy (84.4% vs 87.1%) with ~1/10,000 of its memory;
   the jar keeps 92% on GPT-2 features (79.7%) but only 72% on words (63.1%).
 
+### The user's four tests (`seq_test.py`, `flip_test.py`, `fragment_test.py`, `power_test.c`)
+| test | result |
+|---|---|
+| 1. never-ending sequence (10 tasks, no replay) | **passed**: task 1 bit-for-bit identical after 10 tasks; all 20 classes 86.5% (a CNN trained in sequence: task 1 99.9% -> 55-57%, all classes 10%) |
+| 2. logic flip (rule inverted mid-stream) | **failed**: the jar needed ~20,000 examples and never flipped back; an MLP adapted in 113 |
+| 4. fragments (objects only seen in pieces) | **failed**: linked groups near chance (15%), worse than no links (52%) |
+| 3. power cap | **passed**: learns on the fly at 5.2 W on one core, 3.3 micro-joules and 50 KB per learner; only ~4% less energy per step than a small backprop MLP |
+
 ### Learning new data without forgetting
 - **Hybrid** (cells relearn freely while developing; a cell freezes the moment anything reads it):
   best accuracy AND exact stability on 6 of 6 runs; after 5 more passes of learning, every read
