@@ -1566,7 +1566,68 @@ CLEAN, all four ports match the compiled tables, and all eight runs (relabel v1 
 0, 1 and control), started from another directory, rewrote byte-identical result files. The README lists
 the main jar's results for the four tests and the variant jar's results in a separate table.
 
-## 42. File map
+## 42. The Blind Sandbox Grid, small (experiment branch, 2026-10-11)
+
+The user's test, made small and fast: one never-reset stream on one core; the world changes without
+warning every 20,000 steps; the learner sees only a 20-number sensor reading, picks 1 of 4 actions, and
+gets a reward. Day 1: an 8x8 maze (shortest path 14). Day 2: balance a 2-joint arm (two coupled inverted
+pendula). Day 3: the arm with sensor noise and dead inputs (each reading zero with probability 0.2).
+Day 4: the Day 1 maze with reversed controls. World `sandbox_env.py`, test `sandbox_test.py`, variant
+`variant_jar/sandbox_variant.py`, predictions `PREDICTIONS_sandbox.md` and
+`variant_jar/predictions/PREDICTIONS_sandbox_variant.md` (commit 7ae4e20, after a smoke run, before the
+full runs), results `sandbox_results_s*.json`, `variant_jar/results/sandbox_variant_results_s*.json`,
+power `sandbox_power_results.json`. Checks before any learner ran: random reaches the goal in 10% of
+episodes and balances ~27 steps; a hand-written controller balances 200 / 200 steps on Day 2 and Day 3.
+The jar has NO reward law, so it learns by "keep what worked": an episode that beats the mean of the
+previous 20 has its moves taught to the concept law (reading -> action; loops erased; the last 10 moves
+before a fall dropped). It acts with the resonating cell's action and explores otherwise (and on 10% of
+steps). Settings fixed before the runs: rho 0.75, cap 2,000, epsilon 0.1.
+
+Last quarter of each day, seed 0 / seed 1 (maze: reached the goal, mean steps; arm: mean steps balanced
+of 200):
+
+| | main jar | variant jar (RELABEL v1 = v2 here) | Q-learning (tabular) | random |
+|---|---|---|---|---|
+| Day 1 maze (first quarter) | 97% / 99%, 25 / 19 steps | 97% / 100%, 28 / 17 | 97% / 98%, 30 / 31 | 19% / 12% |
+| Day 1 maze (last quarter) | 100% / 99%, 18 / 56 | 100%, 18 / 16 | 100%, 16 / 16 | 12% |
+| Day 2 arm | 38 / 29 | 40 / 21 | **57 / 46** | 28 / 25 |
+| Day 3 noisy arm | 33 / 34 | 34 / 37 | 28 / 28 | 26 / 27 |
+| Day 4 reversed maze | **0% / 0%** | **0% / 0%** | **100%, 16 / 16** | 4% |
+| maze probe (greedy) after Day 1 | 100% / 0% | 100% / 100% | 100% / 100% | - |
+| maze probe after Day 3 | 0% / 100% | 100% / 0% | 100% / 100% | - |
+| cells / taught moves | 1,061 / 22,567; 1,221 / 18,377 | 1,070 / 21,549 (6 relabels); 1,059 / 22,798 (10) | 1,224 / 1,236 states | - |
+
+Power (`sudo sh run_sandbox_power.sh`, the same stream with 100,000-step days, seed 0, one core; idle
+0.57 W):
+
+| | CPU power, mean (max) | time per step | energy per step |
+|---|---|---|---|
+| main jar | 5.99 W (6.81) | 69.5 us | 416 uJ |
+| variant jar v1 / v2 | 6.15 W (8.30) / 5.32 W (7.45) | 76.1 / 73.6 us | 468 / 392 uJ |
+| Q-learning | 6.51 W (4 samples only) | 13.5 us | 88 uJ |
+
+- The jar learns a new world quickly from nothing (the maze in its first quarter-day, a little faster
+  than Q-learning) and stays under the 10 W budget throughout (max 8.3 W). Everything else failed:
+  - Arm: barely above random, and below Q-learning.
+  - Noisy arm: at random level, like every learner.
+  - Reversed controls: never recovered, 0% on both seeds and both jars.
+  - Day 1 kept: not reliably (each jar lost the maze once in 2 seeds, at a greedy probe).
+  - Speed and energy: ~5x slower and ~5x more energy per step than tabular Q-learning.
+- Why Day 4 fails: with no reward law the jar learns only from episodes that went better than usual.
+  Under reversed controls every episode fails, so nothing is taught and RELABEL (variant) is never
+  reached; and every reading still resonates with a Day-1 cell, so the jar rarely explores.
+- Why Day 1 is not kept: the maze and the arm share the 20 sensor slots, so arm readings resonate with
+  maze cells (cosine >= 0.75) and the concept law LEARNs them into maze prototypes. Duplicated cells
+  from noisy kept episodes also make the greedy maze path fragile (seed 1 lost it already on Day 1).
+- Predictions: Day 1 >= 90% within 1.5x shortest (seed 0 right, seed 1 wrong: 56 steps); arm 30-80
+  (38 right, 29 just below); noisy arm near random (right); Day 4 jar fails / Q recovers (right);
+  Day 1 kept >= 80% (wrong); variant same as the main jar and Day 4 fails (right on Day 4; Days 1-3
+  differed slightly because of 6-10 relabels); under 10 W (right).
+- What the jar would need: a reward law (learn from failure as well as success, e.g. a REPEL toward
+  moves that preceded failure) and a way to keep separate worlds apart (the routing law's separate
+  pools, which kept tasks exactly in Test 1).
+
+## 43. File map
 
 | path | what |
 |---|---|
@@ -1574,6 +1635,7 @@ the main jar's results for the four tests and the variant jar's results in a sep
 | RESEARCH.md | this complete record |
 | dotlaw/originals/ | the five laws, verbatim as written by the superoptimizer |
 | dotlaw/*.c, *_table.txt | trimmed verified copies and their 256-act tables |
+| sandbox_env.py, sandbox_test.py, PREDICTIONS_sandbox.md, sandbox_results_s*.json, run_sandbox_power.sh, sandbox_power_results.json, logs/sandbox_* (variant: variant_jar/sandbox_variant.py and its predictions, results, logs) | the Blind Sandbox Grid (section 42) |
 | variant_jar/ | the variant jar: the main jar + RELABEL and BIND laws (verbatim laws, ports, tests, prompts, predictions, results, logs; section 41) |
 | tagnet.py, recursive_tag.py, core_tag.py, core_torch.py, live_tag.py, fluid_tag.py, hive_tag.py, progressive_tag.py | early tag-network learners |
 | chase_game.py, io_chase.py, time_bench*.py, tipping.py, jar_lm.py, nested_jar.py, fewshot.py, small_real.py | jar as reservoir / learner |

@@ -31,6 +31,10 @@ and its Python port in `variant_laws.py` matches the compiled table (`laws/<law>
 | variant jar, BIND v1 | 30% | 48% | 31.7% | 10.1% | 9.6% |
 | variant jar, BIND v2 | 22% | 37% | **44.9%** | 10.2% | **0.35%** |
 
+**Blind Sandbox Grid** (RESEARCH section 42): the same as the main jar on the maze, the arm and the
+noisy arm; reversed controls 0% (RELABEL is never reached, because no episode is good enough to be taught);
+6-10 relabels per run, 0 reverts; 5.3-6.2 W.
+
 Open: RELABEL is either fast but jumpy (v1) or calm but slow (v2); BIND v2 stops chance binding, but
 quarters shared by several classes still join them into one group.
 

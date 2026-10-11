@@ -71,6 +71,11 @@ All four were run a second time from scratch: every result reproduced exactly (R
 | 4. fragments (objects only seen in pieces) | **failed**: linked groups near chance (15%), worse than no links (52%) |
 | 3. power cap | **passed**: learns on the fly at 5.2 W on one core, 3.3 micro-joules and 50 KB per learner; only ~4% less energy per step than a small backprop MLP (rerun: 6.4 W, 7.6% less) |
 
+**The Blind Sandbox Grid (small; RESEARCH section 42).** One never-reset stream: maze, arm balance, noisy
+arm, maze with reversed controls, the day never announced. The jar learned the maze from nothing
+quickly and stayed under 10 W (6.0 W), but it was below Q-learning on the arm, never recovered from
+reversed controls (0%), and did not reliably keep the maze (it has no reward law yet).
+
 **The variant jar (kept separate, `variant_jar/`).** The same jar plus two extra laws, RELABEL (Test 2)
 and BIND (Test 4). It is another jar, not a change to this one; see `variant_jar/README.md`.
 
