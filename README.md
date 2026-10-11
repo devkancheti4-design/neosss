@@ -92,6 +92,13 @@ calm. No learner learned to fly (best ~2 of 10 s; a hand controller holds 10 s).
 jar did best in calm air (Day 3: 224 / 192 steps vs DQN 96 / 126; Q-table below random at 95-110 because
 its table never fills) and returned to its Day-1 level at once. Crosswinds: no learner beat random by much.
 
+**THE LIVING JAR (RESEARCH section 46).** Every cell carries the concept, rule, relate and ultimate laws:
+its own situation, its own rule for what its action does, its own links, its own proof. Before acting,
+cells imagine where their action leads and the best-predicted one answers. It works as a society (most
+drone answers came from imagined results) and keeps proven knowledge bit for bit even on continuous
+readings. But it does not yet beat the single-law jar: equal on the maze, worse on the arm (38 / 31 vs
+84 / 44) and in the drone (174 / 172 vs 213 / 178), and 5-8x slower.
+
 **The variant jar (kept separate, `variant_jar/`).** The same jar plus two extra laws, RELABEL (Test 2)
 and BIND (Test 4). It is another jar, not a change to this one; see `variant_jar/README.md`.
 

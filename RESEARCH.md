@@ -1779,7 +1779,64 @@ Mean flight in steps (of 1,000), seed 0 / seed 1:
   - Day-1 cells bit for bit: wrong (prototypes refined);
   - none near the hand controller: right.
 
-## 46. File map
+## 46. THE LIVING JAR: every cell carries all the laws (experiment branch, 2026-10-11)
+
+The user's design: the laws are not for one jar, but for each cell in it. `living_jar.py` builds one
+jar whose every cell runs the concept, rule, relate and ultimate (v2) laws on its own bytes (the exact
+tables). Each law owns one part of the cell:
+- concept law: the situation it stands for;
+- rule law: the shift its own action makes, i.e. what it imagines comes next;
+- relate law: links to the cells that came next;
+- ultimate law: its action, credit, proof, sleep and wake.
+THINKING: before acting, the top 3 resonating cells each predict where their action leads (rule
+APPLY, else a strong link) and the one predicted to land on the best-proven cell answers.
+Files: test `living_test.py`; predictions `PREDICTIONS_living.md` (commit f54cdab, after smoke runs,
+before the full runs); results `living_results_*.json`.
+Body choices stated before the runs:
+- dormant cells sit outside the concept competition;
+- proven cells are frozen for the concept law;
+- a newborn cell explores until a credited move gives it its action. In the first smoke, newborns took
+  a random action at once and the maze became a fixed loop (0%).
+
+Seed 0 / seed 1, against the single-law v2 jar (sections 44-45):
+
+| | living jar | v2 jar |
+|---|---|---|
+| sandbox Day 1 maze, first -> last quarter | 93% -> 100% (21 steps) / 100% -> 100% (19) | 92% -> 99% (39) / 100% -> 100% (19) |
+| Day 2 arm / Day 3 noisy arm (last quarter) | 38 / 31, 27 / 29 | 84 / 44, 29 / 29 |
+| Day 4 reversed maze | 0% / 0% | 0% / 0% |
+| Day 5 maze again, first quarter | 94% / 100% | 97% / 99% |
+| Day-1 VERIFIED cells unchanged at Day 5 | yes (27) / yes (32) | yes / yes |
+| control: stable after 90%, changes after | yes, 0 / yes, 0 | yes, 0 / yes, 0 |
+| drone Day 1 calm, last quarter | 174 / 172 | 213 / 178 |
+| drone Day 3 calm, first 10 -> last quarter | 158 -> 165 / 156 -> 169 | 177 -> 224 / 196 -> 192 |
+| drone Day-1 VERIFIED cells unchanged at Day 3 | **yes (14) / yes (15)** | no (prototypes refined) |
+| answers chosen by rule / link / resonance alone | sandbox 31k / 5k / 23k; drone 58k / 0.1k / 1.4k | - |
+| thinking overruled the closest cell | 1.6-1.8k (sandbox), 7.9-13.4k (drone) | - |
+| time per step | 135-206 us | 25-31 us |
+
+- The parts work together. The cells form their own situations, learn what their actions do (42-89
+  confirmed rules), link up (520+ links in the sandbox), and decide by imagined results (most answers
+  in the drone came through a cell's rule).
+- In this jar proven knowledge is exact even on continuous readings: the drone's Day-1 proven cells
+  were bit for bit unchanged, which the v2 jar did not achieve.
+- It did not beat the single-law jar:
+  - equal on the maze (a shorter path on seed 0: 21 vs 39 steps) and on the Day-5 return;
+  - worse on the arm (38 / 31 vs 84 / 44) and slightly worse in the drone (174 / 172 vs 213 / 178);
+  - 5-8x slower per step;
+  - still 0% under reversed controls (the same WAKE measurement as v2).
+  Imagination by one-step rules does not yet help balance tasks, where the next reading depends on
+  momentum more than on the push.
+- Predictions:
+  - Day 1 slower: wrong (93 / 100%, as fast as v2);
+  - arm 30-60: right;
+  - reversed 0%: right;
+  - Day 5 70-95%: right / better (100%);
+  - control changes 2-10%: wrong (0);
+  - drone about the same: right (slightly lower);
+  - not beating the single-law jar: right.
+
+## 47. File map
 
 | path | what |
 |---|---|
@@ -1791,6 +1848,7 @@ Mean flight in steps (of 1,000), seed 0 / seed 1:
 | prompts/ultimate_law_prompt.md, dotlaw/originals/ultimate.c (+ ultimate_paste.txt), dotlaw/ultimate_table.txt, ultimate_law.py, ultimate_test.py, PREDICTIONS_ultimate.md, ultimate_results_*.json, logs/ultimate_*, run_ultimate_power.sh | THE ULTIMATE LAW (section 43) |
 | prompts/ultimate_law_v2_prompt.md, dotlaw/originals/ultimate2.c, dotlaw/ultimate2_table.txt, ultimate_law.py (ultimate2_act), ultimate2_test.py, PREDICTIONS_ultimate2.md, ultimate2_results_*.json, logs/ultimate2_* | THE ULTIMATE LAW v2 (section 44) |
 | drone_env.py, drone_test.py, PREDICTIONS_drone.md, drone_results_s*.json, logs/drone_s*.log | the drone wind tunnel (section 45) |
+| living_jar.py, living_test.py, PREDICTIONS_living.md, living_results_*.json, logs/living_* | THE LIVING JAR: every cell carries all the laws (section 46) |
 | variant_jar/ | the variant jar: the main jar + RELABEL and BIND laws (verbatim laws, ports, tests, prompts, predictions, results, logs; section 41) |
 | tagnet.py, recursive_tag.py, core_tag.py, core_torch.py, live_tag.py, fluid_tag.py, hive_tag.py, progressive_tag.py | early tag-network learners |
 | chase_game.py, io_chase.py, time_bench*.py, tipping.py, jar_lm.py, nested_jar.py, fewshot.py, small_real.py | jar as reservoir / learner |
