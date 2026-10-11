@@ -1266,7 +1266,60 @@ jar: every response, update, code and concept comparison).
   its 10-per-class labelled cost was 0.33 G, above the predicted < 0.1 G (the 100 images' feature codes
   count too).
 
-## 33. File map
+## 33. Adapting a language model: the jar vs LoRA (Soup's method) (experiment branch, 2026-10-11)
+
+Predictions: `PREDICTIONS_lm_adapt.md` (commit 0b6d23e, before any run). Script `lm_adapt.py`, results
+`lm_adapt_results.json`, log `logs/lm_adapt.log`. Qwen2.5-Coder-0.5B (494 M parameters, frozen) on the
+Mac's GPU, IMDB sentiment, first 256 tokens per review; settings picked on validation.
+
+| | full data (25,000 test) | 16 per class (5,000 test, 10 draws) |
+|---|---|---|
+| zero-shot prompting (no training) | - | **87.06%** |
+| linear probe, ridge (no gradients) | **90.41%** (layer 12) | 78.30% |
+| jar, concept cells (no gradients) | 81.38% (layer 20, 2,000 cells) | 66.71% +- 2.00 |
+| LoRA (gradients) | not run (stopped by the user's request) | practice validation 66.57% (lr 1e-4) / 71.92% (lr 1e-3); test draws not run |
+
+- The jar lost here: below the linear probe and below simply asking the model; both its numbers fell
+  below the predicted ranges (84-89%, 68-82%). The probe (88-92%: 90.41%) and the 16-per-class probe
+  (60-80%: 78.30%) matched predictions; zero-shot beat its range (65-85%: 87.06%).
+- Likely cause, a body choice: concept cells compare raw cosines, and a language model's hidden states
+  have a few very large dimensions that dominate them; the probe standardizes every dimension. Section
+  34 standardizes GPT-2's features and the jar reaches ~80% there; standardized Qwen features are not
+  yet tested directly.
+- The user stopped LoRA after ~1.6 hours to start the test of section 34.
+
+## 34. A big model teaches, a small student replaces it on the laptop (experiment branch, 2026-10-11)
+
+The user's idea: the jar as the part that gives a laptop a big model's ability without downloading or
+running the big model. Tested as distillation: the big model answers once, a small no-gradient student
+learns the answers, afterwards only the student runs. Predictions: `PREDICTIONS_distill.md` (commit
+ee5a69f, before any run). Script `distill.py`, results `distill_results.json`, log `logs/distill.log`.
+Teacher: Qwen2.5-Coder-0.5B asked zero-shot, labelling 25,000 UNLABELLED IMDB reviews (31 min on the
+Mac's GPU); no human label is used to train students or to choose their settings (agreement with the
+teacher on 2,500 held-out teacher-labelled reviews). Test: 5,000 human-labelled test reviews.
+
+| on the laptop | test accuracy | share of teacher's | memory to run | multiply-adds per review |
+|---|---|---|---|---|
+| teacher, 0.5 B model | 87.06% | 100% | 0.99 GB | 72.8 G (0.085 s on the CPU) |
+| **ridge on words**, taught by the teacher | **84.44%** | **97%** | **< 0.1 MB** | **16 k** |
+| naive Bayes on words, taught | 79.30% | 91% | < 0.1 MB | 16 k |
+| jar on words, taught | 63.10% | 72% | 66 MB | 16.4 M |
+| ridge on GPT-2 (124 M), taught | 85.32% | 98% | 0.25 GB | 17.1 G |
+| jar on GPT-2, taught | 79.72% | 92% | 0.25 GB | 17.1 G |
+| same students on HUMAN labels | ridge words 85.40, NB 79.16, jar words 63.00, ridge GPT-2 86.86, jar GPT-2 80.12% | | | |
+
+- The idea works: a student with NO neural network at all (ridge on hashed words) keeps 97% of the
+  big model's accuracy with ~1/10,000 of its memory and ~1/4,500,000 of its multiply-adds, learning
+  only from the big model's answers. Learning from the teacher cost only 0-1.5 points against learning
+  from human labels.
+- The jar is not the best student here: on words it keeps only 72% (prototype comparison of whole
+  reviews' word vectors is weak; it hit the 2,000-cell cap at the loosest setting); on standardized
+  GPT-2 features 92%, still 5.6 points below ridge on the same features.
+- Predictions: right on the teacher, ridge on words (82-86%: 84.44), jar on GPT-2 (76-84%: 79.72), jar
+  memory and multiply-adds; wrong on the jar on words (76-83%: 63.10) and naive Bayes (82-86%: 79.30),
+  and the human-label advantage was smaller than predicted (0-1.5 vs 1-4 points).
+
+## 35. File map
 
 | path | what |
 |---|---|
@@ -1295,6 +1348,8 @@ jar: every response, update, code and concept comparison).
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| PREDICTIONS_lm_adapt.md, lm_adapt.py, lm_adapt_results.json, logs/lm_adapt.log | adapting a language model (section 33) |
+| PREDICTIONS_distill.md, distill.py, distill_results.json, logs/distill.log | big model teaches, small student replaces it (section 34) |
 | PREDICTIONS_cpu_bench.md, bench_cpu.py, bench_cpu_results.json, logs/bench_cpu.log | CPU benchmark (section 32) |
 | PREDICTIONS_online_union.md, online_results_*_union.json, online_state_*.pt, logs/online_union_*.log | appended view and two-stage judging (section 30) |
 | ff_continual.py, PREDICTIONS_ff_continual.md, ff_continual_*.json, logs/ff_continual_*.log | Forward-Forward forgetting test (section 29) |

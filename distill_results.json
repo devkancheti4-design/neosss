@@ -1,0 +1,90 @@
+{
+ "teacher": {
+  "test_accuracy": 0.8706,
+  "macs_per_token": 357898112,
+  "tokens_per_review": 203.5002,
+  "weights_gb_fp16": 0.988065536,
+  "cpu_latency_one_review_s": 0.08493375778198242,
+  "labelling_wall_s": 1862.587999343872
+ },
+ "words": {
+  "jar_c": {
+   "rho": 0.2,
+   "passes": 1,
+   "cells": 2000,
+   "val": 0.6251999735832214,
+   "test": 0.6309999823570251,
+   "agree": 0.6168000102043152
+  },
+  "ridge_c": {
+   "lambda": 10.0,
+   "test": 0.8443999886512756,
+   "agree": 0.8090000152587891
+  },
+  "nb_c": {
+   "alpha": 0.1,
+   "test": 0.7929999828338623,
+   "agree": 0.7635999917984009
+  },
+  "jar_h": {
+   "rho": 0.3,
+   "passes": 2,
+   "cells": 2000,
+   "val": 0.6687999963760376,
+   "test": 0.6299999952316284,
+   "agree": 0.6218000054359436
+  },
+  "ridge_h": {
+   "lambda": 10.0,
+   "test": 0.8539999723434448,
+   "agree": 0.8098000288009644
+  },
+  "nb_h": {
+   "alpha": 1.0,
+   "test": 0.7915999889373779,
+   "agree": 0.7554000020027161
+  },
+  "runtime": {
+   "jar_memory_mb": 65.536,
+   "jar_macs_per_review": 16384000,
+   "featurize_ms": 0.1379251480102539,
+   "feature_build_s": 5.11880898475647
+  }
+ },
+ "gpt2": {
+  "jar_c": {
+   "rho": 0.4,
+   "passes": 2,
+   "cells": 2000,
+   "val": 0.7720000147819519,
+   "test": 0.7972000241279602,
+   "agree": 0.7893999814987183
+  },
+  "ridge_c": {
+   "lambda": 0.1,
+   "test": 0.8532000184059143,
+   "agree": 0.8597999811172485
+  },
+  "jar_h": {
+   "rho": 0.4,
+   "passes": 2,
+   "cells": 2000,
+   "val": 0.8131999969482422,
+   "test": 0.8011999726295471,
+   "agree": 0.781000018119812
+  },
+  "ridge_h": {
+   "lambda": 0.1,
+   "test": 0.8686000108718872,
+   "agree": 0.847599983215332
+  },
+  "runtime": {
+   "gpt2_weights_gb_fp16": 0.248879616,
+   "gpt2_macs_per_token": 85056000,
+   "tokens_per_review": 201.1458,
+   "layer": 9,
+   "feature_wall_s": 1035.1463322639465,
+   "jar_cells_macs_per_review": 1536000
+  }
+ }
+}

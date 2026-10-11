@@ -54,6 +54,13 @@ With 10 examples per class the jar is the most accurate (88.9% vs CNN 82.8%, For
 with 90x less labelled compute than the CNN. Its wall-clock is slow because the current code is
 per-sample Python, not because it does more work; per image at inference it costs more than an MLP.
 
+### Language models (Qwen2.5-0.5B, IMDB sentiment; `lm_adapt.py`, `distill.py`)
+- Adapting the frozen model: the jar lost (81.4% full data, 66.7% with 16 per class) to a linear probe
+  (90.4% / 78.3%) and to simply asking the model (87.1%); the likely cause is unscaled features.
+- A big model teaching a laptop student (no human labels): a no-gradient student with NO neural network
+  (ridge on words) keeps 97% of the big model's accuracy (84.4% vs 87.1%) with ~1/10,000 of its memory;
+  the jar keeps 92% on GPT-2 features (79.7%) but only 72% on words (63.1%).
+
 ### Learning new data without forgetting
 - **Hybrid** (cells relearn freely while developing; a cell freezes the moment anything reads it):
   best accuracy AND exact stability on 6 of 6 runs; after 5 more passes of learning, every read

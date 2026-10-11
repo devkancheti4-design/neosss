@@ -1,0 +1,27 @@
+[distill] phase teacher  (0s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:40,  2.87it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 756.52it/s]
+[distill] teacher answered c_tr: 22500 reviews, 4611365 tokens, 1384s, 51.8% positive  (1398s)
+[distill] teacher answered c_val: 2500 reviews, 508241 tokens, 159s, 50.4% positive  (1557s)
+[distill] teacher answered test: 5000 reviews, 1017501 tokens, 319s, 52.3% positive  (1877s)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3564.32it/s]
+[distill] teacher test accuracy 87.06%, CPU latency per review 0.08s  (1878s)
+[distill] phase words  (1878s)
+[distill] words jar, taught by the teacher: test 63.10%, agrees with teacher 61.68% (2000 cells, rho 0.2)  (2706s)
+[distill] words ridge, taught by the teacher: test 84.44%  (2728s)
+[distill] words naive Bayes, taught by the teacher: test 79.30%  (2728s)
+[distill] words jar, human labels: test 63.00%, agrees with teacher 62.18% (2000 cells, rho 0.3)  (3577s)
+[distill] words ridge, human labels: test 85.40%  (3599s)
+[distill] words naive Bayes, human labels: test 79.16%  (3599s)
+[distill] phase gpt2  (3601s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 106/148 [00:00<00:00, 983.49it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 700.27it/s]
+[distill] GPT-2 features c_tr: 22500 reviews (355s)  (3974s)
+[distill] GPT-2 features c_val: 2500 reviews (396s)  (4015s)
+[distill] GPT-2 features h_tr: 22500 reviews (765s)  (4384s)
+[distill] GPT-2 features h_val: 2500 reviews (806s)  (4424s)
+[distill] GPT-2 features test: 5000 reviews (887s)  (4506s)
+[distill] gpt2 jar, taught by the teacher: test 79.72%, agrees with teacher 78.94% (2000 cells, rho 0.4)  (4584s)
+[distill] gpt2 ridge, taught by the teacher: test 85.32%  (4585s)
+[distill] gpt2 jar, human labels: test 80.12%, agrees with teacher 78.10% (2000 cells, rho 0.4)  (4654s)
+[distill] gpt2 ridge, human labels: test 86.86%  (4654s)
+[distill] done  (4654s)
