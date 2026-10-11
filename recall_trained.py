@@ -27,7 +27,8 @@ import recall_test as rt
 
 N = int(os.environ.get("PLAYERS", 64))       # players per jar (default 64)
 TICKS, SETTLE, LAM = 3, 60, 30.0
-LEAD, FLEE, FEAR, CATCH, V_HUNT, V_FREE = 3.0, 0.03, 0.3, 0.05, 0.07, 0.075
+LEAD = float(os.environ.get("LEAD", "3.0"))           # lookahead: chasers aim where the free player WILL be
+FLEE, FEAR, CATCH, V_HUNT, V_FREE = 0.03, 0.3, 0.05, 0.07, 0.075
 
 
 def settings(theta):
