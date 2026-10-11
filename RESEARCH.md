@@ -1429,7 +1429,7 @@ Power, measured by the user with `sudo sh run_power.sh` (powermetrics, 1-second 
   its 2.7x fewer multiply-adds do not show up as 2.7x less energy at this tiny size (fixed per-step
   costs dominate). Measured on a laptop core, not on a microcontroller.
 
-## 37. The relabel law (Test 2 again) and the bind law (Test 4 again) (experiment branch, 2026-10-11)
+## 37. The relabel law (Test 2 again) and the bind law (Test 4 again) -- variant jar (experiment branch, 2026-10-11)
 
 Laws: `dotlaw/originals/relabel.c`, `bind.c` (from `prompts/relabel_law_prompt.md`, `bind_law_prompt.md`),
 self-checks CLEAN; ports `laws_extra.py` match the compiled C on all 256 bytes. Predictions:
@@ -1466,7 +1466,7 @@ unchanged, and the flips were still followed (717 / 890 examples).
   own V-proposal named exactly this (PERSIST: BEYOND at two successive evaluations; EXCESS2: n_ij >= 2E).
   Predictions right on K1-K3 (fail), K4 fail (predicted coin flip), K5.
 
-## 38. The relabel law v2 (Test 2 again) (experiment branch, 2026-10-11)
+## 38. The relabel law v2 (Test 2 again) -- variant jar (experiment branch, 2026-10-11)
 
 Law: `dotlaw/originals/relabel2.c` (from `prompts/relabel_law_v2_prompt.md`), self-check CLEAN (adds body
 fact B6 UNDONE => WINNER); port in `laws_extra.py` matches the compiled C on all 256 bytes. Predictions:
@@ -1498,7 +1498,7 @@ fact B6 UNDONE => WINNER); port in `laws_extra.py` matches the compiled C on all
   the confirmation must be quick to collect (e.g. counted in the region, not per cell) for flips to
   spread fast.
 
-## 39. The bind law v2 (Test 4 again) (experiment branch, 2026-10-11)
+## 39. The bind law v2 (Test 4 again) -- variant jar (experiment branch, 2026-10-11)
 
 Law: `dotlaw/originals/bind2.c` (from `prompts/bind_law_v2_prompt.md`), self-check CLEAN (partition PASS
 158, BIND 2, DROP 32, HOLD 32, UNBIND 32; MATURE inert); port in `laws_extra.py` matches the compiled C on
@@ -1554,7 +1554,19 @@ control). The first run's result files were backed up to `~/neosss_backups/run1_
   (first run: 4.5%). The absolute watts were ~1.1 W higher on both, with a noisier idle baseline, so
   the background load differed between the runs; the jar < MLP ordering held in both.
 
-## 41. File map
+## 41. The variant jar, kept separate (experiment branch, 2026-10-11)
+
+At the user's request the jar with the RELABEL and BIND laws is a separate jar, a VARIANT, not a change
+to the main jar. Everything of sections 37-39 moved (with git history) into `variant_jar/`:
+`laws_extra.py` -> `variant_jar/variant_laws.py`; `relabel*.c`, `bind*.c` and their tables ->
+`variant_jar/laws/`; the four test scripts -> `variant_jar/`; prompts, predictions, results and logs
+into `variant_jar/prompts/`, `predictions/`, `results/`, `logs/`. The main jar imports nothing from it;
+the variant imports the main jar's modules and data. After the move all four laws' self-checks are
+CLEAN, all four ports match the compiled tables, and all eight runs (relabel v1 / v2; bind v1 / v2 seeds
+0, 1 and control), started from another directory, rewrote byte-identical result files. The README lists
+the main jar's results for the four tests and the variant jar's results in a separate table.
+
+## 42. File map
 
 | path | what |
 |---|---|
@@ -1562,6 +1574,7 @@ control). The first run's result files were backed up to `~/neosss_backups/run1_
 | RESEARCH.md | this complete record |
 | dotlaw/originals/ | the five laws, verbatim as written by the superoptimizer |
 | dotlaw/*.c, *_table.txt | trimmed verified copies and their 256-act tables |
+| variant_jar/ | the variant jar: the main jar + RELABEL and BIND laws (verbatim laws, ports, tests, prompts, predictions, results, logs; section 41) |
 | tagnet.py, recursive_tag.py, core_tag.py, core_torch.py, live_tag.py, fluid_tag.py, hive_tag.py, progressive_tag.py | early tag-network learners |
 | chase_game.py, io_chase.py, time_bench*.py, tipping.py, jar_lm.py, nested_jar.py, fewshot.py, small_real.py | jar as reservoir / learner |
 | finetune.py, jar_law.py, jar_dir.py, jar_dir2.py | jar as fine-tuner with laws |

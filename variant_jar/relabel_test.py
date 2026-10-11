@@ -1,11 +1,15 @@
-"""Test 2 again, with THE RELABEL LAW (prompts/relabel_law_prompt.md; predictions PREDICTIONS_relabel_bind.md).
-   python3 relabel_test.py        (SMOKE=1: tiny bug-check run)
+"""Test 2 again, with THE RELABEL LAW (variant_jar/prompts/relabel_law_prompt.md; predictions variant_jar/predictions/PREDICTIONS_relabel_bind.md).
+   python3 variant_jar/relabel_test.py        (SMOKE=1: tiny bug-check run)
 Same stream as flip_test.py: MNIST on the jar's patch features, rule even -> RIGHT for 20,000 examples,
 inverted for 20,000, back for 20,000; predict, then learn. The relabel law runs for the winning cell
 before the concept law. Also: K4 (5% label noise, no flip) and K5 (protected cells unchanged).
 """
-import json
 import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the main jar's modules
+os.chdir(sys.path[0])                                                             # and its data
+
+import json
 import time
 from collections import deque
 
@@ -14,7 +18,7 @@ import torch
 
 import bench_real as br
 import concept_jar as cj
-import laws_extra as le
+import variant_laws as le
 import online_test as ot
 
 SMOKE = os.environ.get("SMOKE") == "1"
@@ -115,5 +119,5 @@ out["protected_check"] = {"protected_cells": c["protected_cells"], "unchanged_bi
                           **report(c["right"])}
 log(f"K5 protected 5% of cells after phase A: {out['protected_check']}")
 if not SMOKE:
-    json.dump(out, open("relabel_results.json", "w"), indent=1)
+    json.dump(out, open("variant_jar/results/relabel_results.json", "w"), indent=1)
 log("done")

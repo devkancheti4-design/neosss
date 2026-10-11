@@ -1,14 +1,17 @@
-"""Test 4 again, with THE BIND LAW (prompts/bind_law_prompt.md; predictions PREDICTIONS_relabel_bind.md).
-   SEED=0 python3 bind_test.py [control]      (SMOKE=1: tiny bug-check run)
+"""Test 4 again, with THE BIND LAW (variant_jar/prompts/bind_law_prompt.md; predictions variant_jar/predictions/PREDICTIONS_relabel_bind.md).
+   SEED=0 python3 variant_jar/bind_test.py [control]      (SMOKE=1: tiny bug-check run)
 Same stream as fragment_test.py (Fashion-MNIST quarters, 2 objects per window, a quarter missing with
 probability 1/4, no labels). Before the relate law, the bind law runs for every link slot; macro-
 concepts are built from BOUND links only. "control": every window's quarters come from 8 different
 random objects (no real object), for K4.
 """
-import json
-import math
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the main jar's modules
+os.chdir(sys.path[0])                                                             # and its data
+
+import json
+import math
 import time
 
 import numpy as np
@@ -17,7 +20,7 @@ from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
 import concept_jar as cj
 import fashion_data as fd
-import laws_extra as le
+import variant_laws as le
 import relate_jar as rj
 
 SMOKE = os.environ.get("SMOKE") == "1"
@@ -153,5 +156,5 @@ if not CONTROL:
     for k in ("jar_bound_macro", "no_links_top_left", "bound_links_joining_two_classes", "completion_bound"):
         log(f"{k}: {res[k]}")
 if not SMOKE:
-    json.dump(res, open(f"bind_results_s{SEED}{'_control' if CONTROL else ''}.json", "w"), indent=1)
+    json.dump(res, open(f"variant_jar/results/bind_results_s{SEED}{'_control' if CONTROL else ''}.json", "w"), indent=1)
 log("done")

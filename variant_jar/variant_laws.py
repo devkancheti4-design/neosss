@@ -1,5 +1,5 @@
-"""Ports of THE RELABEL LAW (dotlaw/originals/relabel.c) and THE BIND LAW (dotlaw/originals/bind.c),
-each checked against its compiled C table on all 256 bytes (dotlaw/relabel_table.txt, bind_table.txt)."""
+"""Ports of THE RELABEL LAW (variant_jar/laws/relabel.c) and THE BIND LAW (variant_jar/laws/bind.c),
+each checked against its compiled C table on all 256 bytes (variant_jar/laws/*_table.txt)."""
 import torch
 
 R_PASS, RELABEL, R_HOLD = range(3)
@@ -33,7 +33,7 @@ R2_PASS, R2_RELABEL, R2_HOLD, R2_REVERT = range(4)
 
 
 def relabel2_act(x):
-    """Exact port of relabel2_act() in dotlaw/originals/relabel2.c (checked on all 256 bytes)."""
+    """Exact port of relabel2_act() in variant_jar/laws/relabel2.c (checked on all 256 bytes)."""
     x &= 0xFF
     a, b, c = x & 0x20, x & 0x01, x & 0xC0
     m = (a >> 5) | (2 - (b + b)) | ((4 & (c - (c >> 6))) - (4 & (c - (c >> 5)))) | ((x & 0x40) >> 3) \
@@ -50,7 +50,7 @@ B2_PASS, B2_BIND, B2_DROP, B2_HOLD, B2_UNBIND = range(5)
 
 
 def bind2_act(x):
-    """Exact port of bind2_act() in dotlaw/originals/bind2.c (checked on all 256 bytes)."""
+    """Exact port of bind2_act() in variant_jar/laws/bind2.c (checked on all 256 bytes)."""
     x &= 0xFF
     g, u, h, d, b = x & 0x01, x & 0xC0, x & 0x40, x & 0x80, x & 0x1E
     m = ((g + 1) - (g + g)) | ((2 & (2 - (u >> 6))) - (2 & ((u - 2) >> 7))) | (h >> 4) | (d >> 4) \
