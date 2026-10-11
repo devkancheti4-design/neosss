@@ -189,7 +189,8 @@ class FullJar:
     name = "full_jar"
 
     def __init__(self, rng, D, A, cap, rho, code=None, raw=None, Draw=None, eps=0.1, rho_r=0.8, K=20, seed=0,
-                 rho_w=0.5, H=10, M=8, search_steps=3, speed=0.3, code_batch=None, scale=None, ablate=()):
+                 rho_w=0.5, H=10, M=8, search_steps=3, speed=0.3, code_batch=None, scale=None, ablate=(),
+                 ctl_mode="gate", think=1):
         self.rng, self.D, self.nA, self.cap, self.rho, self.eps, self.rho_r, self.K = rng, D, A, cap, rho, eps, rho_r, K
         self.code = code or (lambda s: s)
         self.raw = raw or (lambda s: s)
@@ -198,6 +199,7 @@ class FullJar:
         self.scale = scale if scale is not None else 1.0
         self.credit_w = {}
         self.ablate = set(ablate)                        # for diagnosis only: "overrule", "alarm", "worlds"
+        self.ctl_mode, self.think = ctl_mode, think      # version 1: "gate", 1
         self.H, self.M, self.search_steps, self.speed, self.seed = H, M, search_steps, speed, seed
         z = lambda dt=float: np.zeros(cap, dtype=dt)
         # ---- cells
@@ -519,11 +521,27 @@ class FullJar:
             self.pending = (c, z, a)
             return a
         a_ctl = int(self._policy(self.controller.numpy(), z))
+        if self.think > 1 and c >= 0 and self.action[c] >= 0:
+            cand = np.flatnonzero(sims >= self.rho)
+            cand = cand[np.argsort(-sims[cand], kind="stable")][: self.think]
+            cand = cand[self.action[cand] >= 0]
+            best, bscore = c, None
+            for k in cand.tolist():
+                a_k = int(self.action[k])
+                score = 0.0
+                if self.rcom[k, a_k] and self.nr[k, a_k] >= 3:
+                    land = self._cells_of(np.array([z + self.R[k, a_k]]))[0]
+                    score = float(self.credit[land] - self.fails[land]) if land >= 0 else 0.0
+                if bscore is None or score > bscore:
+                    best, bscore = k, score
+            c = best
         a_cell = int(self.action[c]) if c >= 0 and self.action[c] >= 0 else -1
         if a_cell < 0:
             # a newborn cell explores, unless the controller's imagined next step lands on a cell with a good record
             good = False
-            if c >= 0 and self.rcom[c, a_ctl] and self.nr[c, a_ctl] >= 3:
+            if self.ctl_mode == "half":
+                good = self.rng.random() < 0.5
+            elif self.ctl_mode == "gate" and c >= 0 and self.rcom[c, a_ctl] and self.nr[c, a_ctl] >= 3:
                 k = self._cells_of(np.array([z + self.R[c, a_ctl]]))[0]
                 good = k >= 0 and self._value(k) > self._value(c)          # the imagined next situation is better than this one
             a = a_ctl if good else int(self.rng.integers(self.nA))
