@@ -1,0 +1,5 @@
+[relabel] jar + relabel law, flip stream: {'phase_accuracy': [0.9715499877929688, 0.9561499953269958, 0.949150025844574], 'flip': {'first10': 0.0, 'first100': 0.14000000059604645, 'examples_to_90pct': 687}, 'flip_back': {'first10': 0.10000000149011612, 'first100': 0.25, 'examples_to_90pct': 931}, 'cells': 1520, 'relabels': 943}  (72s)
+[relabel] noise_concept_law_alone: {'accuracy_vs_true_rule': 0.9266999959945679, 'accuracy_on_clean_labels': 0.9265387654304504, 'cells': 2346, 'relabels': 0, 'relabel_share_of_cells': 0.0}  (84s)
+[relabel] noise_with_relabel: {'accuracy_vs_true_rule': 0.9025499820709229, 'accuracy_on_clean_labels': 0.9032989144325256, 'cells': 1229, 'relabels': 1516, 'relabel_share_of_cells': 1.2335231895850285}  (94s)
+[relabel] K5 protected 5% of cells after phase A: {'protected_cells': 25, 'unchanged_bit_for_bit': True, 'phase_accuracy': [0.9715499877929688, 0.9416499733924866, 0.935699999332428], 'flip': {'first10': 0.0, 'first100': 0.14000000059604645, 'examples_to_90pct': 717}, 'flip_back': {'first10': 0.20000000298023224, 'first100': 0.20000000298023224, 'examples_to_90pct': 890}}  (120s)
+[relabel] done  (120s)

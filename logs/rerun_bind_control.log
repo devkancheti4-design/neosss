@@ -1,0 +1,7 @@
+[bind s0 control] window 0: 6 concepts, links 6, bound 0  (1s)
+[bind s0 control] window 2000: 266 concepts, links 851, bound 32  (16s)
+[bind s0 control] window 4000: 388 concepts, links 1189, bound 75  (36s)
+[bind s0 control] window 6000: 501 concepts, links 1507, bound 114  (55s)
+[bind s0 control] window 8000: 599 concepts, links 1793, bound 150  (75s)
+[bind s0 control] stream done: {'seed': 0, 'control': True, 'quarter_concepts': 680, 'links': 2016, 'bound_links': 194, 'bound_share': 0.09623015873015874, 'acts_PASS_BIND_DROP_HOLD': [12053055, 194, 2362, 928313]}  (95s)
+[bind s0 control] done  (95s)
