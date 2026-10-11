@@ -81,6 +81,12 @@ world (SWITCH, SHELVE, WAKE). Self-check CLEAN, but on the Blind Sandbox it fail
 controls 0%, the returning maze 0%, and the plain maze collapsed on 3 of 4 runs. Cause: episode-level
 credit (a good cell is punished for a bad episode) and no way out when every episode fails.
 
+**THE ULTIMATE LAW v2 (RESEARCH section 44).** It passes K2 and K5: proven maze knowledge survived the
+arm days and the reversed maze bit for bit, and woke when the maze returned (97-99% at once, no
+relearning); the learned maze was never disturbed afterwards. The arm reached Q-learning's level (84 vs
+85, 44 vs 40). It still fails reversed controls (0%): shelved cells wake too early, so new cells never
+form.
+
 **The variant jar (kept separate, `variant_jar/`).** The same jar plus two extra laws, RELABEL (Test 2)
 and BIND (Test 4). It is another jar, not a change to this one; see `variant_jar/README.md`.
 

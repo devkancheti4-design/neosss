@@ -1681,7 +1681,54 @@ its random generator.)
   fail was right, but the bit-for-bit pass was wrong for 3 of 4 runs (cells lost VERIFIED, then
   switched).
 
-## 44. File map
+## 44. THE ULTIMATE LAW v2 on the Blind Sandbox (experiment branch, 2026-10-11)
+
+Law: `dotlaw/originals/ultimate2.c` (from `prompts/ultimate_law_v2_prompt.md`), saved verbatim (the paste was
+intact). Self-check CLEAN: partition PASS 34, REINFORCE 8, HOLD 200, SWITCH 2, SHELVE 2, WAKE 8, RELEASE 2,
+and the rules partition all 256 words. The superoptimizer cut the 10-rung act map into three bit lanes
+after posing it whole starved. Port `ultimate_law.ultimate2_act` matches the compiled table on all 256
+bytes. Test `ultimate2_test.py`. Predictions `PREDICTIONS_ultimate2.md` (commit abcabc6, after a smoke run,
+before the full runs). Results `ultimate2_results_s*.json`. Body choices stated before the runs:
+- the world reports SUCCESS / FAILURE (maze goal / step limit; arm alive at the limit / fall);
+- a dormant cell's would-have outcomes are kept by the body in a separate watch record, because HOLD
+  freezes the cell's own counters;
+- EXHAUSTED counts the action that failed now;
+- as in v1: latest-first recruiting, and 10% random steps.
+
+Seed 0 / seed 1 (maze: reached the goal; arm: steps balanced of 200):
+
+| | v1 | **v2** | Q-learning (same run) | target |
+|---|---|---|---|---|
+| Day 1 maze, first quarter (K6) | 61% / 88% | 92% / **100%** | 97% / 98% | >= 95% |
+| Day 1 maze, last quarter | 0% / 98% | **99% / 100%** (39 / 19 steps) | 100% (16) | - |
+| Day 2 arm, last quarter (K3) | 44 / 45 | **84 / 44** | 85 / 40 | >= Q |
+| Day 3 noisy arm (K4) | 33 / 38 | 29 / 29 | 27 / 26 | >= 35 |
+| Day 4 reversed maze (K1) | 0% / 0% | **0% / 0%** | 100% | >= 90% |
+| Day 5 maze again, first quarter (K2) | 0% / 0% | **97% / 99%** | 100% | >= 90% |
+| Day-1 VERIFIED cells unchanged at Day 5 (K2) | no / yes | **yes (27) / yes (25)** | - | yes |
+| control: stable after 90% (K5) | collapsed / yes | **yes / yes** | yes | yes |
+| control: SWITCH + SHELVE + RELEASE after 90% (K5) | - | **0 / 0** | - | < 2% of cells |
+| time per step | ~20 us | 24 / 25 us | ~12-15 us | - |
+
+- PASSED K2 and K5. Proven Day-1 knowledge survived the arm days and the reversed maze bit for bit,
+  and woke when the normal maze returned: 97-99% from the first quarter of Day 5, without relearning.
+  On the control the maze was learned and then never disturbed (0 changes).
+- K3: seed 1 beat Q-learning (44 vs 40); seed 0 missed it by 1 step (84 vs 85).
+- K6: seed 1 passed (100%); seed 0 missed (92%).
+- FAILED K1 (reversed controls still 0%) and K4 (noisy arm 29).
+- Why K1 fails: on Day 4 SHELVE and WAKE alternate (61 / 62 and 49 / 52 times) and nothing new is
+  learned (REINFORCE 0).
+  1. A shelved cell's readings go unanswered and are explored.
+  2. But the body counts a dormant cell as FAILED whenever the episode failed anywhere, so after 3
+     failed episodes of exploration it WAKES, answers wrongly again, and is shelved again.
+  3. Meanwhile no episode succeeds or beats a baseline of -200, so no candidate is ever recruited.
+  The WAKE fact should require that a REPLACEMENT cell answered its readings and failed, not merely
+  that the episode failed. That was my prompt's definition, not the law's.
+- Predictions: K1 fail (right; I expected some progress, there was none); K2 pass (right); K3 fail
+  (right on the verdict, wrong on the level: the arm reached Q-learning's level); K4 fail (right);
+  K5 pass (right); K6 fail (right; better than predicted, 92% / 100%).
+
+## 45. File map
 
 | path | what |
 |---|---|
@@ -1691,6 +1738,7 @@ its random generator.)
 | dotlaw/*.c, *_table.txt | trimmed verified copies and their 256-act tables |
 | sandbox_env.py, sandbox_test.py, PREDICTIONS_sandbox.md, sandbox_results_s*.json, run_sandbox_power.sh, sandbox_power_results.json, logs/sandbox_* (variant: variant_jar/sandbox_variant.py and its predictions, results, logs) | the Blind Sandbox Grid (section 42) |
 | prompts/ultimate_law_prompt.md, dotlaw/originals/ultimate.c (+ ultimate_paste.txt), dotlaw/ultimate_table.txt, ultimate_law.py, ultimate_test.py, PREDICTIONS_ultimate.md, ultimate_results_*.json, logs/ultimate_*, run_ultimate_power.sh | THE ULTIMATE LAW (section 43) |
+| prompts/ultimate_law_v2_prompt.md, dotlaw/originals/ultimate2.c, dotlaw/ultimate2_table.txt, ultimate_law.py (ultimate2_act), ultimate2_test.py, PREDICTIONS_ultimate2.md, ultimate2_results_*.json, logs/ultimate2_* | THE ULTIMATE LAW v2 (section 44) |
 | variant_jar/ | the variant jar: the main jar + RELABEL and BIND laws (verbatim laws, ports, tests, prompts, predictions, results, logs; section 41) |
 | tagnet.py, recursive_tag.py, core_tag.py, core_torch.py, live_tag.py, fluid_tag.py, hive_tag.py, progressive_tag.py | early tag-network learners |
 | chase_game.py, io_chase.py, time_bench*.py, tipping.py, jar_lm.py, nested_jar.py, fewshot.py, small_real.py | jar as reservoir / learner |
