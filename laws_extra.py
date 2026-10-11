@@ -28,3 +28,20 @@ def bind_act(x):
 
 RLB = torch.tensor([relabel_act(x) for x in range(256)])
 BND = torch.tensor([bind_act(x) for x in range(256)])
+
+R2_PASS, R2_RELABEL, R2_HOLD, R2_REVERT = range(4)
+
+
+def relabel2_act(x):
+    """Exact port of relabel2_act() in dotlaw/originals/relabel2.c (checked on all 256 bytes)."""
+    x &= 0xFF
+    a, b, c = x & 0x20, x & 0x01, x & 0xC0
+    m = (a >> 5) | (2 - (b + b)) | ((4 & (c - (c >> 6))) - (4 & (c - (c >> 5)))) | ((x & 0x40) >> 3) \
+        | (16 & ((x & 0x06) + ((x & 0x06) + (x & 0x06)))) \
+        | ((32 & (32 - ((x & 0x0A) << 2))) - (32 & ((x & 0x0A) - 1))) \
+        | ((64 & (64 - ((x & 0x12) << 2))) - (64 & ((x & 0x12) - 1))) | 128
+    p = _rung(m)
+    return (1 + ((4 - (p >> 1)) >> 2)) ^ ((4 - p) & (2 ^ (p >> 1)))
+
+
+RLB2 = torch.tensor([relabel2_act(x) for x in range(256)])
