@@ -45,3 +45,18 @@ def relabel2_act(x):
 
 
 RLB2 = torch.tensor([relabel2_act(x) for x in range(256)])
+
+B2_PASS, B2_BIND, B2_DROP, B2_HOLD, B2_UNBIND = range(5)
+
+
+def bind2_act(x):
+    """Exact port of bind2_act() in dotlaw/originals/bind2.c (checked on all 256 bytes)."""
+    x &= 0xFF
+    g, u, h, d, b = x & 0x01, x & 0xC0, x & 0x40, x & 0x80, x & 0x1E
+    m = ((g + 1) - (g + g)) | ((2 & (2 - (u >> 6))) - (2 & ((u - 2) >> 7))) | (h >> 4) | (d >> 4) \
+        | ((b & 16) - (b & (16 & (b + 2)))) | 32
+    p = _rung(m)
+    return (5 & (p | (p + 3))) - (p | ((5 - p) >> 2))
+
+
+BND2 = torch.tensor([bind2_act(x) for x in range(256)])
