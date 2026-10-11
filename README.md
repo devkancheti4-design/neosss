@@ -76,6 +76,11 @@ arm, maze with reversed controls, the day never announced. The jar learned the m
 quickly and stayed under 10 W (6.0 W), but it was below Q-learning on the arm, never recovered from
 reversed controls (0%), and did not reliably keep the maze (it has no reward law yet).
 
+**THE ULTIMATE LAW (RESEARCH section 43).** A law to learn from outcomes, adapt fast and keep every
+world (SWITCH, SHELVE, WAKE). Self-check CLEAN, but on the Blind Sandbox it failed K1-K6: reversed
+controls 0%, the returning maze 0%, and the plain maze collapsed on 3 of 4 runs. Cause: episode-level
+credit (a good cell is punished for a bad episode) and no way out when every episode fails.
+
 **The variant jar (kept separate, `variant_jar/`).** The same jar plus two extra laws, RELABEL (Test 2)
 and BIND (Test 4). It is another jar, not a change to this one; see `variant_jar/README.md`.
 

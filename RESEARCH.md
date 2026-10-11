@@ -1627,7 +1627,61 @@ Power (`sudo sh run_sandbox_power.sh`, the same stream with 100,000-step days, s
   moves that preceded failure) and a way to keep separate worlds apart (the routing law's separate
   pools, which kept tasks exactly in Test 1).
 
-## 43. File map
+## 43. THE ULTIMATE LAW on the Blind Sandbox (experiment branch, 2026-10-11)
+
+Law: `dotlaw/originals/ultimate.c` (from `prompts/ultimate_law_prompt.md`). The paste as received is kept
+verbatim as `ultimate_paste.txt`; the chat had eaten comment asterisks and added markdown fences, and only
+those were restored (the repaired copy equals the paste apart from asterisks, spaces and one newline).
+Self-check CLEAN: partition PASS 26, REINFORCE 10, HOLD 192, SWITCH 6, SHELVE 6, WAKE 16; every bit votes.
+Port `ultimate_law.py` matches the compiled table on all 256 bytes. Test `ultimate_test.py`. Predictions
+`PREDICTIONS_ultimate.md` (commit a6c661d, after smoke runs, before the full runs). Results:
+`ultimate_results_s*.json` and `logs/ultimate_s*.log`.
+- Streams: the prompt's K1-K7 stream (Days 1-5 of 20,000 steps; Day 5 = the normal maze again) and a
+  control (the maze alone for 80,000 steps), seeds 0 and 1.
+- Two runs: the law as specified, and PROPOSALS=1. The latter applies the law's own two proposals, which
+  its text names as risks but does not apply: STREAK counts only R <= m - 1 s, and SHIFT is two-sided.
+- Body choices stated before the runs: candidates are recruited latest first (loops erased); dormant
+  cells do not block recruiting.
+
+Last quarter of each day unless marked (maze: reached the goal; arm: steps balanced of 200), seed 0 / 1:
+
+| | as specified | PROPOSALS=1 | Q-learning | target |
+|---|---|---|---|---|
+| Day 1 maze, first quarter (K6) | 61% / 88% | 65% / 85% | 97% / 98% | >= 95% |
+| Day 1 maze, last quarter | **0%** / 98% | 3% / 0% | 100% | - |
+| Day 2 arm (K3) | 44 / 45 | 31 / 27 | 85 / 40 | >= 57 / 46 |
+| Day 3 noisy arm (K4) | 33 / 38 | 29 / 27 | 27 / 26 | >= 35 |
+| Day 4 reversed maze (K1) | **0% / 0%** | 0% / 0% | 100% | >= 90% |
+| Day 5 maze again, first quarter (K2) | **0% / 0%** | 0% / 0% | 100% | >= 90% |
+| Day-1 VERIFIED cells unchanged at Day 5 (K2) | no (3 of 4 switched) / yes (16) | no / no | - | yes |
+| control: after reaching 90%, never below 80% (K5) | never reached (collapsed to 0%) / **yes** | collapsed / collapsed | yes | yes |
+| control: SWITCH + SHELVE per cell (K5 < 0.02) | 3.96 / 24.8 | 7.96 / 8.70 | - | < 0.02 |
+(Q-learning's seed-0 arm differs from section 42, 85 vs 57, only because section 42's maze probes used
+its random generator.)
+
+- The law, as written and as built to the prompt's body, failed K1-K6 (K7, power, is measured below).
+  Its two proposals made things worse. Its own guarantees all held: no cell was changed by an episode
+  it did not answer, no VERIFIED cell was switched while VERIFIED, and prototypes never moved.
+- Why. The fault is in the measurements I specified in the prompt, not in the ladder:
+  1. Episode-level credit. Every cell that answered in an episode gets the episode's BETTER / WORSE,
+     so a correct cell is switched when the episode went badly for another reason. By chance ~40% of
+     episodes are WORSE, so STREAKs switch good cells; the broken path makes more episodes WORSE and
+     sets SHIFT, which switches every answering cell at once: a collapse (control seed 0, Day 1
+     seed 0, both proposal runs).
+  2. No way out of total failure. When every episode times out at -200, R equals the baseline, so
+     nothing is BETTER or WORSE and no act fires; and every reading still resonates, so the jar barely
+     explores. Days 4 and 5 and the collapsed controls stay at 0% for good.
+  3. WAKE never comes. Day 5 pays the same -200 as Day 4, so no SHIFT and the shelved Day-1 cells
+     sleep on (the law's own risk b, which a two-sided SHIFT does not help). VERIFIED is not a latch:
+     Day-1 cells lost it after later WORSE evaluations and were then switched (seed 0: 3 of 4).
+- What a next law needs: credit per cell, not per episode (did this cell's move bring the goal nearer,
+  or precede a fall?), an absolute failure fact (a timeout or a fall counts as failure whatever the
+  baseline), and an act to abstain when a cell's every action has failed, so the jar explores.
+- Predictions: K1 fail, K3 fail, K4 fail, K5 fail and K6 fail were right for both runs. K2: recall
+  fail was right, but the bit-for-bit pass was wrong for 3 of 4 runs (cells lost VERIFIED, then
+  switched).
+
+## 44. File map
 
 | path | what |
 |---|---|
@@ -1636,6 +1690,7 @@ Power (`sudo sh run_sandbox_power.sh`, the same stream with 100,000-step days, s
 | dotlaw/originals/ | the five laws, verbatim as written by the superoptimizer |
 | dotlaw/*.c, *_table.txt | trimmed verified copies and their 256-act tables |
 | sandbox_env.py, sandbox_test.py, PREDICTIONS_sandbox.md, sandbox_results_s*.json, run_sandbox_power.sh, sandbox_power_results.json, logs/sandbox_* (variant: variant_jar/sandbox_variant.py and its predictions, results, logs) | the Blind Sandbox Grid (section 42) |
+| prompts/ultimate_law_prompt.md, dotlaw/originals/ultimate.c (+ ultimate_paste.txt), dotlaw/ultimate_table.txt, ultimate_law.py, ultimate_test.py, PREDICTIONS_ultimate.md, ultimate_results_*.json, logs/ultimate_*, run_ultimate_power.sh | THE ULTIMATE LAW (section 43) |
 | variant_jar/ | the variant jar: the main jar + RELABEL and BIND laws (verbatim laws, ports, tests, prompts, predictions, results, logs; section 41) |
 | tagnet.py, recursive_tag.py, core_tag.py, core_torch.py, live_tag.py, fluid_tag.py, hive_tag.py, progressive_tag.py | early tag-network learners |
 | chase_game.py, io_chase.py, time_bench*.py, tipping.py, jar_lm.py, nested_jar.py, fewshot.py, small_real.py | jar as reservoir / learner |
