@@ -65,8 +65,8 @@ per-sample Python, not because it does more work; per image at inference it cost
 | test | result |
 |---|---|
 | 1. never-ending sequence (10 tasks, no replay) | **passed**: task 1 bit-for-bit identical after 10 tasks; all 20 classes 86.5% (a CNN trained in sequence: task 1 99.9% -> 55-57%, all classes 10%) |
-| 2. logic flip (rule inverted mid-stream) | **failed**: the jar needed ~20,000 examples and never flipped back; an MLP adapted in 113. With the new RELABEL law: 687 examples and it flips back (931), faster than logistic regression, still 6x slower than the MLP and too jumpy under noisy labels |
-| 4. fragments (objects only seen in pieces) | **failed**: linked groups near chance (15%), worse than no links (52%); the new BIND law did not fix it (10%: its chance test lets coincidences through) |
+| 2. logic flip (rule inverted mid-stream) | **failed**: the jar needed ~20,000 examples and never flipped back; an MLP adapted in 113. With the new RELABEL law: 687 examples and it flips back (931), faster than logistic regression, still 6x slower than the MLP and too jumpy under noisy labels. RELABEL v2: calm under noisy labels (92.6% vs 92.7% alone) but slower flips (1,241 / 3,006) |
+| 4. fragments (objects only seen in pieces) | **failed**: linked groups near chance (15%), worse than no links (52%); BIND law v1 did not fix it (10%: chance let through); BIND v2 stops chance binding (control 0.35% bound, was 9.6%) and lifts completion to 45%, but shared parts still fuse the groups (10%) |
 | 3. power cap | **passed**: learns on the fly at 5.2 W on one core, 3.3 micro-joules and 50 KB per learner; only ~4% less energy per step than a small backprop MLP |
 
 ### Learning new data without forgetting

@@ -1,0 +1,19 @@
+{
+ "seed": 0,
+ "control": true,
+ "eval_all": true,
+ "quarter_concepts": 680,
+ "links": 2017,
+ "bound_links": 5,
+ "bound_share": 0.002478929102627665,
+ "binds_ever": 16,
+ "acts_PASS_BIND_DROP_HOLD_UNBIND": [
+  12954016,
+  16,
+  3159,
+  23305,
+  11
+ ],
+ "M_mean": 1298.1805180518052,
+ "M_max": 2018
+}

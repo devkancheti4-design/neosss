@@ -1,0 +1,7 @@
+[bind2 s0_control_evalall] window 0: 6 concepts, links 6, bound 0, M 0, z_M 0.00  (0s)
+[bind2 s0_control_evalall] window 2000: 266 concepts, links 850, bound 2, M 850, z_M 4.72  (11s)
+[bind2 s0_control_evalall] window 4000: 388 concepts, links 1187, bound 3, M 1187, z_M 4.79  (25s)
+[bind2 s0_control_evalall] window 6000: 501 concepts, links 1507, bound 4, M 1507, z_M 4.84  (40s)
+[bind2 s0_control_evalall] window 8000: 599 concepts, links 1793, bound 2, M 1793, z_M 4.87  (56s)
+[bind2 s0_control_evalall] stream done: {'seed': 0, 'control': True, 'eval_all': True, 'quarter_concepts': 680, 'links': 2017, 'bound_links': 5, 'bound_share': 0.002478929102627665, 'binds_ever': 16, 'acts_PASS_BIND_DROP_HOLD_UNBIND': [12954016, 16, 3159, 23305, 11], 'M_mean': 1298.1805180518052, 'M_max': 2018}  (73s)
+[bind2 s0_control_evalall] done  (73s)

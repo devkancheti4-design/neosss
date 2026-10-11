@@ -1,0 +1,37 @@
+{
+ "seed": 1,
+ "control": false,
+ "eval_all": false,
+ "quarter_concepts": 786,
+ "links": 2068,
+ "bound_links": 434,
+ "bound_share": 0.20986460348162475,
+ "binds_ever": 441,
+ "acts_PASS_BIND_DROP_HOLD_UNBIND": [
+  289253,
+  441,
+  867,
+  133252,
+  7
+ ],
+ "M_mean": 42.4032016008004,
+ "M_max": 64,
+ "jar_bound_macro": {
+  "groups": 38,
+  "purity": 0.1082,
+  "nmi": 0.016582795945709376,
+  "ari": 5.642312460655462e-05
+ },
+ "no_links_top_left": {
+  "groups": 95,
+  "purity": 0.5401,
+  "nmi": 0.4530016893959749,
+  "ari": 0.2851811516891543
+ },
+ "largest_macro_cells": 127,
+ "bound_links_joining_two_classes": 0.39631336405529954,
+ "completion_bound": {
+  "followed": 7452,
+  "same_class": 0.4346484165324745
+ }
+}

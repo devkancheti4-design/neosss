@@ -1498,7 +1498,40 @@ fact B6 UNDONE => WINNER); port in `laws_extra.py` matches the compiled C on all
   the confirmation must be quick to collect (e.g. counted in the region, not per cell) for flips to
   spread fast.
 
-## 39. File map
+## 39. The bind law v2 (Test 4 again) (experiment branch, 2026-10-11)
+
+Law: `dotlaw/originals/bind2.c` (from `prompts/bind_law_v2_prompt.md`), self-check CLEAN (partition PASS
+158, BIND 2, DROP 32, HOLD 32, UNBIND 32; MATURE inert); port in `laws_extra.py` matches the compiled C on
+all 256 bytes. Predictions: `PREDICTIONS_bind2.md` (commit 06d601e, after a smoke run, before the full
+runs). Test `bind2_test.py`, results `bind2_results_*.json`; same streams as v1. Body: the slots of the
+cells active in a window are evaluated (M ~ 42 per window, z_M ~ 4.1); `EVAL=all` (every slot, every
+window, v1's schedule; M ~ 1,270, z_M ~ 4.9) was run as a sensitivity check.
+
+| | v1 seed 0 | **v2 seed 0** | **v2 seed 1** | v2 seed 0, EVAL=all |
+|---|---|---|---|---|
+| links / bound | 1,955 / 590 (30%) | 1,955 / 429 (22%) | 2,068 / 434 (21%) | 1,955 / 409 (21%) |
+| bound links joining two classes (K3 < 10%) | 48.3% | 37.3% | 39.6% | 36.2% |
+| completion via a bound link, same class (K2 >= 50%) | 31.7% | 44.9% | 43.5% | 44.5% |
+| macro-concepts: groups, purity, NMI (K1 > 52.1%, 0.44) | 9, 10.1%, 0.003 | 10, 10.2%, 0.003 | 38, 10.8%, 0.017 | 10, 10.2%, 0.003 |
+| largest macro-concept (cells) | - | 130 | 127 | 131 |
+| no links: purity, NMI | 52.1%, 0.44 | 52.1%, 0.44 | 54.0%, 0.45 | 52.1%, 0.44 |
+| control (no real objects): links bound (K4 < 1%) | 9.6% | **0.35%** (7 of 2,017) | - | 0.25% |
+UNBIND fired 5-15 times per run (15 in the control).
+
+- K4 PASS: chance no longer binds (0.35% vs 9.6%, a 27x drop). K2 and K3 FAIL but moved the right way
+  (completion 45% vs 32%, cross-class 37% vs 48%). K1 FAIL: macro-concepts still fuse into one giant
+  group (purity 10%). K5 PASS (both seeds near 10%).
+- Why K1 still fails: chance is now filtered out, so the remaining cross-class links are mostly REAL
+  co-occurrences. Some quarter concepts are shared by several classes (a sleeve or collar quarter of
+  shirt / pullover / coat; a sole quarter of sandal / sneaker / boot), so they truly co-occur with
+  quarters of each class. Macro-concepts are then the transitive closure (union-find) of bound links, and
+  one bridge merges two whole groups; with ~37% bridges everything joins (largest group 130 cells). The
+  fault is now in how groups are formed, not in the bind test: a shared part should not glue the wholes.
+- The schedule choice made no difference (EVAL=all: same numbers within 1-2 points).
+- Predictions: K1 fail (right; but I expected the giant fusion to go, and it did not), K2 40-50% (right,
+  44.9%), K3 25-35% (fail right, actual 37-40%), K4 pass (right), K5 pass (right).
+
+## 40. File map
 
 | path | what |
 |---|---|
