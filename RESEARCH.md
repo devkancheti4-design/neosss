@@ -1836,7 +1836,42 @@ Seed 0 / seed 1, against the single-law v2 jar (sections 44-45):
   - drone about the same: right (slightly lower);
   - not beating the single-law jar: right.
 
-## 47. File map
+## 47. Which laws are for the jar and which are for its cells (experiment branch, 2026-10-11)
+
+The user: some laws are for cells, some are for the jar. From each law's own header (its unit) and
+the facts it reads:
+
+| level | law | written for | governs | last used |
+|---|---|---|---|---|
+| JAR | dot | ONE dot of the jar at one step | when a dot acts: RESTART / DRIFT / PREDICT / PROMOTE (the jar's search physics) | sections 4.3, 25 (fine-tuning) |
+| JAR | direction v1 / v2 | ONE hunter dot before it moves | where and how far it moves (the jar's gradient-free search direction) | sections 4.3, 25 |
+| JAR | memory | ONE dot at one step of the RUNNING jar | dots that TAKE, HOLD and RELEASE a symbol (the jar's working memory) | sections 3, 11, 12 (30/30 seeds hold 1,000 steps) |
+| JAR | routing | ONE player at one round of the JAR OPTIMIZER | which players may change while a new skill is learned: KEEP / FREE / CLAIM / TUNE | section 3, 10 (exactly zero forgetting across skills) |
+| CELL | concept | ONE dot (cell) at one input | a concept cell's prototype and label | sections 13-46 |
+| CELL | relate | ONE link slot of ONE concept cell | links between cells | 14, 36, 46 |
+| CELL | rule | ONE rule cell | a rule (shift) and when to apply it | 15-16, 46 |
+| CELL | merge, merge2, replay | ONE rule cell at a consolidation / replay round | consolidating rules in sleep | 17-19 |
+| CELL | feature, develop, tenure, reopen, online | ONE feature cell / slot | the perception layer: growth, critical period, locking, new slots | 20-30 |
+| CELL | ultimate v1 / v2 | ONE committed concept cell after an episode | its action, proof, sleep and wake | 43-46 |
+| CELL (variant jar) | relabel, bind | ONE concept cell / link slot | rule flips; bound links | 37-39 |
+
+Some facts inside cell laws are measured on the WHOLE jar and handed to every cell:
+- online law: NOVEL (the window's poorly explained rate);
+- ultimate v1: SHIFT (the stream's drop);
+- relabel v2: REGIME;
+- routing law: POOL_LOW, CONSOLIDATE;
+- direction: SPREAD, WINNING, LATE;
+- dot law: CONVERGED.
+
+What this shows: since section 13 every test used CELL laws only.
+- The four JAR laws have not run since September: dot and direction (the jar's own gradient-free
+  search), memory (its working memory) and routing (its zero-forgetting ownership of skills).
+- The living jar (section 46) was a society of cells with no jar around it.
+- In the multi-world tests the cells had to do the jar's work themselves: keeping worlds apart
+  (routing's job), holding which world we are in (memory's job), and tuning continuous control
+  (the job of the dot and direction laws).
+
+## 48. File map
 
 | path | what |
 |---|---|
