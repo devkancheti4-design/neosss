@@ -25,7 +25,7 @@ import sandbox_env as se
 
 SMOKE = os.environ.get("SMOKE") == "1"
 SEED = int(os.environ.get("SEED", 0))
-DAY = 2000 if SMOKE else 20000
+DAY = int(os.environ.get("DAY", 2000 if SMOKE else 20000))          # DAY=...: longer days, for the power run only
 EPS, RHO, CAP, KEEP_WINDOW, FALL_DROP = 0.1, 0.75, 2000, 20, 10
 torch.set_num_threads(1)
 
@@ -192,6 +192,6 @@ if __name__ == "__main__":
     for make in (Jar, QLearn, Random):
         res[make.name] = run(make, phases)
         print(f"[sandbox s{SEED}] {make.name}: {json.dumps(res[make.name])}  ({time.time() - t0:.0f}s)", flush=True)
-    if not SMOKE:
+    if not SMOKE and not phases:
         json.dump(res, open(f"sandbox_results_s{SEED}.json", "w"), indent=1)
     print(f"[sandbox s{SEED}] done  ({time.time() - t0:.0f}s)", flush=True)

@@ -1,0 +1,185 @@
+{
+ "seed": 0,
+ "day_steps": 20000,
+ "shortest_maze_path": 14,
+ "jar": {
+  "days": {
+   "maze": {
+    "episodes": 1009,
+    "first_quarter": {
+     "reached_goal": 0.9682539682539683,
+     "mean_steps": 24.94047619047619
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 18.285714285714285
+    }
+   },
+   "arm": {
+    "episodes": 502,
+    "first_quarter": {
+     "mean_steps_balanced": 42.168,
+     "share_full_200": 0.008
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 37.728,
+     "share_full_200": 0.0
+    }
+   },
+   "arm_noisy": {
+    "episodes": 591,
+    "first_quarter": {
+     "mean_steps_balanced": 32.97278911564626,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 32.98639455782313,
+     "share_full_200": 0.0
+    }
+   },
+   "maze_reversed": {
+    "episodes": 100,
+    "first_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    },
+    "last_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    }
+   }
+  },
+  "maze_probe_after_maze": {
+   "reached_goal": 1.0,
+   "mean_steps_when_reached": 16.0
+  },
+  "maze_probe_after_arm_noisy": {
+   "reached_goal": 0.0,
+   "mean_steps_when_reached": null
+  },
+  "cells": 1061,
+  "taught": 22567,
+  "steps": 80013,
+  "seconds": 5.502443075180054,
+  "us_per_step": 68.76936341819521
+ },
+ "qlearn": {
+  "days": {
+   "maze": {
+    "episodes": 1032,
+    "first_quarter": {
+     "reached_goal": 0.9728682170542635,
+     "mean_steps": 29.996124031007753
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 15.922480620155039
+    }
+   },
+   "arm": {
+    "episodes": 438,
+    "first_quarter": {
+     "mean_steps_balanced": 35.24770642201835,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 56.522935779816514,
+     "share_full_200": 0.0
+    }
+   },
+   "arm_noisy": {
+    "episodes": 744,
+    "first_quarter": {
+     "mean_steps_balanced": 26.0,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 27.946236559139784,
+     "share_full_200": 0.0
+    }
+   },
+   "maze_reversed": {
+    "episodes": 1190,
+    "first_quarter": {
+     "reached_goal": 0.9797979797979798,
+     "mean_steps": 20.0
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 15.747474747474747
+    }
+   }
+  },
+  "maze_probe_after_maze": {
+   "reached_goal": 1.0,
+   "mean_steps_when_reached": 14.0
+  },
+  "maze_probe_after_arm_noisy": {
+   "reached_goal": 1.0,
+   "mean_steps_when_reached": 14.0
+  },
+  "states": 1224,
+  "steps": 80054,
+  "seconds": 1.2104759216308594,
+  "us_per_step": 15.120742519185292
+ },
+ "random": {
+  "days": {
+   "maze": {
+    "episodes": 104,
+    "first_quarter": {
+     "reached_goal": 0.19230769230769232,
+     "mean_steps": 188.73076923076923
+    },
+    "last_quarter": {
+     "reached_goal": 0.11538461538461539,
+     "mean_steps": 197.84615384615384
+    }
+   },
+   "arm": {
+    "episodes": 740,
+    "first_quarter": {
+     "mean_steps_balanced": 26.751351351351353,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 28.11891891891892,
+     "share_full_200": 0.0
+    }
+   },
+   "arm_noisy": {
+    "episodes": 777,
+    "first_quarter": {
+     "mean_steps_balanced": 25.164948453608247,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 26.396907216494846,
+     "share_full_200": 0.0
+    }
+   },
+   "maze_reversed": {
+    "episodes": 101,
+    "first_quarter": {
+     "reached_goal": 0.04,
+     "mean_steps": 199.08
+    },
+    "last_quarter": {
+     "reached_goal": 0.04,
+     "mean_steps": 199.72
+    }
+   }
+  },
+  "maze_probe_after_maze": {
+   "reached_goal": 0.2,
+   "mean_steps_when_reached": 162.5
+  },
+  "maze_probe_after_arm_noisy": {
+   "reached_goal": 0.3,
+   "mean_steps_when_reached": 132.66666666666666
+  },
+  "steps": 80246,
+  "seconds": 0.7312381267547607,
+  "us_per_step": 9.112455782902085
+ }
+}

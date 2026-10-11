@@ -121,6 +121,6 @@ if __name__ == "__main__":
     for make in (RelabelV1, RelabelV2):
         res[make.name] = sb.run(make, phases)
         print(f"[sandbox variant s{sb.SEED}] {make.name}: {json.dumps(res[make.name])}  ({time.time() - t0:.0f}s)", flush=True)
-    if not sb.SMOKE:
+    if not sb.SMOKE and not phases:
         json.dump(res, open(f"variant_jar/results/sandbox_variant_results_s{sb.SEED}.json", "w"), indent=1)
     print(f"[sandbox variant s{sb.SEED}] done  ({time.time() - t0:.0f}s)", flush=True)
