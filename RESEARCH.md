@@ -1349,7 +1349,74 @@ by default; `connect_test.py` (who catches whom) is written but was not run.
 The user's view, recorded: these benchmarks undersell the jar, which is something completely new and
 should be judged on its own terms.
 
-## 36. File map
+## 36. The user's four tests (experiment branch, 2026-10-11)
+
+The user's tests of what the jar is meant to be (never-ending sequence, logic flip, power cap,
+fragmented input). Predictions: `PREDICTIONS_jar_tests.md` (commit 52ed11a, before any run).
+
+### Test 1: the never-ending sequence (`seq_test.py`, `seq_results_s*.json`), seeds 0 / 1
+10 tasks seen once each, no replay: Split-MNIST {0,1} .. {8,9}, then Split-Fashion (labels 10-19).
+Jar: feature cells developed on task 1's images only, then frozen; one concept pool per task;
+all classes judged together by the strongest concept over all pools.
+
+| after all 10 tasks | jar | CNN trained in sequence | CNN trained on everything at once |
+|---|---|---|---|
+| task 1 (its own classes) | **99.95 / 100.00%, bit-for-bit identical** after every task | 57.16 / 54.75% (was 99.95 / 99.91%) | - |
+| mean over tasks, own classes | **99.46 / 99.37%** | 60.78 / 61.94% | - |
+| all 20 classes together | **86.33 / 86.59%** | 9.97 / 9.94% (only the last task survives) | 92.80 / 92.97% |
+
+- PASSED: zero degradation of task 1 after tasks 2-10 (identical predictions on both seeds), as
+  predicted; the CNN forgot (predicted 50-95%: 55-57%) and, judged on all classes, kept only the last
+  task (predicted 9-20%: ~10%); the jar on all 20 classes 86.3-86.6% (predicted 70-90%), 6.4 points
+  below a CNN that sees all data at once.
+
+### Test 2: the logic flip (`flip_test.py`, `flip_results.json`)
+MNIST on the jar's patch features; rule even -> RIGHT; 20,000 examples, then inverted for 20,000,
+then back for 20,000; predict then learn each example.
+
+| | before | first 100 after the flip | examples to 90% (rolling 100) | after flipping back |
+|---|---|---|---|---|
+| jar (concept law) | 97.6% | 4% | 19,587 | never (25.6% at the end; the 4,000-cell cap was reached) |
+| logistic regression (SGD) | 96.5% | 8% | 1,329 | 1,088 |
+| MLP (SGD) | 97.8% | **78%** | **113** | **117** |
+
+- FAILED: the jar does not flip; it needed ~20,000 examples and could not flip back. Cause in the law:
+  the concept law has no act that changes a cell's answer; a contradiction only RECRUITs a new cell at
+  that one example and REPELs the old one slightly, so the old cells keep answering the old rule
+  everywhere else. Predictions wrong on the jar (100-1,000; faster on the flip back); right that no
+  learner flips in a single step. A RELABEL act (flip a concept's answer on enough contradicting
+  evidence) would be the missing law.
+
+### Test 4: fragmented input (`fragment_test.py`, `fragment_results.json`)
+Fashion-MNIST objects shown only as quarters, 2 objects per window shuffled together, a quarter missing
+with probability 1/4, no labels; concept cells on quarters, relate-law links within windows.
+
+| whole unseen images grouped by | groups | purity | NMI |
+|---|---|---|---|
+| the jar's linked macro-concepts | 46 | 15.4% | 0.09 |
+| no links (top-left quarter's concept) | 93 | 52.1% | 0.44 |
+| spectral clustering of co-occurrence counts | collapsed to 1 | 10.0% | 0.00 |
+
+- FAILED: 737 quarter concepts, 1,955 links (106 strong), but strong links joined quarters across
+  classes; macro-concepts near chance, worse than no links. Completion from one quarter: the strongest
+  link pointed to the same class 29.8% (chance 10%). Linking by "close in time" with another object in
+  every window is too noisy for the relate law and for spectral clustering alike. Predictions wrong
+  (purity 45-65%).
+
+### Test 3: the power cap (`power_test.c`, `run_power.sh`)
+The concept law's online learning step in plain C (float32, fixed arrays), learning 8 sensor gestures
+(3 axes x 16 samples) from a stream, a new gesture appearing halfway; vs an MLP with per-sample backprop.
+
+| | jar | MLP (backprop) |
+|---|---|---|
+| accuracy, first half / last quarter (new gesture included) | 99.6% / 100.0% | 99.3% / 100.0% |
+| new gesture learned (45 of its last 50 right) after | 50 examples (the earliest measurable) | 50 |
+| multiply-adds per step (predict + learn) | **2,093** | 5,632 |
+| time per step, one core | 663 ns | 698 ns |
+| memory | 50 KB (20 of 128 cells used) | 7 KB |
+Power and energy per step: pending the user's `sudo sh run_power.sh` (powermetrics).
+
+## 37. File map
 
 | path | what |
 |---|---|
@@ -1378,6 +1445,7 @@ should be judged on its own terms.
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| PREDICTIONS_jar_tests.md, seq_test.py, flip_test.py, fragment_test.py, power_test.c, run_power.sh, seq_results_s*.json, flip_results.json, fragment_results.json, logs/seq_s*.log, logs/flip.log, logs/fragment.log | the user's four tests (section 36) |
 | PREDICTIONS_domains.md, domains_test.py, domains_results.json, logs/domains.log, PREDICTIONS_nolead.md, connect_test.py, logs/nolead.log | many domains; no lookahead (section 35, stopped early) |
 | PREDICTIONS_lm_adapt.md, lm_adapt.py, lm_adapt_results.json, logs/lm_adapt.log | adapting a language model (section 33) |
 | PREDICTIONS_distill.md, distill.py, distill_results.json, logs/distill.log | big model teaches, small student replaces it (section 34) |
