@@ -1319,7 +1319,37 @@ teacher on 2,500 held-out teacher-labelled reviews). Test: 5,000 human-labelled 
   memory and multiply-adds; wrong on the jar on words (76-83%: 63.10) and naive Bayes (82-86%: 79.30),
   and the human-label advantage was smaller than predicted (0-1.5 vs 1-4 points).
 
-## 35. File map
+## 35. Many domains around one LLM oracle; the jar without lookahead (both stopped early) (experiment branch, 2026-10-11)
+
+Many domains (`domains_test.py`, predictions `PREDICTIONS_domains.md`, commit 1a86112, before any run):
+Qwen2.5-Coder-0.5B as the oracle, 8 examples per class, features standardized per domain (label-free),
+settings on practice draws. Stopped by the user after LoRA per domain; LoRA-in-sequence (forgetting)
+not run. Results (test accuracy):
+
+| 8 per class | prompt (oracle alone) | jar | probe (ridge) | LoRA per domain |
+|---|---|---|---|---|
+| IMDB | **86.90%** | 67.53% | 73.87% | 63.18% |
+| AG News | 58.05% | 78.49% | **82.36%** | 78.22% |
+| emotion | **31.30%** | 22.27% | 26.63% | 22.57% |
+| TREC | 20.40% | 50.48% | **65.76%** | 51.93% |
+
+- Jar vs LoRA (Soup's method) with 8 examples: jar ahead on IMDB (+4.4), level on AG News, emotion
+  and TREC, with ~100x less compute per new domain and no gradients. Jar's old domains: identical
+  predictions after all four were learned (checked).
+- Jar vs probe: the probe was higher on all four domains (by 3.9-15.3 points); the prediction "within
+  +-4 points" was wrong against the jar.
+- A small learner around the oracle beats the oracle alone where label names are unclear (AG News
+  +20, TREC +30-45 points); prompting wins on IMDB and emotion.
+
+The jar without lookahead (`LEAD=0`, `PREDICTIONS_nolead.md`, commit 0fe8519): 10 memory jars were
+retrained without lookahead (seeds 21-30); stopped by the user ~20 minutes into ~1 hour of training
+(the Mac was crowded; each run had ~10-15% of a core). No result. `recall_trained.py` keeps LEAD = 3
+by default; `connect_test.py` (who catches whom) is written but was not run.
+
+The user's view, recorded: these benchmarks undersell the jar, which is something completely new and
+should be judged on its own terms.
+
+## 36. File map
 
 | path | what |
 |---|---|
@@ -1348,6 +1378,7 @@ teacher on 2,500 held-out teacher-labelled reviews). Test: 5,000 human-labelled 
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| PREDICTIONS_domains.md, domains_test.py, domains_results.json, logs/domains.log, PREDICTIONS_nolead.md, connect_test.py, logs/nolead.log | many domains; no lookahead (section 35, stopped early) |
 | PREDICTIONS_lm_adapt.md, lm_adapt.py, lm_adapt_results.json, logs/lm_adapt.log | adapting a language model (section 33) |
 | PREDICTIONS_distill.md, distill.py, distill_results.json, logs/distill.log | big model teaches, small student replaces it (section 34) |
 | PREDICTIONS_cpu_bench.md, bench_cpu.py, bench_cpu_results.json, logs/bench_cpu.log | CPU benchmark (section 32) |

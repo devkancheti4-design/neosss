@@ -1,0 +1,105 @@
+{
+ "prompt": {
+  "IMDB": 0.869,
+  "AG News": 0.5805,
+  "emotion": 0.313,
+  "TREC": 0.204
+ },
+ "frozen": {
+  "IMDB": {
+   "jar": {
+    "setting": [
+     "12",
+     "0.0",
+     "3"
+    ],
+    "test_mean": 0.6752999901771546,
+    "test_spread": 0.045542951373276165
+   },
+   "probe": {
+    "setting": [
+     "16",
+     "100.0"
+    ],
+    "test_mean": 0.738700008392334,
+    "test_spread": 0.03280336117502855
+   },
+   "oracle_macs_to_add_domain": 1160533079611.0735
+  },
+  "AG News": {
+   "jar": {
+    "setting": [
+     "24",
+     "0.0",
+     "1"
+    ],
+    "test_mean": 0.7848999977111817,
+    "test_spread": 0.010674256336849064
+   },
+   "probe": {
+    "setting": [
+     "24",
+     "10000.0"
+    ],
+    "test_mean": 0.8235999941825867,
+    "test_spread": 0.005407406788813074
+   },
+   "oracle_macs_to_add_domain": 603037131151.7697
+  },
+  "emotion": {
+   "jar": {
+    "setting": [
+     "16",
+     "0.4",
+     "3"
+    ],
+    "test_mean": 0.22269999980926514,
+    "test_spread": 0.028072409160058785
+   },
+   "probe": {
+    "setting": [
+     "20",
+     "100.0"
+    ],
+    "test_mean": 0.26630000174045565,
+    "test_spread": 0.01479053835316712
+   },
+   "oracle_macs_to_add_domain": 340287234341.68317
+  },
+  "TREC": {
+   "jar": {
+    "setting": [
+     "12",
+     "0.4",
+     "3"
+    ],
+    "test_mean": 0.504799997806549,
+    "test_spread": 0.11221835597768848
+   },
+   "probe": {
+    "setting": [
+     "16",
+     "100.0"
+    ],
+    "test_mean": 0.6575999975204467,
+    "test_spread": 0.09170737612520671
+   },
+   "oracle_macs_to_add_domain": 200151194557.41516
+  },
+  "jar_forgetting_check_identical_predictions": {
+   "IMDB": true,
+   "AG News": true,
+   "emotion": true,
+   "TREC": true
+  }
+ },
+ "lora_partial": {
+  "per_domain_test_mean": {
+   "IMDB": 0.6318,
+   "AG News": 0.7822,
+   "emotion": 0.2257,
+   "TREC": 0.5193
+  },
+  "status": "stopped by the user's request (2026-10-11) after LoRA per domain (all 4) and before LoRA-in-sequence"
+ }
+}

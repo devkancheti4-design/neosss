@@ -1,0 +1,29 @@
+[domains] phase features  (0s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:58,  4.91it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1323.68it/s]
+[domains] oracle features AG News: 176s  (203s)
+[domains] oracle features emotion: 86s  (288s)
+[domains] oracle features TREC: 32s  (320s)
+[domains] phase prompt  (321s)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:24,  3.41it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 905.00it/s]
+[domains] prompt IMDB: 86.90%  (447s)
+[domains] prompt AG News: 58.05%  (498s)
+[domains] prompt emotion: 31.30%  (528s)
+[domains] prompt TREC: 20.40%  (532s)
+[domains] phase frozen  (532s)
+[domains] IMDB jar: 67.53% +- 4.55  (setting (12, 0.0, 3))  (545s)
+[domains] IMDB probe: 73.87% +- 3.28  (setting (16, 100.0))  (545s)
+[domains] AG News jar: 78.49% +- 1.07  (setting (24, 0.0, 1))  (547s)
+[domains] AG News probe: 82.36% +- 0.54  (setting (24, 10000.0))  (547s)
+[domains] emotion jar: 22.27% +- 2.81  (setting (16, 0.4, 3))  (551s)
+[domains] emotion probe: 26.63% +- 1.48  (setting (20, 100.0))  (551s)
+[domains] TREC jar: 50.48% +- 11.22  (setting (12, 0.4, 3))  (554s)
+[domains] TREC probe: 65.76% +- 9.17  (setting (16, 100.0))  (554s)
+[domains] phase lora  (554s)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7964.20it/s]
+[domains] IMDB LoRA per domain: 63.18%  (1323s)
+[domains] AG News LoRA per domain: 78.22%  (1711s)
+[domains] emotion LoRA per domain: 22.57%  (1972s)
+[domains] TREC LoRA per domain: 51.93%  (2111s)
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-jneq2nu6'}
+  warnings.warn(
