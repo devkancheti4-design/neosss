@@ -1,0 +1,99 @@
+{
+ "seed": 3,
+ "mode": "drone",
+ "day_steps": 30000,
+ "living_jar": {
+  "days": {
+   "d1_calm": {
+    "episodes": 195,
+    "first_10_mean_flight": 125.0,
+    "first_quarter_mean_flight": 112.04166666666667,
+    "last_quarter_mean_flight": 182.25,
+    "last_quarter_full_1000": 0.0
+   },
+   "d2_crosswind": {
+    "episodes": 281,
+    "first_10_mean_flight": 124.2,
+    "first_quarter_mean_flight": 110.41428571428571,
+    "last_quarter_mean_flight": 119.42857142857143,
+    "last_quarter_full_1000": 0.0
+   },
+   "d3_calm": {
+    "episodes": 158,
+    "first_10_mean_flight": 178.5,
+    "first_quarter_mean_flight": 181.33333333333334,
+    "last_quarter_mean_flight": 196.7948717948718,
+    "last_quarter_full_1000": 0.0
+   }
+  },
+  "acts_by_day": {
+   "d1_calm": {
+    "PASS": 12215,
+    "REINFORCE": 621,
+    "HOLD": 327,
+    "SWITCH": 45,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d2_crosswind": {
+    "PASS": 66989,
+    "REINFORCE": 435,
+    "HOLD": 3636,
+    "SWITCH": 75,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d3_calm": {
+    "PASS": 59243,
+    "REINFORCE": 737,
+    "HOLD": 2418,
+    "SWITCH": 97,
+    "SHELVE": 1,
+    "WAKE": 1,
+    "RELEASE": 0
+   }
+  },
+  "day1_verified_cells": 12,
+  "day1_verified_unchanged_bit_for_bit": true,
+  "day1_verified_dormant_at_day3_start": 0,
+  "cells": 452,
+  "dormant": 0,
+  "verified": 27,
+  "rules_confirmed": 81,
+  "links": 390,
+  "acts": {
+   "PASS": 138447,
+   "REINFORCE": 1793,
+   "HOLD": 6381,
+   "SWITCH": 217,
+   "SHELVE": 1,
+   "WAKE": 1,
+   "RELEASE": 0
+  },
+  "concept_acts_FOLLOW_HOLD_LEARN_REPEL_RECRUIT": [
+   0,
+   360773614,
+   37934,
+   0,
+   452
+  ],
+  "rule_acts_FOLLOW_HOLD_LEARN_RECRUIT_APPLY": [
+   0,
+   24131,
+   36329,
+   309,
+   155024
+  ],
+  "answers_chosen_by_rule_link_resonance": [
+   59204,
+   100,
+   1465
+  ],
+  "thinking_overruled_best_resonance": 11186,
+  "steps": 90203,
+  "seconds": 55.52365183830261,
+  "us_per_step": 615.5410777723869
+ }
+}

@@ -106,6 +106,13 @@ then recalled the plain maze (seed 0). But it is unreliable: its world identity 
 spurious worlds open (seed 2 never learned the Day-1 maze; seed 1 never learned the reversed maze). It
 is no better on the arm or the drone, and 10x slower.
 
+**THE FULL JAR v2 (RESEARCH section 49).** World identity fixed: a world is what its cells' rules explain,
+not where the jar's path goes. On clean seeds it learned the reversed controls (70 / 100 / 100%; every
+jar without the jar laws 0%) and recalled the plain maze afterwards (97 / 67 / 95%), with proven Day-1
+knowledge bit for bit unchanged: the first jar to pass both on most seeds. Drone as good as the best jars.
+Q-learning still does all maze days perfectly and the arm better; one control seed was unstable;
+slowest jar (0.6-0.7 ms per step).
+
 **The variant jar (kept separate, `variant_jar/`).** The same jar plus two extra laws, RELABEL (Test 2)
 and BIND (Test 4). It is another jar, not a change to this one; see `variant_jar/README.md`.
 

@@ -1,0 +1,150 @@
+{
+ "seed": 3,
+ "mode": "control",
+ "day_steps": 20000,
+ "living_jar": {
+  "days": {
+   "control_1": {
+    "episodes": 531,
+    "first_quarter": {
+     "reached_goal": 0.5681818181818182,
+     "mean_steps": 97.63636363636364
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 17.84090909090909
+    }
+   },
+   "control_2": {
+    "episodes": 1117,
+    "first_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 17.8673835125448
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 17.985663082437277
+    }
+   },
+   "control_3": {
+    "episodes": 1113,
+    "first_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 18.02158273381295
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 17.953237410071942
+    }
+   },
+   "control_4": {
+    "episodes": 1125,
+    "first_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 17.97153024911032
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 17.68683274021352
+    }
+   }
+  },
+  "acts_by_day": {
+   "control_1": {
+    "PASS": 14827,
+    "REINFORCE": 6052,
+    "HOLD": 1161,
+    "SWITCH": 0,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "control_2": {
+    "PASS": 29046,
+    "REINFORCE": 14224,
+    "HOLD": 3644,
+    "SWITCH": 0,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "control_3": {
+    "PASS": 26187,
+    "REINFORCE": 14256,
+    "HOLD": 6303,
+    "SWITCH": 0,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "control_4": {
+    "PASS": 24037,
+    "REINFORCE": 14367,
+    "HOLD": 8846,
+    "SWITCH": 0,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   }
+  },
+  "cells": 42,
+  "dormant": 0,
+  "verified": 21,
+  "rules_confirmed": 22,
+  "links": 58,
+  "acts": {
+   "PASS": 94097,
+   "REINFORCE": 48899,
+   "HOLD": 19954,
+   "SWITCH": 0,
+   "SHELVE": 0,
+   "WAKE": 0,
+   "RELEASE": 0
+  },
+  "concept_acts_FOLLOW_HOLD_LEARN_REPEL_RECRUIT": [
+   0,
+   160056285,
+   11673,
+   0,
+   42
+  ],
+  "rule_acts_FOLLOW_HOLD_LEARN_RECRUIT_APPLY": [
+   0,
+   7692,
+   53838,
+   22,
+   61467
+  ],
+  "answers_chosen_by_rule_link_resonance": [
+   61467,
+   0,
+   85
+  ],
+  "thinking_overruled_best_resonance": 134,
+  "steps": 80034,
+  "seconds": 32.64523720741272,
+  "us_per_step": 407.89211094550717,
+  "control_success_by_quarter_day": [
+   0.0,
+   0.0,
+   0.965,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "K5_reached_90_at_quarter": 2,
+  "K5_never_below_80_after": true,
+  "K5_switch_shelve_release_after_90": 0,
+  "K5_share_of_cells": 0.0
+ }
+}

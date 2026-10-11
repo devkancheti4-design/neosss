@@ -1,0 +1,341 @@
+{
+ "seed": 1,
+ "mode": "sandbox",
+ "version": "2",
+ "day_steps": 20000,
+ "full_jar": {
+  "days": {
+   "d1_maze": {
+    "episodes": 869,
+    "first_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 23.493087557603687
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 22.741935483870968
+    }
+   },
+   "d2_arm": {
+    "episodes": 738,
+    "first_quarter": {
+     "mean_steps_balanced": 26.75,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 26.45108695652174,
+     "share_full_200": 0.0
+    }
+   },
+   "d3_arm_noisy": {
+    "episodes": 745,
+    "first_quarter": {
+     "mean_steps_balanced": 26.123655913978496,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 28.311827956989248,
+     "share_full_200": 0.0
+    }
+   },
+   "d4_maze_reversed": {
+    "episodes": 203,
+    "first_quarter": {
+     "reached_goal": 0.16,
+     "mean_steps": 177.94
+    },
+    "last_quarter": {
+     "reached_goal": 0.7,
+     "mean_steps": 97.56
+    }
+   },
+   "d5_maze": {
+    "episodes": 807,
+    "first_quarter": {
+     "reached_goal": 0.9651741293532339,
+     "mean_steps": 30.069651741293534
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 23.407960199004975
+    }
+   }
+  },
+  "acts_by_day": {
+   "d1_maze": {
+    "PASS": 4433,
+    "REINFORCE": 17146,
+    "HOLD": 10242,
+    "SWITCH": 0,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d2_arm": {
+    "PASS": 70836,
+    "REINFORCE": 588,
+    "HOLD": 26670,
+    "SWITCH": 1476,
+    "SHELVE": 6,
+    "WAKE": 4,
+    "RELEASE": 319
+   },
+   "d3_arm_noisy": {
+    "PASS": 143212,
+    "REINFORCE": 1558,
+    "HOLD": 30521,
+    "SWITCH": 4382,
+    "SHELVE": 41,
+    "WAKE": 40,
+    "RELEASE": 911
+   },
+   "d4_maze_reversed": {
+    "PASS": 41445,
+    "REINFORCE": 2144,
+    "HOLD": 9461,
+    "SWITCH": 68,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 19
+   },
+   "d5_maze": {
+    "PASS": 171049,
+    "REINFORCE": 92,
+    "HOLD": 52271,
+    "SWITCH": 4,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 6
+   }
+  },
+  "K2_verified_day1_cells": 34,
+  "K2_unchanged_bit_for_bit": true,
+  "K2_of_them_dormant_at_day5_start": 0,
+  "cells": 277,
+  "dormant": 3,
+  "verified": 65,
+  "owned_cells": 64,
+  "worlds": 7,
+  "marks": 28,
+  "recalls": 22,
+  "world_sequence_note": "ids of worlds opened in order",
+  "rules_confirmed": 206,
+  "links": 540,
+  "acts": {
+   "PASS": 430975,
+   "REINFORCE": 21528,
+   "HOLD": 129165,
+   "SWITCH": 5930,
+   "SHELVE": 47,
+   "WAKE": 44,
+   "RELEASE": 1255
+  },
+  "memory_acts_FOLLOW_HOLD_CLEAR_TAKE_RELEASE": [
+   0,
+   0,
+   56,
+   60,
+   0
+  ],
+  "routing_acts_TUNE_KEEP_CLAIM_FREE": [
+   3691,
+   1163,
+   67,
+   0
+  ],
+  "chosen_agree_cell_ctl_ctlalone": [
+   64505,
+   0,
+   0,
+   0
+  ],
+  "search_when_RESTART_DRIFT_PREDICT_x_PROMOTE": [
+   312,
+   32831,
+   0,
+   0,
+   1312
+  ],
+  "owned_controllers": 3,
+  "world_events": [
+   [
+    0,
+    "new world",
+    0
+   ],
+   [
+    870,
+    "outcome alarm",
+    0
+   ],
+   [
+    870,
+    "new world",
+    1
+   ],
+   [
+    911,
+    "probe recalled",
+    0
+   ],
+   [
+    912,
+    "recalled (rules fit)",
+    1
+   ],
+   [
+    933,
+    "probe recalled",
+    0
+   ],
+   [
+    934,
+    "recalled (rules fit)",
+    1
+   ],
+   [
+    955,
+    "probe recalled",
+    0
+   ],
+   [
+    956,
+    "recalled (rules fit)",
+    1
+   ],
+   [
+    976,
+    "rules stopped fitting",
+    1
+   ],
+   [
+    976,
+    "new world",
+    2
+   ],
+   [
+    996,
+    "recalled (rules fit)",
+    1
+   ],
+   [
+    997,
+    "rules stopped fitting; recalled",
+    2
+   ],
+   [
+    998,
+    "recalled (rules fit)",
+    1
+   ],
+   [
+    999,
+    "rules stopped fitting; recalled",
+    2
+   ],
+   [
+    1000,
+    "recalled (rules fit)",
+    1
+   ],
+   [
+    1001,
+    "rules stopped fitting; recalled",
+    2
+   ],
+   [
+    1003,
+    "recalled (rules fit)",
+    1
+   ],
+   [
+    1028,
+    "rules stopped fitting",
+    1
+   ],
+   [
+    1028,
+    "new world",
+    3
+   ],
+   [
+    1395,
+    "rules stopped fitting",
+    3
+   ],
+   [
+    1395,
+    "new world",
+    4
+   ],
+   [
+    1527,
+    "rules stopped fitting",
+    4
+   ],
+   [
+    1527,
+    "new world",
+    5
+   ],
+   [
+    2357,
+    "outcome alarm; recalled",
+    0
+   ],
+   [
+    2358,
+    "recalled (rules fit)",
+    5
+   ],
+   [
+    2541,
+    "outcome alarm",
+    5
+   ],
+   [
+    2541,
+    "new world",
+    6
+   ],
+   [
+    2561,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    2562,
+    "rules stopped fitting; recalled",
+    6
+   ],
+   [
+    2563,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    2564,
+    "rules stopped fitting; recalled",
+    6
+   ],
+   [
+    2565,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    2595,
+    "outcome alarm; recalled",
+    6
+   ],
+   [
+    2596,
+    "recalled (rules fit)",
+    0
+   ]
+  ],
+  "steps": 100075,
+  "seconds": 71.99249792098999,
+  "us_per_step": 719.3854401298025
+ }
+}

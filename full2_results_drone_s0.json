@@ -1,0 +1,184 @@
+{
+ "seed": 0,
+ "mode": "drone",
+ "version": "2",
+ "day_steps": 30000,
+ "full_jar": {
+  "days": {
+   "d1_calm": {
+    "episodes": 155,
+    "first_10_mean_flight": 104.3,
+    "first_quarter_mean_flight": 175.05263157894737,
+    "last_quarter_mean_flight": 201.02631578947367,
+    "last_quarter_full_1000": 0.0
+   },
+   "d2_crosswind": {
+    "episodes": 285,
+    "first_10_mean_flight": 131.8,
+    "first_quarter_mean_flight": 105.09859154929578,
+    "last_quarter_mean_flight": 111.97183098591549,
+    "last_quarter_full_1000": 0.0
+   },
+   "d3_calm": {
+    "episodes": 167,
+    "first_10_mean_flight": 85.0,
+    "first_quarter_mean_flight": 145.34146341463415,
+    "last_quarter_mean_flight": 204.1219512195122,
+    "last_quarter_full_1000": 0.0
+   }
+  },
+  "acts_by_day": {
+   "d1_calm": {
+    "PASS": 11328,
+    "REINFORCE": 154,
+    "HOLD": 181,
+    "SWITCH": 25,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d2_crosswind": {
+    "PASS": 77384,
+    "REINFORCE": 245,
+    "HOLD": 3044,
+    "SWITCH": 41,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d3_calm": {
+    "PASS": 72815,
+    "REINFORCE": 214,
+    "HOLD": 4264,
+    "SWITCH": 36,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   }
+  },
+  "day1_verified_cells": 8,
+  "day1_verified_unchanged_bit_for_bit": true,
+  "day1_verified_dormant_at_day3_start": 0,
+  "cells": 519,
+  "dormant": 0,
+  "verified": 36,
+  "owned_cells": 25,
+  "worlds": 5,
+  "marks": 9,
+  "recalls": 5,
+  "world_sequence_note": "ids of worlds opened in order",
+  "rules_confirmed": 2750,
+  "links": 167,
+  "acts": {
+   "PASS": 161527,
+   "REINFORCE": 613,
+   "HOLD": 7489,
+   "SWITCH": 102,
+   "SHELVE": 0,
+   "WAKE": 0,
+   "RELEASE": 0
+  },
+  "memory_acts_FOLLOW_HOLD_CLEAR_TAKE_RELEASE": [
+   0,
+   0,
+   20,
+   20,
+   0
+  ],
+  "routing_acts_TUNE_KEEP_CLAIM_FREE": [
+   3037,
+   130,
+   27,
+   0
+  ],
+  "chosen_agree_cell_ctl_ctlalone": [
+   53574,
+   0,
+   0,
+   0
+  ],
+  "search_when_RESTART_DRIFT_PREDICT_x_PROMOTE": [
+   78,
+   3749,
+   0,
+   0,
+   163
+  ],
+  "owned_controllers": 2,
+  "world_events": [
+   [
+    0,
+    "new world",
+    0
+   ],
+   [
+    163,
+    "outcome alarm",
+    0
+   ],
+   [
+    163,
+    "new world",
+    1
+   ],
+   [
+    207,
+    "outcome alarm",
+    1
+   ],
+   [
+    207,
+    "new world",
+    2
+   ],
+   [
+    388,
+    "probe recalled",
+    1
+   ],
+   [
+    390,
+    "rules stopped fitting",
+    1
+   ],
+   [
+    390,
+    "new world",
+    3
+   ],
+   [
+    434,
+    "outcome alarm",
+    3
+   ],
+   [
+    434,
+    "new world",
+    4
+   ],
+   [
+    455,
+    "probe recalled",
+    3
+   ],
+   [
+    456,
+    "recalled (rules fit)",
+    4
+   ],
+   [
+    517,
+    "probe recalled",
+    3
+   ],
+   [
+    518,
+    "recalled (rules fit)",
+    4
+   ]
+  ],
+  "steps": 90141,
+  "seconds": 60.75018906593323,
+  "us_per_step": 673.9462516050768
+ }
+}

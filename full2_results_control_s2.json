@@ -1,0 +1,185 @@
+{
+ "seed": 2,
+ "mode": "control",
+ "version": "2",
+ "day_steps": 20000,
+ "full_jar": {
+  "days": {
+   "control_1": {
+    "episodes": 192,
+    "first_quarter": {
+     "reached_goal": 0.6458333333333334,
+     "mean_steps": 130.83333333333334
+    },
+    "last_quarter": {
+     "reached_goal": 0.8958333333333334,
+     "mean_steps": 103.75
+    }
+   },
+   "control_2": {
+    "episodes": 193,
+    "first_quarter": {
+     "reached_goal": 0.8125,
+     "mean_steps": 115.3125
+    },
+    "last_quarter": {
+     "reached_goal": 0.875,
+     "mean_steps": 107.125
+    }
+   },
+   "control_3": {
+    "episodes": 615,
+    "first_quarter": {
+     "reached_goal": 0.8562091503267973,
+     "mean_steps": 60.450980392156865
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 23.065359477124183
+    }
+   },
+   "control_4": {
+    "episodes": 857,
+    "first_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 23.53271028037383
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 23.322429906542055
+    }
+   }
+  },
+  "acts_by_day": {
+   "control_1": {
+    "PASS": 4580,
+    "REINFORCE": 3241,
+    "HOLD": 1759,
+    "SWITCH": 0,
+    "SHELVE": 2,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "control_2": {
+    "PASS": 2666,
+    "REINFORCE": 3391,
+    "HOLD": 3978,
+    "SWITCH": 1,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "control_3": {
+    "PASS": 17811,
+    "REINFORCE": 1448,
+    "HOLD": 38227,
+    "SWITCH": 10,
+    "SHELVE": 2,
+    "WAKE": 0,
+    "RELEASE": 1
+   },
+   "control_4": {
+    "PASS": 24838,
+    "REINFORCE": 1812,
+    "HOLD": 56479,
+    "SWITCH": 0,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   }
+  },
+  "cells": 97,
+  "dormant": 4,
+  "verified": 68,
+  "owned_cells": 59,
+  "worlds": 2,
+  "marks": 2,
+  "recalls": 1,
+  "world_sequence_note": "ids of worlds opened in order",
+  "rules_confirmed": 239,
+  "links": 243,
+  "acts": {
+   "PASS": 49895,
+   "REINFORCE": 9892,
+   "HOLD": 100443,
+   "SWITCH": 11,
+   "SHELVE": 4,
+   "WAKE": 0,
+   "RELEASE": 1
+  },
+  "memory_acts_FOLLOW_HOLD_CLEAR_TAKE_RELEASE": [
+   0,
+   0,
+   4,
+   8,
+   0
+  ],
+  "routing_acts_TUNE_KEEP_CLAIM_FREE": [
+   43,
+   41,
+   60,
+   0
+  ],
+  "chosen_agree_cell_ctl_ctlalone": [
+   67046,
+   0,
+   0,
+   0
+  ],
+  "search_when_RESTART_DRIFT_PREDICT_x_PROMOTE": [
+   236,
+   63575,
+   0,
+   0,
+   929
+  ],
+  "owned_controllers": 1,
+  "world_events": [
+   [
+    0,
+    "new world",
+    0
+   ],
+   [
+    397,
+    "outcome alarm",
+    0
+   ],
+   [
+    397,
+    "new world",
+    1
+   ],
+   [
+    418,
+    "probe recalled",
+    0
+   ]
+  ],
+  "steps": 80303,
+  "seconds": 63.60979104042053,
+  "us_per_step": 792.1222250777746,
+  "control_success_by_quarter_day": [
+   0.5428571428571428,
+   0.9056603773584906,
+   0.9056603773584906,
+   0.9,
+   0.8409090909090909,
+   0.8085106382978723,
+   0.8867924528301887,
+   0.8936170212765957,
+   0.27586206896551724,
+   0.9864864864864865,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "K5_reached_90_at_quarter": 1,
+  "K5_never_below_80_after": false,
+  "K5_switch_shelve_release_after_90": 14,
+  "K5_share_of_cells": 0.14432989690721648
+ }
+}

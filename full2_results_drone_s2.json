@@ -1,0 +1,279 @@
+{
+ "seed": 2,
+ "mode": "drone",
+ "version": "2",
+ "day_steps": 30000,
+ "full_jar": {
+  "days": {
+   "d1_calm": {
+    "episodes": 185,
+    "first_10_mean_flight": 160.8,
+    "first_quarter_mean_flight": 140.08695652173913,
+    "last_quarter_mean_flight": 187.52173913043478,
+    "last_quarter_full_1000": 0.0
+   },
+   "d2_crosswind": {
+    "episodes": 329,
+    "first_10_mean_flight": 100.2,
+    "first_quarter_mean_flight": 87.3170731707317,
+    "last_quarter_mean_flight": 102.57317073170732,
+    "last_quarter_full_1000": 0.0
+   },
+   "d3_calm": {
+    "episodes": 174,
+    "first_10_mean_flight": 168.9,
+    "first_quarter_mean_flight": 160.97674418604652,
+    "last_quarter_mean_flight": 186.34883720930233,
+    "last_quarter_full_1000": 0.0
+   }
+  },
+  "acts_by_day": {
+   "d1_calm": {
+    "PASS": 15715,
+    "REINFORCE": 254,
+    "HOLD": 97,
+    "SWITCH": 30,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d2_crosswind": {
+    "PASS": 87795,
+    "REINFORCE": 164,
+    "HOLD": 3497,
+    "SWITCH": 74,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d3_calm": {
+    "PASS": 73321,
+    "REINFORCE": 169,
+    "HOLD": 4028,
+    "SWITCH": 73,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   }
+  },
+  "day1_verified_cells": 8,
+  "day1_verified_unchanged_bit_for_bit": true,
+  "day1_verified_dormant_at_day3_start": 0,
+  "cells": 514,
+  "dormant": 0,
+  "verified": 27,
+  "owned_cells": 17,
+  "worlds": 3,
+  "marks": 30,
+  "recalls": 28,
+  "world_sequence_note": "ids of worlds opened in order",
+  "rules_confirmed": 2619,
+  "links": 235,
+  "acts": {
+   "PASS": 176831,
+   "REINFORCE": 587,
+   "HOLD": 7622,
+   "SWITCH": 177,
+   "SHELVE": 0,
+   "WAKE": 0,
+   "RELEASE": 0
+  },
+  "memory_acts_FOLLOW_HOLD_CLEAR_TAKE_RELEASE": [
+   0,
+   0,
+   60,
+   64,
+   0
+  ],
+  "routing_acts_TUNE_KEEP_CLAIM_FREE": [
+   7146,
+   281,
+   18,
+   0
+  ],
+  "chosen_agree_cell_ctl_ctlalone": [
+   56580,
+   0,
+   0,
+   0
+  ],
+  "search_when_RESTART_DRIFT_PREDICT_x_PROMOTE": [
+   27,
+   7417,
+   0,
+   0,
+   866
+  ],
+  "owned_controllers": 1,
+  "world_events": [
+   [
+    0,
+    "new world",
+    0
+   ],
+   [
+    192,
+    "rules stopped fitting",
+    0
+   ],
+   [
+    192,
+    "new world",
+    1
+   ],
+   [
+    212,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    213,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    214,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    215,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    224,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    225,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    226,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    227,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    228,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    231,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    235,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    236,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    237,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    238,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    239,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    240,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    241,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    369,
+    "outcome alarm; recalled",
+    1
+   ],
+   [
+    370,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    378,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    385,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    386,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    387,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    388,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    389,
+    "recalled (rules fit)",
+    0
+   ],
+   [
+    390,
+    "rules stopped fitting; recalled",
+    1
+   ],
+   [
+    411,
+    "probe recalled",
+    0
+   ],
+   [
+    476,
+    "rules stopped fitting",
+    0
+   ],
+   [
+    476,
+    "new world",
+    2
+   ],
+   [
+    503,
+    "recalled (rules fit)",
+    0
+   ]
+  ],
+  "steps": 90225,
+  "seconds": 61.84041500091553,
+  "us_per_step": 685.4022166906681
+ }
+}

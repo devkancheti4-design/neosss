@@ -1926,7 +1926,62 @@ Sandbox (first -> last quarter of each day) and drone (last quarter, Days 1-3), 
   example, the readings' statistics over a whole episode, or what the readings respond to (the cells'
   rules), instead of the first readings.
 
-## 49. File map
+## 49. THE FULL JAR, VERSION 2: world identity by what the cells' rules explain (experiment branch, 2026-10-11)
+
+`full_jar_v2.py` (version 1, `full_jar.py`, kept unchanged); test `VERSION=2 python3 full_test.py`;
+predictions `PREDICTIONS_full2.md` (commit bdb8218, before the test runs); results
+`full2_results_*.json`. Two changes from version 1.
+1. **World identity.** A world is what its cells' rules explain. Each step is explained by world k
+   when one of k's cells recognizes the reading and its confirmed rule for that push agrees with the
+   observed shift. This does not depend on the jar's own path. The rules:
+   - change: the fit drops by 3 standard errors and >= 0.15, or the robust outcome alarm fires;
+   - return: another world explains the present better, with no extra flight;
+   - plus version 1's outcome-alarm probe.
+2. **The search's controller no longer acts.** On 16 development seeds (10-25, the maze control):
+   - with it acting, maze learning was 0.65 (4 seeds never learned);
+   - with it off, 0.87;
+   - every other way of letting it act gave 0.59-0.67.
+   The dot and direction laws still search in imagination, and routing still claims the controller.
+Model selection (a 10-episode settle period after switches), on development seeds 10-15 at full
+length: rejected (reversed 0.60 vs 0.84 without it). Test seeds 1, 2, 3 were used for nothing before
+the test; seed 0 was used in development; seed 3 got fresh runs of every other jar and rival.
+
+Sandbox, seed 0 (dev) | 1 | 2 | 3 (Day 1 last quarter / arm / reversed maze last quarter / Day 5 first
+quarter), with the means over the clean seeds 1-3:
+
+| | seed 0 | seed 1 | seed 2 | seed 3 | reversed (clean mean) | Day 5 (clean mean) |
+|---|---|---|---|---|---|---|
+| **full jar v2** | 100 / 34 / 88 / 92% | 100 / 26 / **70** / 97% | 90 / 32 / **100** / 67% | 100 / 34 / **100** / 95% | **90%** | **86%** |
+| full jar v1 | 100 / 44 / 94 / 61% | 100 / 30 / 0 / 99% | 0 / 29 / 100 / 4% | 100 / 30 / 0 / 0% | 33% | 34% |
+| living jar | 100 / 38 / 0 / 94% | 100 / 31 / 0 / 100% | 100 / 48 / 0 / 99% | 100 / 34 / 0 / 93% | 0% | 97% |
+| v2 single-law jar | 99 / 84 / 0 / 97% | 100 / 44 / 0 / 99% | 100 / 28 / 0 / 100% | 100 / 34 / 0 / 100% | 0% | 100% |
+| Q-learning | 100 / 85 / 100 / 100% | 100 / 40 / 100 / 100% | 100 / 75 / 100 / 100% | 100 / 46 / 100 / 99% | 100% | 100% |
+
+- Day-1 VERIFIED cells unchanged at Day 5: yes on all four seeds (27-35 cells).
+- Control stable after 90%: seeds 0, 1, 3 yes (0 changes); seed 2 no (81-91%, 14 changes, 2 worlds).
+- Drone (last quarter, calm / crosswind / calm):
+  - full jar v2: 201 / 112 / 204, 214 / 128 / 203, 188 / 103 / 186, 181 / 117 / 184;
+  - v2 single-law jar: 178-213 / 100-113 / 142-224;
+  - DQN: 138-201 / 123-146 / 96-126.
+- Time per step: 566-719 us (the per-step world fits), vs 25-31 us for the v2 single-law jar.
+
+- The world identity fix works. On the clean seeds the full jar v2 learned the reversed controls
+  (70 / 100 / 100%, mean 90%; every jar without the jar laws: 0%; version 1: 33%) and recalled the plain
+  maze afterwards (97 / 67 / 95%, mean 86%). The Day-1 maze was learned on every seed (v1: a 0% seed),
+  and proven Day-1 knowledge stayed bit for bit unchanged. It is the first jar to pass both K1 and K2
+  on most seeds.
+- In the drone it was as good as the best jars, and its return to calm air on Day 3 was strong (184-204).
+- Limits:
+  - Q-learning still does every maze day perfectly, and the arm better (40-85 vs 26-34);
+  - one control seed was unstable;
+  - the arm and crosswinds are unsolved;
+  - it is the slowest jar (0.6-0.7 ms per step).
+- Predictions (all made before the test): Day 1 >= 90% on all three (right: 100 / 90 / 100); reversed
+  >= 90% on 2 of 3, mean ~0.8 (right: 2 of 3, mean 0.90); Day 5 >= 90% on 2 of 3, mean ~0.9 (right: 2
+  of 3, mean 0.86); Day-1 cells unchanged (right); arm no better (right); control mostly stable (right,
+  seed 2 not); drone about the same (right, slightly better on two seeds); more reliable than v1 (right).
+
+## 50. File map
 
 | path | what |
 |---|---|
@@ -1940,6 +1995,7 @@ Sandbox (first -> last quarter of each day) and drone (last quarter, Days 1-3), 
 | drone_env.py, drone_test.py, PREDICTIONS_drone.md, drone_results_s*.json, logs/drone_s*.log | the drone wind tunnel (section 45) |
 | living_jar.py, living_test.py, PREDICTIONS_living.md, living_results_*.json, logs/living_* | THE LIVING JAR: every cell carries all the laws (section 46) |
 | full_jar.py, full_test.py, PREDICTIONS_full.md, full_results_*.json, logs/full_*; seed-2 baselines ultimate2_results_s2*.json, drone_results_s2.json, living_results_*_s2.json | THE FULL JAR (section 48) |
+| full_jar_v2.py, PREDICTIONS_full2.md, full2_results_*.json, logs/full2_*; seed-3 baselines (full_results_*_s3, living_results_*_s3, ultimate2_results_s3*, drone_results_s3) | THE FULL JAR v2 (section 49) |
 | variant_jar/ | the variant jar: the main jar + RELABEL and BIND laws (verbatim laws, ports, tests, prompts, predictions, results, logs; section 41) |
 | tagnet.py, recursive_tag.py, core_tag.py, core_torch.py, live_tag.py, fluid_tag.py, hive_tag.py, progressive_tag.py | early tag-network learners |
 | chase_game.py, io_chase.py, time_bench*.py, tipping.py, jar_lm.py, nested_jar.py, fewshot.py, small_real.py | jar as reservoir / learner |
