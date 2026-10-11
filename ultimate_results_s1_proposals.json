@@ -1,0 +1,249 @@
+{
+ "seed": 1,
+ "control": false,
+ "proposals": true,
+ "day_steps": 20000,
+ "shortest_maze_path": 14,
+ "ultimate_jar": {
+  "days": {
+   "d1_maze": {
+    "episodes": 243,
+    "first_quarter": {
+     "reached_goal": 0.85,
+     "mean_steps": 53.016666666666666
+    },
+    "last_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    }
+   },
+   "d2_arm": {
+    "episodes": 873,
+    "first_quarter": {
+     "mean_steps_balanced": 18.894495412844037,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 27.206422018348626,
+     "share_full_200": 0.0
+    }
+   },
+   "d3_arm_noisy": {
+    "episodes": 763,
+    "first_quarter": {
+     "mean_steps_balanced": 26.44736842105263,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 26.710526315789473,
+     "share_full_200": 0.0
+    }
+   },
+   "d4_maze_reversed": {
+    "episodes": 100,
+    "first_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    },
+    "last_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    }
+   },
+   "d5_maze": {
+    "episodes": 100,
+    "first_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    },
+    "last_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    }
+   }
+  },
+  "acts_by_day": {
+   "d1_maze": {
+    "PASS": 6256,
+    "REINFORCE": 1565,
+    "HOLD": 269,
+    "SWITCH": 321,
+    "SHELVE": 1,
+    "WAKE": 0
+   },
+   "d2_arm": {
+    "PASS": 54448,
+    "REINFORCE": 2899,
+    "HOLD": 10234,
+    "SWITCH": 103,
+    "SHELVE": 35,
+    "WAKE": 33
+   },
+   "d3_arm_noisy": {
+    "PASS": 167626,
+    "REINFORCE": 6093,
+    "HOLD": 8004,
+    "SWITCH": 7,
+    "SHELVE": 1,
+    "WAKE": 2
+   },
+   "d4_maze_reversed": {
+    "PASS": 25495,
+    "REINFORCE": 0,
+    "HOLD": 796,
+    "SWITCH": 307,
+    "SHELVE": 1,
+    "WAKE": 1
+   },
+   "d5_maze": {
+    "PASS": 25800,
+    "REINFORCE": 0,
+    "HOLD": 800,
+    "SWITCH": 0,
+    "SHELVE": 0,
+    "WAKE": 0
+   }
+  },
+  "K2_verified_day1_cells": 1,
+  "K2_unchanged_bit_for_bit": false,
+  "K2_of_them_dormant_at_day5_start": 0,
+  "cells": 266,
+  "dormant": 2,
+  "acts": {
+   "PASS": 279625,
+   "REINFORCE": 10557,
+   "HOLD": 20103,
+   "SWITCH": 738,
+   "SHELVE": 38,
+   "WAKE": 36
+  },
+  "steps": 100143,
+  "seconds": 2.7099990844726562,
+  "us_per_step": 27.061293195457058
+ },
+ "qlearn": {
+  "days": {
+   "d1_maze": {
+    "episodes": 1013,
+    "first_quarter": {
+     "reached_goal": 0.9762845849802372,
+     "mean_steps": 30.616600790513836
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 15.885375494071146
+    }
+   },
+   "d2_arm": {
+    "episodes": 570,
+    "first_quarter": {
+     "mean_steps_balanced": 29.929577464788732,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 39.816901408450704,
+     "share_full_200": 0.0
+    }
+   },
+   "d3_arm_noisy": {
+    "episodes": 756,
+    "first_quarter": {
+     "mean_steps_balanced": 26.052910052910054,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 26.476190476190474,
+     "share_full_200": 0.0
+    }
+   },
+   "d4_maze_reversed": {
+    "episodes": 1194,
+    "first_quarter": {
+     "reached_goal": 0.9832214765100671,
+     "mean_steps": 19.86241610738255
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 15.661073825503356
+    }
+   },
+   "d5_maze": {
+    "episodes": 1253,
+    "first_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 16.396166134185304
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 15.878594249201278
+    }
+   }
+  },
+  "states": 1224,
+  "steps": 100052,
+  "seconds": 1.301454782485962,
+  "us_per_step": 13.007783777295424
+ },
+ "random": {
+  "days": {
+   "d1_maze": {
+    "episodes": 105,
+    "first_quarter": {
+     "reached_goal": 0.11538461538461539,
+     "mean_steps": 195.34615384615384
+    },
+    "last_quarter": {
+     "reached_goal": 0.11538461538461539,
+     "mean_steps": 191.76923076923077
+    }
+   },
+   "d2_arm": {
+    "episodes": 771,
+    "first_quarter": {
+     "mean_steps_balanced": 25.130208333333332,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 26.208333333333332,
+     "share_full_200": 0.0
+    }
+   },
+   "d3_arm_noisy": {
+    "episodes": 750,
+    "first_quarter": {
+     "mean_steps_balanced": 25.37433155080214,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 27.732620320855617,
+     "share_full_200": 0.0
+    }
+   },
+   "d4_maze_reversed": {
+    "episodes": 103,
+    "first_quarter": {
+     "reached_goal": 0.08,
+     "mean_steps": 193.16
+    },
+    "last_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    }
+   },
+   "d5_maze": {
+    "episodes": 104,
+    "first_quarter": {
+     "reached_goal": 0.07692307692307693,
+     "mean_steps": 195.8846153846154
+    },
+    "last_quarter": {
+     "reached_goal": 0.11538461538461539,
+     "mean_steps": 192.80769230769232
+    }
+   }
+  },
+  "steps": 100537,
+  "seconds": 0.7592840194702148,
+  "us_per_step": 7.5522844273274
+ }
+}
