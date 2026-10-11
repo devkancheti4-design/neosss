@@ -3,3 +3,5 @@ __pycache__/
 data/
 develop_reps_*.pt
 develop_state_*.pt
+lm_feats*.pt
+lm_te5k.npy
