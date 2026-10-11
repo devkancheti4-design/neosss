@@ -1466,7 +1466,39 @@ unchanged, and the flips were still followed (717 / 890 examples).
   own V-proposal named exactly this (PERSIST: BEYOND at two successive evaluations; EXCESS2: n_ij >= 2E).
   Predictions right on K1-K3 (fail), K4 fail (predicted coin flip), K5.
 
-## 38. File map
+## 38. The relabel law v2 (Test 2 again) (experiment branch, 2026-10-11)
+
+Law: `dotlaw/originals/relabel2.c` (from `prompts/relabel_law_v2_prompt.md`), self-check CLEAN (adds body
+fact B6 UNDONE => WINNER); port in `laws_extra.py` matches the compiled C on all 256 bytes. Predictions:
+`PREDICTIONS_relabel2.md` (commit 9fdbde1, before the full run). Test `relabel2_test.py`, results
+`relabel2_results.json`; same streams as v1.
+
+| | before | after the flip | to 90% | after flipping back | to 90% | cells |
+|---|---|---|---|---|---|---|
+| concept law only | 97.6% | 66.5% | 19,587 | 21.5% | never | 4,000 |
+| relabel v1 | 97.2% | 95.6% | **687** | 94.9% | **931** | 1,520 |
+| **relabel v2** | **97.5%** | 95.1% | 1,241 | 90.3% | 3,006 | 2,636 |
+| MLP (SGD) | 97.8% | 98.7% | 113 | 98.8% | 117 | - |
+
+| 5% wrong labels, no flip | accuracy (true rule) | relabels / reverts |
+|---|---|---|
+| concept law only | 92.67% | - |
+| relabel v1 | 90.25% | 1,516 / - |
+| **relabel v2** | **92.58%** | 168 / 7 (net 7.4% of cells) |
+
+- v2 fixed the noise cascade (accuracy -0.09 points instead of -2.4; 9x fewer relabels) but made flips
+  SLOWER (1,241 / 3,006 vs 687 / 931): contagion now waits for a relabel to be confirmed (2 more right
+  wins of that cell), and with ~2,000+ cells each cell wins rarely, so confirmations and the REGIME
+  count (3 confirmed within 50 examples) build up too slowly. Reverts were rare (7 under noise, 0 in
+  the flip stream).
+- K1 FAIL, K2 FAIL (and cells 2,636 > 2,000), K3 PASS (-0.1), K4 PASS on accuracy / FAIL on net relabels
+  (7.4% vs < 2%), K5 PASS (protected cells unchanged). Predictions: K1 coin flip (missed, slower), K2
+  lean fail (right), K3 right, K4 accuracy right / net relabels coin flip (missed), K5 right.
+- The trade-off between v1 (fast, noise-sensitive) and v2 (calm, slow) is the open problem for v3:
+  the confirmation must be quick to collect (e.g. counted in the region, not per cell) for flips to
+  spread fast.
+
+## 39. File map
 
 | path | what |
 |---|---|
@@ -1495,6 +1527,7 @@ unchanged, and the flips were still followed (717 / 890 examples).
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| prompts/relabel_law_v2_prompt.md, dotlaw/originals/relabel2.c, relabel2_test.py, PREDICTIONS_relabel2.md, relabel2_results.json, logs/relabel2.log | relabel law v2 (section 38) |
 | prompts/relabel_law_prompt.md, prompts/bind_law_prompt.md, dotlaw/originals/relabel.c, bind.c, laws_extra.py, relabel_test.py, bind_test.py, PREDICTIONS_relabel_bind.md, relabel_results.json, bind_results_s*.json, logs/relabel.log, logs/bind_*.log | relabel and bind laws (section 37) |
 | PREDICTIONS_jar_tests.md, seq_test.py, flip_test.py, fragment_test.py, power_test.c, run_power.sh, seq_results_s*.json, flip_results.json, fragment_results.json, logs/seq_s*.log, logs/flip.log, logs/fragment.log | the user's four tests (section 36) |
 | PREDICTIONS_domains.md, domains_test.py, domains_results.json, logs/domains.log, PREDICTIONS_nolead.md, connect_test.py, logs/nolead.log | many domains; no lookahead (section 35, stopped early) |
