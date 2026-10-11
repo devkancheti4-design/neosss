@@ -1596,8 +1596,10 @@ the main jar's results for the four tests and the variant jar's results in a sep
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
-| prompts/relabel_law_v2_prompt.md, dotlaw/originals/relabel2.c, relabel2_test.py, PREDICTIONS_relabel2.md, relabel2_results.json, logs/relabel2.log | relabel law v2 (section 38) |
-| prompts/relabel_law_prompt.md, prompts/bind_law_prompt.md, dotlaw/originals/relabel.c, bind.c, laws_extra.py, relabel_test.py, bind_test.py, PREDICTIONS_relabel_bind.md, relabel_results.json, bind_results_s*.json, logs/relabel.log, logs/bind_*.log | relabel and bind laws (section 37) |
+| variant_jar/: prompts/relabel_law_v2_prompt.md, laws/relabel2.c, relabel2_test.py, predictions/PREDICTIONS_relabel2.md, results/relabel2_results.json, logs/relabel2.log | relabel law v2, variant jar (section 38) |
+| variant_jar/: prompts/relabel_law_prompt.md, prompts/bind_law_prompt.md, laws/relabel.c, laws/bind.c, variant_laws.py (was laws_extra.py), relabel_test.py, bind_test.py, predictions/PREDICTIONS_relabel_bind.md, results/relabel_results.json, results/bind_results_s*.json, logs/relabel.log, logs/bind_*.log | relabel and bind laws, variant jar (section 37) |
+| variant_jar/: prompts/bind_law_v2_prompt.md, laws/bind2.c, bind2_test.py, predictions/PREDICTIONS_bind2.md, results/bind2_results_*.json, logs/bind2_*.log | bind law v2, variant jar (section 39) |
+| logs/rerun_*.log, power_results_rerun.json, logs/power_*_rerun.txt (variant reruns in variant_jar/logs/rerun_*.log) | all four tests run again (section 40) |
 | PREDICTIONS_jar_tests.md, seq_test.py, flip_test.py, fragment_test.py, power_test.c, run_power.sh, seq_results_s*.json, flip_results.json, fragment_results.json, logs/seq_s*.log, logs/flip.log, logs/fragment.log | the user's four tests (section 36) |
 | PREDICTIONS_domains.md, domains_test.py, domains_results.json, logs/domains.log, PREDICTIONS_nolead.md, connect_test.py, logs/nolead.log | many domains; no lookahead (section 35, stopped early) |
 | PREDICTIONS_lm_adapt.md, lm_adapt.py, lm_adapt_results.json, logs/lm_adapt.log | adapting a language model (section 33) |
