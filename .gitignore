@@ -7,3 +7,4 @@ lm_feats*.pt
 lm_te5k.npy
 distill_feats_*.pt
 distill_teacher*.pt
+domains_feats*.pt
