@@ -1,0 +1,151 @@
+{
+ "seed": 2,
+ "mode": "sandbox",
+ "day_steps": 20000,
+ "living_jar": {
+  "days": {
+   "d1_maze": {
+    "episodes": 1026,
+    "first_quarter": {
+     "reached_goal": 0.9765625,
+     "mean_steps": 22.96875
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 18.3125
+    }
+   },
+   "d2_arm": {
+    "episodes": 500,
+    "first_quarter": {
+     "mean_steps_balanced": 31.432,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 48.4,
+     "share_full_200": 0.024
+    }
+   },
+   "d3_arm_noisy": {
+    "episodes": 702,
+    "first_quarter": {
+     "mean_steps_balanced": 28.771428571428572,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 28.622857142857143,
+     "share_full_200": 0.0
+    }
+   },
+   "d4_maze_reversed": {
+    "episodes": 100,
+    "first_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    },
+    "last_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    }
+   },
+   "d5_maze": {
+    "episodes": 956,
+    "first_quarter": {
+     "reached_goal": 0.9916317991631799,
+     "mean_steps": 24.90376569037657
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 19.811715481171547
+    }
+   }
+  },
+  "acts_by_day": {
+   "d1_maze": {
+    "PASS": 19244,
+    "REINFORCE": 15130,
+    "HOLD": 8696,
+    "SWITCH": 0,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d2_arm": {
+    "PASS": 52589,
+    "REINFORCE": 1144,
+    "HOLD": 15896,
+    "SWITCH": 1093,
+    "SHELVE": 58,
+    "WAKE": 50,
+    "RELEASE": 199
+   },
+   "d3_arm_noisy": {
+    "PASS": 135669,
+    "REINFORCE": 2012,
+    "HOLD": 30772,
+    "SWITCH": 3954,
+    "SHELVE": 390,
+    "WAKE": 380,
+    "RELEASE": 762
+   },
+   "d4_maze_reversed": {
+    "PASS": 23048,
+    "REINFORCE": 0,
+    "HOLD": 4563,
+    "SWITCH": 11,
+    "SHELVE": 22,
+    "WAKE": 24,
+    "RELEASE": 4
+   },
+   "d5_maze": {
+    "PASS": 219225,
+    "REINFORCE": 15074,
+    "HOLD": 38078,
+    "SWITCH": 1,
+    "SHELVE": 0,
+    "WAKE": 1,
+    "RELEASE": 1
+   }
+  },
+  "K2_verified_day1_cells": 25,
+  "K2_unchanged_bit_for_bit": true,
+  "K2_of_them_dormant_at_day5_start": 6,
+  "cells": 285,
+  "dormant": 15,
+  "verified": 58,
+  "rules_confirmed": 54,
+  "links": 579,
+  "acts": {
+   "PASS": 449775,
+   "REINFORCE": 33360,
+   "HOLD": 98005,
+   "SWITCH": 5059,
+   "SHELVE": 470,
+   "WAKE": 455,
+   "RELEASE": 966
+  },
+  "concept_acts_FOLLOW_HOLD_LEARN_REPEL_RECRUIT": [
+   0,
+   200104260,
+   42489,
+   0,
+   1251
+  ],
+  "rule_acts_FOLLOW_HOLD_LEARN_RECRUIT_APPLY": [
+   0,
+   30981,
+   33486,
+   6114,
+   55344
+  ],
+  "answers_chosen_by_rule_link_resonance": [
+   49399,
+   2522,
+   18660
+  ],
+  "thinking_overruled_best_resonance": 3455,
+  "steps": 100074,
+  "seconds": 22.608454942703247,
+  "us_per_step": 225.91737057280858
+ }
+}

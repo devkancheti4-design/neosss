@@ -1,0 +1,460 @@
+{
+ "seed": 2,
+ "mode": "sandbox",
+ "day_steps": 20000,
+ "full_jar": {
+  "days": {
+   "d1_maze": {
+    "episodes": 100,
+    "first_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    },
+    "last_quarter": {
+     "reached_goal": 0.0,
+     "mean_steps": 200.0
+    }
+   },
+   "d2_arm": {
+    "episodes": 722,
+    "first_quarter": {
+     "mean_steps_balanced": 28.41111111111111,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 28.544444444444444,
+     "share_full_200": 0.0
+    }
+   },
+   "d3_arm_noisy": {
+    "episodes": 755,
+    "first_quarter": {
+     "mean_steps_balanced": 28.1968085106383,
+     "share_full_200": 0.0
+    },
+    "last_quarter": {
+     "mean_steps_balanced": 25.5531914893617,
+     "share_full_200": 0.0
+    }
+   },
+   "d4_maze_reversed": {
+    "episodes": 259,
+    "first_quarter": {
+     "reached_goal": 0.484375,
+     "mean_steps": 139.90625
+    },
+    "last_quarter": {
+     "reached_goal": 1.0,
+     "mean_steps": 25.015625
+    }
+   },
+   "d5_maze": {
+    "episodes": 103,
+    "first_quarter": {
+     "reached_goal": 0.04,
+     "mean_steps": 197.96
+    },
+    "last_quarter": {
+     "reached_goal": 0.08,
+     "mean_steps": 191.48
+    }
+   }
+  },
+  "acts_by_day": {
+   "d1_maze": {
+    "PASS": 4491,
+    "REINFORCE": 0,
+    "HOLD": 0,
+    "SWITCH": 0,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d2_arm": {
+    "PASS": 95589,
+    "REINFORCE": 828,
+    "HOLD": 3886,
+    "SWITCH": 1304,
+    "SHELVE": 178,
+    "WAKE": 178,
+    "RELEASE": 276
+   },
+   "d3_arm_noisy": {
+    "PASS": 158452,
+    "REINFORCE": 1504,
+    "HOLD": 8388,
+    "SWITCH": 4459,
+    "SHELVE": 69,
+    "WAKE": 62,
+    "RELEASE": 929
+   },
+   "d4_maze_reversed": {
+    "PASS": 53726,
+    "REINFORCE": 2339,
+    "HOLD": 7030,
+    "SWITCH": 48,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 15
+   },
+   "d5_maze": {
+    "PASS": 20308,
+    "REINFORCE": 58,
+    "HOLD": 5356,
+    "SWITCH": 93,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 25
+   }
+  },
+  "K2_verified_day1_cells": 0,
+  "K2_unchanged_bit_for_bit": true,
+  "K2_of_them_dormant_at_day5_start": 0,
+  "cells": 246,
+  "dormant": 7,
+  "verified": 53,
+  "owned_cells": 52,
+  "worlds": 8,
+  "marks": 23,
+  "recalls": 15,
+  "world_sequence_note": "ids of worlds opened in order",
+  "rules_confirmed": 121,
+  "links": 532,
+  "acts": {
+   "PASS": 332566,
+   "REINFORCE": 4729,
+   "HOLD": 24660,
+   "SWITCH": 5904,
+   "SHELVE": 247,
+   "WAKE": 240,
+   "RELEASE": 1245
+  },
+  "memory_acts_FOLLOW_HOLD_CLEAR_TAKE_RELEASE": [
+   0,
+   7416,
+   84,
+   88,
+   0
+  ],
+  "routing_acts_TUNE_KEEP_CLAIM_FREE": [
+   4617,
+   314,
+   55,
+   0
+  ],
+  "chosen_agree_cell_ctl_ctlalone": [
+   43757,
+   0,
+   0,
+   4293
+  ],
+  "search_when_RESTART_DRIFT_PREDICT_x_PROMOTE": [
+   101,
+   4182,
+   0,
+   0,
+   292
+  ],
+  "owned_controllers": 3,
+  "world_events": [
+   [
+    0,
+    "signature",
+    -1
+   ],
+   [
+    0,
+    "new world",
+    0
+   ],
+   [
+    102,
+    "signature",
+    0
+   ],
+   [
+    102,
+    "new world",
+    1
+   ],
+   [
+    1116,
+    "signature",
+    1
+   ],
+   [
+    1116,
+    "new world",
+    2
+   ],
+   [
+    1119,
+    "signature",
+    2
+   ],
+   [
+    1119,
+    "trying",
+    1
+   ],
+   [
+    1122,
+    "recalled",
+    1
+   ],
+   [
+    1150,
+    "signature",
+    1
+   ],
+   [
+    1150,
+    "new world",
+    3
+   ],
+   [
+    1160,
+    "signature",
+    3
+   ],
+   [
+    1160,
+    "trying",
+    1
+   ],
+   [
+    1163,
+    "recalled",
+    1
+   ],
+   [
+    1177,
+    "signature",
+    1
+   ],
+   [
+    1177,
+    "new world",
+    4
+   ],
+   [
+    1255,
+    "signature",
+    4
+   ],
+   [
+    1255,
+    "trying",
+    1
+   ],
+   [
+    1258,
+    "recalled",
+    1
+   ],
+   [
+    1261,
+    "signature",
+    1
+   ],
+   [
+    1261,
+    "new world",
+    5
+   ],
+   [
+    1303,
+    "signature",
+    5
+   ],
+   [
+    1303,
+    "trying",
+    1
+   ],
+   [
+    1306,
+    "recalled",
+    1
+   ],
+   [
+    1309,
+    "signature",
+    1
+   ],
+   [
+    1309,
+    "trying",
+    5
+   ],
+   [
+    1312,
+    "recalled",
+    5
+   ],
+   [
+    1317,
+    "signature",
+    5
+   ],
+   [
+    1317,
+    "trying",
+    1
+   ],
+   [
+    1320,
+    "recalled",
+    1
+   ],
+   [
+    1325,
+    "signature",
+    1
+   ],
+   [
+    1325,
+    "trying",
+    5
+   ],
+   [
+    1328,
+    "recalled",
+    5
+   ],
+   [
+    1329,
+    "signature",
+    5
+   ],
+   [
+    1329,
+    "trying",
+    1
+   ],
+   [
+    1332,
+    "recalled",
+    1
+   ],
+   [
+    1338,
+    "signature",
+    1
+   ],
+   [
+    1338,
+    "trying",
+    5
+   ],
+   [
+    1341,
+    "recalled",
+    5
+   ],
+   [
+    1443,
+    "signature",
+    5
+   ],
+   [
+    1443,
+    "trying",
+    1
+   ],
+   [
+    1446,
+    "recalled",
+    1
+   ],
+   [
+    1456,
+    "signature",
+    1
+   ],
+   [
+    1456,
+    "trying",
+    5
+   ],
+   [
+    1459,
+    "recalled",
+    5
+   ],
+   [
+    1513,
+    "signature",
+    5
+   ],
+   [
+    1513,
+    "trying",
+    1
+   ],
+   [
+    1516,
+    "recalled",
+    1
+   ],
+   [
+    1523,
+    "signature",
+    1
+   ],
+   [
+    1523,
+    "trying",
+    5
+   ],
+   [
+    1526,
+    "recalled",
+    5
+   ],
+   [
+    1578,
+    "signature",
+    5
+   ],
+   [
+    1578,
+    "new world",
+    6
+   ],
+   [
+    1726,
+    "alarm",
+    6
+   ],
+   [
+    1726,
+    "new world",
+    7
+   ],
+   [
+    1747,
+    "probe recalled",
+    6
+   ],
+   [
+    1837,
+    "alarm",
+    6
+   ],
+   [
+    1837,
+    "trying",
+    7
+   ],
+   [
+    1840,
+    "recalled",
+    7
+   ]
+  ],
+  "steps": 100125,
+  "seconds": 21.649422883987427,
+  "us_per_step": 216.2239489037446
+ }
+}

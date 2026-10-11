@@ -1,0 +1,153 @@
+{
+ "seed": 1,
+ "mode": "drone",
+ "day_steps": 30000,
+ "full_jar": {
+  "days": {
+   "d1_calm": {
+    "episodes": 269,
+    "first_10_mean_flight": 130.9,
+    "first_quarter_mean_flight": 76.59701492537313,
+    "last_quarter_mean_flight": 151.7462686567164,
+    "last_quarter_full_1000": 0.0
+   },
+   "d2_crosswind": {
+    "episodes": 316,
+    "first_10_mean_flight": 127.9,
+    "first_quarter_mean_flight": 91.13924050632912,
+    "last_quarter_mean_flight": 107.51898734177215,
+    "last_quarter_full_1000": 0.0
+   },
+   "d3_calm": {
+    "episodes": 192,
+    "first_10_mean_flight": 164.6,
+    "first_quarter_mean_flight": 169.25,
+    "last_quarter_mean_flight": 151.66666666666666,
+    "last_quarter_full_1000": 0.0
+   }
+  },
+  "acts_by_day": {
+   "d1_calm": {
+    "PASS": 18056,
+    "REINFORCE": 500,
+    "HOLD": 395,
+    "SWITCH": 95,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 0
+   },
+   "d2_crosswind": {
+    "PASS": 82830,
+    "REINFORCE": 268,
+    "HOLD": 5026,
+    "SWITCH": 115,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 1
+   },
+   "d3_calm": {
+    "PASS": 82071,
+    "REINFORCE": 305,
+    "HOLD": 4556,
+    "SWITCH": 93,
+    "SHELVE": 0,
+    "WAKE": 0,
+    "RELEASE": 1
+   }
+  },
+  "day1_verified_cells": 13,
+  "day1_verified_unchanged_bit_for_bit": true,
+  "day1_verified_dormant_at_day3_start": 0,
+  "cells": 497,
+  "dormant": 0,
+  "verified": 33,
+  "owned_cells": 26,
+  "worlds": 3,
+  "marks": 5,
+  "recalls": 2,
+  "world_sequence_note": "ids of worlds opened in order",
+  "rules_confirmed": 2522,
+  "links": 266,
+  "acts": {
+   "PASS": 182957,
+   "REINFORCE": 1073,
+   "HOLD": 9977,
+   "SWITCH": 303,
+   "SHELVE": 0,
+   "WAKE": 0,
+   "RELEASE": 2
+  },
+  "memory_acts_FOLLOW_HOLD_CLEAR_TAKE_RELEASE": [
+   0,
+   3072,
+   16,
+   20,
+   0
+  ],
+  "routing_acts_TUNE_KEEP_CLAIM_FREE": [
+   1224,
+   53,
+   28,
+   0
+  ],
+  "chosen_agree_cell_ctl_ctlalone": [
+   56519,
+   0,
+   0,
+   48
+  ],
+  "search_when_RESTART_DRIFT_PREDICT_x_PROMOTE": [
+   35,
+   1972,
+   0,
+   0,
+   273
+  ],
+  "owned_controllers": 2,
+  "world_events": [
+   [
+    0,
+    "signature",
+    -1
+   ],
+   [
+    0,
+    "new world",
+    0
+   ],
+   [
+    277,
+    "alarm",
+    0
+   ],
+   [
+    277,
+    "new world",
+    1
+   ],
+   [
+    298,
+    "probe recalled",
+    0
+   ],
+   [
+    705,
+    "alarm",
+    0
+   ],
+   [
+    705,
+    "new world",
+    2
+   ],
+   [
+    726,
+    "probe recalled",
+    0
+   ]
+  ],
+  "steps": 90225,
+  "seconds": 29.799667835235596,
+  "us_per_step": 330.2817161012535
+ }
+}

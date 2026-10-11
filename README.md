@@ -99,6 +99,13 @@ drone answers came from imagined results) and keeps proven knowledge bit for bit
 readings. But it does not yet beat the single-law jar: equal on the maze, worse on the arm (38 / 31 vs
 84 / 44) and in the drone (174 / 172 vs 213 / 178), and 5-8x slower.
 
+**THE FULL JAR (RESEARCH section 48).** Jar laws at jar level (memory holds the world, routing keeps each
+world's cells, dot + direction search a controller in imagination), cell laws in the cells. For the
+first time a jar learned the reversed controls (94% on the development seed, 100% on fresh seed 2) and
+then recalled the plain maze (seed 0). But it is unreliable: its world identity follows its own path, so
+spurious worlds open (seed 2 never learned the Day-1 maze; seed 1 never learned the reversed maze). It
+is no better on the arm or the drone, and 10x slower.
+
 **The variant jar (kept separate, `variant_jar/`).** The same jar plus two extra laws, RELABEL (Test 2)
 and BIND (Test 4). It is another jar, not a change to this one; see `variant_jar/README.md`.
 

@@ -1871,7 +1871,62 @@ What this shows: since section 13 every test used CELL laws only.
   (routing's job), holding which world we are in (memory's job), and tuning continuous control
   (the job of the dot and direction laws).
 
-## 48. File map
+## 48. THE FULL JAR: jar laws at jar level, cell laws in the cells (experiment branch, 2026-10-11)
+
+`full_jar.py` (test `full_test.py`; predictions `PREDICTIONS_full.md`, commit 544e458, before the full
+runs; results `full_results_*.json`). Each law runs at its own level, with exact tables.
+- Jar level, the four jar laws:
+  - memory: memory dots hold the current world's id;
+  - routing: at a world's end its proven cells and its controller are CLAIMed and KEPT; owned cells
+    answer only in their world;
+  - dot + direction v2: a 16-dot swarm searches a linear controller in imagination, rolling it
+    through the cells' own rules.
+- Cell level, every cell: concept, rule (one rule cell per push), relate, ultimate v2.
+- Worlds:
+  - a world cell (concept law) over the first readings of an episode;
+  - a robust outcome alarm;
+  - trials of known worlds of the same signature (kept only inside that world's own band of returns);
+  - probes of an older same-signature world every 20 episodes.
+Development on seed 0 changed six things, each stated in the predictions file; seeds 1 and 2 are the
+clean test. Seed 2 also got fresh runs of the earlier jars and the rivals.
+
+Sandbox (first -> last quarter of each day) and drone (last quarter, Days 1-3), seed 0 (dev) / 1 / 2:
+
+| | full jar | living jar | v2 jar | Q-learning |
+|---|---|---|---|---|
+| Day 1 maze | 100 -> 100% / 100 -> 100% / **0 -> 0%** | 93-100 -> 100% | 92-100 -> 99-100% | 97-99 -> 100% |
+| Day 2 arm | 44 / 30 / 29 | 38 / 31 / 48 | 84 / 44 / 28 | 85 / 40 / 75 |
+| Day 4 reversed maze | **64 -> 94%** / 0 -> 0% / **48 -> 100%** | 0% / 0% / 0% | 0% / 0% / 0% | 100% |
+| Day 5 maze again (first quarter) | 61% / 99% / 4% | 94 / 100 / 99% | 97 / 99 / 100% | 100% |
+| Day-1 VERIFIED cells unchanged at Day 5 | yes (16) / yes (34) / (none verified) | yes | yes | - |
+| control: stable after 90%, changes after | yes, 0 / yes, 0 / yes, 4 (0% for the first 5 quarter-days) | yes | yes | yes |
+| drone calm / crosswind / calm again | 179 / 106 / 193; 152 / 108 / 152; 152 / 104 / 120 | 174-206 / 90-118 / 165-205 | 178-213 / 100-111 / 192-224 | DQN 153-201 / 139-146 / 96-126 |
+| time per step | 216-344 us | 135-206 us | 25-31 us | 12-15 us |
+
+- For the first time, a jar learned the reversed controls: 94% on the development seed and 100% on
+  fresh seed 2. The jar laws made it possible: the outcome alarm opened a new world, routing kept the
+  maze's proven cells out of it, and the free cells relearned. On seed 0 the plain maze was then
+  recalled on Day 5 (61% -> 100%), with the Day-1 proven cells bit for bit unchanged.
+- But it is unreliable, and the fault is in the jar-level world machinery (my body), not in the laws.
+  The world's signature (the mean of an episode's first 10 readings) changes when the jar's own path
+  through the maze changes, so spurious "new worlds" open (8-14 worlds for 5 real days).
+  - Seed 2: the maze was split into a new world after 102 episodes on Day 1, and the jar never learned
+    it (0%); the plain maze on Day 5 also failed (4%).
+  - Seed 1: the reversed maze was never learned (0%).
+  - Arm and drone: no better than the simpler jars; 10x slower than the v2 jar.
+- Predictions (seeds 1 / 2):
+  - Day 1 >= 90%: right / wrong (0%);
+  - arm 25-40: right;
+  - reversed a coin flip, above 0: wrong (0%) / right (100%);
+  - Day 5 >= 90%: right / wrong (4%);
+  - Day-1 cells unchanged: right;
+  - control stable: right (seed 2 slow to start);
+  - drone no better than v2: right.
+- What would make it reliable: a world identity that does not depend on the jar's own path. For
+  example, the readings' statistics over a whole episode, or what the readings respond to (the cells'
+  rules), instead of the first readings.
+
+## 49. File map
 
 | path | what |
 |---|---|
@@ -1884,6 +1939,7 @@ What this shows: since section 13 every test used CELL laws only.
 | prompts/ultimate_law_v2_prompt.md, dotlaw/originals/ultimate2.c, dotlaw/ultimate2_table.txt, ultimate_law.py (ultimate2_act), ultimate2_test.py, PREDICTIONS_ultimate2.md, ultimate2_results_*.json, logs/ultimate2_* | THE ULTIMATE LAW v2 (section 44) |
 | drone_env.py, drone_test.py, PREDICTIONS_drone.md, drone_results_s*.json, logs/drone_s*.log | the drone wind tunnel (section 45) |
 | living_jar.py, living_test.py, PREDICTIONS_living.md, living_results_*.json, logs/living_* | THE LIVING JAR: every cell carries all the laws (section 46) |
+| full_jar.py, full_test.py, PREDICTIONS_full.md, full_results_*.json, logs/full_*; seed-2 baselines ultimate2_results_s2*.json, drone_results_s2.json, living_results_*_s2.json | THE FULL JAR (section 48) |
 | variant_jar/ | the variant jar: the main jar + RELABEL and BIND laws (verbatim laws, ports, tests, prompts, predictions, results, logs; section 41) |
 | tagnet.py, recursive_tag.py, core_tag.py, core_torch.py, live_tag.py, fluid_tag.py, hive_tag.py, progressive_tag.py | early tag-network learners |
 | chase_game.py, io_chase.py, time_bench*.py, tipping.py, jar_lm.py, nested_jar.py, fewshot.py, small_real.py | jar as reservoir / learner |
