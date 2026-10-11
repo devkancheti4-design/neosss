@@ -1429,7 +1429,44 @@ Power, measured by the user with `sudo sh run_power.sh` (powermetrics, 1-second 
   its 2.7x fewer multiply-adds do not show up as 2.7x less energy at this tiny size (fixed per-step
   costs dominate). Measured on a laptop core, not on a microcontroller.
 
-## 37. File map
+## 37. The relabel law (Test 2 again) and the bind law (Test 4 again) (experiment branch, 2026-10-11)
+
+Laws: `dotlaw/originals/relabel.c`, `bind.c` (from `prompts/relabel_law_prompt.md`, `bind_law_prompt.md`),
+self-checks CLEAN; ports `laws_extra.py` match the compiled C on all 256 bytes. Predictions:
+`PREDICTIONS_relabel_bind.md` (commit e3dec5f, after smoke runs, before any full run).
+
+### Relabel law (`relabel_test.py`, `relabel_results.json`): the Test-2 flip stream
+| | before the flip | after the flip | examples to 90% | after flipping back | examples to 90% |
+|---|---|---|---|---|---|
+| jar, concept law only (section 36) | 97.6% | 66.5% | 19,587 | 21.5% | never |
+| **jar + relabel law** | 97.2% | **95.6%** | **687** | **94.9%** | **931** |
+| logistic regression (SGD) | 96.5% | 93.9% | 1,329 | 94.2% | 1,088 |
+| MLP (SGD) | 97.8% | 98.7% | 113 | 98.8% | 117 |
+943 relabels, 1,520 cells. K1 (<= 300) FAIL; K2 FAIL on speed, PASS on cells (< 2,000); K3 PASS (-0.49
+points); K4 FAIL: with 5% wrong labels and no flip, 90.3% vs 92.7% for the concept law alone and 1,516
+relabels (more than its 1,229 cells); K5 PASS: 5% of cells protected after phase A stayed bit for bit
+unchanged, and the flips were still followed (717 / 890 examples).
+- The missing act worked: the jar now follows a rule flip ~28x faster and flips back, faster than
+  logistic regression and more accurate in every phase; still ~6x slower than the MLP, and it
+  over-reacts to label noise (3 of 4 wrong wins happens by chance in noisy regions). Predictions:
+  K1/K2 coin flips (both missed), K3, K4 (fail) and K5 right.
+
+### Bind law (`bind_test.py`, `bind_results_s*.json`): the Test-4 fragment stream, seeds 0 / 1, control
+| | seed 0 | seed 1 |
+|---|---|---|
+| links / bound | 1,955 / 590 (30%) | 2,068 / 620 (30%) |
+| bound links joining two classes | 48.3% | 48.7% |
+| macro-concepts from bound links: groups, purity, NMI | 9, 10.1%, 0.003 | 31, 10.4%, 0.008 |
+| no links (top-left quarter's concept): purity, NMI | 52.1%, 0.44 | 54.0%, 0.45 |
+| completion via a bound link, same class | 31.7% | 27.5% |
+| control (no real objects): links bound | 9.6% of 2,016 | - |
+- FAILED K1-K4 (K5 consistent across seeds): the chance test lets coincidences through. It is applied
+  at every window, so a chance pair's brief excursion above E + 3 sqrt(E) binds it for ever; even with
+  no real objects 9.6% of links bind. Bound links then fuse classes into a few giant groups. The law's
+  own V-proposal named exactly this (PERSIST: BEYOND at two successive evaluations; EXCESS2: n_ij >= 2E).
+  Predictions right on K1-K3 (fail), K4 fail (predicted coin flip), K5.
+
+## 38. File map
 
 | path | what |
 |---|---|
@@ -1458,6 +1495,7 @@ Power, measured by the user with `sudo sh run_power.sh` (powermetrics, 1-second 
 | big_words_test.py, fashion_data.py, fashion_baselines.py, PREDICTIONS_big.md, big_*_results.json, fashion_baselines.json | big tests (section 22) |
 | PREDICTIONS_tenure.md, develop_results_*_tenure_s*.json, logs/tenure_*.log | tenure law (section 23) |
 | PREDICTIONS_tenure_fix.md, develop_results_*_fix.json, logs/fix_*.log | two measurement fixes (section 24) |
+| prompts/relabel_law_prompt.md, prompts/bind_law_prompt.md, dotlaw/originals/relabel.c, bind.c, laws_extra.py, relabel_test.py, bind_test.py, PREDICTIONS_relabel_bind.md, relabel_results.json, bind_results_s*.json, logs/relabel.log, logs/bind_*.log | relabel and bind laws (section 37) |
 | PREDICTIONS_jar_tests.md, seq_test.py, flip_test.py, fragment_test.py, power_test.c, run_power.sh, seq_results_s*.json, flip_results.json, fragment_results.json, logs/seq_s*.log, logs/flip.log, logs/fragment.log | the user's four tests (section 36) |
 | PREDICTIONS_domains.md, domains_test.py, domains_results.json, logs/domains.log, PREDICTIONS_nolead.md, connect_test.py, logs/nolead.log | many domains; no lookahead (section 35, stopped early) |
 | PREDICTIONS_lm_adapt.md, lm_adapt.py, lm_adapt_results.json, logs/lm_adapt.log | adapting a language model (section 33) |

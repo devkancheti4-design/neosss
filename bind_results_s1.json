@@ -1,0 +1,31 @@
+{
+ "seed": 1,
+ "control": false,
+ "quarter_concepts": 786,
+ "links": 2068,
+ "bound_links": 620,
+ "bound_share": 0.29980657640232106,
+ "acts_PASS_BIND_DROP_HOLD": [
+  9766271,
+  620,
+  673,
+  3558454
+ ],
+ "jar_bound_macro": {
+  "groups": 31,
+  "purity": 0.1042,
+  "nmi": 0.008406012431580134,
+  "ari": 9.64036640613824e-06
+ },
+ "no_links_top_left": {
+  "groups": 95,
+  "purity": 0.5401,
+  "nmi": 0.4530016893959749,
+  "ari": 0.2851811516891543
+ },
+ "bound_links_joining_two_classes": 0.4870967741935484,
+ "completion_bound": {
+  "followed": 9867,
+  "same_class": 0.2754636667680146
+ }
+}

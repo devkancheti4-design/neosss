@@ -1,0 +1,14 @@
+{
+ "seed": 0,
+ "control": true,
+ "quarter_concepts": 680,
+ "links": 2016,
+ "bound_links": 194,
+ "bound_share": 0.09623015873015874,
+ "acts_PASS_BIND_DROP_HOLD": [
+  12053055,
+  194,
+  2362,
+  928313
+ ]
+}
