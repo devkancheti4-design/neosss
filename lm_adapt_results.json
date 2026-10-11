@@ -1,0 +1,67 @@
+{
+ "features": {
+  "train": {
+   "reviews": 22500,
+   "tokens": 4559956,
+   "wall_s": 1470.0777888298035
+  },
+  "val": {
+   "reviews": 2500,
+   "tokens": 507192,
+   "wall_s": 173.3413028717041
+  },
+  "test": {
+   "reviews": 25000,
+   "tokens": 5028669,
+   "wall_s": 1722.2563729286194
+  },
+  "macs_per_token": 357898112,
+  "total_wall_s": 3366.4464259147644
+ },
+ "zeroshot": {
+  "test5k_accuracy": 0.8706,
+  "wall_s": 334.71682620048523
+ },
+ "frozen": {
+  "jar_full": {
+   "layer": 20,
+   "rho": 0.5,
+   "passes": 2,
+   "cells": 2000,
+   "train_macs": 75853080576,
+   "val": 0.8172000050544739,
+   "test": 0.8137999773025513,
+   "grid_wall_s": 330.70742297172546,
+   "adapt_lm_macs": 1813522702424576,
+   "adapt_total_macs": 1816366145154816
+  },
+  "probe_full": {
+   "layer": 12,
+   "lambda": 0.01,
+   "val": 0.9075999855995178,
+   "test": 0.9041200280189514,
+   "adapt_lm_macs": 1813522702424576
+  },
+  "jar_16": {
+   "layer": 20,
+   "rho": 0.0,
+   "passes": 1,
+   "test5k_mean": 0.6670800030231476,
+   "test5k_spread": 0.020002232655612826,
+   "adapt_lm_macs_per_draw": 2321066159222.147
+  },
+  "probe_16": {
+   "layer": 16,
+   "lambda": 10000.0,
+   "test5k_mean": 0.7829599916934967,
+   "test5k_spread": 0.03343169860484586
+  }
+ },
+ "lora_16_partial": {
+  "practice_val": {
+   "0.0001": 0.6657,
+   "0.001": 0.7192
+  },
+  "status": "stopped by the user's request before the 10 test draws (2026-10-11); LoRA full data not run"
+ }
+}

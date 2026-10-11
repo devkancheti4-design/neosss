@@ -1,0 +1,20 @@
+[lm] phase features  (0s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 109/290 [00:00<00:00, 1089.93it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2095.63it/s]
+[lm] features train: 22500 reviews, 4559956 tokens, 1470s  (1484s)
+[lm] features val: 2500 reviews, 507192 tokens, 173s  (1657s)
+[lm] features test: 25000 reviews, 5028669 tokens, 1722s  (3379s)
+[lm] phase zeroshot  (3380s)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:52,  2.58it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 687.48it/s]
+[lm] zero-shot on 5000 test reviews: 87.06%  (3725s)
+[lm] phase frozen  (3725s)
+[lm] jar full data: test 81.38% (layer 20, rho 0.5, 2 passes, 2000 cells)  (4060s)
+[lm] linear probe full data: test 90.41% (layer 12, lambda 0.01)  (4062s)
+[lm] jar 16 per class: test 66.71% +- 2.00 (layer 20, rho 0.0, 1 passes)  (4068s)
+[lm] linear probe 16 per class: test 78.30%  (4068s)
+[lm] phase lora_few  (4068s)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7363.02it/s]
+[lm] LoRA 16 per class, lr 0.0001: practice validation 66.57%  (4924s)
+[lm] LoRA 16 per class, lr 0.001: practice validation 71.92%  (5786s)
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-2f8fepig'}
+  warnings.warn(
