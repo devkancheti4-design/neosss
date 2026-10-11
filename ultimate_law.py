@@ -21,3 +21,24 @@ def ultimate_act(x):
 
 
 ULT = np.array([ultimate_act(x) for x in range(256)])
+
+
+# ---- THE ULTIMATE LAW v2 (dotlaw/originals/ultimate2.c; table dotlaw/ultimate2_table.txt)
+# x = ELIGIBLE | CREDIT<<1 | FAILED<<2 | STREAK<<3 | EXHAUSTED<<4 | VERIFIED<<5 | DORMANT<<6 | PROTECTED<<7
+RELEASE = 6
+
+
+def ultimate2_act(x):
+    """Exact port of ultimate2_act() in dotlaw/originals/ultimate2.c (checked on all 256 bytes)."""
+    x &= 0xFF
+    p, w, sh, i, r, sv, pv, rl, sw = x & 0x80, x & 0x4D, x & 0x61, x & 0x07, x & 0x02, x & 0x2C, x & 0x20, x & 0x14, x & 0x04
+    m = (p >> 7) | ((w & ((w + (w >> 2)) >> 5)) + (w & ((w + (w >> 2)) >> 5))) | (4 & (sh - ((sh >> 4) >> 1))) \
+        | ((8 + (8 & (i + 1))) - (8 & (i << 3))) | ((r << 2) + (r << 2)) \
+        | ((sv - (sv & (sv + sv))) - (sv & (sv + (sv + sv)))) | (pv - (-pv)) \
+        | ((128 - (128 & (rl - 1))) - (128 & (rl - (rl << 3)))) | ((sw << 5) + (sw << 5)) | 512
+    q = (m & -m).bit_length() - 1
+    return (((q + 6) >> 3) ^ (1 & (q | (q >> 1)))) | ((1 | ((q + 1) >> 2)) + (1 | ((2 - (q | 2)) >> 2))) \
+        | ((3 | (1 + (q | 2))) - (3 | (q + (1 ^ (q >> 2)))))
+
+
+ULT2 = np.array([ultimate2_act(x) for x in range(256)])
