@@ -58,9 +58,10 @@ def success_of(day, end):
 class UltimateJar2:
     name = "ultimate_jar_v2"
 
-    def __init__(self, rng):
-        self.rng = rng
-        self.P = np.zeros((CAP, se.D)); self.U = np.zeros((CAP, se.D), dtype=np.float32)
+    def __init__(self, rng, D=se.D, A=se.A, cap=CAP, rho=RHO, code=None):
+        self.rng, self.nA, self.cap, self.rho, self.code = rng, A, cap, rho, code   # code: optional reading encoder
+        CAP = cap
+        self.P = np.zeros((CAP, D)); self.U = np.zeros((CAP, D), dtype=np.float32)
         self.action = np.full(CAP, -1); self.n = np.zeros(CAP); self.credit = np.zeros(CAP, dtype=int)
         self.fails = np.zeros(CAP, dtype=int); self.com = np.zeros(CAP, dtype=bool); self.dormant = np.zeros(CAP, dtype=bool)
         self.verified = np.zeros(CAP, dtype=bool); self.protected = np.zeros(CAP, dtype=bool)
@@ -75,11 +76,12 @@ class UltimateJar2:
         self.keys, self.answered, self.would, self.cand = [], {}, {}, []
 
     def act(self, s, explore=True):
-        x = s.astype(np.float32)
+        x = (self.code(s) if self.code else s).astype(np.float32)
         xn = x / (np.linalg.norm(x) + 1e-12)
         t = self.t
         self.t += 1
-        self.keys.append(s.tobytes())
+        self.keys.append(x.tobytes())
+        CAP, RHO = self.cap, self.rho
         idx = np.flatnonzero(self.com)
         win = -1
         if len(idx):
@@ -96,14 +98,14 @@ class UltimateJar2:
                 top = dz[sims[dz] == sims[dz].max()]
                 self.would.setdefault(int(idx[top.min()]), []).append(t)
         if explore and self.rng.random() < EPS:
-            a = int(self.rng.integers(se.A))
+            a = int(self.rng.integers(self.nA))
             if win < 0:
                 self.cand.append((t, x, a))
             return a
         if win >= 0:
             self.answered.setdefault(win, []).append((t, x))
             return int(self.action[win])
-        a = int(self.rng.integers(se.A))
+        a = int(self.rng.integers(self.nA))
         self.cand.append((t, x, a))
         return a
 
@@ -135,7 +137,7 @@ class UltimateJar2:
                 fa = el and failure and any(t >= tail for t in ts)
                 cr = el and ep_credit and any(t in survive and not (failure and t >= tail) for t in ts)
                 st = fa and len(self.hist[i]) == 2 and all(h == "F" for h in self.hist[i])
-                ex = el and len(self.failed[i] | ({int(self.action[i])} if fa else set())) >= se.A
+                ex = el and len(self.failed[i] | ({int(self.action[i])} if fa else set())) >= self.nA
             bits = int(el) | (int(cr) << 1) | (int(fa) << 2) | (int(st) << 3) | (int(ex) << 4) \
                 | (int(self.verified[i]) << 5) | (int(dm) << 6) | (int(self.protected[i]) << 7)
             a = int(ul.ULT2[bits])
@@ -166,7 +168,7 @@ class UltimateJar2:
                 self.failed[i].add(old)
                 self.fails[i] += 1
                 self.hist[i].append("F")
-                self.action[i] = next((old + k) % se.A for k in range(1, se.A) if (old + k) % se.A not in self.failed[i])
+                self.action[i] = next((old + k) % self.nA for k in range(1, self.nA) if (old + k) % self.nA not in self.failed[i])
             elif a == ul.SHELVE:
                 self.dormant[i] = True
                 self.watch[i].clear()
@@ -182,7 +184,7 @@ class UltimateJar2:
                     continue
                 aw = np.flatnonzero(self.com & ~self.dormant)
                 xn = x / (np.linalg.norm(x) + 1e-12)
-                if len(aw) and float((self.U[aw] @ xn).max()) >= RHO:
+                if len(aw) and float((self.U[aw] @ xn).max()) >= self.rho:
                     continue
                 free = np.flatnonzero(~self.com)
                 if not len(free):
