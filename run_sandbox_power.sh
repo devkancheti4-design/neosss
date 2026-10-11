@@ -11,6 +11,7 @@ sleep 2
 echo "PHASE idle START $(date +%s).000" >> $PH
 sleep 15
 echo "PHASE idle END $(date +%s).000 steps 0 seconds 15" >> $PH
+chown "$SUDO_USER" $PH                     # the learners run as you and append their phases
 sudo -u "$SUDO_USER" env SEED=0 DAY=100000 PHASES=$PH /opt/homebrew/bin/python3 sandbox_test.py > logs/sandbox_power_run.log 2>&1
 sudo -u "$SUDO_USER" env SEED=0 DAY=100000 PHASES=$PH /opt/homebrew/bin/python3 variant_jar/sandbox_variant.py >> logs/sandbox_power_run.log 2>&1
 sleep 2
