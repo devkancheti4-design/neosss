@@ -1,0 +1,39 @@
+{
+ "idle": {
+  "samples": 17,
+  "cpu_mw_mean": 528.5294117647059,
+  "cpu_mw_min": 179,
+  "cpu_mw_max": 2763,
+  "start": 1791715325.427,
+  "end": 1791715345.432,
+  "steps": 0,
+  "ns": 0.0
+ },
+ "jar": {
+  "samples": 18,
+  "cpu_mw_mean": 6352.388888888889,
+  "cpu_mw_min": 5818,
+  "cpu_mw_max": 7141,
+  "start": 1791715345.449,
+  "end": 1791715365.449,
+  "steps": 32856000,
+  "ns": 608.7,
+  "above_idle_mw": 5823.859477124182,
+  "energy_per_step_uJ_total": 3.866805995184374,
+  "energy_per_step_uJ_above_idle": 3.545081249771234
+ },
+ "mlp": {
+  "samples": 18,
+  "cpu_mw_mean": 6581.388888888889,
+  "cpu_mw_min": 5364,
+  "cpu_mw_max": 7744,
+  "start": 1791715365.454,
+  "end": 1791715385.456,
+  "steps": 31556000,
+  "ns": 633.8,
+  "above_idle_mw": 6052.859477124182,
+  "energy_per_step_uJ_total": 4.171661210883912,
+  "energy_per_step_uJ_above_idle": 3.8366489994656687
+ },
+ "window_rule": "samples whose powermetrics timestamp lies in [phase start + 2 s, phase end] (the rule that reproduces power_results.json on the first run's logs)"
+}

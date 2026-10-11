@@ -1531,7 +1531,30 @@ UNBIND fired 5-15 times per run (15 in the control).
 - Predictions: K1 fail (right; but I expected the giant fusion to go, and it did not), K2 40-50% (right,
   44.9%), K3 25-35% (fail right, actual 37-40%), K4 pass (right), K5 pass (right).
 
-## 40. File map
+## 40. All four tests run again (experiment branch, 2026-10-11)
+
+Every script of sections 36-39 was run again from scratch, with no change to code or seeds (logs
+`logs/rerun_*.log`): Test 1 (`seq_test.py`, seeds 0 / 1), Test 2 (`flip_test.py`, `relabel_test.py`,
+`relabel2_test.py`), Test 4 (`fragment_test.py`, `bind_test.py` and `bind2_test.py`, seeds 0 / 1 and the
+control). The first run's result files were backed up to `~/neosss_backups/run1_results_2026-10-11/`.
+- **Every result reproduced exactly.** All result JSONs were byte-identical except one wall-clock field
+  (flip_test 64 s instead of 35 s, because 12 runs shared the CPU; the original file was kept). Test 1:
+  task 1 still bit-for-bit identical after 10 tasks (99.95% / 100.00%), all 20 classes 86.33% / 86.59%.
+- **Test 3, power, measured again by the user** (`sudo sh run_power.sh`, after the reruns had finished;
+  logs `logs/power_metrics_rerun.txt`, `logs/power_phases_rerun.txt`, results `power_results_rerun.json`,
+  same sample rule as the first run: samples in [phase start + 2 s, phase end]):
+
+| one core, 20 s each | first run: power, ns/step, uJ/step (above idle) | rerun: power, ns/step, uJ/step (above idle) |
+|---|---|---|
+| idle | 0.11 W | 0.53 W (0.18-2.76 W: the laptop was busier) |
+| jar learning | 5.24 W, 625 ns, 3.28 (3.21) | 6.35 W, 609 ns, 3.87 (3.55) |
+| MLP learning | 5.37 W, 640 ns, 3.43 (3.36) | 6.58 W, 634 ns, 4.17 (3.84) |
+
+  Still under the 10 W cap on one core; the jar used 7.6% less energy per step than the MLP above idle
+  (first run: 4.5%). The absolute watts were ~1.1 W higher on both, with a noisier idle baseline, so
+  the background load differed between the runs; the jar < MLP ordering held in both.
+
+## 41. File map
 
 | path | what |
 |---|---|
