@@ -33,3 +33,13 @@ closest and the answers are right.
 - T5: skill 1 positions bit for bit unchanged after mod 89, its accuracy unchanged, skill 2 100% - right.
 - T6: 9.0e7 operations (MLP 4.7e12 multiply-adds: 52,000x fewer), 0.3 s, 12 KB - right.
 - Wrong answers: 0.0% in every test and seed (predicted far above 2% if a seed collapsed; none did).
+
+# Body version 2 (the user: "fix parity and test again"): predictions, written before its run
+Changes (the law unchanged): MOVE 0.5 / (cells in a fact) of the way; STUCK = no new best mean residual for 5 rounds;
+at most 1,000 rounds. Same tests, same seeds.
+| test | prediction |
+|---|---|
+| T2 parity | >= 90% right, <= 2% wrong on at least 3 of 5 seeds |
+| T1 / T3 mod 97 | still >= 90% on at least 4 of 5 seeds, more rounds than version 1 (about 3x smaller steps) |
+| T1 seed 0 | its 7 unlocked cells now reseed or settle: >= 90% |
+| T4, T5, T6 | unchanged: nothing locks without structure; skill 1 bit for bit; cost under 1/1,000 of the MLP |

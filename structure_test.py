@@ -14,6 +14,10 @@ The body exactly as the prompt specifies:
   rounds        after each batch of facts, until a round changes nothing or 200 rounds
   answering     only when EVERY part is LOCKED: compose, give the closest whole if its mean cosine >= 0.9; else abstain
 Each skill's facts arrive as one batch. 5 seeds. Writes structure_results.json.
+BODY VERSION 2 (VERSION=2; the law is unchanged; the user: "fix parity and test again"):
+  MOVE steps 0.5 / (cells in a fact) of the way (version 1: 0.5): the 11 cells of a parity fact corrected the same error
+  at once and overshot ~5x; STUCK = no new best mean residual for 5 rounds (version 1: not fallen for 5 rounds in a row,
+  which an oscillating cell never met); at most 1,000 rounds (smaller steps need more). Writes structure_results_v2.json.
   T1 a + b mod 97: learn a random half of the 9,409 facts, answer the other half
   T2 10-bit parity: learn a random half of the 1,024 strings, answer the other half
   T3 a + b mod 97 from 20% of the table
@@ -23,6 +27,7 @@ Each skill's facts arrive as one batch. 5 seeds. Writes structure_results.json.
   T6 cost: arithmetic operations counted (each add, multiply, cos, sin, atan2, sqrt = 1), seconds, bytes
 """
 import json
+import os
 import time
 
 import numpy as np
@@ -31,6 +36,9 @@ from routed import routing_act
 from structure_law import FOLLOW, HOLD, LOCK, MOVE, RESEED, TABLE
 
 M, ETA, TOL_FIT, TOL_AGREE, TOL_IMPROVE, STUCK_ROUNDS, MAX_ROUNDS, LAND = 16, 0.5, 0.05, 0.9, 0.01, 5, 200, 0.9
+VERSION = int(os.environ.get("VERSION", 1))
+if VERSION == 2:
+    MAX_ROUNDS = 1000
 TAU = 2 * np.pi
 CLAIM = 2
 
@@ -48,6 +56,7 @@ class Jar:
         self.protected = np.zeros(n_symbols, bool)
         self.prev = np.full(n_symbols, np.nan)
         self.not_fallen = np.zeros(n_symbols, int)
+        self.best = np.full(n_symbols, np.inf)                         # version 2: the best mean residual so far
         self.reseeds = np.zeros(n_symbols, int)
         self.acts = np.zeros(5, int)
         self.ops = 0
@@ -77,7 +86,11 @@ class Jar:
             fits = involved & (res <= TOL_FIT)
             agree = involved & (agreement >= TOL_AGREE)
             improving = involved & ~np.isnan(self.prev) & (self.prev - res >= TOL_IMPROVE)
-            fell = ~np.isnan(self.prev) & (res < self.prev)
+            if VERSION == 2:
+                fell = res < self.best - 1e-9                                  # a new best
+                self.best = np.minimum(self.best, res)
+            else:
+                fell = ~np.isnan(self.prev) & (res < self.prev)
             self.not_fallen = np.where(fell, 0, self.not_fallen + 1)
             stuck = involved & (self.not_fallen >= STUCK_ROUNDS) & ~fits
             bits = (1 | (involved.astype(int) << 1) | (fits.astype(int) << 2) | (agree.astype(int) << 3)
@@ -86,7 +99,8 @@ class Jar:
             act = np.array(TABLE)[bits]
             self.acts += np.bincount(act, minlength=5)
             mv, rsd, lk = act == MOVE, act == RESEED, act == LOCK
-            self.theta = np.where(mv[:, None], (th + ETA * wrap(consensus - th)) % TAU, th)
+            eta = ETA / (p + 1) if VERSION == 2 else ETA                      # version 2: shared by the fact's cells
+            self.theta = np.where(mv[:, None], (th + eta * wrap(consensus - th)) % TAU, th)
             n = int(rsd.sum())
             if n:
                 self.theta[rsd] = self.rng.uniform(0, TAU, (n, M))
@@ -94,6 +108,7 @@ class Jar:
             self.locked |= lk
             self.prev = np.where(rsd, np.nan, res)
             self.not_fallen[rsd] = 0
+            self.best[rsd] = np.inf
             self.rounds.append({"move": int(mv.sum()), "reseed": n, "lock": int(lk.sum()), "mean_residual": float(r.mean())})
             if not (mv.any() or rsd.any() or lk.any()):
                 break
@@ -232,5 +247,5 @@ if __name__ == "__main__":
     t1 = res["T1"]
     print(f"T6 T1 cost: {np.mean([r['ops'] for r in t1]):.3g} operations (MLP 4.7e12 multiply-adds), "
           f"{np.mean([r['seconds'] for r in t1]):.1f} s, {np.mean([r['bytes'] for r in t1]) / 1024:.1f} KB")
-    json.dump(res, open("structure_results.json", "w"), indent=1)
+    json.dump(res, open("structure_results.json" if VERSION == 1 else "structure_results_v2.json", "w"), indent=1)
     print(f"total {time.time() - t_all:.0f}s")
