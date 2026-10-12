@@ -1,0 +1,28 @@
+parity 10 seed 50 RECURSIVE: right 100.0% wrong  0.0% abstain   0.0%  785 rounds    1.7s reseeds 0 reopens 0 outputs used per small jar [22, 24]
+parity 10 seed 50 flat     : right 100.0% wrong  0.0% abstain   0.0%  853 rounds    0.8s reseeds 0 reopens 0 | backprop  63.4%
+parity 10 seed 51 RECURSIVE: right 100.0% wrong  0.0% abstain   0.0%  1140 rounds    2.5s reseeds 0 reopens 0 outputs used per small jar [17, 26]
+parity 10 seed 51 flat     : right 100.0% wrong  0.0% abstain   0.0%  406 rounds    0.4s reseeds 0 reopens 0 | backprop  59.2%
+parity 10 seed 52 RECURSIVE: right 100.0% wrong  0.0% abstain   0.0%  928 rounds    2.1s reseeds 0 reopens 1 outputs used per small jar [22, 12]
+parity 10 seed 52 flat     : right 100.0% wrong  0.0% abstain   0.0%  397 rounds    0.4s reseeds 0 reopens 0 | backprop  55.9%
+parity 14 seed 50 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  111.9s reseeds 0 reopens 0 outputs used per small jar [32, 32, 16]
+parity 14 seed 50 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds   58.3s reseeds 0 reopens 0 | backprop  51.2%
+parity 14 seed 51 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  122.0s reseeds 0 reopens 0 outputs used per small jar [32, 32, 16]
+parity 14 seed 51 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds   61.0s reseeds 0 reopens 0 | backprop  48.8%
+parity 14 seed 52 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  130.9s reseeds 0 reopens 0 outputs used per small jar [32, 32, 16]
+parity 14 seed 52 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds   70.0s reseeds 0 reopens 0 | backprop  51.1%
+parity 20 seed 50 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  204.7s reseeds 0 reopens 0 outputs used per small jar [32, 32, 32, 32]
+parity 20 seed 50 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  109.4s reseeds 0 reopens 0 | backprop  50.2%
+parity 20 seed 51 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  221.0s reseeds 0 reopens 0 outputs used per small jar [32, 32, 32, 32]
+parity 20 seed 51 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  121.9s reseeds 0 reopens 0 | backprop  49.7%
+parity 20 seed 52 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  214.5s reseeds 0 reopens 0 outputs used per small jar [32, 32, 32, 32]
+parity 20 seed 52 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  113.4s reseeds 0 reopens 0 | backprop  49.8%
+parity 30 seed 50 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  556.7s reseeds 0 reopens 0 outputs used per small jar [32, 32, 32, 32, 32, 32]
+parity 30 seed 50 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  349.1s reseeds 0 reopens 0 | backprop  50.6%
+digit sum mod 10 seed 50 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  541.0s reseeds 0 reopens 0 outputs used per small jar [100, 100, 100, 100]
+digit sum mod 10 seed 50 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  113.3s reseeds 0 reopens 0 | backprop   9.8%
+digit sum mod 10 seed 51 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  496.8s reseeds 0 reopens 0 outputs used per small jar [100, 100, 100, 100]
+digit sum mod 10 seed 51 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  115.0s reseeds 0 reopens 0 | backprop  10.0%
+digit sum mod 10 seed 52 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  543.8s reseeds 0 reopens 0 outputs used per small jar [100, 100, 100, 100]
+digit sum mod 10 seed 52 flat     : right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  114.6s reseeds 0 reopens 0 | backprop  10.1%
+random labels 20 bits seed 50 RECURSIVE: right   0.0% wrong  0.0% abstain 100.0%  20000 rounds  203.2s reseeds 0 reopens 0 outputs used per small jar [32, 32, 32, 32]
+peak memory 367 MB, total 4971s

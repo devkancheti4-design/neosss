@@ -2296,6 +2296,30 @@ flagged symbols never lock. Test `combination_test.py` with all the laws and the
 - With very little data (40 strings at 20 bits) the cells locked on a structure the facts do not determine and 4% of
   answers were wrong: the first time the jar answered wrong above 2%. The jar needs to know when its solution is not unique.
 
+## 64. THE STRUCTURE LAW v3 (experiment branch, 2026-10-12)
+
+Prompt `prompts/structure_law_v3_prompt.md` (reseed only stalled OUTLIERS; STALLED at the system's pace; the jar's size m
+grows with the problem); the law `dotlaw/originals/structure3.c` (verbatim, -Werror, self-check CLEAN; port equal on all 256
+bytes); `structure3_test.py`, predictions `PREDICTIONS_structure3.md`, fresh seeds 40-42, 2.2 h.
+- mod 97 and mod 997 (3% of the table): 100% on every seed, never wrong (v2: 73-100% at 997); REOPEN did its job (53-87 per
+  run), and the reseed storm is gone (0 reseeds at every size; v2 had ~397,000 at mod 9,973).
+- But mod 9,973 (0.3%) and parity at 14-20 bits still lock nothing (0%, abstained), at m = 16, 64 and 256: a bigger jar
+  never helped. With the storm gone they simply do not converge (section 61 explains why: averaging moves).
+- Random answers and unseen symbols: abstained on all; an old skill stays bit for bit while a new one is learned.
+
+## 65. THE RECURSIVE JAR (experiment branch, 2026-10-12)
+
+The user: "what if those dots inside the jar are also jars with cells: one big jar, many small jars, relating, a recursive
+model". `recursive_jar.py`: no new law; small jars (groups of inputs) compose their inputs, the concept law sends each
+pattern to an output cell, the big jar composes the outputs; structure law v3 everywhere. Development on seed 49 (stated):
+a part fits only when the fact above fits; margins count the whole tree; up to 20,000 rounds. `recursive_test.py`,
+predictions `PREDICTIONS_recursive.md`, fresh seeds 50-52, 83 min.
+- Parity 10: 100% on every seed (as the flat jar); its small jars compressed 32 patterns to 12-26 outputs.
+- Parity 14 / 20 / 30 and 8-digit sums: 0% (abstained), like the flat jar; the small jars kept one output per pattern, and
+  the big jar over those chunk symbols never converged. Backprop: chance.
+- All predictions right. Recursion alone does not get past the averaging barrier; the combination law (section 63) did,
+  at 14 bits.
+
 ## 50. File map
 
 | path | what |

@@ -18,3 +18,17 @@ Sizes and seeds (40-42) as the prompt; m = 256 at mod 9,973 on one seed (time). 
 | T4 no storm | max reseeds < 1% of cells in any round and mean < 0.1% per round, at every size |
 | T5 / T6 | random wholes lock nothing, answers abstained; unseen symbol 100% abstained; protected positions bit for bit |
 | wrong answers | <= 2% everywhere |
+
+## Results (structure3_results.json, logs/structure3.log; 2.2 h; peak 2.5 GB)
+| test | result (seeds 40-42) |
+|---|---|
+| mod 97 / 997 (m = 16) | 100% on every seed, 0% wrong (997: 53-87 reopens, 0 reseeds) |
+| mod 9,973 m = 16 / 64 / 256 | 0% (abstained) on every run; nothing locked (m = 64 / 256 stopped at the 20-minute cap, 1,024-2,366 rounds) |
+| parity 10 / 14 / 20 (m = 16, 64, 256) | 99-100% / 0% / 0% (abstained) |
+| no storm | 0 reseeds at every size (v2: ~397,000 at mod 9,973) |
+| random wholes / unseen symbol | nothing locks, 100% abstained / 100% abstained |
+| never forget | mod 97 bit for bit after mod 89 (100% both) |
+Predictions: mod 97 / 997 right (997 better than predicted: 3 of 3); mod 9,973 m = 16 below 80% right; m = 64 >= 80% on at
+most 1 of 3 right (0 of 3); parity 10 right; parity 14 (>= 90% on 1 of 3) WRONG (0); parity 20 right; T3 big jar (m = 64 /
+256 at least as right as m = 16) trivially right (all 0%), but bigger never helped; T4 no storm right; T5, T6 right; wrong
+<= 2% right (0% everywhere).

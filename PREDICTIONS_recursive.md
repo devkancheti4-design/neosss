@@ -18,3 +18,15 @@ jar's residual still falling slowly; the small jars kept one output per pattern)
 | digit sum mod 10 (8 digits, pairs) | recursive: <= 50% right; flat: <= 50%; backprop 10-30% |
 | random labels, 20 bits | nothing locks, abstains on all |
 | wrong answers (both jars) | <= 2% everywhere |
+
+## Results (recursive_results.json, logs/recursive.log; 83 min)
+| test | recursive | flat | backprop |
+|---|---|---|---|
+| parity 10 (seeds 50-52) | 100 / 100 / 100% | 100% | 56-63% |
+| parity 14 | 0% (abstained) | 0% | 49-51% |
+| parity 20 | 0% | 0% | 50% |
+| parity 30 (seed 50) | 0% | 0% | 51% |
+| digit sum mod 10 | 0% (small jars kept one output per pattern: 100 each) | 0% | 10% |
+| random labels 20 bits | nothing locked, 100% abstained | - | - |
+Predictions: all right (parity 10 >= 90% on at least 2 of 3; 14 / 20 / 30 0%; flat 100% / 0%; backprop 50-62%; digits <= 50%;
+random abstains; wrong <= 2%: 0% everywhere).
