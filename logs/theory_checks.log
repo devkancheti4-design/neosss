@@ -1,0 +1,28 @@
+Thm 4 parity full-table lattice: {'parity_full_table_n3': {'rank': 5, 'equals_f0_Deltas_2delta': True, 'delta_in_L': False}, 'parity_full_table_n4': {'rank': 6, 'equals_f0_Deltas_2delta': True, 'delta_in_L': False}, 'parity_full_table_n5': {'rank': 7, 'equals_f0_Deltas_2delta': True, 'delta_in_L': False}, 'parity_full_table_n6': {'rank': 8, 'equals_f0_Deltas_2delta': True, 'delta_in_L': False}}
+20-bit parity from   15 strings: rank (full = 22) [15, 15, 15], unseen strings decided by the facts [0.0, 0.0, 0.0]%
+20-bit parity from   20 strings: rank (full = 22) [20, 20, 20], unseen strings decided by the facts [0.0, 0.0, 0.0]%
+20-bit parity from   21 strings: rank (full = 22) [21, 21, 21], unseen strings decided by the facts [0.0, 0.0, 0.0]%
+20-bit parity from   22 strings: rank (full = 22) [22, 22, 22], unseen strings decided by the facts [0.0, 0.1, 0.1]%
+20-bit parity from   23 strings: rank (full = 22) [22, 22, 22], unseen strings decided by the facts [100.0, 11.9, 50.1]%
+20-bit parity from   25 strings: rank (full = 22) [22, 22, 22], unseen strings decided by the facts [48.4, 100.0, 100.0]%
+20-bit parity from   30 strings: rank (full = 22) [22, 22, 22], unseen strings decided by the facts [100.0, 100.0, 100.0]%
+20-bit parity from   40 strings: rank (full = 22) [22, 22, 22], unseen strings decided by the facts [100.0, 100.0, 100.0]%
+20-bit parity from 1000 strings: rank (full = 22) [22, 22, 22], unseen strings decided by the facts [100.0, 100.0, 100.0]%
+mod 97 from 30p facts: {'rank': 97, 'decided': 1.0}
+mod 17, the teacher's correct facts (seed 130): {'n_correct': 70, 'n_correct_that_wrap': 3, 'decided_no_wrap': 1.0, 'decided_wrap': 1.0}
+mod 17, only the correct facts that do not wrap: {'n': 67, 'decided_wrap': 0.0, 'decided_no_wrap': 1.0}
+the teacher's own facts force different answers to be equal: {'mod17': {'facts': 128, 'pairs_of_different_answers_forced_equal': 136, 'of_pairs': 136}, 'dsum': {'facts': 990, 'pairs_of_different_answers_forced_equal': 561, 'of_pairs': 666}}
+add: the true answers of the taught questions decide [97.4, 97.4, 98.0]% of the unseen (rank [184, 186, 187])
+dsum: the true answers of the taught questions decide [100.0, 99.7, 99.9]% of the unseen (rank [66, 64, 65])
+mod17: the true answers of the taught questions decide [100.0, 100.0, 100.0]% of the unseen (rank [17, 17, 17])
+Thm 5 parity 10: L = 11, lambda_max = 11.00 (bound L) {'eta=0.500 (eta*lambda=5.50)': '0.0127 -> 0.7545', 'eta=0.045 (eta*lambda=0.50)': '0.0127 -> 2.802e-05', 'eta=0.227 (eta*lambda=2.50)': '0.0127 -> 1.732'}
+Thm 5 parity 4: L = 5, lambda_max = 5.00 (bound L) {'eta=0.500 (eta*lambda=2.50)': '0.0065 -> 1.746', 'eta=0.100 (eta*lambda=0.50)': '0.0065 -> 1.035e-08'}
+Thm 6 n= 4: E|prod b|^2 = 0.125 vs 2^-(n-1) = 0.125; signal/noise with 50n strings = 3.54
+Thm 6 n= 8: E|prod b|^2 = 0.00781 vs 2^-(n-1) = 0.00781; signal/noise with 50n strings = 1.25
+Thm 6 n=10: E|prod b|^2 = 0.00199 vs 2^-(n-1) = 0.00195; signal/noise with 50n strings = 0.705
+Thm 6 n=14: E|prod b|^2 = 0.000121 vs 2^-(n-1) = 0.000122; signal/noise with 50n strings = 0.206
+Thm 6 n=20: E|prod b|^2 = 1.91e-06 vs 2^-(n-1) = 1.91e-06; signal/noise with 50n strings = 0.0309
+Thm 6 n=30: E|prod b|^2 = 1.02e-09 vs 2^-(n-1) = 1.86e-09; signal/noise with 50n strings = 0.000873
+Thm 9 acts on protected/owned words (0 = FOLLOW, 1 = HOLD/KEEP): {'structure v3': [0, 1], 'combination v1': [0, 1], 'combination v2': [0, 1], 'lifetime': [0, 1], 'routing (owned)': [1]}
+Prop 12 mod 17: symbols mostly taught right locked 16 of 18 twin-slots; mostly taught wrong locked 2 of 16
+done in 35s

@@ -2471,6 +2471,46 @@ answer open, the twins disagree and the jar says nothing.
 **Open:** in the lifetime stream, v2 + twins (37 min) is slower and learns fewer skills than v1 (11 of 11 in 45 s). Most
 likely the lifetime law retires a jar before both twins finish.
 
+## 70. THEORY, part 1 (experiment branch, 2026-10-12)
+
+The user: "start the theoretical math now". The full statements and proofs are in `THEORY.md`; the machine checks are in
+`theory_checks.py` (35 s; `theory_checks.json`, `logs/theory_checks.log`).
+
+**Proven:**
+- **Thm 1:** a question follows from the facts iff its fact is in their integer lattice (Pontryagin duality). So derived
+  facts are always sound.
+- **Thm 2:** for group tasks, the exact solutions are the characters. The Fourier features are forced, not designed.
+- **Thm 4:** the parity lattice is spanned by f_0, the flip facts Δ_i and 2δ.
+- **Thm 5:** MOVE is a damped Jacobi-Newton step on the jar's own residual. With step ETA / (cells per fact), it contracts
+  for every ETA < 2. A constant step of 0.5 diverges for facts with more than 4 cells: this is the section 55 overshoot,
+  checked (parity 10: 0.013 -> 0.75 with step 0.5; -> 3e-5 with 0.5/11).
+- **Thm 6:** at a random start, the parity part of a cell's consensus has expected square 2^-(n-1). Averaging therefore needs
+  about 2^(n-1) facts per cell (signal/noise with the jar's data: n = 10: 0.7, n = 14: 0.2, n = 20: 0.03). Combining facts
+  lowers the order to 3.
+- **Thm 7:** errors grow with the length of a derivation.
+- **Thm 8:** a landing certificate that rules out wrong answers.
+- **Thm 9:** never forgetting is a property of the law tables (all 256 words checked).
+- **Thm 10:** the twin guard squares the error that comes from luck, not from the facts.
+- **Prop 12:** the robust body locks a cell at the truth only where most of its facts are right (mod 17: 16 of 18 vs 2 of 16
+  twin-slots).
+
+**Corrections to the record:**
+- **Sections 63 and 69, Y2 of the v2 prompt:** 40 strings DO decide 20-bit parity. 100% of unseen strings are decided on
+  seeds 120-122; 30+ strings suffice, and 22 is the minimum. So v2's abstention there is incompleteness of the combination
+  search, not "the facts leave it open". v1's 4% wrong answers were made at approximate solutions. Y2's measured pass stands;
+  its stated reason was wrong.
+- **Section 68, T4:** 600 true addition facts decide 97-98% of the unseen sums, so the jar's 1-18% on addition is a fault of
+  its dynamics, not of the data.
+- **Section 68, the teacher:** its own facts force all 136 pairs of mod-17 answers, and 561 of 666 digit-sum pairs, to be
+  equal. Any learner that fits all of them exactly is reduced to tie-breaks; beating this teacher requires rejecting facts.
+
+**Open:**
+- P1: global convergence, and why addition fails;
+- P2: completeness of ±1 combination;
+- P3: a breakdown theorem for the robust body;
+- P4: the twins' power on undecided questions;
+- P5: rates from the spectral gap.
+
 ## 50. File map
 
 | path | what |
@@ -2498,6 +2538,7 @@ likely the lifetime law retires a jar before both twins finish.
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| THEORY.md, theory_checks.py, theory_checks.json, logs/theory_checks.log | theory, part 1 (section 70) |
 | prompts/combination_law_v2_prompt.md, dotlaw/originals/combination2.c, combination_v2_test.py, stream_v2_run.py, PREDICTIONS_combination2.md, combination_v2_results_*.json, stream_v2_results_s120.json, logs/comb2_*.log | combination law v2 (section 69) |
 | teacher_pool.py, teacher_pool.json, teaching_test.py, PREDICTIONS_teaching.md, teaching_results.json, teaching_dev.json, logs/teaching_*.log | machine teaching (section 68) |
 | rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |

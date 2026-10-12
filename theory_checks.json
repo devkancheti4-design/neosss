@@ -1,0 +1,362 @@
+{
+ "parity_full_table_n3": {
+  "rank": 5,
+  "equals_f0_Deltas_2delta": true,
+  "delta_in_L": false
+ },
+ "parity_full_table_n4": {
+  "rank": 6,
+  "equals_f0_Deltas_2delta": true,
+  "delta_in_L": false
+ },
+ "parity_full_table_n5": {
+  "rank": 7,
+  "equals_f0_Deltas_2delta": true,
+  "delta_in_L": false
+ },
+ "parity_full_table_n6": {
+  "rank": 8,
+  "equals_f0_Deltas_2delta": true,
+  "delta_in_L": false
+ },
+ "parity20_decided_by_N": {
+  "15": [
+   {
+    "rank": 15,
+    "decided": 0.0
+   },
+   {
+    "rank": 15,
+    "decided": 0.0
+   },
+   {
+    "rank": 15,
+    "decided": 0.0
+   }
+  ],
+  "20": [
+   {
+    "rank": 20,
+    "decided": 0.0
+   },
+   {
+    "rank": 20,
+    "decided": 0.0
+   },
+   {
+    "rank": 20,
+    "decided": 0.0
+   }
+  ],
+  "21": [
+   {
+    "rank": 21,
+    "decided": 0.0
+   },
+   {
+    "rank": 21,
+    "decided": 0.0
+   },
+   {
+    "rank": 21,
+    "decided": 0.0
+   }
+  ],
+  "22": [
+   {
+    "rank": 22,
+    "decided": 0.0
+   },
+   {
+    "rank": 22,
+    "decided": 0.001
+   },
+   {
+    "rank": 22,
+    "decided": 0.001
+   }
+  ],
+  "23": [
+   {
+    "rank": 22,
+    "decided": 1.0
+   },
+   {
+    "rank": 22,
+    "decided": 0.1195
+   },
+   {
+    "rank": 22,
+    "decided": 0.501
+   }
+  ],
+  "25": [
+   {
+    "rank": 22,
+    "decided": 0.4835
+   },
+   {
+    "rank": 22,
+    "decided": 1.0
+   },
+   {
+    "rank": 22,
+    "decided": 1.0
+   }
+  ],
+  "30": [
+   {
+    "rank": 22,
+    "decided": 1.0
+   },
+   {
+    "rank": 22,
+    "decided": 1.0
+   },
+   {
+    "rank": 22,
+    "decided": 1.0
+   }
+  ],
+  "40": [
+   {
+    "rank": 22,
+    "decided": 1.0
+   },
+   {
+    "rank": 22,
+    "decided": 1.0
+   },
+   {
+    "rank": 22,
+    "decided": 1.0
+   }
+  ],
+  "1000": [
+   {
+    "rank": 22,
+    "decided": 1.0
+   },
+   {
+    "rank": 22,
+    "decided": 1.0
+   },
+   {
+    "rank": 22,
+    "decided": 1.0
+   }
+  ]
+ },
+ "mod97_30p": {
+  "rank": 97,
+  "decided": 1.0
+ },
+ "mod17_teacher_correct_facts": {
+  "n_correct": 70,
+  "n_correct_that_wrap": 3,
+  "decided_no_wrap": 1.0,
+  "decided_wrap": 1.0
+ },
+ "mod17_correct_nowrap_only": {
+  "n": 67,
+  "decided_wrap": 0.0,
+  "decided_no_wrap": 1.0
+ },
+ "teacher_contradictions": {
+  "mod17": {
+   "facts": 128,
+   "pairs_of_different_answers_forced_equal": 136,
+   "of_pairs": 136
+  },
+  "dsum": {
+   "facts": 990,
+   "pairs_of_different_answers_forced_equal": 561,
+   "of_pairs": 666
+  }
+ },
+ "teaching_information": {
+  "add": [
+   {
+    "rank": 184,
+    "decided": 0.974
+   },
+   {
+    "rank": 186,
+    "decided": 0.974
+   },
+   {
+    "rank": 187,
+    "decided": 0.98
+   }
+  ],
+  "dsum": [
+   {
+    "rank": 66,
+    "decided": 1.0
+   },
+   {
+    "rank": 64,
+    "decided": 0.997
+   },
+   {
+    "rank": 65,
+    "decided": 0.999
+   }
+  ],
+  "mod17": [
+   {
+    "rank": 17,
+    "decided": 1.0
+   },
+   {
+    "rank": 17,
+    "decided": 1.0
+   },
+   {
+    "rank": 17,
+    "decided": 1.0
+   }
+  ]
+ },
+ "stability": {
+  "parity 10": {
+   "cells_per_fact": 11,
+   "lambda_max(D^-1 C^T C)": 10.999999999999986,
+   "runs": {
+    "eta=0.500 (eta*lambda=5.50)": {
+     "start": 0.012698257547551214,
+     "after_60": 0.7545184902125349
+    },
+    "eta=0.045 (eta*lambda=0.50)": {
+     "start": 0.012698257547551214,
+     "after_60": 2.8018443526376987e-05
+    },
+    "eta=0.227 (eta*lambda=2.50)": {
+     "start": 0.012698257547551214,
+     "after_60": 1.7317546205910754
+    }
+   }
+  },
+  "parity 4": {
+   "cells_per_fact": 5,
+   "lambda_max(D^-1 C^T C)": 4.999999999999998,
+   "runs": {
+    "eta=0.500 (eta*lambda=2.50)": {
+     "start": 0.0065226979534444025,
+     "after_60": 1.746218369665388
+    },
+    "eta=0.100 (eta*lambda=0.50)": {
+     "start": 0.0065226979534444025,
+     "after_60": 1.0353869178691966e-08
+    }
+   }
+  }
+ },
+ "barrier": {
+  "4": {
+   "E|prod b|^2": 0.12498970708995168,
+   "2^-(n-1)": 0.125,
+   "signal_rms": 0.3535388339206199,
+   "noise_rms_1/sqrt(N_s)": 0.1,
+   "signal_to_noise": 3.5353883392061993
+  },
+  "8": {
+   "E|prod b|^2": 0.007812989065119843,
+   "2^-(n-1)": 0.0078125,
+   "signal_rms": 0.0883911141751242,
+   "noise_rms_1/sqrt(N_s)": 0.07071067811865475,
+   "signal_to_noise": 1.2500391245972937
+  },
+  "10": {
+   "E|prod b|^2": 0.0019899811550386846,
+   "2^-(n-1)": 0.001953125,
+   "signal_rms": 0.044609204824101995,
+   "noise_rms_1/sqrt(N_s)": 0.06324555320336758,
+   "signal_to_noise": 0.7053334592656662
+  },
+  "14": {
+   "E|prod b|^2": 0.00012112114129927407,
+   "2^-(n-1)": 0.0001220703125,
+   "signal_rms": 0.011005505045170534,
+   "noise_rms_1/sqrt(N_s)": 0.05345224838248488,
+   "signal_to_noise": 0.20589414623720104
+  },
+  "20": {
+   "E|prod b|^2": 1.9066317619180058e-06,
+   "2^-(n-1)": 1.9073486328125e-06,
+   "signal_rms": 0.001380808372627428,
+   "noise_rms_1/sqrt(N_s)": 0.044721359549995794,
+   "signal_to_noise": 0.030875813850957886
+  },
+  "30": {
+   "E|prod b|^2": 1.0167243038737337e-09,
+   "2^-(n-1)": 1.862645149230957e-09,
+   "signal_rms": 3.1886114593561466e-05,
+   "noise_rms_1/sqrt(N_s)": 0.03651483716701107,
+   "signal_to_noise": 0.0008732372117044144
+  }
+ },
+ "protected_acts": {
+  "structure v3": [
+   0,
+   1
+  ],
+  "combination v1": [
+   0,
+   1
+  ],
+  "combination v2": [
+   0,
+   1
+  ],
+  "lifetime": [
+   0,
+   1
+  ],
+  "routing (owned)": [
+   1
+  ]
+ },
+ "robust_majority_mod17": {
+  "share_right_per_symbol": [
+   0.9473684210526315,
+   0.9375,
+   0.65,
+   0.5882352941176471,
+   0.7647058823529411,
+   0.4166666666666667,
+   0.6666666666666666,
+   0.7142857142857143,
+   0.5714285714285714,
+   0.5263157894736842,
+   0.3888888888888889,
+   0.391304347826087,
+   0.4074074074074074,
+   0.42105263157894735,
+   0.3235294117647059,
+   0.3684210526315789,
+   0.2692307692307692
+  ],
+  "locked_twins_per_symbol": [
+   2,
+   2,
+   1,
+   2,
+   1,
+   0,
+   2,
+   2,
+   2,
+   2,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "majority_right_locked": "16 of 18",
+  "majority_wrong_locked": "2 of 16"
+ }
+}
