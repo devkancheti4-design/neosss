@@ -1,0 +1,31 @@
+X1 parity 14           seed 100: right 100.0% wrong  0.0% abstain   0.0% | 792 rounds   2.9s locked 30 derived 206 (shortest 4) flagged 0
+X1 parity 14           seed 101: right 100.0% wrong  0.0% abstain   0.0% | 578 rounds   2.2s locked 30 derived 215 (shortest 4) flagged 0
+X1 parity 14           seed 102: right 100.0% wrong  0.0% abstain   0.0% | 169 rounds   0.6s locked 30 derived 203 (shortest 4) flagged 0
+X1 parity 20           seed 100: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  33.6s locked 0 derived 951 (shortest 4) flagged 0
+X1 parity 20           seed 101: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  30.5s locked 0 derived 923 (shortest 4) flagged 0
+X1 parity 20           seed 102: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  32.9s locked 0 derived 928 (shortest 4) flagged 0
+X1 parity 30           seed 100: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  74.0s locked 0 derived 1190 (shortest 4) flagged 0
+X1 parity 30           seed 101: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  74.3s locked 0 derived 1228 (shortest 4) flagged 0
+X1 parity 30           seed 102: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  75.0s locked 0 derived 1240 (shortest 4) flagged 0
+X2 parity 20 from 40   seed 100: right   4.2% wrong  4.1% abstain  91.8% | 892 rounds   2.1s locked 42 derived 31 (shortest 8) flagged 0
+X2 parity 20 from 40   seed 101: right   4.7% wrong  4.4% abstain  91.0% | 939 rounds   2.3s locked 42 derived 31 (shortest 8) flagged 0
+X2 parity 20 from 40   seed 102: right   4.3% wrong  3.9% abstain  91.7% | 1073 rounds   2.8s locked 42 derived 30 (shortest 4) flagged 0
+X3 digit sum           seed 100: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  42.9s locked 0 derived 1218 (shortest 4) flagged 0
+X3 digit sum           seed 101: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  43.3s locked 0 derived 1253 (shortest 4) flagged 0
+X3 digit sum           seed 102: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  43.4s locked 0 derived 1269 (shortest 4) flagged 0
+X4 random labels 14    seed 100: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  15.8s locked 0 derived 246 (shortest 2) flagged 6
+X4 random labels 14    seed 101: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  15.2s locked 0 derived 237 (shortest 2) flagged 12
+X4 random labels 14    seed 102: right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  15.8s locked 0 derived 240 (shortest 2) flagged 14
+X5 mod 97              seed 100: right 100.0% wrong  0.0% abstain   0.0% | 49 rounds   0.2s locked 97 derived 48 (shortest 2) flagged 0
+X5 mod 997             seed 100: right 100.0% wrong  0.0% abstain   0.0% | 122 rounds   7.6s locked 997 derived 471 (shortest 2) flagged 0
+X5 parity 10           seed 100: right 100.0% wrong  0.0% abstain   0.0% | 108 rounds   0.2s locked 22 derived 108 (shortest 4) flagged 0
+control parity 14      seed 100 (no combination): right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  10.9s locked 0 derived 0 (shortest None) flagged 0
+control parity 20      seed 100 (no combination): right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  21.2s locked 0 derived 0 (shortest None) flagged 0
+control parity 30      seed 100 (no combination): right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  41.8s locked 0 derived 0 (shortest None) flagged 0
+control digit sum      seed 100 (no combination): right   0.0% wrong  0.0% abstain 100.0% | 3000 rounds  22.9s locked 0 derived 0 (shortest None) flagged 0
+X7: mod 97 100.0% -> 100.0%, bit for bit True, protected 97, parity 10 alongside 100.0%
+PART 2 lifetime stream (combining small jars) seed 100: 12 of 12 skills, wrong max 0.0%, acts [0, 463, 12, 14, 27]
+PART 2 lifetime + combination, parity 14: right 99.9% wrong 0.1% abstain 0.0% acts [0, 58, 1, 0, 1] retired 1 3s
+PART 2 lifetime + combination, parity 20: right 0.0% wrong 0.0% abstain 100.0% acts [0, 220, 0, 10, 10] retired 0 86s
+PART 2 lifetime + combination, digit sum: right 0.0% wrong 0.0% abstain 100.0% acts [0, 217, 0, 11, 12] retired 0 101s
+peak memory 843 MB, total 894s

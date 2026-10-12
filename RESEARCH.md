@@ -2265,6 +2265,37 @@ parity run: a newborn has 2 windows (600 rounds) of grace and then must improve 
 slower than that, so the restarts cut them short. The lifetime law solves "too many skills for too few jars" (section 60),
 not "one problem too slow for one jar" (section 61).
 
+## 63. THE COMBINATION LAW (experiment branch, 2026-10-12)
+
+Section 61 found that the jar cannot learn parity beyond 10 bits because it learns by averaging. The user asked for a law;
+prompt `prompts/combination_law_prompt.md`; the law `dotlaw/originals/combination.c` (verbatim from the user's
+superoptimizer: one byte per fact cell per derivation round; acts FOLLOW / HOLD / DERIVE / FLAG), -Werror, self-check CLEAN
+(it notes PARTNER and CANCELS are inert on reachable words, kept as fault guards); port `combination_law.py` equal to the C
+on all 256 bytes. Body `combination_jar.py`: the structure law v3 over relations (+-1 coefficients), a derivation round every
+25 rounds (each fact pairs with the fact sharing most symbols; the combination is the difference or sum that cancels more),
+flagged symbols never lock. Test `combination_test.py` with all the laws and the lifetime law; predictions
+`PREDICTIONS_combination.md`; fresh seeds 100-102; results `combination_results.json`.
+
+| test | the combining jar | without combination |
+|---|---|---|
+| **14-bit parity from 4% of the strings** | **100% on 3 of 3 seeds, 0% wrong, 0.6-2.9 s** | 0% |
+| 20 / 30-bit parity | 0% (abstained) | 0% |
+| 20-bit parity from 40 strings | ~4% right, ~4% WRONG | - |
+| digit sum mod 10 (8 digits) | 0% (abstained) | 0% |
+| random labels | contradictions flagged, 100% abstained | - |
+| mod 97 / mod 997 / 10-bit parity | 100% (no harm) | - |
+| a protected skill while learning another | bit for bit unchanged | - |
+| with the lifetime law: 12-skill stream / 14-bit parity streamed | 12 of 12 / 99.9% | - |
+
+- For the first time the jar learns parity past the averaging barrier: at 14 bits it derives the 4-symbol fact "flipping bit
+  i flips the answer" for every bit (206 derived facts from 700 strings), and every cell locks. Backprop on the same data:
+  ~50%.
+- At 20 bits it stalls, and the cause is my prompt's SHORTER (a result must be shorter than the SHORTER parent): only 14 of
+  20 bits got a flip fact; 770 derived facts say "flip bits i and j together", and combining one with bit i's flip fact would
+  give bit j's - a result as long as the shorter parent, which SHORTER forbids. Elimination needs such substitutions.
+- With very little data (40 strings at 20 bits) the cells locked on a structure the facts do not determine and 4% of
+  answers were wrong: the first time the jar answered wrong above 2%. The jar needs to know when its solution is not unique.
+
 ## 50. File map
 
 | path | what |

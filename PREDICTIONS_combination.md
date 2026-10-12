@@ -20,3 +20,23 @@ the shortest of length 4 ("flipping bit i flips the answer"); mod 97 still 100%.
 | control (no combination) | 0% on parity 14 / 20 / 30 and digits, as before |
 | Part 2, lifetime + combining small jars | the 12-skill stream still 12 of 12; parity 14 >= 90%; parity 20 and digits uncertain (restarts may cut them) |
 | wrong answers | <= 2% everywhere |
+
+## Results (combination_results.json, logs/combination.log; 15 min; peak 843 MB)
+| test | combining jar | control (no combination) |
+|---|---|---|
+| X1 parity 14 (4% of strings) | **100 / 100 / 100%**, 0% wrong, 0.6-2.9 s | 0% |
+| X1 parity 20 / 30 | 0% (abstained) on all seeds | 0% |
+| X2 parity 20 from 40 strings | 4.2-4.7% right, 3.9-4.4% WRONG, ~91% abstained | - |
+| X3 digit sum mod 10 | 0% (abstained) | 0% |
+| X4 random labels | 6-14 contradictions flagged, nothing locked, 100% abstained | - |
+| X5 mod 97 / mod 997 / parity 10 | 100% / 100% / 100% | - |
+| X7 | mod 97 bit for bit, parity 10 learned alongside 100% | - |
+| Part 2 (lifetime law, combining small jars) | 12-skill stream 12 of 12; parity 14 99.9% (0.1% wrong); parity 20 and digits 0% | - |
+Predictions: X1 parity 14 right; parity 20 (>= 2 of 3) WRONG; parity 30 (1-2 of 3) WRONG; X2 (at most 1 of 3) right but its
+wrong answers 4% break "<= 2% everywhere" (WRONG); X3 (1-3 of 3) WRONG; X4, X5, X6, X7, control, Part 2 stream and parity 14
+right.
+Diagnosis (seed 100): at 14 bits every bit got its 4-symbol "flip bit i" fact (14 of 14); at 20 bits only 14 of 20 did, and
+770 derived facts say "flip bits i and j together". Combining one of those with bit i's flip fact gives bit j's flip fact
+(4 symbols) - the step elimination needs - but my prompt's SHORTER ("shorter than the SHORTER parent") forbids a result as
+long as the shorter parent, so the remaining 6 bits never get theirs. With 40 strings the facts do not pin the structure
+down, the cells still lock, and 4% of answers are wrong: nothing tells the jar that the solution is not unique.

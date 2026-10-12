@@ -1,0 +1,712 @@
+{
+ "part1": [
+  {
+   "test": "X1 parity 14",
+   "seed": 100,
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0,
+   "rounds": 792,
+   "seconds": 2.943389892578125,
+   "locked": 30,
+   "derived": 206,
+   "originals": 700,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    28086,
+    700,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X1 parity 14",
+   "seed": 101,
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0,
+   "rounds": 578,
+   "seconds": 2.1763052940368652,
+   "locked": 30,
+   "derived": 215,
+   "originals": 700,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    21045,
+    700,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X1 parity 14",
+   "seed": 102,
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0,
+   "rounds": 169,
+   "seconds": 0.6253659725189209,
+   "locked": 30,
+   "derived": 203,
+   "originals": 700,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    5418,
+    700,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X1 parity 20",
+   "seed": 100,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 33.61385107040405,
+   "locked": 0,
+   "derived": 951,
+   "originals": 1000,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    231945,
+    1125,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X1 parity 20",
+   "seed": 101,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 30.53682518005371,
+   "locked": 0,
+   "derived": 923,
+   "originals": 1000,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    228614,
+    1127,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X1 parity 20",
+   "seed": 102,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 32.87984323501587,
+   "locked": 0,
+   "derived": 928,
+   "originals": 1000,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    229222,
+    1118,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X1 parity 30",
+   "seed": 100,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 73.95967197418213,
+   "locked": 0,
+   "derived": 1190,
+   "originals": 1500,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    320037,
+    1539,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X1 parity 30",
+   "seed": 101,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 74.26625680923462,
+   "locked": 0,
+   "derived": 1228,
+   "originals": 1500,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    324517,
+    1559,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X1 parity 30",
+   "seed": 102,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 74.9675703048706,
+   "locked": 0,
+   "derived": 1240,
+   "originals": 1500,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    325949,
+    1558,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X2 parity 20 from 40",
+   "seed": 100,
+   "right": 0.0415,
+   "wrong": 0.0406,
+   "abstained": 0.9179,
+   "rounds": 892,
+   "seconds": 2.1496329307556152,
+   "locked": 42,
+   "derived": 31,
+   "originals": 40,
+   "shortest_derived": 8,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    2485,
+    40,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X2 parity 20 from 40",
+   "seed": 101,
+   "right": 0.0468,
+   "wrong": 0.0437,
+   "abstained": 0.9095,
+   "rounds": 939,
+   "seconds": 2.2676591873168945,
+   "locked": 42,
+   "derived": 31,
+   "originals": 40,
+   "shortest_derived": 8,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    2627,
+    40,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X2 parity 20 from 40",
+   "seed": 102,
+   "right": 0.04325,
+   "wrong": 0.03945,
+   "abstained": 0.9173,
+   "rounds": 1073,
+   "seconds": 2.759913921356201,
+   "locked": 42,
+   "derived": 30,
+   "originals": 40,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    2937,
+    42,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X3 digit sum",
+   "seed": 100,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 42.877718925476074,
+   "locked": 0,
+   "derived": 1218,
+   "originals": 2000,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    383255,
+    1671,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X3 digit sum",
+   "seed": 101,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 43.317471981048584,
+   "locked": 0,
+   "derived": 1253,
+   "originals": 2000,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    387384,
+    1702,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X3 digit sum",
+   "seed": 102,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 43.4440221786499,
+   "locked": 0,
+   "derived": 1269,
+   "originals": 2000,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    389286,
+    1707,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X4 random labels 14",
+   "seed": 100,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 15.813261032104492,
+   "locked": 0,
+   "derived": 246,
+   "originals": 700,
+   "shortest_derived": 2,
+   "flagged": 6,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    111862,
+    700,
+    4
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X4 random labels 14",
+   "seed": 101,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 15.215955018997192,
+   "locked": 0,
+   "derived": 237,
+   "originals": 700,
+   "shortest_derived": 2,
+   "flagged": 12,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    110078,
+    703,
+    6
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X4 random labels 14",
+   "seed": 102,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 15.774656772613525,
+   "locked": 0,
+   "derived": 240,
+   "originals": 700,
+   "shortest_derived": 2,
+   "flagged": 14,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    110201,
+    701,
+    7
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X5 mod 97",
+   "seed": 100,
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0,
+   "rounds": 49,
+   "seconds": 0.19268202781677246,
+   "locked": 97,
+   "derived": 48,
+   "originals": 2910,
+   "shortest_derived": 2,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    5166,
+    644,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X5 mod 997",
+   "seed": 100,
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0,
+   "rounds": 122,
+   "seconds": 7.582131862640381,
+   "locked": 997,
+   "derived": 471,
+   "originals": 29910,
+   "shortest_derived": 2,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    148459,
+    2830,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "X5 parity 10",
+   "seed": 100,
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0,
+   "rounds": 108,
+   "seconds": 0.22765016555786133,
+   "locked": 22,
+   "derived": 108,
+   "originals": 500,
+   "shortest_derived": 4,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    2432,
+    500,
+    0
+   ],
+   "reseeds": 0
+  }
+ ],
+ "control": [
+  {
+   "test": "control parity 14",
+   "seed": 100,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 10.938572883605957,
+   "locked": 0,
+   "derived": 0,
+   "originals": 700,
+   "shortest_derived": null,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "control parity 20",
+   "seed": 100,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 21.228579998016357,
+   "locked": 0,
+   "derived": 0,
+   "originals": 1000,
+   "shortest_derived": null,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "control parity 30",
+   "seed": 100,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 41.81013202667236,
+   "locked": 0,
+   "derived": 0,
+   "originals": 1500,
+   "shortest_derived": null,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reseeds": 0
+  },
+  {
+   "test": "control digit sum",
+   "seed": 100,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "rounds": 3000,
+   "seconds": 22.859248876571655,
+   "locked": 0,
+   "derived": 0,
+   "originals": 2000,
+   "shortest_derived": null,
+   "flagged": 0,
+   "comb_acts_FOLLOW_HOLD_DERIVE_FLAG": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reseeds": 0
+  }
+ ],
+ "x7": [
+  {
+   "mod97_before": 1.0,
+   "mod97_after": 1.0,
+   "bit_for_bit": true,
+   "protected": 97,
+   "parity10_learned": 1.0
+  }
+ ],
+ "part2": [
+  {
+   "test": "12-skill stream",
+   "learned": 12,
+   "final": [
+    {
+     "p": 97,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 2
+    },
+    {
+     "p": 89,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 2
+    },
+    {
+     "p": 83,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 2
+    },
+    {
+     "p": 79,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 2
+    },
+    {
+     "p": 73,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 2
+    },
+    {
+     "p": 71,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 2
+    },
+    {
+     "p": 97,
+     "noise": true,
+     "right": 0.0,
+     "wrong": 0.0,
+     "abstained": 1.0,
+     "checkpoints_to_90": null
+    },
+    {
+     "p": 67,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 2
+    },
+    {
+     "p": 61,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 2
+    },
+    {
+     "p": 59,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 3
+    },
+    {
+     "p": 53,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 3
+    },
+    {
+     "p": 47,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 3
+    },
+    {
+     "p": 43,
+     "noise": false,
+     "right": 1.0,
+     "wrong": 0.0,
+     "abstained": 0.0,
+     "checkpoints_to_90": 2
+    }
+   ],
+   "acts": [
+    0,
+    463,
+    12,
+    14,
+    27
+   ]
+  },
+  {
+   "test": "parity 14",
+   "p": "parity 14",
+   "noise": false,
+   "right": 0.9985972966080081,
+   "wrong": 0.0012751849018107625,
+   "abstained": 0.00012751849018107625,
+   "checkpoints_to_90": 6,
+   "acts": [
+    0,
+    58,
+    1,
+    0,
+    1
+   ],
+   "retired": 1
+  },
+  {
+   "test": "parity 20",
+   "p": "parity 20",
+   "noise": false,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "checkpoints_to_90": null,
+   "acts": [
+    0,
+    220,
+    0,
+    10,
+    10
+   ],
+   "retired": 0
+  },
+  {
+   "test": "digit sum",
+   "p": "digit sum",
+   "noise": false,
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0,
+   "checkpoints_to_90": null,
+   "acts": [
+    0,
+    217,
+    0,
+    11,
+    12
+   ],
+   "retired": 0
+  }
+ ],
+ "peak_rss_mb": 842.78125,
+ "wall_seconds": 894.4433200359344
+}
