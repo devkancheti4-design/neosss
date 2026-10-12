@@ -66,3 +66,23 @@ Students:
 - No gradients. The jar takes under 5 minutes per task per seed on the CPU, with both twins included.
 
 **Failure.** A failed prediction is reported as failed. In particular, if T1 fails, the jar did NOT surpass its teacher.
+
+## Results (seeds 130, 131, 132), right / wrong
+
+| task | teacher | JAR | JAR PLAIN | BACKPROP |
+|---|---|---|---|---|
+| digit sums | 65.3, 63.8, 65.1 | 75.4 / 0.4, 78.0 / 0.2, 76.9 / 1.0 | 0 / 0 (x3) | 22.3 / 77.7, 20.6 / 79.4, 18.4 / 81.6 |
+| mod 17 | 48.6, 45.8, 50.7 | 1.4 / 0, 9.7 / 0, 20.8 / 0 | 0 / 0 (x3) | 1.4 / 98.6, 0.7 / 99.3, 3.5 / 96.5 |
+| addition | 100 (x3) | 0 / 0, 0.1 / 0, 0 / 0 | 18.1 / 0, 4.4 / 0, 1.3 / 0 | 0 / 100, 0.5 / 99.5, 0 / 100 |
+
+On the questions the teacher got wrong (digit sums):
+- JAR right 72%, 68%, 74%; copied the teacher's error 0%, 0%, 0%;
+- BACKPROP right 15%, 15%, 13%; copied 17%, 16%, 16%.
+
+Verdicts:
+- T1 PASS (3/3).
+- T2 PASS.
+- T3 FAILED on seed 132: 20.8% right > 20%. Wrong was 0% on all seeds, and the jar was right on 0% of the teacher's wrong answers.
+- T4 FAILED: JAR PLAIN on addition was 18, 4 and 1% against 10-50%. The other parts of T4 held.
+- T5 PASS (jar at most 1.0% wrong; backprop at least 77.7% wrong).
+- T6 PASS (18-134 s per task).

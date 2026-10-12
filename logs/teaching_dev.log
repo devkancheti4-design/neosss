@@ -1,0 +1,3 @@
+seed 129 add    teacher 100% right (train kept 600/600, 100% right) | right/wrong/abstain: JAR 0/0/100 | JAR PLAIN 26/0/74 | BACKPROP 0/100/0 | jar 86s
+seed 129 mod17  teacher 49% right (train kept 128/145, 54% right) | right/wrong/abstain: JAR 6/0/94 | on teacher-wrong (73): right 0% copied 0% | JAR PLAIN 1/0/99 | BACKPROP 2/98/0 | on teacher-wrong (73): right 3% copied 14% | jar 21s
+seed 129 dsum   teacher 68% right (train kept 989/1000, 66% right) | right/wrong/abstain: JAR 76/1/23 | on teacher-wrong (324): right 70% copied 0% | JAR PLAIN 0/0/100 | BACKPROP 21/79/0 | on teacher-wrong (324): right 17% copied 18% | jar 96s

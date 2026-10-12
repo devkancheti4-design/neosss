@@ -1,0 +1,9 @@
+seed 130 add    teacher 100% right (train kept 600/600, 100% right) | right/wrong/abstain: JAR 0/0/100 | JAR PLAIN 18/0/82 | BACKPROP 0/100/0 | jar 119s
+seed 130 mod17  teacher 49% right (train kept 128/145, 55% right) | right/wrong/abstain: JAR 1/0/99 | on teacher-wrong (74): right 0% copied 0% | JAR PLAIN 0/0/100 | BACKPROP 1/99/0 | on teacher-wrong (74): right 0% copied 14% | jar 23s
+seed 130 dsum   teacher 65% right (train kept 990/1000, 68% right) | right/wrong/abstain: JAR 75/0/24 | on teacher-wrong (347): right 72% copied 0% | JAR PLAIN 0/0/100 | BACKPROP 22/78/0 | on teacher-wrong (347): right 15% copied 17% | jar 96s
+seed 131 add    teacher 100% right (train kept 600/600, 100% right) | right/wrong/abstain: JAR 0/0/100 | JAR PLAIN 4/0/96 | BACKPROP 0/100/0 | jar 78s
+seed 131 mod17  teacher 46% right (train kept 129/145, 57% right) | right/wrong/abstain: JAR 10/0/90 | on teacher-wrong (78): right 0% copied 0% | JAR PLAIN 0/0/100 | BACKPROP 1/99/0 | on teacher-wrong (78): right 0% copied 17% | jar 19s
+seed 131 dsum   teacher 64% right (train kept 993/1000, 69% right) | right/wrong/abstain: JAR 78/0/22 | on teacher-wrong (362): right 68% copied 0% | JAR PLAIN 0/0/100 | BACKPROP 21/79/0 | on teacher-wrong (362): right 15% copied 16% | jar 99s
+seed 132 add    teacher 100% right (train kept 600/600, 100% right) | right/wrong/abstain: JAR 0/0/100 | JAR PLAIN 1/0/99 | BACKPROP 0/100/0 | jar 134s
+seed 132 mod17  teacher 51% right (train kept 128/145, 52% right) | right/wrong/abstain: JAR 21/0/79 | on teacher-wrong (71): right 0% copied 0% | JAR PLAIN 0/0/100 | BACKPROP 3/97/0 | on teacher-wrong (71): right 1% copied 13% | jar 18s
+seed 132 dsum   teacher 65% right (train kept 990/1000, 68% right) | right/wrong/abstain: JAR 77/1/22 | on teacher-wrong (349): right 74% copied 0% | JAR PLAIN 0/0/100 | BACKPROP 18/82/0 | on teacher-wrong (349): right 13% copied 16% | jar 98s

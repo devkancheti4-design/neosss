@@ -1,0 +1,4 @@
+mx.metal.device_info is deprecated and will be removed in a future version. Use mx.device_info instead.
+add: teacher right 2000/2000 = 100.0% | 351s
+mod17: teacher right 140/289 = 48.4% | 51s
+dsum: teacher right 1326/2000 = 66.3% | 297s

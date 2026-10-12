@@ -2369,6 +2369,62 @@ and backprop's dev run on seed 109 had been seen). Results `stream_backprop_resu
 - Backprop always answers, so everything it gets wrong is a wrong answer; the jar answered nothing wrong.
 - Time: the jar ~45 s per stream (section 66); backprop 48-63 s (sequential), 73-86 s (per skill), 83-101 s (joint).
 
+## 68. MACHINE TEACHING: a language model teaches, the jar surpasses its teacher (experiment branch, 2026-10-12)
+
+The user: "the future is machines teaching machines". Setup:
+- TEACHER: Qwen2.5-7B-Instruct, 4-bit, local, greedy. It answered a fixed pool of questions once (`teacher_pool.py`,
+  `teacher_pool.json`).
+- STUDENTS: each sees only the questions and the teacher's answers, never the truth. They are scored against the truth on
+  questions they never saw (`teaching_test.py`).
+- The tasks and the teacher's error pattern:
+  - addition: a + b, 0..99, 600 taught; the teacher is 100% right;
+  - mod 17: 145 of the 289 pairs taught; the teacher is 48% right. It is right 137/153 when a + b < 17 and 3/136 when the
+    sum wraps: it never reduces mod 17 correctly;
+  - digit sums of 4-digit numbers: 1,000 taught; the teacher is 66% right, and its errors are mostly small (+1 in 238 of 674).
+- Students:
+  - JAR: the combining jar with a new ROBUST BODY, learned by two twins; it answers only when the twins agree;
+  - JAR PLAIN: the same twins without the robust body;
+  - BACKPROP: an MLP on one-hot parts, AdamW, the step picked on held-out TEACHER answers. On dev, weight decay 0, 0.01, 0.1
+    and 1 all memorized and did not generalize.
+- The robust body was built on dev seed 129, and three other rules were rejected (`PREDICTIONS_teaching.md`):
+  - a cell's residual is the median of its facts';
+  - a fact outside its fit margin AND worse than twice the median fact is set aside as a teacher's error;
+  - a cell whose facts are all set aside uses all of them.
+- Predictions were committed (c0896a9) before the fresh seeds 130-132. Results are in `teaching_results.json` and
+  `logs/teaching_test.log`.
+
+| task (teacher right) | JAR right / wrong | JAR PLAIN right / wrong | BACKPROP right / wrong |
+|---|---|---|---|
+| **digit sums** (65 / 64 / 65%) | **75.4 / 0.4, 78.0 / 0.2, 76.9 / 1.0** | 0 / 0 on all three | 22 / 78, 21 / 79, 18 / 82 |
+| mod 17 (49 / 46 / 51%) | 1.4 / 0, 9.7 / 0, 20.8 / 0 | 0 / 0 | 1.4 / 98.6, 0.7 / 99.3, 3.5 / 96.5 |
+| addition (100%) | 0 / 0, 0.1 / 0, 0 / 0 | 18.1 / 0, 4.4 / 0, 1.3 / 0 | 0 / 100, 0.5 / 99.5, 0 / 100 |
+
+The questions the teacher itself gets wrong (digit sums, ~350 per seed):
+- the jar answers 72%, 68% and 74% of them correctly and repeats the teacher's mistake 0% of the time;
+- backprop gets 13-15% of them right and repeats the teacher's mistake 16-17% of the time.
+
+**The jar learned the true rule from a teacher wrong a third of the time and beat its teacher by 10-14 points, while giving
+at most 1% wrong answers.** Backprop learned less than its teacher knew.
+
+Predictions:
+- T1 PASS on 3 of 3: the jar surpasses the teacher, is >= 60% right and <= 3% wrong, gets >= 50% of the teacher's errors right
+  and copies 0%.
+- T2 PASS: backprop stays under its bounds.
+- T3 FAILED on the letter on seed 132: 20.8% right against the predicted <= 20%, with 0% wrong. The jar answered only the
+  sums below 17, which the teacher knew. It got 0% of the teacher's wrong mod-17 answers right: what the teacher never showed
+  was not invented.
+- T4 FAILED: JAR PLAIN on addition was 18%, 4% and 1% against the predicted 10-50% on every seed. Clean addition from 6% of
+  the pairs is weak for the jar, and the robust body makes it worse (0%), as predicted.
+- T5 PASS: every jar arm is <= 1% wrong; backprop is >= 78% wrong.
+- T6 PASS: the jar took 18-134 s per task with both twins, no gradients.
+
+Honest limits:
+- The robust body was chosen on the dev seed after seeing the teacher's error pattern.
+- It wins on noisy teaching and loses on clean teaching. One body for both is open: a jar that measures how noisy its teacher
+  is and switches by itself.
+- mod 17 shows the limit of learning from a teacher: a student cannot learn the wrap-around from facts that never show it.
+  The jar abstained there; backprop answered wrongly.
+
 ## 50. File map
 
 | path | what |
@@ -2396,6 +2452,7 @@ and backprop's dev run on seed 109 had been seen). Results `stream_backprop_resu
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| teacher_pool.py, teacher_pool.json, teaching_test.py, PREDICTIONS_teaching.md, teaching_results.json, teaching_dev.json, logs/teaching_*.log | machine teaching (section 68) |
 | rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
 | analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
 | merge_test.py, PREDICTIONS_merge.md, merge_results.json | merge law (section 17) |
