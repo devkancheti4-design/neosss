@@ -1,0 +1,197 @@
+[
+ {
+  "seed": 129,
+  "add": {
+   "train_asked": 600,
+   "train_kept": 600,
+   "train_teacher_right": 1.0,
+   "unseen": 1400,
+   "teacher": {
+    "right": 1.0
+   },
+   "jar": {
+    "right": 0.002142857142857143,
+    "wrong": 0.0,
+    "abstain": 0.9978571428571429,
+    "rounds": [
+     10000,
+     10000
+    ],
+    "seconds": [
+     36.65616202354431,
+     48.971375942230225
+    ],
+    "twin_answered": [
+     0.027857142857142858,
+     0.005
+    ],
+    "twins_disagree": 0.0
+   },
+   "jar_plain": {
+    "right": 0.26357142857142857,
+    "wrong": 0.0,
+    "abstain": 0.7364285714285714,
+    "rounds": [
+     10000,
+     10000
+    ],
+    "seconds": [
+     12.588235855102539,
+     14.139878988265991
+    ],
+    "twin_answered": [
+     0.43357142857142855,
+     0.3028571428571429
+    ],
+    "twins_disagree": 0.0
+   },
+   "backprop": {
+    "right": 0.0,
+    "wrong": 1.0,
+    "abstain": 0.0,
+    "val_agree_with_teacher": 0.0,
+    "seconds": 5.901175022125244
+   }
+  },
+  "mod17": {
+   "train_asked": 145,
+   "train_kept": 128,
+   "train_teacher_right": 0.5390625,
+   "unseen": 144,
+   "teacher": {
+    "right": 0.4930555555555556
+   },
+   "jar": {
+    "right": 0.0625,
+    "wrong": 0.0,
+    "abstain": 0.9375,
+    "on_teacher_wrong": {
+     "n": 73,
+     "right": 0.0,
+     "copied_teacher_error": 0.0,
+     "abstain": 1.0
+    },
+    "rounds": [
+     10000,
+     10000
+    ],
+    "seconds": [
+     9.221225023269653,
+     11.958942890167236
+    ],
+    "twin_answered": [
+     0.1388888888888889,
+     0.0625
+    ],
+    "twins_disagree": 0.0
+   },
+   "jar_plain": {
+    "right": 0.006944444444444444,
+    "wrong": 0.0,
+    "abstain": 0.9930555555555556,
+    "on_teacher_wrong": {
+     "n": 73,
+     "right": 0.0,
+     "copied_teacher_error": 0.0,
+     "abstain": 1.0
+    },
+    "rounds": [
+     10000,
+     10000
+    ],
+    "seconds": [
+     12.947715997695923,
+     12.760777235031128
+    ],
+    "twin_answered": [
+     0.006944444444444444,
+     0.006944444444444444
+    ],
+    "twins_disagree": 0.0
+   },
+   "backprop": {
+    "right": 0.020833333333333332,
+    "wrong": 0.9791666666666666,
+    "abstain": 0.0,
+    "on_teacher_wrong": {
+     "n": 73,
+     "right": 0.0273972602739726,
+     "copied_teacher_error": 0.136986301369863,
+     "abstain": 0.0
+    },
+    "val_agree_with_teacher": 0.0833333358168602,
+    "seconds": 2.1735758781433105
+   }
+  },
+  "dsum": {
+   "train_asked": 1000,
+   "train_kept": 989,
+   "train_teacher_right": 0.6572295247724975,
+   "unseen": 1000,
+   "teacher": {
+    "right": 0.676
+   },
+   "jar": {
+    "right": 0.755,
+    "wrong": 0.013,
+    "abstain": 0.232,
+    "on_teacher_wrong": {
+     "n": 324,
+     "right": 0.6975308641975309,
+     "copied_teacher_error": 0.0030864197530864196,
+     "abstain": 0.29012345679012347
+    },
+    "rounds": [
+     10000,
+     10000
+    ],
+    "seconds": [
+     48.410335063934326,
+     47.609358072280884
+    ],
+    "twin_answered": [
+     0.77,
+     0.77
+    ],
+    "twins_disagree": 0.002
+   },
+   "jar_plain": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstain": 1.0,
+    "on_teacher_wrong": {
+     "n": 324,
+     "right": 0.0,
+     "copied_teacher_error": 0.0,
+     "abstain": 1.0
+    },
+    "rounds": [
+     10000,
+     10000
+    ],
+    "seconds": [
+     53.77722215652466,
+     56.58415985107422
+    ],
+    "twin_answered": [
+     0.0,
+     0.0
+    ],
+    "twins_disagree": 0.0
+   },
+   "backprop": {
+    "right": 0.206,
+    "wrong": 0.794,
+    "abstain": 0.0,
+    "on_teacher_wrong": {
+     "n": 324,
+     "right": 0.16666666666666666,
+     "copied_teacher_error": 0.17901234567901234,
+     "abstain": 0.0
+    },
+    "val_agree_with_teacher": 0.2142857164144516,
+    "seconds": 5.525627851486206
+   }
+  }
+ }
+]

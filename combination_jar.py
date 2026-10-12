@@ -39,7 +39,7 @@ def key_of(rel):
 
 
 class RelJar:
-    def __init__(self, S, m, seed, use_combination=True, derive_every=25, law_version=1):
+    def __init__(self, S, m, seed, use_combination=True, derive_every=25, law_version=1, robust=False):
         self.rng = np.random.default_rng(seed)
         self.S, self.m = S, m
         self.theta = self.rng.uniform(0, TAU, (S, m)).astype(np.float32)
@@ -48,6 +48,10 @@ class RelJar:
         self.acts = np.zeros(6, int); self.ops = 0; self.reseed_share = []
         self.use_comb, self.derive_every = use_combination, derive_every
         self.law_version = law_version                 # 2: THE COMBINATION LAW v2 and its body (partner by shortest result)
+        self.robust = robust                           # noise-robust body (a teacher that is sometimes wrong): a cell's
+        # residual is the MEDIAN of its facts'; a fact outside its own fit margin and worse than twice the median fact is set
+        # aside from the consensus (a teacher's error; a cell whose facts are all set aside uses all of them); flagged facts
+        # are set aside (instead of freezing their symbols)
         self.comb_acts = np.zeros(5, int)
         self.clear_derived()
 
@@ -78,6 +82,16 @@ class RelJar:
             out.append((np.array([list(r.keys()) for r in rs]), np.array([list(r.values()) for r in rs], np.float32)))
         return out
 
+    def cell_median(self, syms, rs):
+        """Each cell's median fact residual (nan for a cell in no fact). syms: [(F, L)], rs: [(F,)]."""
+        ps_ = np.concatenate([s_.ravel() for s_ in syms])
+        pr_ = np.concatenate([np.repeat(r, s_.shape[1]) for s_, r in zip(syms, rs)])
+        order = np.lexsort((pr_, ps_))
+        ps_, pr_ = ps_[order], pr_[order]
+        starts = np.searchsorted(ps_, np.arange(self.S)); ends = np.searchsorted(ps_, np.arange(self.S), side="right")
+        mid = np.clip((starts + ends - 1) // 2, 0, max(len(pr_) - 1, 0))
+        return np.where(ends > starts, pr_[mid] if len(pr_) else np.nan, np.nan)
+
     # ---------- the structure law v3 over relations ----------
     def round(self, groups, flagged_sym, hist, ghist, rnd):
         S, m = self.S, self.m
@@ -86,26 +100,46 @@ class RelJar:
         rs = np.zeros(S); occ = np.zeros(S); nsum = np.zeros(S); wsum = np.zeros(S)
         allr = []
         fact_inc = []                                                         # (S, F) per group: symbol in fact
+        if self.robust:
+            rs_all = [1 - np.cos((coef[:, :, None] * th[sym]).sum(1)).mean(1) for sym, coef in groups]
+            gmed = float(np.median(np.concatenate(rs_all))) if rs_all else 1.0
+            Ca = np.zeros((S, m), np.float32); Sa = np.zeros((S, m), np.float32); wa = np.zeros(S)   # all facts (fallback)
+            pairs_s, pairs_r = [], []
         for sym, coef in groups:
             F_, L = sym.shape
             comp = (coef[:, :, None] * th[sym]).sum(1)                       # (F, m)
             r = 1 - np.cos(comp).mean(1)
             allr.append(r)
+            if self.robust:
+                pairs_s.append(sym.ravel()); pairs_r.append(np.repeat(r, L))
+                # a fact outside its own fit margin AND worse than twice the median fact is set aside (a teacher's error)
+                keep = (r <= max(0.05 * L / 3, 2 * gmed)).astype(np.float32)
             fact_inc.append(sp.csr_matrix((np.ones(F_ * L, np.float32), (sym.ravel(), np.repeat(np.arange(F_), L))), shape=(S, F_)))
             wgt = 1.0 / max(L - 1, 1) if self.law_version == 2 else 1.0     # v2 body: inverse-length (precision) weight
             for j in range(L):
-                inc = sp.csr_matrix((np.full(F_, wgt, np.float32), (sym[:, j], np.arange(F_))), shape=(S, F_))
+                vals = np.full(F_, wgt, np.float32) * (keep if self.robust else 1.0)
+                inc = sp.csr_matrix((vals, (sym[:, j], np.arange(F_))), shape=(S, F_))
                 t = th[sym[:, j]] - coef[:, j, None] * comp
                 C += inc @ np.cos(t); Sn += inc @ np.sin(t)
+                if self.robust:
+                    inc_a = sp.csr_matrix((np.full(F_, wgt, np.float32), (sym[:, j], np.arange(F_))), shape=(S, F_))
+                    Ca += inc_a @ np.cos(t); Sa += inc_a @ np.sin(t); wa += np.bincount(sym[:, j], minlength=S) * wgt
                 rs += (inc @ r) / wgt
                 c = np.bincount(sym[:, j], minlength=S)
-                occ += c; nsum += c * L; wsum += c * wgt
+                kept_c = np.bincount(sym[:, j], weights=(keep if self.robust else None), minlength=S) if self.robust else c
+                occ += c; nsum += c * L; wsum += kept_c * wgt
             self.ops += F_ * L * m * 6
         n_cell = np.where(occ > 0, nsum / np.maximum(occ, 1), 3)
         tol_fit, tol_agree = 0.05 * n_cell / 3, 1 - 0.1 * n_cell / 3
+        if self.robust:                                   # a cell whose facts were all set aside uses all of them
+            none = wsum <= 0
+            C[none], Sn[none], wsum[none] = Ca[none], Sa[none], wa[none]
         consensus = np.arctan2(Sn, C)
         agreement = (np.sqrt(C ** 2 + Sn ** 2) / np.maximum(wsum, 1e-9)[:, None]).mean(1)
         res = (rs / np.maximum(occ, 1)).astype(np.float32)
+        if self.robust and pairs_s:                                           # a cell's residual: the median of its facts'
+            med = self.cell_median([s_.reshape(-1, 1) for s_ in pairs_s], pairs_r)
+            res = np.where(np.isnan(med), res, med).astype(np.float32)
         g = float(np.concatenate(allr).mean()) if allr else 0.0
         ghist.append(g)
         Wp = 5
@@ -314,9 +348,12 @@ class RelJar:
                 lim = 0.5 * min(len(r) for r in origs)
                 facts = origs + [r for r in self.derived if len(r) < lim]
             flagged_sym = np.zeros(self.S, bool)
-            for r in facts:
-                if key_of(r) in self.flagged:
-                    flagged_sym[list(r)] = True
+            if self.robust:
+                facts = [r for r in facts if key_of(r) not in self.flagged]
+            else:
+                for r in facts:
+                    if key_of(r) in self.flagged:
+                        flagged_sym[list(r)] = True
             changed = self.round(self.grouped(facts), flagged_sym, hist, ghist, rnd)
             if not changed and not added and (not self.use_comb or rnd - last_derived > self.derive_every):
                 break
