@@ -27,3 +27,21 @@ LIGHT (the user: "both": structure scaling first, then a lighter image scaling, 
 of memory with no jar result): one job at a time; the jar at 32 and 128 feature cells (512 dropped); one MLP (256) and one
 CNN (16/32); rho {0.5, 0.7, 0.9} x 1 pass; seed 0 only; 5 development passes. Written before the light run. The
 predictions above stand, except P4 is now 32 -> 128 cells (gain 0.5-3 points at 100%).
+
+## LIGHT run results (scaling_light_results.json, logs/scaling_light.log; 37 min; one job at a time, 4 threads; the first
+## ~20 min shared the CPU with the structure scaling run, so wall-clock times there are inflated; multiply-adds are not)
+| data | MNIST jar / MLP / CNN | Fashion jar / MLP / CNN | CIFAR-10 jar / MLP / CNN |
+|---|---|---|---|
+| 1% | **92.7** / 86.7 / 90.7 | 77.1 / **78.1** / 75.2 | 27.7 / 31.3 / **33.6** |
+| 10% | 96.6 / 94.7 / **97.1** | 82.8 / 82.8 / **84.4** | 38.9 / 41.4 / **49.7** |
+| 100% | 98.1 / 98.1 / **99.0** | 87.2 / 89.1 / **90.1** | 48.7 / 52.1 / **66.9** |
+(jar at its best size, 128 cells everywhere). Training multiply-adds, jar vs CNN: 9x fewer at 1%, 9x at 10%, 4-8x at 100%.
+- P1 (better at 1%, by >= 2 on MNIST and Fashion): MNIST right (+2.0 over the CNN); Fashion WRONG (-1.0 behind the MLP);
+  CIFAR right (not ahead).
+- P2 (full data): right on all three (MNIST CNN 99.0 >= jar 98.07 >= MLP 98.06; Fashion CNN +2.9; CIFAR CNN +18.2).
+- P3 (jar's error falls less than the CNN's from 1% to 100%): right on all three; error falls 3.8x vs 9.7x (MNIST), 1.8x vs
+  2.5x (Fashion), 1.4x vs 2.0x (CIFAR): the jar's log-log slope is about half the CNN's.
+- P4 (32 -> 128 cells gains 0.5-3 at 100%): MNIST +0.7, Fashion +2.2 right; CIFAR +4.5 WRONG (more).
+- P5 (fewer multiply-adds than the CNN everywhere; longer wall-clock than both): right (vs the MLP the jar uses fewer
+  everywhere except CIFAR at 100%: 6.4e11 vs 5.5e11).
+- Verdict (holds only with little data): right, and narrower than predicted: ahead only on MNIST at 1%.

@@ -1,0 +1,53 @@
+[scaling] mnist       1% n=   550 MLP  size 256       seed 0: test 86.69%  macs 5.81e+09  1s
+[scaling] mnist       1% n=   550 CNN  size (16, 32)  seed 0: test 90.71%  macs 1.64e+10  2s
+[scaling] fashion     1% n=   550 MLP  size 256       seed 0: test 78.12%  macs 5.81e+09  0s
+[scaling] fashion     1% n=   550 CNN  size (16, 32)  seed 0: test 75.19%  macs 1.64e+10  1s
+[scaling] cifar10     1% n=   450 MLP  size 256       seed 0: test 31.25%  macs 1.66e+10  1s
+[scaling] cifar10     1% n=   450 CNN  size (16, 32)  seed 0: test 33.64%  macs 2.39e+10  2s
+[scaling] mnist      10% n=  5500 MLP  size 256       seed 0: test 94.68%  macs 5.81e+10  1s
+[scaling] mnist      10% n=  5500 CNN  size (16, 32)  seed 0: test 97.13%  macs 1.64e+11  9s
+[scaling] fashion    10% n=  5500 MLP  size 256       seed 0: test 82.78%  macs 5.81e+10  1s
+[scaling] fashion    10% n=  5500 CNN  size (16, 32)  seed 0: test 84.41%  macs 1.64e+11  9s
+[scaling] cifar10    10% n=  4500 MLP  size 256       seed 0: test 41.35%  macs 5.54e+10  1s
+[scaling] cifar10    10% n=  4500 CNN  size (16, 32)  seed 0: test 49.68%  macs 2.39e+11  9s
+[scaling] mnist     100% n= 55000 MLP  size 256       seed 0: test 98.06%  macs 5.81e+11  4s
+[scaling] mnist     100% n= 55000 CNN  size (16, 32)  seed 0: test 99.04%  macs 1.64e+12  81s
+[scaling] fashion   100% n= 55000 MLP  size 256       seed 0: test 89.09%  macs 5.81e+11  4s
+[scaling] fashion   100% n= 55000 CNN  size (16, 32)  seed 0: test 90.09%  macs 1.64e+12  82s
+[scaling] cifar10   100% n= 45000 MLP  size 256       seed 0: test 52.10%  macs 5.54e+11  6s
+[scaling] cifar10   100% n= 45000 CNN  size (16, 32)  seed 0: test 66.92%  macs 2.39e+12  84s
+[scaling] mnist       1% n=   550 jar  size 32        seed 0: test 90.48%  macs 4.5e+08  5s
+[scaling] fashion     1% n=   550 jar  size 32        seed 0: test 75.65%  macs 4.53e+08  6s
+[scaling] cifar10     1% n=   450 jar  size 32        seed 0: test 25.58%  macs 8.93e+08  8s
+[scaling] mnist       1% n=   550 jar  size 128       seed 0: test 92.70%  macs 1.76e+09  7s
+[scaling] fashion     1% n=   550 jar  size 128       seed 0: test 77.08%  macs 1.78e+09  9s
+[scaling] cifar10     1% n=   450 jar  size 128       seed 0: test 27.72%  macs 3.53e+09  12s
+[scaling] mnist      10% n=  5500 jar  size 32        seed 0: test 95.10%  macs 4.6e+09  31s
+[scaling] fashion    10% n=  5500 jar  size 32        seed 0: test 81.19%  macs 4.86e+09  29s
+[scaling] cifar10    10% n=  4500 jar  size 32        seed 0: test 34.28%  macs 9.73e+09  30s
+[scaling] mnist      10% n=  5500 jar  size 128       seed 0: test 96.56%  macs 1.8e+10  29s
+[scaling] fashion    10% n=  5500 jar  size 128       seed 0: test 82.78%  macs 1.91e+10  30s
+[scaling] cifar10    10% n=  4500 jar  size 128       seed 0: test 38.89%  macs 3.84e+10  33s
+[scaling] mnist     100% n= 55000 jar  size 32        seed 0: test 97.34%  macs 5.16e+10  205s
+[scaling] fashion   100% n= 55000 jar  size 32        seed 0: test 85.00%  macs 7.84e+10  261s
+[scaling] cifar10   100% n= 45000 jar  size 32        seed 0: test 44.20%  macs 1.62e+11  286s
+[scaling] mnist     100% n= 55000 jar  size 128       seed 0: test 98.07%  macs 1.98e+11  238s
+[scaling] fashion   100% n= 55000 jar  size 128       seed 0: test 87.24%  macs 2.95e+11  312s
+[scaling] cifar10   100% n= 45000 jar  size 128       seed 0: test 48.71%  macs 6.36e+11  380s
+
+mnist
+     1%: jar 92.70% (1.8e+09 MACs, size 128) | MLP 86.69% (5.8e+09 MACs, size 256) | CNN 90.71% (1.6e+10 MACs, size [16, 32])
+    10%: jar 96.56% (1.8e+10 MACs, size 128) | MLP 94.68% (5.8e+10 MACs, size 256) | CNN 97.13% (1.6e+11 MACs, size [16, 32])
+   100%: jar 98.07% (2e+11 MACs, size 128) | MLP 98.06% (5.8e+11 MACs, size 256) | CNN 99.04% (1.6e+12 MACs, size [16, 32])
+
+fashion
+     1%: jar 77.08% (1.8e+09 MACs, size 128) | MLP 78.12% (5.8e+09 MACs, size 256) | CNN 75.19% (1.6e+10 MACs, size [16, 32])
+    10%: jar 82.78% (1.9e+10 MACs, size 128) | MLP 82.78% (5.8e+10 MACs, size 256) | CNN 84.41% (1.6e+11 MACs, size [16, 32])
+   100%: jar 87.24% (2.9e+11 MACs, size 128) | MLP 89.09% (5.8e+11 MACs, size 256) | CNN 90.09% (1.6e+12 MACs, size [16, 32])
+
+cifar10
+     1%: jar 27.72% (3.5e+09 MACs, size 128) | MLP 31.25% (1.7e+10 MACs, size 256) | CNN 33.64% (2.4e+10 MACs, size [16, 32])
+    10%: jar 38.89% (3.8e+10 MACs, size 128) | MLP 41.35% (5.5e+10 MACs, size 256) | CNN 49.68% (2.4e+11 MACs, size [16, 32])
+   100%: jar 48.71% (6.4e+11 MACs, size 128) | MLP 52.10% (5.5e+11 MACs, size 256) | CNN 66.92% (2.4e+12 MACs, size [16, 32])
+
+wall 2208s

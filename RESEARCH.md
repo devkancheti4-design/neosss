@@ -2163,6 +2163,27 @@ so the share of the table falls as the problem grows; backprop (embeddings / MLP
 - Verdict for this test: the structure law scales to 10x with little data, ahead of backprop, but not to 100x as measured;
   the limit found is in my body's STALLED measurement, not yet in the law.
 
+## 58. THE SCALING TEST on images, light (experiment branch, 2026-10-12)
+
+Section 51's test, made light after it ran the machine out of memory (`LIGHT=1 python3 scaling_test.py`: one job at a time;
+the jar at 32 / 128 feature cells, an MLP and a CNN; settings on validation; predictions in `PREDICTIONS_scaling.md`, all
+before the run), results `scaling_light_results.json`, 37 min.
+
+| data | MNIST jar / MLP / CNN | Fashion jar / MLP / CNN | CIFAR-10 jar / MLP / CNN |
+|---|---|---|---|
+| 1% | **92.7** / 86.7 / 90.7 | 77.1 / **78.1** / 75.2 | 27.7 / 31.3 / **33.6** |
+| 10% | 96.6 / 94.7 / **97.1** | 82.8 / 82.8 / **84.4** | 38.9 / 41.4 / **49.7** |
+| 100% | 98.1 / 98.1 / **99.0** | 87.2 / 89.1 / **90.1** | 48.7 / 52.1 / **66.9** |
+
+- With more data the jar improves about half as fast as the CNN (error falls 3.8x vs 9.7x on MNIST, 1.8x vs 2.5x on
+  Fashion, 1.4x vs 2.0x on CIFAR from 1% to 100%). It is ahead only on MNIST with 1% of the data; the CNN's lead grows with
+  data (CIFAR at 100%: 18 points).
+- It is cheaper: 4-9x fewer training multiply-adds than the CNN at every size (but slower in wall-clock time, one patch at
+  a time in Python). Growing the jar helps (32 -> 128 cells at 100%: +0.7 / +2.2 / +4.5).
+- Verdict on "better, cheap and scales like 2012" for perception: cheap yes; better only with very little data; it does not
+  scale with data the way backprop does. Together with section 57: the structure law scales to 10x with little data where
+  backprop cannot, but neither part of the jar has shown backprop's scaling.
+
 ## 50. File map
 
 | path | what |
