@@ -2232,6 +2232,30 @@ built when a slot is free and lives forever).
   constant pace, never forgetting and never answering wrong. This is the jar's answer to continual learning's loss of
   plasticity, on a stream of exactly solvable skills.
 
+## 61. Why the structure law does not learn parity beyond 10 bits (experiment branch, 2026-10-12)
+
+The user: "investigate why not on parity". `parity_investigation.py` (fresh seeds 90-91), results
+`parity_investigation.json`, a few minutes. The flat jar (structure law v3) on 14-bit parity:
+
+| experiment | result |
+|---|---|
+| E1 more data: 4% / 25% / 50% of all 16,384 strings | 0 of 2 seeds / 1 of 2 / **2 of 2 at 100%** |
+| E2 head start (700 strings, 4%): 0 / 7 / 11 / 13 of 14 bits start at the solution | 0% / **100% / 100% / 100%** |
+| E3 GF(2) elimination (exact, not the jar): 10 / 14 / 20 / 30 bits from n + 5 strings | 100% / (19 strings: not determined; 700: 100%) / **100% / 100%** |
+
+- The information is there: 25 strings determine 20-bit parity and 35 determine 30-bit parity exactly (E3).
+- The jar fails because of HOW it learns: every MOVE goes to the consensus, an AVERAGE over a cell's facts. Parity carries no
+  signal in any average over fewer than all its bits (13 of 14 bits say nothing about the answer), so from a random start
+  the pull towards the solution is exponentially small in the number of bits. It needs either a large share of all strings
+  (E1: 25-50%) or a start where many bits are already right (E2: with half the bits right, 4% of the strings suffice and
+  everything locks). This is the statistical-query barrier that also stops gradient methods on parity (backprop here:
+  49-51%); averaging learners need exponentially many examples, exact elimination needs n + 1.
+- The same likely holds for the other failures of section 57-60 (mod 9,973 at 0.3% of the table, 8-digit sums): one big
+  averaging relaxation from a random start, with too weak a signal per cell.
+- What could break it: a way for the jar to COMBINE facts instead of only averaging them. Positions compose in a group, so
+  two facts can be subtracted: what they share cancels and a SHORTER fact remains (two strings that differ in one bit and
+  in parity say "this bit flips by pi"). Combining facts this way is elimination done by the jar's own cells.
+
 ## 50. File map
 
 | path | what |

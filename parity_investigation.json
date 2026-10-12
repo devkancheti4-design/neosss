@@ -1,0 +1,163 @@
+{
+ "E1": [
+  {
+   "share": 0.043,
+   "strings": 704,
+   "seed": 90,
+   "right": 0.0,
+   "wrong": 0.0,
+   "locked": 0,
+   "coords_all_bits_flip": 2,
+   "bits_flipping_on_coord_mean": 0.20982142857142858,
+   "residual": 0.4638311266899109,
+   "seconds": 5.429860830307007
+  },
+  {
+   "share": 0.043,
+   "strings": 704,
+   "seed": 91,
+   "right": 0.0,
+   "wrong": 0.0,
+   "locked": 0,
+   "coords_all_bits_flip": 4,
+   "bits_flipping_on_coord_mean": 0.34375,
+   "residual": 0.5641838312149048,
+   "seconds": 5.578986406326294
+  },
+  {
+   "share": 0.25,
+   "strings": 4096,
+   "seed": 90,
+   "right": 1.0,
+   "wrong": 0.0,
+   "locked": 30,
+   "coords_all_bits_flip": 5,
+   "bits_flipping_on_coord_mean": 0.3482142857142857,
+   "residual": 0.233510822057724,
+   "seconds": 18.229851722717285
+  },
+  {
+   "share": 0.25,
+   "strings": 4096,
+   "seed": 91,
+   "right": 0.0,
+   "wrong": 0.0,
+   "locked": 0,
+   "coords_all_bits_flip": 4,
+   "bits_flipping_on_coord_mean": 0.35714285714285715,
+   "residual": 0.5856085419654846,
+   "seconds": 29.55349898338318
+  },
+  {
+   "share": 0.5,
+   "strings": 8192,
+   "seed": 90,
+   "right": 1.0,
+   "wrong": 0.0,
+   "locked": 30,
+   "coords_all_bits_flip": 4,
+   "bits_flipping_on_coord_mean": 0.28125,
+   "residual": 0.18071667850017548,
+   "seconds": 6.843766212463379
+  },
+  {
+   "share": 0.5,
+   "strings": 8192,
+   "seed": 91,
+   "right": 1.0,
+   "wrong": 0.0,
+   "locked": 30,
+   "coords_all_bits_flip": 6,
+   "bits_flipping_on_coord_mean": 0.4107142857142857,
+   "residual": 0.18063464760780334,
+   "seconds": 9.493083953857422
+  }
+ ],
+ "E2": [
+  {
+   "head": 0.0,
+   "right": 0.0,
+   "wrong": 0.0,
+   "locked": 0,
+   "coords_all_bits_flip": 1,
+   "bits_flipping_on_coord_mean": 0.17857142857142858,
+   "residual": 0.515449583530426
+  },
+  {
+   "head": 0.5,
+   "right": 1.0,
+   "wrong": 0.0,
+   "locked": 30,
+   "coords_all_bits_flip": 12,
+   "bits_flipping_on_coord_mean": 0.8035714285714286,
+   "residual": 0.20449984073638916
+  },
+  {
+   "head": 0.79,
+   "right": 1.0,
+   "wrong": 0.0,
+   "locked": 30,
+   "coords_all_bits_flip": 16,
+   "bits_flipping_on_coord_mean": 1.0,
+   "residual": 0.0068096318282186985
+  },
+  {
+   "head": 0.93,
+   "right": 1.0,
+   "wrong": 0.0,
+   "locked": 30,
+   "coords_all_bits_flip": 16,
+   "bits_flipping_on_coord_mean": 1.0,
+   "residual": 0.006517151370644569
+  }
+ ],
+ "E3": [
+  {
+   "bits": 10,
+   "determined": true,
+   "right": 1.0,
+   "examples_used": 15
+  },
+  {
+   "bits": 10,
+   "determined": true,
+   "right": 1.0,
+   "examples_used": 500
+  },
+  {
+   "bits": 14,
+   "determined": false,
+   "examples_used": 19
+  },
+  {
+   "bits": 14,
+   "determined": true,
+   "right": 1.0,
+   "examples_used": 700
+  },
+  {
+   "bits": 20,
+   "determined": true,
+   "right": 1.0,
+   "examples_used": 25
+  },
+  {
+   "bits": 20,
+   "determined": true,
+   "right": 1.0,
+   "examples_used": 1000
+  },
+  {
+   "bits": 30,
+   "determined": true,
+   "right": 1.0,
+   "examples_used": 35
+  },
+  {
+   "bits": 30,
+   "determined": true,
+   "right": 1.0,
+   "examples_used": 1500
+  }
+ ]
+}
