@@ -370,6 +370,8 @@ class RelJar:
         room = len(self.derived) + len(self.steps) < cap
         v2 = self.law_version == 4
         shortest_orig = min(len(r) for r in origs)
+        if getattr(self, "reduced_len", None) == "median":            # diagnostic only (RESEARCH 74): the typical original length
+            shortest_orig = int(np.median([len(r) for r in origs]))
         if len(self.step_age) != len(self.steps):
             self.step_age = [0] * len(self.steps)
         new_der, new_steps, drop_steps, drop_der, flags, parents = {}, {}, set(), set(), set(), set()

@@ -1,0 +1,6 @@
+D. mod 997 at 30p, derivation round at   0: facts searched  56233 (steps 25874), 4.2s
+D. mod 997 at 30p, derivation round at  25: facts searched  99184 (steps 68825), 15.8s
+D. mod 997 at 30p, derivation round at  50: facts searched 149550 (steps 119183), 50.5s
+D. mod 997 at 30p, derivation round at  75: facts searched 149296 (steps 118892), 119.6s
+D. mod 997 at 30p, derivation round at 100: facts searched 149550 (steps 119146), 119.3s
+D. mean seconds: a derivation round 61.9, a structure round 0.034; locked 997/997 by round 100

@@ -2645,6 +2645,46 @@ Every run gave 0% wrong answers, for both laws.
 - A partner search that targets table facts directly: a step paired with an original sharing two of its symbols. That pairing
   is what Lemma 14 and Prop 16 show produces new table facts.
 
+## 74. Why the derivation laws failed (experiment branch, 2026-10-12)
+
+The user: "investigate why failed". Files: `derivation_investigation.py` (parts A-D), `derivation_diag_median.py`, and
+`logs/derivation_why/`.
+
+**1. Group tables: a measurement in MY v2 prompt cancelled the fix. It was not the law and not the search.**
+- **A. What the law did** (mod 307, degree 12, seed 150, law v2, rounds 0-1,000):
+  - in every round, 60-390 steps could have made a new table fact with one original;
+  - but only **3 table facts** were ever derived, while **367-787 three-symbol facts sat in memory as STEPs**.
+- **The cause.** REDUCED was defined as "no longer than the SHORTEST original". A mod-p table contains facts a + 0 = a, which
+  reduce to the 1-symbol fact "θ_0 = 0" (mod 97: 56 one-symbol originals). So the shortest original is 1, and a new
+  3-symbol table fact is never a reduction: it is filed as a step, which never feeds the cells.
+- **B. The ceiling.** The 1,222 originals give 20,780 four-symbol steps. One generation gives **1,323** new table facts, and a
+  second at least **7,132** more. About 1,848 are needed for degree 30. The route is ample.
+- **C. Oracle.** Handed 1,842 extra true facts (degree 30), the real jar (structure law alone) is 99.9% right in 2 s.
+- **Diagnostic** (dev seed 119, one jar, law v2 UNCHANGED, REDUCED measured against the TYPICAL original length, 3):
+
+  | task | before | after |
+  |---|---|---|
+  | mod 307, degree 12 | 0% | **100% right, 0% wrong** (3,225 new table facts, 54 s) |
+  | addition from 600 | 2.1% | **98.5% right, 0% wrong** (1,673 new facts, 20 s) |
+
+  This is a dev diagnostic, not a test: fresh seeds and predictions come first.
+
+**2. mod 997 at 30p failed on time alone.**
+- **D. The cost.** A derivation round's cost grows with the facts searched: 4 s at 56k facts, 120 s at 150k (119k steps). A
+  structure round costs 0.03 s.
+- All 997 cells were locked by round 100. But one twin was cut by the 10-minute cap at round 76, before locking, and the
+  twin guard needs both twins.
+- **The deriving never stops.** Steps keep being made and dropped, so "added" is never 0 and consolidation runs to the round
+  or time cap: mod 97 runs 1,402 rounds against 48 for combination v2.
+- **The fix** (not built): derive only while some cell is unlocked; stop when all are locked.
+
+**3. v1's 30-bit parity and 8-digit sums** hit the same 10-minute cap. v1 ran with 8 other processes on all threads; v2 ran
+on one thread each and passed. Contention is the likely cause; it is not proven.
+
+**So the gap between the ln p and √p thresholds CAN be closed by derivation.** On dev, law v2 does it once REDUCED compares
+with the typical original length, and the time problem has a simple stopping rule. Both are body measurements and rules,
+fixed in my prompt, not in the superoptimizer's law.
+
 ## 50. File map
 
 | path | what |
@@ -2672,6 +2712,7 @@ Every run gave 0% wrong answers, for both laws.
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| derivation_investigation.py, derivation_diag_median.py, logs/derivation_why/ | why the derivation laws failed (section 74) |
 | prompts/derivation_law*_prompt.md, dotlaw/originals/derivation*.c, derivation_law.py, derivation_test.py, PREDICTIONS_derivation*.md, derivation*_results_*.json, stream_rel3/4_results_s150.json, logs/derivation*/ | the derivation law v1 and v2 (section 73) |
 | prompts/derivation_law_prompt.md, chain_test.py, PREDICTIONS_chain.md, chain_results_s14*.json, logs/chain_s14*.log | machines teaching machines, a chain (section 72) |
 | theory2/ (p1_*, p2_*, p3_*, p4_*, p5_* scripts and logs), lattice_tools.py | theory, part 2 (section 71) |

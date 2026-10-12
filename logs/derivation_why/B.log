@@ -1,0 +1,2 @@
+B. the ceiling: 1222 originals give 20780 distinct 4-symbol steps (pairs sharing one symbol); one generation (step + original) gives 1323 NEW table facts; needed for degree 30: 1848 (of 94249 in the table)
+   a second generation (from originals + generation 1, sampled) gives at least 7132 more
