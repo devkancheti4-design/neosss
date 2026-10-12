@@ -49,3 +49,32 @@
 - **Z8** PASS: the protected skill stays bit for bit.
 
 A failed criterion is reported as failed. The prompt's criteria Z1-Z8 stand unchanged.
+
+## Results (fresh seeds 150 / 151 / 152; Z5 and Z8 on seed 150)
+
+| test (criterion) | combination v2 (section 69) | DERIVATION LAW v1 | DERIVATION LAW v2 |
+|---|---|---|---|
+| Z1 mod 307, degree 12 | 0% | 0 / 0 / 0% | 0 / 0 / 0% |
+| Z2 mod 997, degree 15 | (not run) | 0 / 0 / 0% | 0 / 0 / 0% |
+| Z3 addition from 600 | 0.3% (section 71) | 0.1 / 7.2 / 5.1% | 0.4 / 21.8 / 10.9% |
+| Z4 20-bit parity from 40, room 4x | 0% (abstained) | 0 / 0 / 0% | **100 / 0 / 100%** |
+| Z6 mod 307, degree 3: wrong | (not run) | 0% | 0% |
+| Z5 parity 14 | 100% | 100% | 100% |
+| Z5 parity 20 from 1,000 | 100%, 3,000 rounds | **100%, 225-503 rounds** | 100%, 3,000 rounds (668 s) |
+| Z5 parity 30 | 100% (585 s) | **0% (10-min cap)** | 100% (560 s) |
+| Z5 8-digit sums | 100% (575 s) | **0% (10-min cap)** | 100% (746 s) |
+| Z5 mod 97 at 30p | 100% (1 s) | 100% (324 s) | 100% (297 s) |
+| Z5 mod 997 at 30p | 100% (65 s) | **0% (cap: 76-176 rounds)** | **0% (cap: 76-101 rounds)** |
+| Z5 12-skill stream (seed 150) | 9 of 11 (37 min) | **11 of 11** (465 s) | **11 of 11** (937 s) |
+| Z7 cap held / steps never feed the cells | - | yes / yes | yes / yes |
+| Z7 under 10 min per run | - | no (par 30, digits, mod 997 hit the cap) | no (mod 997; par 20 and digits > 10 min with twins) |
+| Z8 protected skill | bit for bit | **bit for bit**, 100% -> 100% | **bit for bit**, 100% -> 100% |
+
+Every run gave 0% wrong answers, for both laws.
+
+**Verdicts for v1:**
+- Z1, Z2, Z3, Z4 FAIL, as predicted.
+- Z6 PASS and Z8 PASS, as predicted.
+- **Z5 FAIL.** I predicted a pass. 30-bit parity, the 8-digit sums and mod 997 at 30p all hit the 10-minute twin cap
+  (several runs shared the machine). The stream (11 of 11) and parity 20 in fewer rounds both passed.
+- **Z7 FAIL on time.** The cap held, and steps never fed the cells.

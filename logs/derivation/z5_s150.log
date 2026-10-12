@@ -1,0 +1,7 @@
+par14       seed 150: right 100.0% wrong  0.0% (one twin wrong 0.0%) | rounds [227, 275] 35s | derived [2800, 2800] steps [0, 0] max [2800, 2800] cap 2800 | acts [0, 20261, 4328, 276, 0, 22, 175]
+par20       seed 150: right 100.0% wrong  0.0% (one twin wrong 0.0%) | rounds [503, 225] 65s | derived [4000, 4000] steps [0, 0] max [4000, 4000] cap 4000 | acts [0, 81937, 10578, 1581, 0, 138, 159]
+par30       seed 150: right   0.0% wrong  0.0% (one twin wrong 0.0%) | rounds [2335, 1796] 1200s | derived [6000, 6000] steps [0, 0] max [6000, 6000] cap 6000 | acts [0, 676297, 11092, 2175, 0, 204, 523]
+law 3 dig8        seed 150: right   0.0% wrong  0.0% (one twin wrong 0.0%) | rounds [2576, 2126] 1206s | derived [3738, 3738] steps [0, 0] max [8000, 8000] cap 8000 | acts [0, 307759, 7100, 279447, 0, 853, 214476]
+law 3 mod97       seed 150: right 100.0% wrong  0.0% (one twin wrong 0.0%) | rounds [1402, 1402] 324s | derived [42, 42] steps [5793, 5793] max [5835, 5835] cap 11640 | acts [0, 358555, 94256, 12169, 0, 0, 0]
+law 3 mod997      seed 150: right   0.0% wrong  0.0% (one twin wrong 0.0%) | rounds [76, 176] 1468s | derived [494, 495] steps [0, 0] max [119640, 119640] cap 119640 | acts [0, 32643, 4208, 178747, 0, 291, 118892]
+law 3 Z8 seed 150: mod 97 100.0% -> 100.0%, bit for bit True, parity 10 alongside 100.0%

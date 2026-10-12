@@ -2589,6 +2589,62 @@ The user: "machines training machines with the jar, do this test" (with the prom
 **Limit (predicted).** The jar chain cannot gain coverage. A symbol the first jar never locked is never taught onward, so
 seed 140 stays at 67% for every generation.
 
+## 73. THE DERIVATION LAW v1 and v2 (experiment branch, 2026-10-12)
+
+**The laws.**
+- From `prompts/derivation_law_prompt.md`, and from `prompts/derivation_law_v2_prompt.md`, which was written after v1's dev
+  run.
+- v1: `dotlaw/originals/derivation.c`. v2: `derivation2.c`.
+- Both CLEAN; both ports equal the compiled tables on all 256 bytes (`derivation_law.py`).
+- Both let a combination grow into a STEP (never fed to the cells) before it reduces.
+
+**The bodies.** `RelJar(law_version=3 / 4)`.
+
+**Files.** `derivation_test.py`; predictions `PREDICTIONS_derivation.md` (7ba36ae) and `PREDICTIONS_derivation2.md` (4ff48d5),
+both committed before the fresh seeds 150-152; results `derivation*_results_*.json`, `stream_rel3/4_results_s150.json`,
+`logs/derivation*/`.
+
+| test (criterion) | combination v2 (section 69) | DERIVATION LAW v1 | DERIVATION LAW v2 |
+|---|---|---|---|
+| Z1 mod 307, degree 12 | 0% | 0 / 0 / 0% | 0 / 0 / 0% |
+| Z2 mod 997, degree 15 | (not run) | 0 / 0 / 0% | 0 / 0 / 0% |
+| Z3 addition from 600 | 0.3% (section 71) | 0.1 / 7.2 / 5.1% | 0.4 / 21.8 / 10.9% |
+| Z4 20-bit parity from 40, room 4x | 0% (abstained) | 0 / 0 / 0% | **100 / 0 / 100%** |
+| Z6 mod 307, degree 3: wrong | (not run) | 0% | 0% |
+| Z5 parity 14 | 100% | 100% | 100% |
+| Z5 parity 20 from 1,000 | 100%, 3,000 rounds | **100%, 225-503 rounds** | 100%, 3,000 rounds (668 s) |
+| Z5 parity 30 | 100% (585 s) | **0% (10-min cap)** | 100% (560 s) |
+| Z5 8-digit sums | 100% (575 s) | **0% (10-min cap)** | 100% (746 s) |
+| Z5 mod 97 at 30p | 100% (1 s) | 100% (324 s) | 100% (297 s) |
+| Z5 mod 997 at 30p | 100% (65 s) | **0% (cap: 76-176 rounds)** | **0% (cap: 76-101 rounds)** |
+| Z5 12-skill stream (seed 150) | 9 of 11 (37 min) | **11 of 11** (465 s) | **11 of 11** (937 s) |
+| Z7 cap held / steps never feed the cells | - | yes / yes | yes / yes |
+| Z7 under 10 min per run | - | no (par 30, digits, mod 997 hit the cap) | no (mod 997; par 20 and digits > 10 min with twins) |
+| Z8 protected skill | bit for bit | **bit for bit**, 100% -> 100% | **bit for bit**, 100% -> 100% |
+
+Every run gave 0% wrong answers, for both laws.
+
+**What worked.**
+- The 12-skill mixed stream: **11 of 11 with both laws**, against 9 of 11 for combination v2 + twins, and 5-8× faster (465 s
+  against 37 min).
+- **v2 solves 20-bit parity from only 40 strings within the normal room (2 of 3 seeds).** No law did this before; the facts
+  decide it (Cor 4a). It works because a better reduction may now SWAP out a derived fact.
+- v1 learns 20-bit parity in 225-503 rounds, against 3,000.
+- Never a wrong answer. Protected skills stay bit for bit.
+
+**What failed.**
+- **Group tables are still not cracked** (mod 307 and 997 below the √p threshold: 0%; addition from 600: at most 22%).
+  - v1 filed new table facts as steps; v2 fixed that, but still produced only 70-90 derived facts against the ~3,000 needed.
+  - The bottleneck is the SEARCH: one partner per fact per round, chosen by overlap.
+- **Harm, not predicted:** mod 997 at 30p broke for both laws (0%; the 10-minute cap allowed only 76-176 rounds). Deriving on
+  30,000 facts plus their steps every 25 rounds is too slow. mod 97 at 30p slowed from 1 s to about 300 s.
+- v1 also lost 30-bit parity and the 8-digit sums to the time cap.
+
+**Next.**
+- Derive only while learning stalls (no derivation once cells lock).
+- A partner search that targets table facts directly: a step paired with an original sharing two of its symbols. That pairing
+  is what Lemma 14 and Prop 16 show produces new table facts.
+
 ## 50. File map
 
 | path | what |
@@ -2616,6 +2672,7 @@ seed 140 stays at 67% for every generation.
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| prompts/derivation_law*_prompt.md, dotlaw/originals/derivation*.c, derivation_law.py, derivation_test.py, PREDICTIONS_derivation*.md, derivation*_results_*.json, stream_rel3/4_results_s150.json, logs/derivation*/ | the derivation law v1 and v2 (section 73) |
 | prompts/derivation_law_prompt.md, chain_test.py, PREDICTIONS_chain.md, chain_results_s14*.json, logs/chain_s14*.log | machines teaching machines, a chain (section 72) |
 | theory2/ (p1_*, p2_*, p3_*, p4_*, p5_* scripts and logs), lattice_tools.py | theory, part 2 (section 71) |
 | THEORY.md, theory_checks.py, theory_checks.json, logs/theory_checks.log | theory, part 1 (section 70) |

@@ -1,0 +1,51 @@
+{
+ "test": "mod307_d12",
+ "seed": 152,
+ "twins": true,
+ "right": 0.0,
+ "wrong": 0.0,
+ "single_twin_wrong": 0.0,
+ "rounds": [
+  3000,
+  3000
+ ],
+ "seconds": 221.29840111732483,
+ "originals": 1228,
+ "derived": [
+  42,
+  42
+ ],
+ "steps": [
+  0,
+  0
+ ],
+ "max_derived_plus_steps": [
+  4912,
+  4912
+ ],
+ "cap": 4912,
+ "locked": [
+  0,
+  0
+ ],
+ "acts_FOLLOW_HOLD_DERIVE_STEP_FLAG_SWAP_DROP": [
+  [
+   0,
+   46573,
+   92,
+   236220,
+   0,
+   6,
+   146102
+  ],
+  [
+   0,
+   46573,
+   92,
+   236220,
+   0,
+   6,
+   146102
+  ]
+ ]
+}

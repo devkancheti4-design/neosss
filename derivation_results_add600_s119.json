@@ -1,0 +1,37 @@
+{
+ "test": "add600",
+ "seed": 119,
+ "twins": false,
+ "right": 0.0,
+ "wrong": 0.0,
+ "single_twin_wrong": 0.0,
+ "rounds": [
+  3000
+ ],
+ "seconds": 28.28646683692932,
+ "originals": 600,
+ "derived": [
+  0
+ ],
+ "steps": [
+  0
+ ],
+ "max_derived_plus_steps": [
+  2400
+ ],
+ "cap": 2400,
+ "locked": [
+  39
+ ],
+ "acts_FOLLOW_HOLD_DERIVE_STEP_FLAG_SWAP_DROP": [
+  [
+   0,
+   23250,
+   0,
+   105120,
+   0,
+   0,
+   72000
+  ]
+ ]
+}

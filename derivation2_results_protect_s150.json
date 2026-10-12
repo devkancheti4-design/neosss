@@ -1,0 +1,8 @@
+{
+ "test": "Z8 protect",
+ "seed": 150,
+ "mod97_before": 1.0,
+ "mod97_after": 1.0,
+ "bit_for_bit": true,
+ "parity10_alongside": 1.0
+}

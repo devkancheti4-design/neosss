@@ -1,0 +1,37 @@
+{
+ "test": "par20",
+ "seed": 119,
+ "twins": false,
+ "right": 1.0,
+ "wrong": 0.0,
+ "single_twin_wrong": 0.0,
+ "rounds": [
+  514
+ ],
+ "seconds": 33.19763779640198,
+ "originals": 1000,
+ "derived": [
+  4000
+ ],
+ "steps": [
+  0
+ ],
+ "max_derived_plus_steps": [
+  4000
+ ],
+ "cap": 4000,
+ "locked": [
+  42
+ ],
+ "acts_FOLLOW_HOLD_DERIVE_STEP_FLAG_SWAP_DROP": [
+  [
+   0,
+   82105,
+   10405,
+   1648,
+   0,
+   147,
+   178
+  ]
+ ]
+}

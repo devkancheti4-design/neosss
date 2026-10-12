@@ -34,7 +34,9 @@ def protect(seed):
     from routed import routing_act
     P1, W1, Pq1, Wq1, _, _ = ct.modp(97, seed)
     P2, W2, Pq2, Wq2, _, _ = ct.parity(10, 500, seed)
-    J = RelJar(97 + 22, 16, seed, law_version=3)
+    import os
+    lv = int(os.environ.get("LAW", 3))
+    J = RelJar(97 + 22, 16, seed, law_version=lv)
     J.consolidate(P1, W1, max_rounds=3000)
     before = float((J.answer(Pq1, np.arange(97)) == Wq1).mean())
     for c in range(97):
@@ -53,8 +55,8 @@ def protect(seed):
     par = float((J.answer(Pq2 + 97, np.array([117, 118])) == Wq2 + 97).mean())
     r = {"test": "Z8 protect", "seed": seed, "mod97_before": before, "mod97_after": after,
          "bit_for_bit": bool(np.array_equal(snap, J.theta[:97])), "parity10_alongside": par}
-    json.dump(r, open(f"derivation_results_protect_s{seed}.json", "w"), indent=1)
-    print(f"Z8 seed {seed}: mod 97 {100 * before:.1f}% -> {100 * after:.1f}%, bit for bit {r['bit_for_bit']}, parity 10 alongside {100 * par:.1f}%", flush=True)
+    json.dump(r, open(f"derivation{'' if lv == 3 else '2'}_results_protect_s{seed}.json", "w"), indent=1)
+    print(f"law {lv} Z8 seed {seed}: mod 97 {100 * before:.1f}% -> {100 * after:.1f}%, bit for bit {r['bit_for_bit']}, parity 10 alongside {100 * par:.1f}%", flush=True)
 
 
 if __name__ == "__main__":

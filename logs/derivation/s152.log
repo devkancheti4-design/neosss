@@ -1,0 +1,5 @@
+mod307_d12  seed 152: right   0.0% wrong  0.0% (one twin wrong 0.0%) | rounds [3000, 3000] 221s | derived [42, 42] steps [0, 0] max [4912, 4912] cap 4912 | acts [0, 46573, 92, 236220, 0, 6, 146102]
+add600      seed 152: right   5.1% wrong  0.0% (one twin wrong 0.0%) | rounds [3000, 3000] 27s | derived [0, 0] steps [0, 0] max [2400, 2400] cap 2400 | acts [0, 22950, 0, 103500, 0, 0, 72000]
+par20_40    seed 152: right   0.0% wrong  0.0% (one twin wrong 0.0%) | rounds [3000, 3000] 33s | derived [160, 160] steps [0, 0] max [160, 160] cap 160 | acts [0, 23196, 275, 79, 0, 7, 14]
+mod307_d3   seed 152: right   0.0% wrong  0.0% (one twin wrong 0.0%) | rounds [3000, 3000] 40s | derived [9, 9] steps [0, 0] max [1228, 1228] cap 1228 | acts [0, 12498, 12, 55724, 0, 9, 36566]
+mod997_d15  seed 152: right   0.0% wrong  0.0% (one twin wrong 0.0%) | rounds [1951, 1976] 1210s | derived [64, 64] steps [19876, 0] max [19940, 19940] cap 19940 | acts [0, 115731, 120, 636499, 0, 13, 377642]
