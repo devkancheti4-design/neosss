@@ -18,3 +18,7 @@ CIFAR full jar 45, MLP 43, Forward-Forward 50; 10 per class MNIST jar 88.9 vs CN
 | P4 scaling with size | at 100%, 32 -> 512 feature cells gains the jar 1-4 points, with diminishing returns |
 | P5 cost | the jar uses fewer training multiply-adds than the CNN at every size of data; its wall-clock is longer than both backprop methods everywhere (one patch at a time in Python) |
 | verdict | "better, cheap and scales" holds only with little data: better at 1%, cheaper in multiply-adds, but it scales with data worse than the CNN |
+
+FAST (the user: "i want fast results"): after 26 minutes with no job finished, the run was restarted with the jar's
+development at 5 passes (was 20), no rho 1.01 at 100% data, smallest jobs first, 12 workers of 1 thread. No result had
+been seen. The predictions above are unchanged.
