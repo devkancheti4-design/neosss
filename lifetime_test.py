@@ -33,6 +33,10 @@ from routed import routing_act
 PRIMES = (97, 89, 83, 79, 73, 71, 67, 61, 59, 53, 47, 43)
 K, F_NOVEL, BATCH, ROUNDS, EXTRA = 6, 50, 500, 300, 30
 SEEDS = (60, 61, 62)
+import os
+BODY = int(os.environ.get("BODY", 1))
+if BODY == 2:      # USED also counts a jar that still answers >= 90% of its own stored facts right (stated before the run)
+    SEEDS = (63, 64, 65)
 
 
 def skills(seed):
@@ -73,8 +77,28 @@ class SmallJar:
         return bool(act.any() and self.J.locked[act].all())
 
     def answer(self, P):
-        pred = self.J.answer(self.local(P), np.arange(len(self.sym)))
-        return np.where(pred >= 0, self.sym[np.maximum(pred, 0)], -1)
+        """Questions whose symbols are not all this jar's are abstained (-1)."""
+        loc = np.minimum(self.local(P), len(self.sym) - 1)
+        mine = (self.sym[loc] == P).all(1)
+        out = np.full(len(P), -1)
+        if mine.any():
+            pred = self.J.answer(loc[mine], np.arange(len(self.sym)))
+            out[mine] = np.where(pred >= 0, self.sym[np.maximum(pred, 0)], -1)
+        return out
+
+
+def ask(P, owner, slots, archive):
+    """Each question goes to the jar that owns ALL its symbols (living or archived); otherwise it is abstained."""
+    out = np.full(len(P), -1)
+    o0 = owner[P[:, 0]]
+    same = (owner[P[:, 1]] == o0) & (o0 >= 0)
+    for o in np.unique(o0[same]):
+        jar = slots[o] if o < 100 else archive[o - 100][0]
+        if jar is None:
+            continue
+        q = np.flatnonzero(same & (o0 == o))
+        out[q] = jar.answer(P[q])
+    return out
 
 
 def run(seed, use_law):
@@ -126,6 +150,9 @@ def run(seed, use_law):
                 if window[k]:
                     pr = jar.answer(P[window[k]])
                     used = bool((pr == W[window[k]]).any())
+                elif BODY == 2 and len(jar.W):                       # body v2: it still explains its own facts
+                    gP, gW = jar.sym[jar.P], jar.sym[jar.W]
+                    used = bool((jar.answer(gP) == gW).mean() >= 0.9)
             else:
                 learning = settled = used = False
             bits = (1 | (int(alive) << 1) | (int(learning) << 2) | (int(settled) << 3) | (int(used) << 4)
@@ -163,11 +190,7 @@ def run(seed, use_law):
         right = []
         for i, s in enumerate(sk):
             Pq, Wq = s["P"][s["n_tr"]:], s["W"][s["n_tr"]:]
-            o = owner[s["off"]]
-            if o < 0:
-                right.append(0.0); continue
-            jar = slots[o] if o < 100 else archive[o - 100][0]
-            pred = jar.answer(Pq) if jar is not None else np.full(len(Wq), -1)
+            pred = ask(Pq, owner, slots, archive)
             right.append(float((pred == Wq).mean()))
             if reach90[i] is None and right[-1] >= 0.9 and not s["noise"]:
                 reach90[i] = b - first_batch[i] + 1
@@ -176,9 +199,7 @@ def run(seed, use_law):
     final = []
     for i, s in enumerate(sk):
         Pq, Wq = s["P"][s["n_tr"]:], s["W"][s["n_tr"]:]
-        o = owner[s["off"]]
-        jar = None if o < 0 else (slots[o] if o < 100 else archive[o - 100][0])
-        pred = jar.answer(Pq) if jar is not None else np.full(len(Wq), -1)
+        pred = ask(Pq, owner, slots, archive)
         final.append({"p": s["p"], "noise": s["noise"], "right": float((pred == Wq).mean()),
                       "wrong": float(((pred >= 0) & (pred != Wq)).mean()), "abstained": float((pred < 0).mean()),
                       "checkpoints_to_90": reach90[i]})
@@ -196,7 +217,7 @@ if __name__ == "__main__":
         for law in (True, False):
             r = run(seed, law)
             res.append(r)
-            json.dump(res, open("lifetime_results.json", "w"), indent=1)
+            json.dump(res, open("lifetime_results.json" if BODY == 1 else "lifetime_results_v2.json", "w"), indent=1)
             fin = r["final"]
             learned = [f for f in fin if not f["noise"] and f["right"] >= 0.9]
             print(f"seed {seed} {'LIFETIME LAW' if law else 'no law      '}: skills >= 90%: {len(learned)} of 12 | right per skill "
