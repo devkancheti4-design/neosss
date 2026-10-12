@@ -83,3 +83,10 @@ Change: LANDS at mean cosine >= 1 - 0.1 x (cells in the question + its whole) / 
 |---|---|
 | T2 parity | >= 90% right, <= 2% wrong on at least 4 of 5 seeds |
 | T1 / T3 / T4 / T5 / T6 | as version 4 (margins unchanged for 3-cell facts; random wholes still lock nothing) |
+
+## Body version 5 results (fresh seeds 15-19, structure_results_v5_s15.json)
+T2 parity 47.7 / 95.5 / 27.1 / 49.6 / 98.8% right, 0% wrong (WRONG: predicted >= 90% on 4; it is 2). T1 99.0-100%, T3
+90.9-99.3%, T4-T6 as before (right). On the 3 failing seeds 1-2 cells never locked, each at mean residual 0.184 against
+the 0.183 tolerance: their partners locked first with small errors and never move again, so the last cells inherit an
+error floor just above the bar; their facts AGREE, so the law keeps them moving (S6) and never reseeds them (S10), and a
+reseed would return to the same place anyway. Body iterations stop here (no threshold nudging to pass).

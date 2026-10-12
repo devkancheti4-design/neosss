@@ -2078,6 +2078,34 @@ only when every part is LOCKED and the composition lands on a whole (cos >= 0.9)
 - Predictions: T1 (4 of 5 in the predicted 2-4), T2, T4, T5, T6 right; T3 wrong (better, not worse); "wrong answers when
   a seed collapses" wrong (no seed collapsed; 0% wrong everywhere).
 
+## 55. Fixing parity for the structure law: body versions 2-5 (experiment branch, 2026-10-12)
+
+The user: "fix parity and test again". The law is unchanged; each body change was predicted before its run, and from
+version 3 on judged on FRESH seeds (5-9, 10-14, 15-19), because each was found on the seeds before.
+
+| body | change | parity right (wrong) | a + b mod 97 (T1) | seeds |
+|---|---|---|---|---|
+| 1 (section 54) | as the prompt | 0% on all (0%) | 100% on 4, 72.4% | 0-4 |
+| 2 | MOVE 0.5 / (cells in a fact); STUCK = no new best for 5 rounds; 1,000 rounds | 0 / 0 / 41 / 80 / 0% (0%) | 94.9-100%, all 5 | 0-4 |
+| 3 | FITS tolerance 0.05 x cells / 3 | 0% on all (0%) | 91.4-100% | 5-9 |
+| 4 | AGREE margin scaled the same way | 0.6-7.6% (0%) | 97.1-100% | 10-14 |
+| 5 | LANDS margin scaled the same way | **47.7 / 95.5 / 27.1 / 49.6 / 98.8% (0%)** | 99.0-100% | 15-19 |
+
+- Version 2 showed that the cells DO find parity's structure on every seed: on 7-11 of the 16 coordinates every bit
+  flips by exactly pi. What blocked the answers was my body's margins, set for 3-cell facts: a parity fact composes 11
+  cells, and their errors add. Version 3 loosened only FITS and broke the body fact the law relies on (FITS => AGREE):
+  cells fitted without agreeing, the law answered its "unreachable" word with HOLD, as written, and everything waited.
+  Versions 4-5 scaled AGREE and LANDS by the same rule (equal precision per cell), keeping a + b unchanged.
+- With version 5, parity is answered on 2 of 5 fresh seeds (95.5%, 98.8%) and never wrongly on any. On the other 3, one
+  or two cells never lock: they sit at residual 0.184 against the 0.183 bar, because their partners LOCKED first with
+  small errors and never move again; the last cell inherits that error floor. Its facts agree, so the law moves it (S6)
+  and never reseeds it (S10); a reseed would return to the same place anyway.
+- Through all five versions: a + b mod 97 held-out 91-100% (from 20%: 85.8-100%), never a wrong answer in any test or
+  seed, nothing locked without structure, skill 1 bit for bit unchanged.
+- What is left is in the law's rules (my prompt), not the body: a locked cell can never be revised, so early small errors
+  are frozen in, and AGREE overrides STUCK. A STRUCTURE LAW v2 would need a way to reopen a locked cell whose partners
+  cannot fit around it.
+
 ## 50. File map
 
 | path | what |
