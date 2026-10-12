@@ -2106,6 +2106,36 @@ version 3 on judged on FRESH seeds (5-9, 10-14, 15-19), because each was found o
   are frozen in, and AGREE overrides STUCK. A STRUCTURE LAW v2 would need a way to reopen a locked cell whose partners
   cannot fit around it.
 
+## 56. THE STRUCTURE LAW v2 (experiment branch, 2026-10-12)
+
+Prompt `prompts/structure_law_v2_prompt.md`; the law `dotlaw/originals/structure2.c` (verbatim from the user's
+superoptimizer; acts FOLLOW / HOLD / MOVE / RESEED / LOCK / REOPEN; LOCK only when STALLED; a locked cell the body BLAMES for a
+trapped partner REOPENS, never a protected one), compiled -Werror, self-check CLEAN (totality over 2^32 inputs); port in
+`structure_law.py` equal to the C on all 256 bytes. Body exactly as the prompt (section 55's margins; MOVE 0.5 / n;
+STALLED = no new best for 5 rounds; blame = the locked, unprotected partner with the highest residual, reopened < 2 times).
+`LAW=2 SEEDS=20 python3 structure_test.py`, predictions in `PREDICTIONS_structure.md` (before the run), FRESH seeds 20-24,
+results `structure2_results_s20.json`, 55 s.
+
+| test | law v2 | law v1 + fixed body (sec. 55) | backprop MLP |
+|---|---|---|---|
+| a + b mod 97, learn half, answer the other half | **100% on all 5, 0% wrong** | 99-100% | 89-92% |
+| the same from 20% | **100% on all 5** | 91-99% | 0% |
+| 10-bit parity, held-out half | **100 / 100 / 100 / 98% on 4 of 5**, 0.2% on one, 0% wrong | 2 of 5 | 88-91% |
+| no structure / unseen symbol | locks nothing / abstains 100% | same | answers all |
+| mod 97 kept after mod 89 | bit for bit | bit for bit | - |
+| cost (mod 97 half) | 2.4e8 operations, 0.8 s, 12 KB (19,000x under backprop) | | 4.7e12 |
+
+- Every success criterion of the prompt holds (T1-T7), and no answer was wrong in any test or seed. Jar learning now
+  generalizes to unseen combinations of symbols in both classic tests where it scored 0-2% before (section 53), with no
+  gradients, from less data than backprop needs (20%), and without forgetting.
+- REOPEN never fired. The gain came from the other change: LOCK waits until a cell stops finding better positions, so no
+  cell froze a small error in early, and no partner was trapped.
+- The failing parity seed (21) is a body measurement fault, mine: its residual is flat at ~0.166 from round 300, but 9
+  cells keep moving because each round still yields a vanishingly small "new best" (any improvement > 1e-9 counts), so they
+  are never STALLED and never lock. A new best should need a real improvement (e.g. >= 0.001).
+- The caveat of section 54 stands: the body gives the cells the form (phases that compose by adding); the law finds
+  which structure of that form the facts have.
+
 ## 50. File map
 
 | path | what |

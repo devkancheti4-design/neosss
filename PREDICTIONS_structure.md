@@ -106,3 +106,14 @@ residual reopened fewer than 2 times, REOPEN keeps the position, <= 1,000 rounds
 | T6 bounded | every run ends within 1,000 rounds; no cell reopened more than twice; a few reopens per parity run, ~0 on mod 97 |
 | T7 cost | under 1/10 of the MLP; < 60 s; < 1 MB |
 | wrong answers | 0% everywhere |
+
+## THE STRUCTURE LAW v2 results (fresh seeds 20-24, structure2_results_s20.json; 55 s)
+- T1 mod 97 half: 100% right, 0% wrong on all 5 (right). T3 from 20%: 100% on all 5 (right).
+- T2 parity: 100 / 0.2 / 100 / 100 / 98.0% right, 0% wrong: 4 of 5 >= 90% (right).
+- T4, T5 as before (right). T7 cost 2.4e8 operations (19,000x under the MLP), 0.8 s, 12 KB (right).
+- T6 bounded: every run ended within 1,000 rounds, no cell reopened more than twice (right) - but REOPEN never fired at
+  all (WRONG: predicted a few per parity run). The gain came from LOCK waiting for STALLED (no early, error-carrying locks).
+- Seed 21 (parity): residual flat at ~0.166 from round 300; 9 cells keep MOVING because each round still brings a
+  vanishingly small "new best" (my body counts any improvement > 1e-9), so they are never STALLED: never lock, never
+  trapped, never blamed. A body measurement fault: a new best should need a real improvement (e.g. >= 0.001).
+- Wrong answers: 0% in every test and seed (right).
