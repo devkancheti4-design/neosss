@@ -1,0 +1,20 @@
+[scaling] mnist      10% n=  5500 jar  size 512       seed 0: test 97.56%  macs 8.1e+10  34s
+[scaling] fashion    10% n=  5500 jar  size 512       seed 0: test 80.32%  macs 9.33e+10  39s
+[scaling] cifar10    10% n=  4500 jar  size 512       seed 0: test 35.05%  macs 1.54e+11  45s
+[scaling] mnist     100% n= 55000 jar  size 512       seed 0: test 98.64%  macs 1.23e+12  325s
+[scaling] fashion   100% n= 55000 jar  size 512       seed 0: test 85.14%  macs 1.25e+12  604s
+[scaling] cifar10   100% n= 45000 jar  size 512       seed 0: test 43.22%  macs 2.59e+12  970s
+
+mnist
+    10%: jar 97.56% (8.1e+10 MACs, size 512)
+   100%: jar 98.64% (1.2e+12 MACs, size 512)
+
+fashion
+    10%: jar 80.32% (9.3e+10 MACs, size 512)
+   100%: jar 85.14% (1.2e+12 MACs, size 512)
+
+cifar10
+    10%: jar 35.05% (1.5e+11 MACs, size 512)
+   100%: jar 43.22% (2.6e+12 MACs, size 512)
+
+wall 2017s

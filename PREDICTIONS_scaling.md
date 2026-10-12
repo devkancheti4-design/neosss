@@ -55,3 +55,19 @@ of the data, settings as LIGHT, one job at a time; compared with LIGHT's 32 / 12
 | the user's claim, part 1: the bigger jar gains MORE with more data | 512's gain over 128 larger at 100% than at 10% on at least 2 of 3 datasets |
 | the user's claim, part 2: with big data it wins | NOT on these sets: still below the CNN at 100% on all three (99.0 / 90.1 / 66.9) |
 | cost | multiply-adds about 4x the 128-cell jar's, still under the CNN's on MNIST and Fashion |
+
+## BIG (512 cells) results (scaling_big_results.json, logs/scaling_big.log; 34 min)
+| | 512 cells | 128 cells (LIGHT) | CNN |
+|---|---|---|---|
+| MNIST 10% / 100% | **97.6** / 98.6 | 96.6 / 98.1 | 97.1 / **99.0** |
+| Fashion 10% / 100% | 80.3 / 85.1 | **82.8** / **87.2** | 84.4 / 90.1 |
+| CIFAR 10% / 100% | 35.1 / 43.2 | **38.9** / **48.7** | 49.7 / 66.9 |
+- 128 -> 512 at 100%: MNIST +0.6 (predicted +0.1-0.5: WRONG, a little more); Fashion -2.1 and CIFAR -5.5 (predicted gains:
+  WRONG, the bigger jar is WORSE).
+- The user's claim, part 1 (the bigger jar gains more with more data): WRONG on all three (MNIST +1.0 at 10% vs +0.6 at
+  100%; Fashion -2.5 vs -2.1; CIFAR -3.8 vs -5.5). Part 2 (it does not win at 100%): right, below the CNN on all three;
+  it is ahead of the CNN only on MNIST at 10% (97.6 vs 97.1).
+- Cost: 4-6x the 128-cell jar's multiply-adds; under the CNN's on MNIST and Fashion (right), above it on CIFAR (2.6e12 vs
+  2.4e12).
+- Likely reasons, not tested: the representation keeps the top 20 responses whatever the number of cells (sparser codes
+  at 512), and 5 development passes give each of 512 cells fewer wins to develop on.

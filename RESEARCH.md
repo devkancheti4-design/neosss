@@ -2184,6 +2184,24 @@ before the run), results `scaling_light_results.json`, 37 min.
   scale with data the way backprop does. Together with section 57: the structure law scales to 10x with little data where
   backprop cannot, but neither part of the jar has shown backprop's scaling.
 
+## 59. A bigger image jar (512 cells) (experiment branch, 2026-10-12)
+
+The user: "a big jar scales more, so with big data it wins"; "yes, test 512 image jar". `BIG=1 python3 scaling_test.py`
+(the jar alone at 512 feature cells, 10% and 100% of the data, settings as section 58; predictions before the run),
+results `scaling_big_results.json`, 34 min.
+
+| | jar 512 cells | jar 128 cells | CNN |
+|---|---|---|---|
+| MNIST 10% / 100% | **97.6** / 98.6 | 96.6 / 98.1 | 97.1 / **99.0** |
+| Fashion 10% / 100% | 80.3 / 85.1 | 82.8 / 87.2 | 84.4 / **90.1** |
+| CIFAR 10% / 100% | 35.1 / 43.2 | 38.9 / 48.7 | 49.7 / **66.9** |
+
+- The bigger jar helps only on MNIST (and there it beats the CNN with 10% of the data); on Fashion and CIFAR it is worse
+  than the 128-cell jar at both data sizes, and its gain does not grow with data. The claim "a big jar wins with big data"
+  is not supported on images with these settings.
+- Likely reasons (not yet tested): the code keeps the top 20 responses whatever the number of cells, so 512 cells give a
+  sparser code; and 5 development passes give each cell fewer wins to develop on.
+
 ## 50. File map
 
 | path | what |
