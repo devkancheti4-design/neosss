@@ -20,7 +20,7 @@ import time
 import numpy as np
 import scipy.sparse as sp
 
-from combination_law import DERIVE, FLAG, TABLE as CT
+from combination_law import DERIVE, FLAG, REPLACE, TABLE as CT, TABLE2 as CT2
 from structure_law import LOCK, MOVE, REOPEN, RESEED, TABLE3
 
 ETA, TAU = 0.5, 2 * np.pi
@@ -39,7 +39,7 @@ def key_of(rel):
 
 
 class RelJar:
-    def __init__(self, S, m, seed, use_combination=True, derive_every=25):
+    def __init__(self, S, m, seed, use_combination=True, derive_every=25, law_version=1):
         self.rng = np.random.default_rng(seed)
         self.S, self.m = S, m
         self.theta = self.rng.uniform(0, TAU, (S, m)).astype(np.float32)
@@ -47,7 +47,8 @@ class RelJar:
         self.reseeds = np.zeros(S, int); self.reopens = np.zeros(S, int)
         self.acts = np.zeros(6, int); self.ops = 0; self.reseed_share = []
         self.use_comb, self.derive_every = use_combination, derive_every
-        self.comb_acts = np.zeros(4, int)
+        self.law_version = law_version                 # 2: THE COMBINATION LAW v2 and its body (partner by shortest result)
+        self.comb_acts = np.zeros(5, int)
         self.clear_derived()
 
     def clear_derived(self):
@@ -82,7 +83,7 @@ class RelJar:
         S, m = self.S, self.m
         th = self.theta
         C = np.zeros((S, m), np.float32); Sn = np.zeros((S, m), np.float32)
-        rs = np.zeros(S); occ = np.zeros(S); nsum = np.zeros(S)
+        rs = np.zeros(S); occ = np.zeros(S); nsum = np.zeros(S); wsum = np.zeros(S)
         allr = []
         fact_inc = []                                                         # (S, F) per group: symbol in fact
         for sym, coef in groups:
@@ -91,18 +92,19 @@ class RelJar:
             r = 1 - np.cos(comp).mean(1)
             allr.append(r)
             fact_inc.append(sp.csr_matrix((np.ones(F_ * L, np.float32), (sym.ravel(), np.repeat(np.arange(F_), L))), shape=(S, F_)))
+            wgt = 1.0 / max(L - 1, 1) if self.law_version == 2 else 1.0     # v2 body: inverse-length (precision) weight
             for j in range(L):
-                inc = sp.csr_matrix((np.ones(F_, np.float32), (sym[:, j], np.arange(F_))), shape=(S, F_))
+                inc = sp.csr_matrix((np.full(F_, wgt, np.float32), (sym[:, j], np.arange(F_))), shape=(S, F_))
                 t = th[sym[:, j]] - coef[:, j, None] * comp
                 C += inc @ np.cos(t); Sn += inc @ np.sin(t)
-                rs += inc @ r
+                rs += (inc @ r) / wgt
                 c = np.bincount(sym[:, j], minlength=S)
-                occ += c; nsum += c * L
+                occ += c; nsum += c * L; wsum += c * wgt
             self.ops += F_ * L * m * 6
         n_cell = np.where(occ > 0, nsum / np.maximum(occ, 1), 3)
         tol_fit, tol_agree = 0.05 * n_cell / 3, 1 - 0.1 * n_cell / 3
         consensus = np.arctan2(Sn, C)
-        agreement = (np.sqrt(C ** 2 + Sn ** 2) / np.maximum(occ, 1)[:, None]).mean(1)
+        agreement = (np.sqrt(C ** 2 + Sn ** 2) / np.maximum(wsum, 1e-9)[:, None]).mean(1)
         res = (rs / np.maximum(occ, 1)).astype(np.float32)
         g = float(np.concatenate(allr).mean()) if allr else 0.0
         ghist.append(g)
@@ -157,6 +159,8 @@ class RelJar:
 
     # ---------- THE COMBINATION LAW ----------
     def derive(self, origs, answers):
+        if self.law_version == 2:
+            return self.derive2(origs, answers)
         facts = origs + self.derived
         keys = [key_of(r) for r in facts]
         held = set(keys)
@@ -214,6 +218,82 @@ class RelJar:
         self.flagged |= flags
         return len(new)
 
+    @staticmethod
+    def combine(f, g):
+        """The difference or sum of two relations that cancels more, coefficients staying in {-1, +1} (ties: f - g)."""
+        best = None
+        for sign in (-1, 1):
+            rr = dict(f)
+            for s, c in g.items():
+                rr[s] = rr.get(s, 0) + sign * c
+            rr = {s: c for s, c in rr.items() if c != 0}
+            if all(abs(c) == 1 for c in rr.values()) and (best is None or len(rr) < len(best)):
+                best = rr
+        return best
+
+    def derive2(self, origs, answers):
+        """THE COMBINATION LAW v2: partner = among the 10 facts sharing most symbols, the one whose combination is
+        SHORTEST and not yet held (ties: lowest index); acts DERIVE / FLAG / REPLACE as the law decides."""
+        n_orig = len(origs)
+        facts = origs + self.derived
+        keys = [key_of(r) for r in facts]
+        held = set(keys)
+        usable = [i for i, k in enumerate(keys) if k not in self.flagged and all(abs(c) == 1 for c in facts[i].values())]
+        if len(usable) < 2:
+            return 0
+        idx = {s: j for j, s in enumerate(sorted({s for i in usable for s in facts[i]}))}
+        rows, cols = [], []
+        for a, i in enumerate(usable):
+            for s in facts[i]:
+                rows.append(a); cols.append(idx[s])
+        A = sp.csr_matrix((np.ones(len(rows), np.float32), (rows, cols)), shape=(len(usable), len(idx)))
+        cand = np.zeros((len(usable), 10), int); candn = np.zeros(len(usable), int)
+        for c0 in range(0, len(usable), 1000):
+            O = (A[c0:c0 + 1000] @ A.T).toarray()
+            O[np.arange(O.shape[0]), np.arange(c0, c0 + O.shape[0])] = -1
+            top = np.argsort(-O, axis=1, kind="stable")[:, :10]
+            ok = np.take_along_axis(O, top, 1) >= 1
+            cand[c0:c0 + O.shape[0]] = top
+            candn[c0:c0 + O.shape[0]] = ok.sum(1)
+        room = len(self.derived) < 4 * n_orig
+        store, remove, flags = {}, set(), set()
+        for a, i in enumerate(usable):
+            f = facts[i]
+            best, g_i = None, None
+            for t in range(candn[a]):
+                gi = usable[cand[a, t]]
+                r = self.combine(f, facts[gi])
+                if r is None or not r:
+                    continue
+                if key_of(r) in held:
+                    continue
+                if best is None or len(r) < len(best) or (len(r) == len(best) and gi < g_i):
+                    best, g_i = r, gi
+            reduces = short = novel = conflict = prot = False
+            if best is not None:
+                g = facts[g_i]
+                prot = any(self.protected[s] for s in f) or any(self.protected[s] for s in g)
+                reduces = len(best) < max(len(f), len(g))
+                short = len(best) <= min(len(f), len(g))
+                novel = True
+                conflict = (len(best) == 2 and set(best) <= answers and sorted(best.values()) == [-1, 1])
+            derived_f = i >= n_orig
+            x = (1 | (int(derived_f) << 1) | (int(reduces) << 2) | (int(short) << 3) | (int(novel) << 4)
+                 | (int(conflict) << 5) | (int(room) << 6) | (int(prot) << 7))
+            act = CT2[x]
+            self.comb_acts[act] += 1
+            if act == DERIVE:
+                store[key_of(best)] = best
+            elif act == FLAG:
+                flags.add(keys[i]); flags.add(keys[g_i])
+            elif act == REPLACE:
+                remove.add(i - n_orig); store[key_of(best)] = best
+        kept = [r for j, r in enumerate(self.derived) if j not in remove]
+        cap = 4 * n_orig
+        self.derived = (kept + list(store.values()))[:cap]
+        self.flagged |= flags
+        return len(store)
+
     # ---------- learning and answering (the s3.Jar interface) ----------
     def consolidate(self, P, W, max_seconds=None, max_rounds=3000):
         origs = self.originals(P, W)
@@ -228,6 +308,11 @@ class RelJar:
                 added = self.derive(origs, answers)
                 last_derived = rnd if added else last_derived
             facts = origs + self.derived
+            if self.law_version == 2 and origs:
+                # v2 body: long derived facts are stepping stones for further combining; only derived facts shorter than
+                # half the shortest original fact (a stronger signal than any datum) feed the cells
+                lim = 0.5 * min(len(r) for r in origs)
+                facts = origs + [r for r in self.derived if len(r) < lim]
             flagged_sym = np.zeros(self.S, bool)
             for r in facts:
                 if key_of(r) in self.flagged:

@@ -2343,6 +2343,32 @@ parity 14, mod 79, digit sum of 5 digits, parity 11, mod 73), batches of 500 fac
 - Limits: the skills are clean, exactly solvable structures with a fixed amount of data; 20-30-bit parity, 8-digit sums and
   mod 9,973 at 0.3% still fail (sections 61-64), and the combination law v2 (substitutions, a uniqueness guard) is next.
 
+## 67. The jar vs backprop on the identical stream (experiment branch, 2026-10-12)
+
+The user: "did we beat anything with 11/11?" - section 66 compared the jar only with itself. `stream_backprop.py` runs
+backprop on the identical stream (`allaws_test.make_skills`: the same 12 skills, training facts and unseen questions; seeds
+110-112, the seeds of section 66). A question is the multi-hot of its parts; the network answers with the most likely of the
+skill's possible answers. Three rivals, budgets raised after a development run on seed 109 (100 steps per batch and weight
+decay 0.01 did not even learn a skill right after its data; 5,000 joint steps were too few): SEQUENTIAL (one network learns
+the stream batch after batch, 500 AdamW steps per batch, weight decay 1.0, no replay); PER SKILL (a separate network per
+skill, told the skill, all its data at once, up to 5,000 steps, step picked on validation); JOINT (one network on all data at
+once, 20,000 steps). Predictions for this comparison were NOT written before it (the jar's results on these seeds were known,
+and backprop's dev run on seed 109 had been seen). Results `stream_backprop_results.json`, `logs/stream_backprop.log`.
+
+| method | real skills learned, seeds 110 / 111 / 112 | wrong answers |
+|---|---|---|
+| **the jar, all laws (section 66)** | **11 / 11 / 11 of 11** | **0%** |
+| backprop, per skill (told the skill, all data at once) | 5 / 6 / 6 | all it does not get right |
+| backprop, joint (all data at once) | 5 / 5 / 6 | all it does not get right |
+| backprop, sequential (the same stream as the jar) | 0 / 0 / 0 | all it does not get right |
+
+- Per skill, backprop learns the four modular skills (99-100%) and sometimes 10-bit parity (85-94%); it does not get 11-14-bit
+  parity (50-80%) or the digit sums (11-42%). The jar learns all of them.
+- On the stream itself (sequential), backprop learns some skills right after their data (10-bit parity 88-98%, 14-bit parity
+  50-99%) and forgets every one by the end (chance): catastrophic forgetting. The jar keeps every retired skill bit for bit.
+- Backprop always answers, so everything it gets wrong is a wrong answer; the jar answered nothing wrong.
+- Time: the jar ~45 s per stream (section 66); backprop 48-63 s (sequential), 73-86 s (per skill), 83-101 s (joint).
+
 ## 50. File map
 
 | path | what |

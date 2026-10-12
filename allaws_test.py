@@ -61,7 +61,11 @@ class SmallJar:
     def __init__(self, facts, engine, seed, born):
         self.engine = engine
         self.sym = np.unique(np.concatenate([np.concatenate([f[0], [f[1]]]) for f in facts]))
-        self.J = RelJar(len(self.sym), 16, seed) if engine == "rel" else s3.Jar(len(self.sym), 16, seed)
+        if engine == "rel2":           # combination law v2 and its body, learned by two TWINS (the twin guard)
+            self.Js = [RelJar(len(self.sym), 16, seed, law_version=2), RelJar(len(self.sym), 16, seed + 7919, law_version=2)]
+        else:
+            self.Js = [RelJar(len(self.sym), 16, seed) if engine == "rel" else s3.Jar(len(self.sym), 16, seed)]
+        self.J = self.Js[0]
         self.width = len(facts[0][0])
         self.P = np.zeros((0, self.width), int); self.W = np.zeros(0, int)
         self.wholes = set()
@@ -86,20 +90,22 @@ class SmallJar:
         P_g, W_g = self.sym[self.P], self.sym[self.W]
         self.sym = np.concatenate([self.sym, new])
         order = np.argsort(self.sym, kind="stable")
-        J = self.J
         grow = lambda a, fill: np.concatenate([a, np.full((len(new),) + a.shape[1:], fill, dtype=a.dtype)])
-        J.theta = np.concatenate([J.theta, J.rng.uniform(0, 2 * np.pi, (len(new), J.m)).astype(np.float32)])[order]
-        J.locked, J.protected = grow(J.locked, False)[order], grow(J.protected, False)[order]
-        J.reseeds, J.reopens = grow(J.reseeds, 0)[order], grow(J.reopens, 0)[order]
-        self.sym = self.sym[order]; J.S = len(self.sym)
-        if hasattr(J, "clear_derived"):
-            J.clear_derived()
+        for J in self.Js:
+            J.theta = np.concatenate([J.theta, J.rng.uniform(0, 2 * np.pi, (len(new), J.m)).astype(np.float32)])[order]
+            J.locked, J.protected = grow(J.locked, False)[order], grow(J.protected, False)[order]
+            J.reseeds, J.reopens = grow(J.reseeds, 0)[order], grow(J.reopens, 0)[order]
+            J.S = len(order)
+            if hasattr(J, "clear_derived"):
+                J.clear_derived()
+        self.sym = self.sym[order]
         self.P = np.zeros((0, self.width), int); self.W = np.zeros(0, int)
         self.add([(p, w) for p, w in zip(P_g, W_g)])
 
     def consolidate(self):
         if len(self.W):
-            self.J.consolidate(self.P, self.W, max_rounds=ROUNDS)
+            for J in self.Js:
+                J.consolidate(self.P, self.W, max_rounds=ROUNDS)
 
     def residual(self):
         th = self.J.theta
@@ -108,7 +114,7 @@ class SmallJar:
     def settled(self):
         occ = np.bincount(np.concatenate([self.P.ravel(), self.W]), minlength=len(self.sym))
         act = occ >= 2
-        return bool(act.any() and self.J.locked[act].all())
+        return bool(act.any() and all(J.locked[act].all() for J in self.Js))
 
     def answer(self, P):
         if P.shape[1] != self.width:
@@ -118,7 +124,10 @@ class SmallJar:
         out = np.full(len(P), -1)
         if mine.any():
             wl = self.local(np.array(sorted(self.wholes)))
-            pred = self.J.answer(loc[mine], wl)
+            preds = [J.answer(loc[mine], wl) for J in self.Js]
+            pred = preds[0]
+            for q in preds[1:]:                     # the twin guard: answer only where every twin gives the same whole
+                pred = np.where(pred == q, pred, -1)
             out[mine] = np.where(pred >= 0, self.sym[np.maximum(pred, 0)], -1)
         return out
 
@@ -201,11 +210,12 @@ def run(seed, engine, use_law):
             acts_count[a] += 1
             jar = slots[k]
             if a == RETIRE:
-                for c in range(len(jar.sym)):
-                    bits = int(jar.J.protected[c]) | (int(jar.J.locked[c]) << 1) | (1 << 2) | (1 << 4) | (int(jar.J.protected[c]) << 7)
-                    if routing_act(bits) == 2:
-                        jar.J.protected[c] = True
-                archive.append((jar, jar.J.theta.copy()))
+                for J in jar.Js:
+                    for c in range(len(jar.sym)):
+                        bits = int(J.protected[c]) | (int(J.locked[c]) << 1) | (1 << 2) | (1 << 4) | (int(J.protected[c]) << 7)
+                        if routing_act(bits) == 2:
+                            J.protected[c] = True
+                archive.append((jar, [J.theta.copy() for J in jar.Js]))
                 owner[jar.sym] = 100 + len(archive) - 1
                 slots[k] = None
             elif a == DISSOLVE:
@@ -237,7 +247,7 @@ def run(seed, engine, use_law):
         final.append({"skill": f"{s['kind']} {s['n']}", "right": float((pred == Wq).mean()),
                       "wrong": float(((pred >= 0) & (pred != Wq)).mean()), "abstained": float((pred < 0).mean())})
     return {"seed": seed, "engine": engine, "law": use_law, "final": final, "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": acts_count.tolist(),
-            "retired": len(archive), "archive_bit_for_bit": all(np.array_equal(j.J.theta, snap) for j, snap in archive),
+            "retired": len(archive), "archive_bit_for_bit": all(all(np.array_equal(J.theta, sn) for J, sn in zip(j.Js, snap)) for j, snap in archive),
             "max_living": max_living, "dissolved_while_used": used_dissolved, "seconds": time.time() - t0}
 
 

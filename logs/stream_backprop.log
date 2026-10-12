@@ -1,0 +1,14 @@
+seed 110 backprop sequential: skills >= 90%: 0 of 11 | mod 97:1 parity 10:50 mod 89:1 parity 12:50 digits 4:10 mod 83:1 noise 12:49 parity 14:50 mod 79:1 digits 5:10 parity 11:50 mod 73:1 | 48s
+seed 110 backprop per_skill : skills >= 90%: 5 of 11 | mod 97:99 parity 10:85 mod 89:100 parity 12:66 digits 4:38 mod 83:99 noise 12:51 parity 14:53 mod 79:99 digits 5:11 parity 11:74 mod 73:99 | 73s
+seed 110 backprop joint     : skills >= 90%: 5 of 11 | mod 97:92 parity 10:89 mod 89:95 parity 12:75 digits 4:49 mod 83:95 noise 12:51 parity 14:55 mod 79:95 digits 5:11 parity 11:86 mod 73:90 | 83s
+seed 110 backprop sequential, each skill right after its own data: mod 97:5 parity 10:88 mod 89:2 parity 12:50 digits 4:12 mod 83:2 noise 12:49 parity 14:93 mod 79:5 digits 5:11 parity 11:95 mod 73:1
+seed 111 backprop sequential: skills >= 90%: 0 of 11 | mod 97:1 parity 10:51 mod 89:1 parity 12:50 digits 4:9 mod 83:1 noise 12:49 parity 14:50 mod 79:1 digits 5:10 parity 11:51 mod 73:2 | 56s
+seed 111 backprop per_skill : skills >= 90%: 6 of 11 | mod 97:100 parity 10:94 mod 89:99 parity 12:68 digits 4:40 mod 83:100 noise 12:49 parity 14:54 mod 79:100 digits 5:13 parity 11:76 mod 73:100 | 83s
+seed 111 backprop joint     : skills >= 90%: 5 of 11 | mod 97:94 parity 10:83 mod 89:95 parity 12:72 digits 4:46 mod 83:94 noise 12:50 parity 14:54 mod 79:98 digits 5:12 parity 11:85 mod 73:97 | 101s
+seed 111 backprop sequential, each skill right after its own data: mod 97:5 parity 10:91 mod 89:2 parity 12:51 digits 4:10 mod 83:2 noise 12:49 parity 14:50 mod 79:6 digits 5:10 parity 11:79 mod 73:2
+seed 112 backprop sequential: skills >= 90%: 0 of 11 | mod 97:1 parity 10:50 mod 89:1 parity 12:51 digits 4:9 mod 83:1 noise 12:52 parity 14:50 mod 79:1 digits 5:12 parity 11:49 mod 73:2 | 63s
+seed 112 backprop per_skill : skills >= 90%: 6 of 11 | mod 97:100 parity 10:94 mod 89:100 parity 12:69 digits 4:42 mod 83:99 noise 12:49 parity 14:50 mod 79:99 digits 5:11 parity 11:80 mod 73:100 | 86s
+seed 112 backprop joint     : skills >= 90%: 6 of 11 | mod 97:91 parity 10:92 mod 89:97 parity 12:76 digits 4:46 mod 83:95 noise 12:49 parity 14:58 mod 79:97 digits 5:11 parity 11:75 mod 73:98 | 101s
+seed 112 backprop sequential, each skill right after its own data: mod 97:4 parity 10:98 mod 89:1 parity 12:73 digits 4:11 mod 83:3 noise 12:49 parity 14:99 mod 79:6 digits 5:10 parity 11:46 mod 73:2
+
+[exited with code 0]
