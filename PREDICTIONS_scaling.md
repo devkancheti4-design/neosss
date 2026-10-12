@@ -22,3 +22,8 @@ CIFAR full jar 45, MLP 43, Forward-Forward 50; 10 per class MNIST jar 88.9 vs CN
 FAST (the user: "i want fast results"): after 26 minutes with no job finished, the run was restarted with the jar's
 development at 5 passes (was 20), no rho 1.01 at 100% data, smallest jobs first, 12 workers of 1 thread. No result had
 been seen. The predictions above are unchanged.
+
+LIGHT (the user: "both": structure scaling first, then a lighter image scaling, because the full run ran the machine out
+of memory with no jar result): one job at a time; the jar at 32 and 128 feature cells (512 dropped); one MLP (256) and one
+CNN (16/32); rho {0.5, 0.7, 0.9} x 1 pass; seed 0 only; 5 development passes. Written before the light run. The
+predictions above stand, except P4 is now 32 -> 128 cells (gain 0.5-3 points at 100%).
