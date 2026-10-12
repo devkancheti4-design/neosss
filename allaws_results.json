@@ -1,0 +1,830 @@
+[
+ {
+  "seed": 110,
+  "engine": "rel",
+  "law": true,
+  "final": [
+   {
+    "skill": "mod 97",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 10",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 89",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 12",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 4",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 83",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "noise 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 14",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 79",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 5",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 11",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 73",
+    "right": 0.999,
+    "wrong": 0.0,
+    "abstained": 0.001
+   }
+  ],
+  "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+   0,
+   378,
+   11,
+   13,
+   24
+  ],
+  "retired": 11,
+  "archive_bit_for_bit": true,
+  "max_living": 3,
+  "dissolved_while_used": 0,
+  "seconds": 44.23876595497131,
+  "arm": "A all laws"
+ },
+ {
+  "seed": 110,
+  "engine": "v3",
+  "law": true,
+  "final": [
+   {
+    "skill": "mod 97",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 10",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 89",
+    "right": 0.846,
+    "wrong": 0.0,
+    "abstained": 0.154
+   },
+   {
+    "skill": "parity 12",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 4",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 83",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "noise 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 14",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 79",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 5",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 11",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 73",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   }
+  ],
+  "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+   0,
+   333,
+   9,
+   37,
+   47
+  ],
+  "retired": 9,
+  "archive_bit_for_bit": true,
+  "max_living": 5,
+  "dissolved_while_used": 0,
+  "seconds": 47.73759984970093,
+  "arm": "B no combination"
+ },
+ {
+  "seed": 110,
+  "engine": "rel",
+  "law": false,
+  "final": [
+   {
+    "skill": "mod 97",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 10",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 89",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 12",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 4",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 83",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "noise 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 14",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 79",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "digits 5",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 11",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 73",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   }
+  ],
+  "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+   0,
+   420,
+   0,
+   0,
+   6
+  ],
+  "retired": 0,
+  "archive_bit_for_bit": true,
+  "max_living": 6,
+  "dissolved_while_used": 0,
+  "seconds": 40.834851026535034,
+  "arm": "C no lifetime"
+ },
+ {
+  "seed": 111,
+  "engine": "rel",
+  "law": true,
+  "final": [
+   {
+    "skill": "mod 97",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 10",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 89",
+    "right": 0.9585,
+    "wrong": 0.0,
+    "abstained": 0.0415
+   },
+   {
+    "skill": "parity 12",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 4",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 83",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "noise 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 14",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 79",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 5",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 11",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 73",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   }
+  ],
+  "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+   0,
+   377,
+   11,
+   13,
+   25
+  ],
+  "retired": 11,
+  "archive_bit_for_bit": true,
+  "max_living": 2,
+  "dissolved_while_used": 0,
+  "seconds": 43.75796985626221,
+  "arm": "A all laws"
+ },
+ {
+  "seed": 111,
+  "engine": "v3",
+  "law": true,
+  "final": [
+   {
+    "skill": "mod 97",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 10",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 89",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "digits 4",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 83",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "noise 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 14",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 79",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 5",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 11",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 73",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   }
+  ],
+  "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+   0,
+   323,
+   7,
+   43,
+   53
+  ],
+  "retired": 7,
+  "archive_bit_for_bit": true,
+  "max_living": 5,
+  "dissolved_while_used": 0,
+  "seconds": 56.29436993598938,
+  "arm": "B no combination"
+ },
+ {
+  "seed": 111,
+  "engine": "rel",
+  "law": false,
+  "final": [
+   {
+    "skill": "mod 97",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 10",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 89",
+    "right": 0.9585,
+    "wrong": 0.0,
+    "abstained": 0.0415
+   },
+   {
+    "skill": "parity 12",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 4",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 83",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "noise 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 14",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 79",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "digits 5",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 11",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 73",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   }
+  ],
+  "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+   0,
+   420,
+   0,
+   0,
+   6
+  ],
+  "retired": 0,
+  "archive_bit_for_bit": true,
+  "max_living": 6,
+  "dissolved_while_used": 0,
+  "seconds": 42.252618074417114,
+  "arm": "C no lifetime"
+ },
+ {
+  "seed": 112,
+  "engine": "rel",
+  "law": true,
+  "final": [
+   {
+    "skill": "mod 97",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 10",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 89",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 12",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 4",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 83",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "noise 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 14",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 79",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 5",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 11",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 73",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   }
+  ],
+  "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+   0,
+   376,
+   11,
+   14,
+   25
+  ],
+  "retired": 11,
+  "archive_bit_for_bit": true,
+  "max_living": 2,
+  "dissolved_while_used": 0,
+  "seconds": 43.5035080909729,
+  "arm": "A all laws"
+ },
+ {
+  "seed": 112,
+  "engine": "v3",
+  "law": true,
+  "final": [
+   {
+    "skill": "mod 97",
+    "right": 0.9805,
+    "wrong": 0.0,
+    "abstained": 0.0195
+   },
+   {
+    "skill": "parity 10",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 89",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 12",
+    "right": 0.953,
+    "wrong": 0.0,
+    "abstained": 0.047
+   },
+   {
+    "skill": "digits 4",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 83",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "noise 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 14",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 79",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 5",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 11",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 73",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   }
+  ],
+  "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+   0,
+   337,
+   8,
+   35,
+   46
+  ],
+  "retired": 8,
+  "archive_bit_for_bit": true,
+  "max_living": 5,
+  "dissolved_while_used": 0,
+  "seconds": 52.55328011512756,
+  "arm": "B no combination"
+ },
+ {
+  "seed": 112,
+  "engine": "rel",
+  "law": false,
+  "final": [
+   {
+    "skill": "mod 97",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 10",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 89",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "parity 12",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "digits 4",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "mod 83",
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0
+   },
+   {
+    "skill": "noise 12",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 14",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 79",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "digits 5",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "parity 11",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   },
+   {
+    "skill": "mod 73",
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0
+   }
+  ],
+  "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+   0,
+   420,
+   0,
+   0,
+   6
+  ],
+  "retired": 0,
+  "archive_bit_for_bit": true,
+  "max_living": 6,
+  "dissolved_while_used": 0,
+  "seconds": 41.820985078811646,
+  "arm": "C no lifetime"
+ }
+]

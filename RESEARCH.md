@@ -2320,6 +2320,29 @@ predictions `PREDICTIONS_recursive.md`, fresh seeds 50-52, 83 min.
 - All predictions right. Recursion alone does not get past the averaging barrier; the combination law (section 63) did,
   at 14 bits.
 
+## 66. ALL THE LAWS TOGETHER on a mixed stream (experiment branch, 2026-10-12)
+
+The user: "no recursion; try with all laws, combination and lifetime, each cell relating, learning". `allaws_test.py`: THE
+LIFETIME LAW over 6 small-jar slots (body v4); inside every small jar THE STRUCTURE LAW v3 (symbol cells learn positions)
+and THE COMBINATION LAW (fact cells relate pairs of facts and derive shorter ones); THE ROUTING LAW protects retired jars.
+A stream of 12 mixed skills on fresh symbols (mod 97, parity 10, mod 89, parity 12, digit sum of 4 digits, mod 83, NOISE,
+parity 14, mod 79, digit sum of 5 digits, parity 11, mod 73), batches of 500 facts; fresh seeds 110-112; predictions in
+`PREDICTIONS_allaws.md` before the run; results `allaws_results.json`, 7 min, 414 MB.
+
+| arm | real skills learned (>= 90% on unseen facts), seeds 110 / 111 / 112 |
+|---|---|
+| **all laws** | **11 / 11 / 11 of 11** |
+| without the combination law | 8 / 7 / 9 (parity 14 and the 5-digit sum never; sometimes parity 11-12) |
+| without the lifetime law | 6 / 6 / 6 (only the skills that got a slot) |
+
+- With every law in its place the jar learned every real skill of a mixed stream twice as long as its slots, including the
+  ones that defeated each law alone (14-bit parity, 5-digit sums), with 0% wrong answers, never answering the noise, and
+  every finished skill bit for bit unchanged after retirement. At most 2-3 jars were alive at once.
+- Each law carried a part that the others could not: combination got past the averaging barrier inside a jar; lifetime
+  freed and reused slots so the stream could go on; routing kept the finished skills exact; structure v3 did the learning.
+- Limits: the skills are clean, exactly solvable structures with a fixed amount of data; 20-30-bit parity, 8-digit sums and
+  mod 9,973 at 0.3% still fail (sections 61-64), and the combination law v2 (substitutions, a uniqueness guard) is next.
+
 ## 50. File map
 
 | path | what |
