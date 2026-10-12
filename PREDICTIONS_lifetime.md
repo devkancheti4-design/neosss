@@ -37,3 +37,14 @@ jars. Development (seed 59, no change made): all 12 skills 98-100%, each within 
 USED = a fact of the window answered right through its cells, OR, when no fact of the window reached it, at least 90% of
 its OWN stored facts answered right through its cells (it still explains its data; training facts only, no test answers).
 Prediction: 11-12 of 12 skills on every seed; no skill lost after reaching 90%; without the law unchanged (2-4).
+
+## Body version 2 results (fresh seeds 63-65, lifetime_results_v2.json)
+With the law 11 / 10 / 8 of 12, without 3 / 1 / 1 (prediction 11-12: WRONG on 2 seeds). Wrong answers 0.1-2.4% (2.4% on
+seed 64: over the 2% bar). Remaining losses: (a) a SPAWN took over symbols another jar had already learned (a fact mixing
+a jar's symbols with new ones went to the pool, and the new jar re-owned all its symbols), so that jar's questions went to
+an untrained jar; (b) dissolves after mixed pools. The 89-symbol skill never reached 90% on 2 seeds.
+
+# Body version 3 (stated before its run; fresh seeds 66-68)
+As version 2, and: a fact with exactly one LIVING owner goes to it, and the jar adopts the fact's new symbols (new cells at
+random); SPAWN only takes symbols no jar owns. Prediction: 11-12 of 12 on every seed, no skill lost after reaching 90%,
+wrong <= 2%; without the law 1-4.

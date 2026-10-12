@@ -37,6 +37,8 @@ import os
 BODY = int(os.environ.get("BODY", 1))
 if BODY == 2:      # USED also counts a jar that still answers >= 90% of its own stored facts right (stated before the run)
     SEEDS = (63, 64, 65)
+if BODY == 3:      # as 2, and a fact with ONE living owner goes to it, which adopts the fact's new symbols; SPAWN only ever
+    SEEDS = (66, 67, 68)   # takes symbols no jar owns (body v2 let a spawn re-own symbols another jar had learned)
 
 
 def skills(seed):
@@ -60,6 +62,24 @@ class SmallJar:
         self.P = np.zeros((0, 2), int); self.W = np.zeros(0, int)
         self.born, self.res_prev = born, None
         self.add(P, W)
+
+    def adopt(self, new):
+        """Body v3: the jar grows new cells (random positions) for symbols that first appear in its facts."""
+        new = np.setdiff1d(np.unique(new), self.sym)
+        if not len(new):
+            return
+        P_g, W_g = self.sym[self.P], self.sym[self.W]
+        self.sym = np.concatenate([self.sym, new])
+        order = np.argsort(self.sym, kind="stable")
+        J = self.J
+        grow = lambda a, fill: np.concatenate([a, np.full((len(new),) + a.shape[1:], fill, dtype=a.dtype)])
+        J.theta = np.concatenate([J.theta, J.rng.uniform(0, 2 * np.pi, (len(new), J.m)).astype(np.float32)])[order]
+        J.locked, J.protected = grow(J.locked, False)[order], grow(J.protected, False)[order]
+        J.reseeds, J.reopens = grow(J.reseeds, 0)[order], grow(J.reopens, 0)[order]
+        self.sym = self.sym[order]
+        J.S = len(self.sym)
+        self.P = np.zeros((0, 2), int); self.W = np.zeros(0, int)
+        self.add(P_g, W_g)
 
     def local(self, x):
         return np.searchsorted(self.sym, x)
@@ -124,12 +144,18 @@ def run(seed, use_law):
             break
         window = {k: [] for k in range(K)}
         for f in range(len(W)):
-            o = {owner[P[f, 0]], owner[P[f, 1]], owner[W[f]]}
+            syms = np.array([P[f, 0], P[f, 1], W[f]])
+            o = set(owner[syms].tolist())
+            known = o - {-1}
+            if BODY >= 3 and len(known) == 1 and next(iter(known)) < 100 and -1 in o:
+                k = next(iter(known))                                    # body v3: the one living owner adopts the new symbols
+                slots[k].adopt(syms[owner[syms] == -1]); owner[syms] = k
+                o = {k}
             if len(o) == 1 and -1 not in o:
                 k = o.pop()
                 if k < 100:
                     slots[k].add(P[f:f + 1], W[f:f + 1]); window[k].append(f)
-            else:
+            elif BODY < 3 or not known:
                 pool_P = np.concatenate([pool_P, P[f:f + 1]]); pool_W = np.concatenate([pool_W, W[f:f + 1]])
         for k, jar in enumerate(slots):
             if jar is not None:
@@ -150,7 +176,7 @@ def run(seed, use_law):
                 if window[k]:
                     pr = jar.answer(P[window[k]])
                     used = bool((pr == W[window[k]]).any())
-                elif BODY == 2 and len(jar.W):                       # body v2: it still explains its own facts
+                elif BODY >= 2 and len(jar.W):                       # body v2: it still explains its own facts
                     gP, gW = jar.sym[jar.P], jar.sym[jar.W]
                     used = bool((jar.answer(gP) == gW).mean() >= 0.9)
             else:
@@ -217,7 +243,7 @@ if __name__ == "__main__":
         for law in (True, False):
             r = run(seed, law)
             res.append(r)
-            json.dump(res, open("lifetime_results.json" if BODY == 1 else "lifetime_results_v2.json", "w"), indent=1)
+            json.dump(res, open("lifetime_results.json" if BODY == 1 else f"lifetime_results_v{BODY}.json", "w"), indent=1)
             fin = r["final"]
             learned = [f for f in fin if not f["noise"] and f["right"] >= 0.9]
             print(f"seed {seed} {'LIFETIME LAW' if law else 'no law      '}: skills >= 90%: {len(learned)} of 12 | right per skill "
