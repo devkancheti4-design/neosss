@@ -21,6 +21,7 @@ import numpy as np
 import scipy.sparse as sp
 
 from combination_law import DERIVE, FLAG, REPLACE, TABLE as CT, TABLE2 as CT2
+import derivation_law as dl
 from structure_law import LOCK, MOVE, REOPEN, RESEED, TABLE3
 
 ETA, TAU = 0.5, 2 * np.pi
@@ -48,15 +49,20 @@ class RelJar:
         self.acts = np.zeros(6, int); self.ops = 0; self.reseed_share = []
         self.use_comb, self.derive_every = use_combination, derive_every
         self.law_version = law_version                 # 2: THE COMBINATION LAW v2 and its body (partner by shortest result)
+        # 3: THE DERIVATION LAW (dotlaw/originals/derivation.c): derivations may grow as STEPs (never feed the cells)
+        self.room_factor = 4                           # ROOM: derived + steps < room_factor x the originals
+        self.max_total = 0                             # the largest derived + steps ever held (Z7)
         self.robust = robust                           # noise-robust body (a teacher that is sometimes wrong): a cell's
         # residual is the MEDIAN of its facts'; a fact outside its own fit margin and worse than twice the median fact is set
         # aside from the consensus (a teacher's error; a cell whose facts are all set aside uses all of them); flagged facts
         # are set aside (instead of freezing their symbols)
         self.comb_acts = np.zeros(5, int)
+        self.comb_acts3 = np.zeros(7, int)
         self.clear_derived()
 
     def clear_derived(self):
         self.derived = []                      # list of {sym: coef} (local symbols)
+        self.steps = []                        # law 3: intermediate facts; combined, never fed to the cells
         self.flagged = set()                   # keys of flagged facts
 
     # ---------- facts ----------
@@ -115,7 +121,7 @@ class RelJar:
                 # a fact outside its own fit margin AND worse than twice the median fact is set aside (a teacher's error)
                 keep = (r <= max(0.05 * L / 3, 2 * gmed)).astype(np.float32)
             fact_inc.append(sp.csr_matrix((np.ones(F_ * L, np.float32), (sym.ravel(), np.repeat(np.arange(F_), L))), shape=(S, F_)))
-            wgt = 1.0 / max(L - 1, 1) if self.law_version == 2 else 1.0     # v2 body: inverse-length (precision) weight
+            wgt = 1.0 / max(L - 1, 1) if self.law_version >= 2 else 1.0     # v2 body: inverse-length (precision) weight
             for j in range(L):
                 vals = np.full(F_, wgt, np.float32) * (keep if self.robust else 1.0)
                 inc = sp.csr_matrix((vals, (sym[:, j], np.arange(F_))), shape=(S, F_))
@@ -193,6 +199,8 @@ class RelJar:
 
     # ---------- THE COMBINATION LAW ----------
     def derive(self, origs, answers):
+        if self.law_version == 3:
+            return self.derive3(origs, answers)
         if self.law_version == 2:
             return self.derive2(origs, answers)
         facts = origs + self.derived
@@ -327,6 +335,79 @@ class RelJar:
         self.derived = (kept + list(store.values()))[:cap]
         self.flagged |= flags
         return len(store)
+
+    def derive3(self, origs, answers):
+        """THE DERIVATION LAW. Fact cells: ORIGINAL (data), DERIVED (reductions; feed the cells), STEP (intermediates; never
+        feed the cells). Partner (v2's rule): among the 10 facts sharing most symbols, the one whose combination is SHORTEST
+        and not yet held (ties: lowest index). Acts DERIVE / STEP / FLAG / SWAP / DROP as the law decides."""
+        n_orig, n_der = len(origs), len(self.derived)
+        facts = origs + self.derived + self.steps
+        keys = [key_of(r) for r in facts]
+        held = set(keys)
+        usable = [i for i, k in enumerate(keys) if k not in self.flagged and all(abs(c) == 1 for c in facts[i].values())]
+        if len(usable) < 2:
+            return 0
+        bound = max(len(r) for r in origs) + 2                      # B: the longest original + 2 symbols
+        idx = {s: j for j, s in enumerate(sorted({s for i in usable for s in facts[i]}))}
+        rows, cols = [], []
+        for a, i in enumerate(usable):
+            for s in facts[i]:
+                rows.append(a); cols.append(idx[s])
+        A = sp.csr_matrix((np.ones(len(rows), np.float32), (rows, cols)), shape=(len(usable), len(idx)))
+        cand = np.zeros((len(usable), 10), int); candn = np.zeros(len(usable), int)
+        for c0 in range(0, len(usable), 1000):
+            O = (A[c0:c0 + 1000] @ A.T).toarray()
+            O[np.arange(O.shape[0]), np.arange(c0, c0 + O.shape[0])] = -1
+            top = np.argsort(-O, axis=1, kind="stable")[:, :10]
+            ok = np.take_along_axis(O, top, 1) >= 1
+            cand[c0:c0 + O.shape[0]] = top
+            candn[c0:c0 + O.shape[0]] = ok.sum(1)
+        cap = self.room_factor * n_orig
+        room = len(self.derived) + len(self.steps) < cap
+        new_der, new_steps, drop_steps, flags = {}, {}, set(), set()
+        for a, i in enumerate(usable):
+            f = facts[i]
+            best, g_i = None, None
+            for t in range(candn[a]):
+                gi = usable[cand[a, t]]
+                r = self.combine(f, facts[gi])
+                if not r or key_of(r) in held:
+                    continue
+                if best is None or len(r) < len(best) or (len(r) == len(best) and gi < g_i):
+                    best, g_i = r, gi
+            shorter = within = novel = conflict = prot = False
+            if best is not None:
+                g = facts[g_i]
+                prot = any(self.protected[s] for s in f) or any(self.protected[s] for s in g)
+                shorter = len(best) < min(len(f), len(g))
+                within = len(best) <= bound
+                novel = True
+                conflict = (len(best) == 2 and set(best) <= answers and sorted(best.values()) == [-1, 1])
+            stepcell = i >= n_orig + n_der
+            x = (1 | (int(stepcell) << 1) | (int(shorter) << 2) | (int(within) << 3) | (int(novel) << 4)
+                 | (int(conflict) << 5) | (int(room) << 6) | (int(prot) << 7))
+            act = dl.TABLE[x]
+            self.comb_acts3[act] += 1
+            if act == dl.DERIVE:
+                new_der[key_of(best)] = best
+            elif act == dl.STEP:
+                new_steps[key_of(best)] = best
+            elif act == dl.FLAG:
+                flags.add(keys[i]); flags.add(keys[g_i])
+            elif act == dl.SWAP:
+                drop_steps.add(i - n_orig - n_der); new_der[key_of(best)] = best
+            elif act == dl.DROP:
+                drop_steps.add(i - n_orig - n_der)
+        steps = [r for j, r in enumerate(self.steps) if j not in drop_steps]
+        free = cap - len(self.derived) - len(steps)                  # the cap holds: reductions first, then steps
+        der_add = [r for k, r in new_der.items() if k not in new_steps][:max(free, 0)]
+        self.derived = self.derived + der_add
+        free -= len(der_add)
+        step_add = [r for k, r in new_steps.items() if k not in new_der][:max(free, 0)]
+        self.steps = steps + step_add
+        self.flagged |= flags
+        self.max_total = max(self.max_total, len(self.derived) + len(self.steps))
+        return len(der_add) + len(step_add) + len(drop_steps)
 
     # ---------- learning and answering (the s3.Jar interface) ----------
     def consolidate(self, P, W, max_seconds=None, max_rounds=3000):
