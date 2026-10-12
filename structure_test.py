@@ -48,12 +48,13 @@ import time
 import numpy as np
 
 from routed import routing_act
-from structure_law import FOLLOW, HOLD, LOCK, MOVE, RESEED, TABLE
+from structure_law import FOLLOW, HOLD, LOCK, MOVE, REOPEN, RESEED, TABLE, TABLE2
 
 M, ETA, TOL_FIT, TOL_AGREE, TOL_IMPROVE, STUCK_ROUNDS, MAX_ROUNDS, LAND = 16, 0.5, 0.05, 0.9, 0.01, 5, 200, 0.9
 VERSION = int(os.environ.get("VERSION", 1))
 SEED0 = int(os.environ.get("SEEDS", 0))
-if VERSION >= 2:
+LAW_VERSION = int(os.environ.get("LAW", 1))                            # LAW=2: THE STRUCTURE LAW v2 and its body
+if VERSION >= 2 or LAW_VERSION == 2:
     MAX_ROUNDS = 1000
 TAU = 2 * np.pi
 CLAIM = 2
@@ -133,7 +134,7 @@ class Jar:
     def answer(self, P, wholes):
         """Answers for queries (Q, p); -1 = abstain. wholes: the symbols that can be answers."""
         out = np.full(len(P), -1)
-        land_at = 1 - (1 - LAND) * (P.shape[1] + 1) / 3 if VERSION >= 5 else LAND
+        land_at = 1 - (1 - LAND) * (P.shape[1] + 1) / 3 if (VERSION >= 5 or isinstance(self, Jar2)) else LAND
         ok = self.locked[P].all(1)
         if ok.any():
             comp = self.theta[P[ok]].sum(1)                                # (q, M)
@@ -157,6 +158,84 @@ class Jar:
         return acts
 
 
+class Jar2(Jar):
+    """THE STRUCTURE LAW v2 (dotlaw/originals/structure2.c) with the body of prompts/structure_law_v2_prompt.md (LAW=2)."""
+
+    def __init__(self, n_symbols, seed):
+        super().__init__(n_symbols, seed)
+        self.acts = np.zeros(6, int)
+        self.reopens = np.zeros(n_symbols, int)
+        self.since_best = np.zeros(n_symbols, int)
+        self.trapped_seen = 0
+
+    def consolidate(self, P, W):
+        F, p = P.shape
+        n = p + 1                                                          # cells per fact (all facts here alike)
+        tol_fit, tol_agree = 0.05 * n / 3, 1 - 0.1 * n / 3
+        occ = np.bincount(np.concatenate([P.ravel(), W]), minlength=self.S)
+        cells = np.concatenate([P, W[:, None]], 1)                         # (F, n)
+        adj = np.zeros((self.S, self.S), bool)                             # partners: cells sharing a fact
+        for j in range(n):
+            for k in range(n):
+                if j != k:
+                    adj[cells[:, j], cells[:, k]] = True
+        for rnd in range(MAX_ROUNDS):
+            th = self.theta
+            comp = th[P].sum(1)
+            r = 1 - np.cos(comp - th[W]).mean(1)
+            C = np.zeros((self.S, M)); Sn = np.zeros((self.S, M)); rs = np.zeros(self.S)
+            for j in range(p):
+                t = th[W] - (comp - th[P[:, j]])
+                np.add.at(C, P[:, j], np.cos(t)); np.add.at(Sn, P[:, j], np.sin(t)); np.add.at(rs, P[:, j], r)
+            np.add.at(C, W, np.cos(comp)); np.add.at(Sn, W, np.sin(comp)); np.add.at(rs, W, r)
+            self.ops += F * M * (p + 3) + F * n * M * 5 + self.S * M * 6
+            cnt = np.maximum(occ, 1)[:, None]
+            consensus = np.arctan2(Sn, C)
+            agreement = (np.sqrt(C ** 2 + Sn ** 2) / cnt).mean(1)
+            res = rs / np.maximum(occ, 1)
+            new_best = res < self.best - 1e-9
+            self.best = np.minimum(self.best, res)
+            self.since_best = np.where(new_best, 0, self.since_best + 1)
+            involved = occ >= 2
+            fits = involved & (res <= tol_fit)
+            agree = involved & (agreement >= tol_agree)
+            stalled = involved & (self.since_best >= STUCK_ROUNDS)
+            free = ~self.locked & ~self.protected
+            trapped = free & involved & ~fits & agree & stalled
+            self.trapped_seen += int(trapped.sum())
+            blamed = np.zeros(self.S, bool)
+            cand_ok = self.locked & ~self.protected & (self.reopens < 2)
+            for t in np.flatnonzero(trapped):
+                c = np.flatnonzero(adj[t] & cand_ok)
+                if len(c):
+                    blamed[c[np.argmax(res[c])]] = True                     # argmax: ties go to the lowest index
+            bits = (1 | (involved.astype(int) << 1) | (fits.astype(int) << 2) | (agree.astype(int) << 3)
+                    | (blamed.astype(int) << 4) | (stalled.astype(int) << 5) | (self.locked.astype(int) << 6)
+                    | (self.protected.astype(int) << 7))
+            act = np.array(TABLE2)[bits]
+            self.acts += np.bincount(act, minlength=6)
+            mv, rsd, lk, ro = act == MOVE, act == RESEED, act == LOCK, act == REOPEN
+            self.theta = np.where(mv[:, None], (th + (ETA / n) * wrap(consensus - th)) % TAU, th)
+            k = int(rsd.sum())
+            if k:
+                self.theta[rsd] = self.rng.uniform(0, TAU, (k, M))
+                self.reseeds[rsd] += 1
+            self.locked |= lk
+            self.locked[ro] = False
+            self.reopens[ro] += 1
+            restart = rsd | ro
+            self.best[restart] = np.inf
+            self.since_best[restart] = 0
+            self.rounds.append({"move": int(mv.sum()), "reseed": k, "lock": int(lk.sum()), "reopen": int(ro.sum()),
+                                "trapped": int(trapped.sum()), "mean_residual": float(r.mean())})
+            if not (mv.any() or rsd.any() or lk.any() or ro.any()):
+                break
+        return rnd + 1
+
+
+JAR = Jar2 if LAW_VERSION == 2 else Jar
+
+
 def score(pred, truth):
     pred, truth = np.asarray(pred), np.asarray(truth)
     return {"right": float(np.mean(pred == truth)), "wrong": float(np.mean((pred >= 0) & (pred != truth))),
@@ -178,11 +257,12 @@ def t_modadd(seed, frac, random_wholes=False):
     tr, te = perm[:k], perm[k:]
     if frac == 0.5:
         tr, te = perm[: len(W) // 2], perm[len(W) // 2:]
-    J = Jar(97, seed)
+    J = JAR(97, seed)
     t0 = time.time()
     rounds = J.consolidate(P[tr], W[tr])
     pred = J.answer(P[te], np.arange(97))
     return J, {**score(pred, W[te]), "rounds": rounds, "locked": float(J.locked.mean()), "reseeds": int(J.reseeds.sum()),
+               "reopens": int(getattr(J, "reopens", np.zeros(1)).sum()), "max_reopens_one_cell": int(getattr(J, "reopens", np.zeros(1)).max()),
                "acts_FOLLOW_HOLD_MOVE_RESEED_LOCK": J.acts.tolist(), "seconds": time.time() - t0, "ops": J.ops,
                "bytes": J.theta.nbytes + J.locked.nbytes}
 
@@ -194,11 +274,12 @@ def t_parity(seed):
     W = 2 * n + X.sum(1) % 2                                              # 20 = "even", 21 = "odd"
     perm = np.random.default_rng(seed).permutation(2 ** n)
     tr, te = perm[: 2 ** (n - 1)], perm[2 ** (n - 1):]
-    J = Jar(2 * n + 2, seed)
+    J = JAR(2 * n + 2, seed)
     t0 = time.time()
     rounds = J.consolidate(P[tr], W[tr])
     pred = J.answer(P[te], np.array([2 * n, 2 * n + 1]))
     return {**score(pred, W[te]), "rounds": rounds, "locked": float(J.locked.mean()), "reseeds": int(J.reseeds.sum()),
+            "reopens": int(getattr(J, "reopens", np.zeros(1)).sum()), "max_reopens_one_cell": int(getattr(J, "reopens", np.zeros(1)).max()),
             "acts_FOLLOW_HOLD_MOVE_RESEED_LOCK": J.acts.tolist(), "seconds": time.time() - t0, "ops": J.ops}
 
 
@@ -206,7 +287,7 @@ def t_unseen(seed):
     """Questions with a symbol never seen in any fact: learn the half of mod 97 that never mentions symbol 96."""
     P, W = modadd(97)
     keep = ~((P == 96).any(1) | (W == 96))
-    J = Jar(97, seed)
+    J = JAR(97, seed)
     J.consolidate(P[keep], W[keep])
     q = (P == 96).any(1)
     pred = J.answer(P[q], np.arange(97))
@@ -218,7 +299,7 @@ def t_forget(seed):
     P2, W2 = modadd(89, offset=97)
     perm = np.random.default_rng(seed).permutation(len(W1))
     tr, te = perm[: len(W1) // 2], perm[len(W1) // 2:]
-    J = Jar(97 + 89, seed)
+    J = JAR(97 + 89, seed)
     J.consolidate(P1[tr], W1[tr])
     before = score(J.answer(P1[te], np.arange(97)), W1[te])
     route = J.route(range(97))
@@ -239,12 +320,12 @@ if __name__ == "__main__":
         J, r1 = t_modadd(s, 0.5)
         res["T1"].append(r1)
         print(f"T1 seed {s}: right {100 * r1['right']:5.1f}% wrong {100 * r1['wrong']:5.1f}% abstain {100 * r1['abstained']:5.1f}%  "
-              f"locked {100 * r1['locked']:5.1f}%  rounds {r1['rounds']}  reseeds {r1['reseeds']}  {r1['seconds']:.1f}s", flush=True)
+              f"locked {100 * r1['locked']:5.1f}%  rounds {r1['rounds']}  reseeds {r1['reseeds']}  reopens {r1['reopens']} (max {r1['max_reopens_one_cell']})  {r1['seconds']:.1f}s", flush=True)
     for s in range(SEED0, SEED0 + 5):
         r = t_parity(s)
         res["T2"].append(r)
         print(f"T2 seed {s}: right {100 * r['right']:5.1f}% wrong {100 * r['wrong']:5.1f}% abstain {100 * r['abstained']:5.1f}%  "
-              f"locked {100 * r['locked']:5.1f}%  rounds {r['rounds']}  reseeds {r['reseeds']}", flush=True)
+              f"locked {100 * r['locked']:5.1f}%  rounds {r['rounds']}  reseeds {r['reseeds']}  reopens {r['reopens']} (max {r['max_reopens_one_cell']})", flush=True)
     for s in range(SEED0, SEED0 + 5):
         _, r = t_modadd(s, 0.2)
         res["T3"].append(r)
@@ -264,5 +345,6 @@ if __name__ == "__main__":
     t1 = res["T1"]
     print(f"T6 T1 cost: {np.mean([r['ops'] for r in t1]):.3g} operations (MLP 4.7e12 multiply-adds), "
           f"{np.mean([r['seconds'] for r in t1]):.1f} s, {np.mean([r['bytes'] for r in t1]) / 1024:.1f} KB")
-    json.dump(res, open("structure_results.json" if VERSION == 1 else f"structure_results_v{VERSION}{'_s' + str(SEED0) if SEED0 else ''}.json", "w"), indent=1)
+    name = ("structure2_results" if LAW_VERSION == 2 else ("structure_results" if VERSION == 1 else f"structure_results_v{VERSION}"))
+    json.dump(res, open(f"{name}{'_s' + str(SEED0) if SEED0 else ''}.json", "w"), indent=1)
     print(f"total {time.time() - t_all:.0f}s")

@@ -90,3 +90,19 @@ T2 parity 47.7 / 95.5 / 27.1 / 49.6 / 98.8% right, 0% wrong (WRONG: predicted >=
 the 0.183 tolerance: their partners locked first with small errors and never move again, so the last cells inherit an
 error floor just above the bar; their facts AGREE, so the law keeps them moving (S6) and never reseeds them (S10), and a
 reseed would return to the same place anyway. Body iterations stop here (no threshold nudging to pass).
+
+# THE STRUCTURE LAW v2: predictions (written before its first run; FRESH seeds 20-24)
+The law: dotlaw/originals/structure2.c (verbatim from the user's superoptimizer), compiled -Werror, self-check CLEAN
+(totality over 2^32 inputs); port structure_law.structure2_act equal to the compiled C on all 256 bytes. The body exactly as
+prompts/structure_law_v2_prompt.md: margins grow with the cells per fact (body v5), MOVE 0.5 / n, STALLED = no new best for 5
+rounds, LOCK waits for STALLED, the body BLAMES for each trapped cell its locked, unprotected partner with the highest own
+residual reopened fewer than 2 times, REOPEN keeps the position, <= 1,000 rounds.
+| test | prediction |
+|---|---|
+| T1 a + b mod 97 half | >= 90% right, <= 2% wrong on all 5 seeds |
+| T2 10-bit parity half | >= 90% right, <= 2% wrong on 4 of 5 seeds (v1 with the fixed body: 2 of 5) |
+| T3 mod 97 from 20% | >= 80% on all 5 |
+| T4 / T5 | nothing locks without structure; protected positions bit for bit unchanged |
+| T6 bounded | every run ends within 1,000 rounds; no cell reopened more than twice; a few reopens per parity run, ~0 on mod 97 |
+| T7 cost | under 1/10 of the MLP; < 60 s; < 1 MB |
+| wrong answers | 0% everywhere |
