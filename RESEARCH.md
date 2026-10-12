@@ -1981,6 +1981,38 @@ quarter), with the means over the clean seeds 1-3:
   of 3, mean 0.86); Day-1 cells unchanged (right); arm no better (right); control mostly stable (right,
   seed 2 not); drone about the same (right, slightly better on two seeds); more reliable than v1 (right).
 
+## 51. THE SCALING TEST, stopped (experiment branch, 2026-10-12)
+
+The user: "the jar itself is a new kind of learning method, just like ML in 2012 ... better and cheap and can scale up".
+`scaling_test.py` (predictions `PREDICTIONS_scaling.md`, commit 6303555, before any run): MNIST, Fashion, CIFAR-10 at 1 /
+10 / 100% of the data; the jar at 32 / 128 / 512 feature cells vs backprop MLPs and CNNs; settings picked on validation;
+training multiply-adds counted. The first run had finished nothing after 26 minutes ("i want fast results"); a faster
+restart (5 development passes, smallest jobs first, 12 workers; commit b654606, before any result) finished 50 backprop
+jobs and no jar job before the machine ran short of memory and the session ended. No result for the jar: the test is open.
+
+## 52. Small arithmetic tests (experiment branch, 2026-10-12)
+
+The user: "running out of memory, so run small tests that have concrete arithmetic". `arith_test.py`, predictions
+`PREDICTIONS_arith.md` (before the run), results `arith_results.json`. Numbers 0-199 and the operators are random 64-d
+vectors (no structure given away); the jar uses the concept law (a cell per number and per question key), the relate law
+(a fact is one window) and the routing law (links that answer a finished skill are claimed); every fact is shown ONCE.
+Rival: a backprop MLP (128 hidden) trained until it gets every fact right. 5 seeds, 2 s in total.
+
+| test | jar | backprop MLP |
+|---|---|---|
+| T1 memorize the 100 facts a + b (0-9) | **100%**, one showing each, 1.96 M multiply-adds | 100% after 65-80 epochs, 1,040 M (530x) |
+| T2 a + k (k <= 9) from n -> n + 1 alone (never shown) | **100%** by following k links; learning wrote 99 links, no multiply-adds | 100% when iterated on its own answers; 10-15 epochs, 110 M |
+| T3 a + b after learning a x b | **100%, unchanged** (routing claimed all 100 links) | **3-14%** (forgot) |
+| T4 a + b with digits 10-19 (never seen) | **abstains on 100%, 0% wrong** | 97.5-100% wrong |
+| T4 chains past 99 | abstains on 100% | 100% wrong |
+| learned state | 206 KB | 202 KB |
+
+- All predictions right except the size: the jar's learned state is as large as the MLP's (the 200 question keys' prototypes).
+- Honest reading: T1 and T3 are memory (the jar's T3 result is structural: + and x questions have different key cells, and
+  routing protects the links as well); T2 shows chaining facts it was taught into sums it never saw, but the MLP does it
+  too when it is iterated; the clear differences are cost (530x fewer multiply-adds for T1), no forgetting, and abstaining
+  instead of answering wrong.
+
 ## 50. File map
 
 | path | what |
