@@ -21,7 +21,7 @@ def parity_skill(n, seed):
     rng = np.random.default_rng(seed)
     n_tr = 50 * n
     n_te = min(20000, 2 ** n - n_tr)
-    codes = rng.choice(2 ** n, n_tr + n_te, replace=False) if n <= 16 else \\
+    codes = rng.choice(2 ** n, n_tr + n_te, replace=False) if n <= 16 else \
         rng.permutation(np.unique(rng.integers(0, 2 ** n, 3 * (n_tr + n_te))))[: n_tr + n_te]
     X = ((codes[:, None] >> np.arange(n)) & 1)
     return [{"p": f"parity{n}", "noise": False, "off": 0, "P": 2 * np.arange(n)[None, :] + X, "W": 2 * n + X.sum(1) % 2,
