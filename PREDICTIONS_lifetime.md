@@ -57,3 +57,9 @@ pool, so the noise facts and the next skill's facts were born into one jar that 
 # Body version 4 (stated before its run; fresh seeds 69-71)
 As version 3, and a SPAWN takes only the LARGEST group of pool facts connected by shared symbols (one jar per group of
 related unexplained data). Prediction: 11-12 of 12 on every seed; the noise skill in a jar of its own; without the law 5-6.
+
+## Body version 4 results (fresh seeds 69-71, lifetime_results_v4.json; 83 s)
+With the law: 12 / 12 / 12 of 12 skills; without: 6 / 6 / 6 (predictions right). Every skill >= 90% within 2-3 checkpoints,
+skill 12 as fast as skill 1 (J1: no loss of plasticity); 12 jars retired, all bit for bit (J2); at most 2 living (J3); no
+jar that answered right dissolved (J4); the noise skill never right, never mixed with a real skill, 0% wrong (J5); without
+the law exactly the first 6 skills (J6); ~25 s per stream, 232 MB (J7). All of J1-J7 met.

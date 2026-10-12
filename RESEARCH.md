@@ -2202,6 +2202,36 @@ results `scaling_big_results.json`, 34 min.
 - Likely reasons (not yet tested): the code keeps the top 20 responses whatever the number of cells, so 512 cells give a
   sparser code; and 5 development passes give each cell fewer wins to develop on.
 
+## 60. THE LIFETIME LAW: jars are born, retire and die, so the big jar keeps learning (experiment branch, 2026-10-12)
+
+The user: "each jar has a lifetime: when a jar's potential goes down, new ones rise, so they keep learning constantly";
+"they are adaptable". Prompt `prompts/lifetime_law_prompt.md`; the law `dotlaw/originals/lifetime.c` (verbatim from the
+user's superoptimizer: one byte per small-jar slot per life checkpoint; acts FOLLOW / KEEP / RETIRE / DISSOLVE / SPAWN),
+-Werror, self-check CLEAN (it found that my prompt's L3 lacked ~PROTECTED: 8 unreachable words, settled by L2); port
+`lifetime_law.py` equal to the C on all 256 bytes. Test `lifetime_test.py`, predictions `PREDICTIONS_lifetime.md` (before
+every run), results `lifetime_results*.json`.
+The stream: 12 skills (a + b mod p, p = 97 ... 43, each on fresh symbols, 30 facts per symbol, batches of 500) plus a NOISE
+skill (random answers) after the 6th, through only K = 6 jar slots; each small jar learns with THE STRUCTURE LAW v3; a
+retired jar is protected by THE ROUTING LAW and answers from the archive. Control: the same jars, no lifetime law (a jar is
+built when a slot is free and lives forever).
+
+| body (fresh seeds) | with the lifetime law | without |
+|---|---|---|
+| 1 (60-62) | 10 / 7 / 8 of 12 skills | 4 / 2 / 3 |
+| 2 (63-65): USED also counts a jar that still answers its own facts | 11 / 10 / 8 | 3 / 1 / 1 |
+| 3 (66-68): a jar adopts new symbols of its skill; spawns never take owned symbols | 9 / 11 / 10 | 5 / 5 / 6 |
+| **4 (69-71): a spawn takes one group of related unexplained facts** | **12 / 12 / 12** | 6 / 6 / 6 |
+
+- With body 4 every criterion of the prompt holds: every skill >= 90% held-out within 2-3 checkpoints, the 12th as fast as
+  the 1st (no loss of plasticity); all 12 retired jars bit for bit unchanged; at most 2 living jars; no wrong answers; the
+  noise skill never answered right and never mixed into a real one; without the law exactly the first 6 skills are learned.
+- The three faults found on the way were all in my body (each traced, fixed, and judged on fresh seeds): (1) USED counted
+  only facts of the window, so a finished jar whose data had ended was dissolved with its knowledge; (2) a spawn re-owned
+  symbols another jar had learned; (3) one spawn took the whole pool, mixing noise with the next skill.
+- What it shows: with a lifetime, a fixed number of jar slots keeps learning a stream twice as long as the slots, at a
+  constant pace, never forgetting and never answering wrong. This is the jar's answer to continual learning's loss of
+  plasticity, on a stream of exactly solvable skills.
+
 ## 50. File map
 
 | path | what |
