@@ -20,3 +20,16 @@ closest and the answers are right.
 | T5 skill 1's locked positions bit for bit unchanged after mod 89 | right (PROTECTED -> HOLD, by the law) |
 | T6 <= 1/10 of the MLP's multiply-adds, <= 60 s, <= 1 MB | right |
 | wrong answers | whenever a seed collapses, far above 2% |
+
+## Results (structure_results.json, structure_mlp20_results.json; 11 s for all tests)
+- T1 a + b mod 97, half learned: seeds 1-4 100% right, 0% wrong (12-14 rounds, 0.1 s); seed 0 72.4% right, 0% wrong,
+  27.6% abstained (7 of 97 cells never locked). 4 of 5 seeds >= 90%: inside the predicted 2-4. Verified: no fact shared
+  between halves; every coordinate settled on theta_x = 2 pi k x / 97 with k != 0 (seed 1: k = 51, 28, 91, 45, mean cos
+  0.998-0.9998), the Fourier structure backprop networks find when they "grok"; held-out residual 0.007. No collapse.
+- T2 parity: 0 cells locked, 100% abstained, 0% wrong on all seeds (predicted <= 2 of 5 >= 90%: right, but by abstaining).
+- T3 mod 97 from 20%: 100 / 100 / 100 / 98.1 / 100% right, 0% wrong - WRONG prediction (better than T1, not worse).
+  Backprop MLP on the same 20%: 0.0% on 3 seeds (memorizes, never generalizes in 5,000 steps).
+- T4: random wholes 0% locked, 0% answered; unseen symbol 100% abstained - right.
+- T5: skill 1 positions bit for bit unchanged after mod 89, its accuracy unchanged, skill 2 100% - right.
+- T6: 9.0e7 operations (MLP 4.7e12 multiply-adds: 52,000x fewer), 0.3 s, 12 KB - right.
+- Wrong answers: 0.0% in every test and seed (predicted far above 2% if a seed collapsed; none did).

@@ -2042,6 +2042,42 @@ training sequences. Rival: a backprop MLP.
 - Predictions: 9 right, 5 wrong (MLP parity 88-91% not chance; jar's margin at 5 per class +1.5 not >= 5; 54x not
   >= 100x at 50 per class; Fibonacci 92.7% not 100%; geometric answered, not abstained, because only x2 sequences fitted).
 
+## 54. THE STRUCTURE LAW (experiment branch, 2026-10-12)
+
+Section 53 showed jar learning failing held-out symbol arithmetic (0%) and parity (1-2%) where backprop gets ~90%. The
+user asked for a law. Prompt `prompts/structure_law_prompt.md`; the law `dotlaw/originals/structure.c` (verbatim from the
+user's superoptimizer: one byte per symbol cell per consolidation round, acts FOLLOW / HOLD / MOVE / RESEED / LOCK),
+compiled -Werror, self-check CLEAN (totality over 2^32 inputs); port `structure_law.py` equal to the C on all 256 bytes.
+The body (exactly as the prompt): each symbol cell holds 16 phases; a fact says its parts compose (add) to its whole;
+each cell's target is where its facts say it belongs, MOVE goes half way to the consensus; answer an unseen combination
+only when every part is LOCKED and the composition lands on a whole (cos >= 0.9). Test `structure_test.py`, predictions
+`PREDICTIONS_structure.md` (before the run), results `structure_results.json`, `structure_mlp20_results.json`. 5 seeds.
+
+| test | jar with the structure law | backprop MLP |
+|---|---|---|
+| T1 a + b mod 97, learn half, answer the other half | **100% on 4 seeds** (72.4% on one, the rest abstained), **0% wrong**, 12-14 rounds, 0.1 s | 89-92% (5,000 steps) |
+| T3 the same from 20% of the table | **98-100%, 0% wrong** | **0%** |
+| T2 10-bit parity, held-out half | 0% (abstains on 100%, 0% wrong) | 88-91% |
+| T4 no structure (random answers) / a symbol never seen | locks nothing, answers nothing / abstains 100% | answers everything |
+| T5 learn mod 97, then mod 89 | mod 97 positions bit for bit unchanged | - |
+| T6 cost | 9.0e7 operations, 0.3 s, 12 KB | 4.7e12 multiply-adds (52,000x) |
+
+- The cells DISCOVERED the structure: every coordinate settled on theta_x = 2 pi k x / 97 with k != 0 (k = 51, 28, 91, 45
+  on seed 1), the Fourier representation backprop networks reach when they "grok" modular addition, here with no
+  gradients, in 12 rounds. Held-out facts fit (residual 0.007). With 20% of the facts it still answers 98-100%, where
+  backprop memorizes and gets 0%. It never answered wrong in any test.
+- Honest caveat: the body gives the cells the FORM of the answer (positions on circles that compose by adding: a
+  commutative group), and modular addition is exactly such a group. The law finds which group structure fits; it does
+  not invent the idea of a group. Operations that are not compositions of this kind are outside it.
+- Two faults, both in MY body, not in the law:
+  - Parity never moved: all 11 cells of a fact correct the same error at once, each half way, so they overshoot about 5x
+    and oscillate (mean residual ~1.0 for 200 rounds); because the residual still dips now and then, STUCK (not fallen for
+    5 rounds) never holds and nothing reseeds. Fix to test: MOVE by 0.5 / (cells in the fact), STUCK = no new best for 5 rounds.
+  - Seed 0 of T1: 7 cells sit where their facts AGREE (>= 0.9) but do not FIT (residual 0.035 flat): they MOVE forever,
+    and STUCK is ignored when AGREE, so they never reseed. The prompt's S10 made AGREE override STUCK.
+- Predictions: T1 (4 of 5 in the predicted 2-4), T2, T4, T5, T6 right; T3 wrong (better, not worse); "wrong answers when
+  a seed collapses" wrong (no seed collapsed; 0% wrong everywhere).
+
 ## 50. File map
 
 | path | what |
