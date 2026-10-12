@@ -45,3 +45,13 @@ predictions above stand, except P4 is now 32 -> 128 cells (gain 0.5-3 points at 
 - P5 (fewer multiply-adds than the CNN everywhere; longer wall-clock than both): right (vs the MLP the jar uses fewer
   everywhere except CIFAR at 100%: 6.4e11 vs 5.5e11).
 - Verdict (holds only with little data): right, and narrower than predicted: ahead only on MNIST at 1%.
+
+# BIG (512 feature cells): predictions, written before its run
+The user: "a big jar scales more, so with big data it wins"; "yes, test 512 image jar". The jar at 512 cells, 10% and 100%
+of the data, settings as LIGHT, one job at a time; compared with LIGHT's 32 / 128-cell jars, MLP and CNN.
+| | prediction |
+|---|---|
+| 128 -> 512 cells at 100% | MNIST +0.1-0.5, Fashion +0.5-1.5, CIFAR +1.5-4 points |
+| the user's claim, part 1: the bigger jar gains MORE with more data | 512's gain over 128 larger at 100% than at 10% on at least 2 of 3 datasets |
+| the user's claim, part 2: with big data it wins | NOT on these sets: still below the CNN at 100% on all three (99.0 / 90.1 / 66.9) |
+| cost | multiply-adds about 4x the 128-cell jar's, still under the CNN's on MNIST and Fashion |

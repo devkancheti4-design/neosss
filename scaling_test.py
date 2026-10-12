@@ -19,6 +19,9 @@ Seeds: 0 everywhere; seeds 1 and 2 as well at 1% (small samples vary most).
 LIGHT=1 (the user chose "both" after the full run ran the machine out of memory): one job at a time (4 threads), the jar at
   32 and 128 feature cells, one MLP (256) and one CNN (16/32), rho {0.5, 0.7, 0.9} with 1 pass, seed 0 only; the jar
   develops for 5 passes (as FAST). Writes scaling_light_results.json.
+BIG=1 (the user: "big jar scales more, so with big data it wins"; "yes, test 512 image jar"): the jar alone at 512 feature
+  cells, 10% and 100% of the data, settings as LIGHT; compared with the LIGHT run's 32 / 128-cell jars and backprop.
+  Writes scaling_big_results.json.
 FAST (the user: "i want fast results"; changed before any result, after 26 min of a run with nothing finished):
   the jar develops for 5 passes (was 20) and, at 100% data, does not try rho 1.01 (one concept cell per image, 20,000
   cells: a nearest-neighbour memory, the slowest setting); jobs run smallest first on 12 workers of 1 thread.
@@ -49,6 +52,11 @@ if LIGHT:   # the user: "both" (structure scaling, then a lighter image scaling:
     K1S, WIDTHS, CNNS = (32, 128), (256,), ((16, 32),)
     RHOS, CPASSES = (0.5, 0.7, 0.9), (1,)
     OUT = "scaling_light_results.json"
+BIG = os.environ.get("BIG") == "1"
+if BIG:     # the user: "big jar scales more, so with big data it wins" -> "yes, test 512 image jar"
+    K1S, FRACS = (512,), (0.1, 1.0)
+    RHOS, CPASSES = (0.5, 0.7, 0.9), (1,)
+    OUT = "scaling_big_results.json"
 
 
 def load(name):
@@ -194,7 +202,7 @@ def backprop_job(name, n, kind, size, seed):
 
 
 def job(args):
-    torch.set_num_threads(4 if LIGHT else 1)
+    torch.set_num_threads(4 if (LIGHT or BIG) else 1)
     kind, name, frac, size, seed = args
     n_total = {"mnist": 55000, "fashion": 55000, "cifar10": 45000}[name] if not SMOKE else 3000
     n = max(int(round(frac * n_total)), 50)
@@ -210,15 +218,16 @@ def job(args):
 
 
 if __name__ == "__main__":
-    workers = int(sys.argv[1]) if len(sys.argv) > 1 else (1 if LIGHT else 12)
+    workers = int(sys.argv[1]) if len(sys.argv) > 1 else (1 if (LIGHT or BIG) else 12)
     jobs = []
     for name in DATASETS:
         for frac in FRACS:
-            seeds = (0,) if LIGHT else ((0, 1, 2) if frac == 0.01 else (0,))
+            seeds = (0,) if (LIGHT or BIG) else ((0, 1, 2) if frac == 0.01 else (0,))
             for seed in seeds:
                 jobs += [("jar", name, frac, k, seed) for k in K1S]
-                jobs += [("MLP", name, frac, w, seed) for w in WIDTHS]
-                jobs += [("CNN", name, frac, c, seed) for c in CNNS]
+                if not BIG:                                   # BIG: the jar only (backprop is in the light run)
+                    jobs += [("MLP", name, frac, w, seed) for w in WIDTHS]
+                    jobs += [("CNN", name, frac, c, seed) for c in CNNS]
     if SMOKE:
         jobs = [j for j in jobs if j[1] != "fashion" and j[3] in (32, 64, (16, 32)) and j[4] == 0]
     cost = lambda j: (j[2] * (4 if j[0] == "jar" else 1) * (j[3] if j[0] == "jar" else 1))
