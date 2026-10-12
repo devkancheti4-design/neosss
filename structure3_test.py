@@ -49,7 +49,7 @@ class Jar:
         self.acts = np.zeros(6, int); self.ops = 0
         self.reseed_share = []
 
-    def consolidate(self, P, W, max_seconds=None):
+    def consolidate(self, P, W, max_seconds=None, max_rounds=None):
         F_, p = P.shape
         n = p + 1
         tol_fit, tol_agree = 0.05 * n / 3, 1 - 0.1 * n / 3
@@ -61,7 +61,7 @@ class Jar:
         ghist = []
         active = occ >= 2
         t0 = time.time()
-        for rnd in range(MAX_ROUNDS):
+        for rnd in range(max_rounds or MAX_ROUNDS):
             th = self.theta
             comp = th[P].sum(1)                                            # (F, m)
             r = 1 - np.cos(comp - th[W]).mean(1)
