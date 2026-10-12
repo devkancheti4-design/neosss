@@ -2558,6 +2558,37 @@ section V; the scripts and logs are in `theory2/`.
 - per-coordinate FITS and restarts;
 - a switch-on rule for the robust body.
 
+## 72. MACHINES TEACHING MACHINES: a chain (experiment branch, 2026-10-12)
+
+The user: "machines training machines with the jar, do this test" (with the prompt for THE DERIVATION LAW,
+`prompts/derivation_law_prompt.md`, written from Theory part 2). Files: `chain_test.py`, predictions
+`PREDICTIONS_chain.md` (commit ce2bdc9, before the run), `chain_results_s14*.json`, `logs/chain_s14*.log`.
+
+**Setup.**
+- Task: the digit sum of a 4-digit number.
+- Generation 0 is Qwen-7B (66% right). Generation k+1 learns ONLY from generation k's answers to 1,000 fresh questions.
+- Two chains, each using the same machine at every generation:
+  - the robust jar with twins, which teaches only what it answers;
+  - an MLP, which answers everything.
+- Scored on 2,000 held-out numbers. Fresh seeds 140-142.
+
+| generation | jar chain, right (wrong) | backprop chain, right |
+|---|---|---|
+| 0, Qwen | 66 / 65 / 66 | (same teacher) |
+| 1 | 66.6 (0.8) / 84.4 (0.1) / 75.8 (0.8) | 19.3 / 18.2 / 19.7 |
+| 4 | **66.8 (1.4) / 84.8 (0.0) / 75.9 (0.2)** | **12.5 / 13.2 / 13.7** |
+
+**Findings.**
+- The jar chain does not decay: generations 2-4 are identical to generation 1 to within 0.4 points.
+  - Each jar passes on only what it is sure of: 97-100% of the facts it teaches are right.
+  - The next jar learns them 40-100× faster than from the noisy language model (2-6 s against 220 s).
+- The backprop chain decays every generation, from 19% to 13%, by copying and compounding its teacher's errors ("model
+  collapse").
+- All four predictions passed. C4 passed on 2 of 3 seeds clearly; on seed 140 the jar was only 0.4 points above Qwen.
+
+**Limit (predicted).** The jar chain cannot gain coverage. A symbol the first jar never locked is never taught onward, so
+seed 140 stays at 67% for every generation.
+
 ## 50. File map
 
 | path | what |
@@ -2585,6 +2616,7 @@ section V; the scripts and logs are in `theory2/`.
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| prompts/derivation_law_prompt.md, chain_test.py, PREDICTIONS_chain.md, chain_results_s14*.json, logs/chain_s14*.log | machines teaching machines, a chain (section 72) |
 | theory2/ (p1_*, p2_*, p3_*, p4_*, p5_* scripts and logs), lattice_tools.py | theory, part 2 (section 71) |
 | THEORY.md, theory_checks.py, theory_checks.json, logs/theory_checks.log | theory, part 1 (section 70) |
 | prompts/combination_law_v2_prompt.md, dotlaw/originals/combination2.c, combination_v2_test.py, stream_v2_run.py, PREDICTIONS_combination2.md, combination_v2_results_*.json, stream_v2_results_s120.json, logs/comb2_*.log | combination law v2 (section 69) |

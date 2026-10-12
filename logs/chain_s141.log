@@ -1,0 +1,9 @@
+seed 141: Qwen (generation 0) right on the 1,000 it taught 67%, on its other pool questions 65%
+seed 141 jar      generation 1: taught  990 facts ( 67.9% of them right) -> right  84.4% wrong   0.1% abstain  15.6% | 221s
+seed 141 jar      generation 2: taught  833 facts ( 99.9% of them right) -> right  84.8% wrong   0.0% abstain  15.2% | 3s
+seed 141 jar      generation 3: taught  834 facts (100.0% of them right) -> right  84.8% wrong   0.0% abstain  15.2% | 5s
+seed 141 jar      generation 4: taught  825 facts (100.0% of them right) -> right  84.8% wrong   0.0% abstain  15.2% | 3s
+seed 141 backprop generation 1: taught  990 facts ( 67.9% of them right) -> right  18.2% wrong  81.8% abstain   0.0% | 9s
+seed 141 backprop generation 2: taught 1000 facts ( 18.4% of them right) -> right  15.4% wrong  84.5% abstain   0.0% | 7s
+seed 141 backprop generation 3: taught 1000 facts ( 16.4% of them right) -> right  14.2% wrong  85.8% abstain   0.0% | 11s
+seed 141 backprop generation 4: taught 1000 facts ( 15.9% of them right) -> right  13.2% wrong  86.8% abstain   0.0% | 12s

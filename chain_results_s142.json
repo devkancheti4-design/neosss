@@ -1,0 +1,81 @@
+{
+ "seed": 142,
+ "qwen_right_on_its_other_pool_questions": 0.662,
+ "qwen_right_on_taught": 0.664,
+ "jar": [
+  {
+   "generation": 1,
+   "taught_facts": 994,
+   "taught_facts_right": 0.6680080482897385,
+   "right": 0.758,
+   "wrong": 0.0075,
+   "abstain": 0.2345,
+   "seconds": 218.40054607391357
+  },
+  {
+   "generation": 2,
+   "taught_facts": 776,
+   "taught_facts_right": 0.9974226804123711,
+   "right": 0.759,
+   "wrong": 0.002,
+   "abstain": 0.239,
+   "seconds": 5.94498085975647
+  },
+  {
+   "generation": 3,
+   "taught_facts": 738,
+   "taught_facts_right": 0.9959349593495935,
+   "right": 0.759,
+   "wrong": 0.002,
+   "abstain": 0.239,
+   "seconds": 3.2555651664733887
+  },
+  {
+   "generation": 4,
+   "taught_facts": 745,
+   "taught_facts_right": 0.9986577181208054,
+   "right": 0.759,
+   "wrong": 0.002,
+   "abstain": 0.239,
+   "seconds": 2.3730123043060303
+  }
+ ],
+ "backprop": [
+  {
+   "generation": 1,
+   "taught_facts": 994,
+   "taught_facts_right": 0.6680080482897385,
+   "right": 0.1965,
+   "wrong": 0.8035,
+   "abstain": 0.0,
+   "seconds": 8.608100175857544
+  },
+  {
+   "generation": 2,
+   "taught_facts": 1000,
+   "taught_facts_right": 0.197,
+   "right": 0.163,
+   "wrong": 0.837,
+   "abstain": 0.0,
+   "seconds": 7.440558671951294
+  },
+  {
+   "generation": 3,
+   "taught_facts": 1000,
+   "taught_facts_right": 0.168,
+   "right": 0.1425,
+   "wrong": 0.8575,
+   "abstain": 0.0,
+   "seconds": 9.378879070281982
+  },
+  {
+   "generation": 4,
+   "taught_facts": 1000,
+   "taught_facts_right": 0.14,
+   "right": 0.1365,
+   "wrong": 0.8635,
+   "abstain": 0.0,
+   "seconds": 12.462069034576416
+  }
+ ]
+}
