@@ -2013,6 +2013,35 @@ Rival: a backprop MLP (128 hidden) trained until it gets every fact right. 5 see
   too when it is iterated; the clear differences are cost (530x fewer multiply-adds for T1), no forgetting, and abstaining
   instead of answering wrong.
 
+## 53. Classic learning tests of jar learning (experiment branch, 2026-10-12)
+
+The user: "it's a new way of learning, jar learning, just like ML; those are the tests I want" (chose all four).
+`learning_tests.py`, predictions `PREDICTIONS_learning.md` (commit before the run), results `learning_results.json`, 56 s.
+The jar learns with its own laws only: L1-L3 the concept law with a teacher (each example shown once); L4 the inference
+law (now also in neosss: `inference_law.py`, `dotlaw/originals/inference.*`, CLEAN) over 64 pattern cells, credited on
+training sequences. Rival: a backprop MLP.
+
+| test | jar | backprop MLP |
+|---|---|---|
+| L1 a + b mod 97, learn half the table, answer the other half | **0.0%** (chance 1%) | **89-92%** |
+| L2 XOR | 100% | 100% (linear: 0-50%) |
+| L2 10-bit parity, held-out half | **1-2%** | **88-91%** |
+| L3 digits, 1 / 5 / 10 / 50 per class | **61.6 / 84.8 / 91.1 / 96.9%** | 55.5 / 83.3 / 90.1 / 95.2% |
+| L3 training multiply-adds | **330x / 190x / 145x / 54x fewer** | |
+| L4 continue new arithmetic sequences | **100%** | 40.7% |
+| L4 new Fibonacci-like sequences (larger starts) | **92.7%** (7.3% wrong) | 0% |
+| L4 new geometric (x2) sequences | **100%** | 45.3% |
+
+- Where jar learning wins: learning from few examples (every count of digits, by 1-6 points, at 54-330x fewer
+  multiply-adds) and continuing sequences whose rule its laws can express (arithmetic, Fibonacci, x2 = x + x), exactly,
+  where backprop extrapolates badly.
+- Where it fails completely: generalizing to held-out combinations of SYMBOLS (mod-97 arithmetic, parity). Its learner
+  stores prototypes and answers by resemblance; a new pair resembles stored pairs that share one operand, and a new bit
+  string resembles strings one bit away, so it is always wrong (0-2%, below chance). Backprop learns an internal
+  representation and gets 88-92%. Jar learning has no law that discovers hidden structure in symbols.
+- Predictions: 9 right, 5 wrong (MLP parity 88-91% not chance; jar's margin at 5 per class +1.5 not >= 5; 54x not
+  >= 100x at 50 per class; Fibonacci 92.7% not 100%; geometric answered, not abstained, because only x2 sequences fitted).
+
 ## 50. File map
 
 | path | what |

@@ -1,0 +1,6 @@
+THE INFERENCE LAW (given by the user, 2026-10-12, verbatim):
+expr : 255 & ((x >> 8) + ((x >> 16) - x))
+size : 5
+note : sphere: minimal in D∩I
+Use (the user's choice): each cell uses this law for inference, transfer across tasks.
+x = A | B << 8 | C << 16 (three bytes); the law returns D = (B + C - A) mod 256: A is to B as C is to D.
