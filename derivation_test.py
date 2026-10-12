@@ -62,18 +62,20 @@ if __name__ == "__main__":
     if test == "protect":
         protect(seed); sys.exit()
     twins = len(sys.argv) < 4 or sys.argv[3] != "single"
+    import os
+    LV = int(os.environ.get("LAW", 3))                       # 3 = THE DERIVATION LAW, 4 = THE DERIVATION LAW v2
     P, W, Pq, Wq, S, wh = TESTS[test](seed)
     t0 = time.time()
-    Js = [RelJar(S, 16, seed, law_version=3)] + ([RelJar(S, 16, seed + 7919, law_version=3)] if twins else [])
+    Js = [RelJar(S, 16, seed, law_version=LV)] + ([RelJar(S, 16, seed + 7919, law_version=LV)] if twins else [])
     rounds = [J.consolidate(P, W, max_rounds=3000, max_seconds=600) for J in Js]
     preds = [J.answer(Pq, wh) for J in Js]
     pred = preds[0] if not twins else np.where(preds[0] == preds[1], preds[0], -1)
-    r = {"test": test, "seed": seed, "twins": twins, "right": float((pred == Wq).mean()), "wrong": float(((pred >= 0) & (pred != Wq)).mean()),
+    r = {"test": test, "seed": seed, "law": LV, "twins": twins, "right": float((pred == Wq).mean()), "wrong": float(((pred >= 0) & (pred != Wq)).mean()),
          "single_twin_wrong": float(((preds[0] >= 0) & (preds[0] != Wq)).mean()), "rounds": rounds, "seconds": time.time() - t0,
          "originals": int(len(W)), "derived": [len(J.derived) for J in Js], "steps": [len(J.steps) for J in Js],
          "max_derived_plus_steps": [J.max_total for J in Js], "cap": 4 * int(len(W)), "locked": [int(J.locked.sum()) for J in Js],
          "acts_FOLLOW_HOLD_DERIVE_STEP_FLAG_SWAP_DROP": [J.comb_acts3.tolist() for J in Js]}
-    json.dump(r, open(f"derivation_results_{test}_s{seed}.json", "w"), indent=1)
-    print(f"{test:11s} seed {seed}{'' if twins else ' (one jar)'}: right {100 * r['right']:5.1f}% wrong {100 * r['wrong']:4.1f}% "
+    json.dump(r, open(f"derivation{'' if LV == 3 else '2'}_results_{test}_s{seed}.json", "w"), indent=1)
+    print(f"law {LV} {test:11s} seed {seed}{'' if twins else ' (one jar)'}: right {100 * r['right']:5.1f}% wrong {100 * r['wrong']:4.1f}% "
           f"(one twin wrong {100 * r['single_twin_wrong']:.1f}%) | rounds {rounds} {r['seconds']:.0f}s | derived {r['derived']} steps {r['steps']} "
           f"max {r['max_derived_plus_steps']} cap {r['cap']} | acts {r['acts_FOLLOW_HOLD_DERIVE_STEP_FLAG_SWAP_DROP'][0]}", flush=True)

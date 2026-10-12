@@ -50,6 +50,9 @@ class RelJar:
         self.use_comb, self.derive_every = use_combination, derive_every
         self.law_version = law_version                 # 2: THE COMBINATION LAW v2 and its body (partner by shortest result)
         # 3: THE DERIVATION LAW (dotlaw/originals/derivation.c): derivations may grow as STEPs (never feed the cells)
+        # 4: THE DERIVATION LAW v2 (derivation2.c): data-length facts count as reductions, steps live until STALE (H rounds),
+        #    a reduction may SWAP out a step or a derived fact
+        self.stale_after = 4                           # H
         self.room_factor = 4                           # ROOM: derived + steps < room_factor x the originals
         self.max_total = 0                             # the largest derived + steps ever held (Z7)
         self.robust = robust                           # noise-robust body (a teacher that is sometimes wrong): a cell's
@@ -62,7 +65,8 @@ class RelJar:
 
     def clear_derived(self):
         self.derived = []                      # list of {sym: coef} (local symbols)
-        self.steps = []                        # law 3: intermediate facts; combined, never fed to the cells
+        self.steps = []                        # law 3/4: intermediate facts; combined, never fed to the cells
+        self.step_age = []                     # law 4: derivation rounds since each step was stored (reset when it reduces)
         self.flagged = set()                   # keys of flagged facts
 
     # ---------- facts ----------
@@ -199,7 +203,7 @@ class RelJar:
 
     # ---------- THE COMBINATION LAW ----------
     def derive(self, origs, answers):
-        if self.law_version == 3:
+        if self.law_version in (3, 4):
             return self.derive3(origs, answers)
         if self.law_version == 2:
             return self.derive2(origs, answers)
@@ -364,7 +368,11 @@ class RelJar:
             candn[c0:c0 + O.shape[0]] = ok.sum(1)
         cap = self.room_factor * n_orig
         room = len(self.derived) + len(self.steps) < cap
-        new_der, new_steps, drop_steps, flags = {}, {}, set(), set()
+        v2 = self.law_version == 4
+        shortest_orig = min(len(r) for r in origs)
+        if len(self.step_age) != len(self.steps):
+            self.step_age = [0] * len(self.steps)
+        new_der, new_steps, drop_steps, drop_der, flags, parents = {}, {}, set(), set(), set(), set()
         for a, i in enumerate(usable):
             f = facts[i]
             best, g_i = None, None
@@ -373,41 +381,58 @@ class RelJar:
                 r = self.combine(f, facts[gi])
                 if not r or key_of(r) in held:
                     continue
+                if v2 and len(r) > bound:                              # v2: the bound is part of NOVEL
+                    continue
                 if best is None or len(r) < len(best) or (len(r) == len(best) and gi < g_i):
                     best, g_i = r, gi
             shorter = within = novel = conflict = prot = False
             if best is not None:
                 g = facts[g_i]
                 prot = any(self.protected[s] for s in f) or any(self.protected[s] for s in g)
-                shorter = len(best) < min(len(f), len(g))
+                shorter = len(best) < min(len(f), len(g)) or (v2 and len(best) <= shortest_orig)   # v2: REDUCED
                 within = len(best) <= bound
                 novel = True
                 conflict = (len(best) == 2 and set(best) <= answers and sorted(best.values()) == [-1, 1])
             stepcell = i >= n_orig + n_der
-            x = (1 | (int(stepcell) << 1) | (int(shorter) << 2) | (int(within) << 3) | (int(novel) << 4)
-                 | (int(conflict) << 5) | (int(room) << 6) | (int(prot) << 7))
-            act = dl.TABLE[x]
+            if v2:
+                removable = i >= n_orig
+                stale = stepcell and self.step_age[i - n_orig - n_der] >= self.stale_after
+                x = (1 | (int(removable) << 1) | (int(shorter) << 2) | (int(stale) << 3) | (int(novel) << 4)
+                     | (int(conflict) << 5) | (int(room) << 6) | (int(prot) << 7))
+                act = dl.TABLE2[x]
+            else:
+                x = (1 | (int(stepcell) << 1) | (int(shorter) << 2) | (int(within) << 3) | (int(novel) << 4)
+                     | (int(conflict) << 5) | (int(room) << 6) | (int(prot) << 7))
+                act = dl.TABLE[x]
             self.comb_acts3[act] += 1
             if act == dl.DERIVE:
-                new_der[key_of(best)] = best
+                new_der[key_of(best)] = best; parents.update((i, g_i))
             elif act == dl.STEP:
                 new_steps[key_of(best)] = best
             elif act == dl.FLAG:
                 flags.add(keys[i]); flags.add(keys[g_i])
             elif act == dl.SWAP:
-                drop_steps.add(i - n_orig - n_der); new_der[key_of(best)] = best
+                if stepcell:
+                    drop_steps.add(i - n_orig - n_der)
+                else:
+                    drop_der.add(i - n_orig)
+                new_der[key_of(best)] = best; parents.update((i, g_i))
             elif act == dl.DROP:
                 drop_steps.add(i - n_orig - n_der)
-        steps = [r for j, r in enumerate(self.steps) if j not in drop_steps]
-        free = cap - len(self.derived) - len(steps)                  # the cap holds: reductions first, then steps
+        ages = [0 if (n_orig + n_der + j) in parents else a_ + 1 for j, a_ in enumerate(self.step_age)]
+        keep_s = [j for j in range(len(self.steps)) if j not in drop_steps]
+        steps = [self.steps[j] for j in keep_s]; ages = [ages[j] for j in keep_s]
+        derived = [r for j, r in enumerate(self.derived) if j not in drop_der]
+        free = cap - len(derived) - len(steps)                       # the cap holds: reductions first, then steps
         der_add = [r for k, r in new_der.items() if k not in new_steps][:max(free, 0)]
-        self.derived = self.derived + der_add
+        self.derived = derived + der_add
         free -= len(der_add)
         step_add = [r for k, r in new_steps.items() if k not in new_der][:max(free, 0)]
         self.steps = steps + step_add
+        self.step_age = ages + [0] * len(step_add)
         self.flagged |= flags
         self.max_total = max(self.max_total, len(self.derived) + len(self.steps))
-        return len(der_add) + len(step_add) + len(drop_steps)
+        return len(der_add) + len(step_add) + len(drop_steps) + len(drop_der)
 
     # ---------- learning and answering (the s3.Jar interface) ----------
     def consolidate(self, P, W, max_seconds=None, max_rounds=3000):
