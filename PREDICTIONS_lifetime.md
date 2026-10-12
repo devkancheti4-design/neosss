@@ -48,3 +48,12 @@ an untrained jar; (b) dissolves after mixed pools. The 89-symbol skill never rea
 As version 2, and: a fact with exactly one LIVING owner goes to it, and the jar adopts the fact's new symbols (new cells at
 random); SPAWN only takes symbols no jar owns. Prediction: 11-12 of 12 on every seed, no skill lost after reaching 90%,
 wrong <= 2%; without the law 1-4.
+
+## Body version 3 results (fresh seeds 66-68, lifetime_results_v3.json)
+With the law 9 / 11 / 10 of 12, without 5 / 5 / 6 (prediction 11-12: WRONG on 2 seeds; without 1-4: WRONG, adoption helped
+the control too). Wrong <= 2.3%. The losses were mostly the skill right after the noise skill: one SPAWN takes the whole
+pool, so the noise facts and the next skill's facts were born into one jar that never settled.
+
+# Body version 4 (stated before its run; fresh seeds 69-71)
+As version 3, and a SPAWN takes only the LARGEST group of pool facts connected by shared symbols (one jar per group of
+related unexplained data). Prediction: 11-12 of 12 on every seed; the noise skill in a jar of its own; without the law 5-6.

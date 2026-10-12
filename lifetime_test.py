@@ -39,6 +39,8 @@ if BODY == 2:      # USED also counts a jar that still answers >= 90% of its own
     SEEDS = (63, 64, 65)
 if BODY == 3:      # as 2, and a fact with ONE living owner goes to it, which adopts the fact's new symbols; SPAWN only ever
     SEEDS = (66, 67, 68)   # takes symbols no jar owns (body v2 let a spawn re-own symbols another jar had learned)
+if BODY == 4:      # as 3, and a SPAWN takes the largest group of pool facts connected by shared symbols, not the whole pool
+    SEEDS = (69, 70, 71)   # (body v3: the noise skill's facts and the next skill's were born into one jar that never settled)
 
 
 def skills(seed):
@@ -105,6 +107,24 @@ class SmallJar:
             pred = self.J.answer(loc[mine], np.arange(len(self.sym)))
             out[mine] = np.where(pred >= 0, self.sym[np.maximum(pred, 0)], -1)
         return out
+
+
+def largest_group(P, W):
+    """The largest set of pool facts connected by shared symbols (union-find over the facts' symbols)."""
+    syms = np.unique(np.concatenate([P.ravel(), W]))
+    idx = {s: i for i, s in enumerate(syms)}
+    parent = list(range(len(syms)))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]; a = parent[a]
+        return a
+    for (a, b), c in zip(P, W):
+        ra, rb, rc = find(idx[a]), find(idx[b]), find(idx[c])
+        parent[rb] = ra; parent[rc] = ra
+    roots = np.array([find(idx[a]) for a in P[:, 0]])
+    vals, counts = np.unique(roots, return_counts=True)
+    return np.flatnonzero(roots == vals[np.argmax(counts)])
 
 
 def ask(P, owner, slots, archive):
@@ -208,10 +228,15 @@ def run(seed, use_law):
             elif a == SPAWN:
                 if not novel:
                     spawns_without_novel += 1
-                jar = SmallJar(pool_P, pool_W, seed * 1000 + b, b)
+                if BODY >= 4:                                # body v4: one jar per group of related unexplained facts
+                    take = largest_group(pool_P, pool_W)
+                else:
+                    take = np.arange(len(pool_W))
+                jar = SmallJar(pool_P[take], pool_W[take], seed * 1000 + b, b)
                 owner[jar.sym] = k
                 slots[k] = jar
-                pool_P, pool_W = np.zeros((0, 2), int), np.zeros(0, int)
+                rest = np.setdiff1d(np.arange(len(pool_W)), take)
+                pool_P, pool_W = pool_P[rest], pool_W[rest]
         max_living = max(max_living, sum(s is not None for s in slots))
         right = []
         for i, s in enumerate(sk):
