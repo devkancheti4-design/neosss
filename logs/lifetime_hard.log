@@ -1,0 +1,9 @@
+parity14  seed 80: right   0.0% wrong  0.0% abstain 100.0% | checkpoints 40 acts FOLLOW/KEEP/RETIRE/DISSOLVE/SPAWN [0, 217, 0, 11, 12] retired 0 | 12s
+parity14  seed 81: right   0.0% wrong  0.0% abstain 100.0% | checkpoints 40 acts FOLLOW/KEEP/RETIRE/DISSOLVE/SPAWN [0, 221, 0, 9, 10] retired 0 | 14s
+parity14  seed 82: right   0.0% wrong  0.0% abstain 100.0% | checkpoints 40 acts FOLLOW/KEEP/RETIRE/DISSOLVE/SPAWN [0, 217, 0, 11, 12] retired 0 | 12s
+parity20  seed 80: right   0.0% wrong  0.0% abstain 100.0% | checkpoints 40 acts FOLLOW/KEEP/RETIRE/DISSOLVE/SPAWN [0, 217, 0, 11, 12] retired 0 | 26s
+parity20  seed 81: right   0.0% wrong  0.0% abstain 100.0% | checkpoints 40 acts FOLLOW/KEEP/RETIRE/DISSOLVE/SPAWN [0, 217, 0, 11, 12] retired 0 | 25s
+parity20  seed 82: right   0.0% wrong  0.0% abstain 100.0% | checkpoints 40 acts FOLLOW/KEEP/RETIRE/DISSOLVE/SPAWN [0, 218, 0, 11, 11] retired 0 | 26s
+mod997    seed 80: right 100.0% wrong  0.0% abstain   0.0% | checkpoints 10 acts FOLLOW/KEEP/RETIRE/DISSOLVE/SPAWN [0, 56, 1, 1, 2] retired 1 | 6s
+mod9973   seed 80: right   0.0% wrong  0.0% abstain 100.0% | checkpoints 20 acts FOLLOW/KEEP/RETIRE/DISSOLVE/SPAWN [0, 107, 0, 6, 7] retired 0 | 637s
+total 759s

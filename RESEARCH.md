@@ -2256,6 +2256,15 @@ The user: "investigate why not on parity". `parity_investigation.py` (fresh seed
   two facts can be subtracted: what they share cancels and a SHORTER fact remains (two strings that differ in one bit and
   in parity say "this bit flips by pi"). Combining facts this way is elimination done by the jar's own cells.
 
+## 62. The lifetime law on the problems one jar could not settle (experiment branch, 2026-10-12)
+
+The user: "now try them with lifetime law". `lifetime_hard_test.py` (each problem streamed in 10 batches through the
+lifetime jar, body v4; predictions before the run), results `lifetime_hard_results.json`. Parity 14 and 20 (3 seeds each)
+and mod 9,973 stayed at 0% (abstained, never wrong); mod 997 stayed at 100%. Jars were born and dissolved ~11 times per
+parity run: a newborn has 2 windows (600 rounds) of grace and then must improve by 1% per window, and these problems are
+slower than that, so the restarts cut them short. The lifetime law solves "too many skills for too few jars" (section 60),
+not "one problem too slow for one jar" (section 61).
+
 ## 50. File map
 
 | path | what |
