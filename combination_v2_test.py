@@ -8,13 +8,15 @@ At most 3,000 rounds or 10 minutes per twin. FRESH seeds 120-122.
   Y1 parity 20 / 30 from 50 n strings     Y2 parity 20 from 40 strings     Y3 digit sum mod 10, 8 digits, 2,000 numbers
   Y4 no harm: parity 14, parity 10, mod 97, mod 997     Y5 random labels (14 bits)     Y7 a protected skill
 Writes combination_v2_results.json."""
-import json, resource, time
+import json, os, resource, time
 import numpy as np
 from combination_jar import RelJar
 from routed import routing_act
 import combination_test as ct
 
-SEEDS = (120, 121, 122)
+SEEDS = tuple(int(x) for x in os.environ.get("SEEDS", "120,121,122").split(","))
+PART = os.environ.get("PART", "all")      # all | core (the per-seed tests) | extra (Y4 parity 10 / mod 97 / mod 997, Y7)
+OUT = os.environ.get("OUT", "combination_v2_results.json")
 
 def twins(data, seed):
     P, W, Pq, Wq, S, wholes = data
@@ -38,15 +40,17 @@ def line(tag, r):
 if __name__ == "__main__":
     t_all = time.time()
     res = []
-    save = lambda: json.dump(res, open("combination_v2_results.json", "w"), indent=1)
+    save = lambda: json.dump(res, open(OUT, "w"), indent=1)
     tests = [("Y1 parity 20", lambda s: ct.parity(20, 1000, s)), ("Y1 parity 30", lambda s: ct.parity(30, 1500, s)),
              ("Y2 parity 20 from 40", lambda s: ct.parity(20, 40, s)), ("Y3 digit sum 8", lambda s: ct.digits(s)),
              ("Y5 random labels 14", lambda s: ct.parity(14, 700, s, True)), ("Y4 parity 14", lambda s: ct.parity(14, 700, s))]
-    for name, mk in tests:
+    for name, mk in (tests if PART in ("all", "core") else []):
         for seed in SEEDS:
             r = twins(mk(seed), seed)
             res.append({"test": name, "seed": seed, **r}); save()
             print(line(f"{name:22s} seed {seed}", r), flush=True)
+    if PART == "core":
+        raise SystemExit(print(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20:.0f} MB, total {time.time() - t_all:.0f}s"))
     for name, mk in (("Y4 parity 10", lambda s: ct.parity(10, 500, s)), ("Y4 mod 97", lambda s: ct.modp(97, s)), ("Y4 mod 997", lambda s: ct.modp(997, s))):
         r = twins(mk(120), 120)
         res.append({"test": name, "seed": 120, **r}); save()
