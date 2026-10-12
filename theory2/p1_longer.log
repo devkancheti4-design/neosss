@@ -1,0 +1,9 @@
+add 0..99, 2000 facts : residual per coordinate median 0.00e+00, max 0.00e+00 | best linear fit k*phi: median 1.000, min 1.000, coords linear (>0.99) 1.00; |phi| of linear coords median 1.6295 | 227s
+add 300 facts, round 3000: stuck coordinates 0.848 (of 256); their residual median 0.178; largest move among stuck 3.14e+00
+add 300 facts, round 20000: stuck coordinates 0.848 (of 256); their residual median 0.178; largest move among stuck 3.14e+00
+add 600 facts, round 3000: stuck coordinates 0.055 (of 256); their residual median 0.345; largest move among stuck 3.13e+00
+add 600 facts, round 20000: stuck coordinates 0.055 (of 256); their residual median 0.345; largest move among stuck 3.13e+00
+add 1000 facts, round 3000: stuck coordinates 0.000 (of 256); their residual median 0.000; largest move among stuck 0.00e+00
+add 1000 facts, round 20000: stuck coordinates 0.000 (of 256); their residual median 0.000; largest move among stuck 0.00e+00
+
+[exited with code 0]

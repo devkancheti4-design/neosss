@@ -25,6 +25,24 @@ Status labels:
 6. **Twins square the error that comes from luck, but not the error that comes from the facts (Thm 10).**
 7. **Never forgetting is a property of the law tables, checked on every word (Thm 9).**
 
+**Part 2 (section V), the open problems:**
+
+8. **Learning from facts has two thresholds.**
+   - The facts decide the answers at a degree of about ln p; no learner can do better.
+   - The jar's move dynamics needs about 1.6 √p (measured for p = 31 to 997).
+   - Addition from 6% fell between them. A single stuck coordinate stalled the cell, the law locked approximate positions, and
+     the errors grew on unseen questions.
+   - Prediction, confirmed: from 2,000 addition facts the jar is 99.4% right, 0% wrong. The √p law also explains the old
+     mod 9,973 failure.
+9. **Combination is elimination over GF(2) on supports, gated by signs (Lemma 13).**
+   - The ±1 limit lost nothing in 110 of 110 exhaustive parity cases.
+   - The limits are v1's length rule (0 of 110) and the room cap. With 100× room, v2 solves 20-bit parity from 40 strings.
+   - The length rules make elimination impossible on 3-term facts (Prop 16). A prediction that combination would rescue mod p
+     FAILED for exactly that reason.
+10. **The robust body's set-aside rule creates false fixed points (Prop 12b).** That is why it hurts clean data.
+11. **At exact solutions a jar never answers what the facts leave open (Prop 15).** The twin guard is needed only against
+    approximate locks.
+
 ---
 
 ## 0. Setting
@@ -330,17 +348,262 @@ randomness. Its power on undecided questions depends on how widely the twins sca
 - Symbols it got mostly wrong (5, 10-16) locked in 2 of 16.
 - So the jar answered where its teacher was mostly right, and abstained elsewhere.
 
-## V. OPEN (next)
+## V. PART 2: the open problems worked out (2026-10-12)
 
-- **P1 Global convergence from a random start.**
-  - Why does MOVE + RESEED reach the characters of ℤ_p from random phases (sections 54-58), and why not addition from 6%?
-    The facts decide addition (Thm 3c), so this is a landscape question: synchronization on a hypergraph, where E may have
-    spurious minima.
-  - Related known results (Kuramoto synchronization on dense graphs) are not proven to apply here.
-- **P2 Completeness of combination.** Which facts of L(F) can ±1-coefficient combination reach within ROOM = 4 × the originals?
-  It does not reach 20-bit parity from 40 strings (Cor 4a), although L decides it.
-- **P3 Robust body.** A full breakdown-point theorem: a stability region around θ\* when every cell has a correct majority,
-  plus the bias from near-miss wrong facts. Also, why it hurts clean learning (section 68: addition 0%).
-- **P4 Twin power.** Quantify how far the twins scatter over Sol, so that the guard's power on undecided questions is a number.
-- **P5 Rates.** The convergence rate is set by the smallest positive eigenvalue of H D⁻¹CᵀC (Thm 5): a spectral gap of the fact
-  hypergraph. Relate it to data size.
+The scripts and logs are in `theory2/`. Each result says whether it is proven, measured, or a conjecture.
+
+### P1. Why the jar learns mod p but not addition from 6%: SOLVED (mechanism, scaling law, a confirmed prediction)
+
+**Theorem 11 (the Fourier form of the move; the inverse theorem). PROVEN for the complete ℤ_p table.**
+
+Write z_a = e^{iθ_a} (one coordinate) and ẑ(ξ) = Σ_a z_a e^{−2πiaξ/p}.
+
+**(a)** The energy is E = p² − F, with
+  F = Re Σ_{a,b} z_a z_b z̄_{a+b} = (1/p) Re Σ_ξ |ẑ(ξ)|² ẑ(ξ).
+
+**(b)** The consensus that MOVE steers cell c to is arg h_c, where h_c = 2 Σ_b z̄_b z_{b+c} + Σ_a z_a z_{c−a}, i.e.
+  ĥ(ξ) = 2|ẑ(ξ)|² + ẑ(ξ)².
+So MOVE is a phase-only power iteration of a quadratic map in Fourier space. A character z = χ_{ξ0} gives ĥ = 3p² δ_{ξ0},
+so it is a fixed point.
+
+**(c) Inverse theorem.** The mean residual r̄ = E/p² satisfies
+  r̄ ≥ 1 − max_ξ |ẑ(ξ)| / p.
+So a low residual forces a strong correlation with one character: max_ξ |(1/p) Σ_a e^{i(θ_a − 2πaξ/p)}| ≥ 1 − r̄.
+
+*Proof.*
+- (a): Σ_{a,b} z_a z_b z̄_{a+b} = Σ_c z̄_c (z∗z)_c = ⟨z∗z, z⟩. By Parseval this is (1/p) Σ_ξ ẑ(ξ)² · conj(ẑ(ξ)).
+- (b): Cell c is a part in the facts (c, b) and (a, c), and the whole in (a, c−a). Its targets are θ_{c+b} − θ_b,
+  θ_{a+c} − θ_a and θ_a + θ_{c−a}. Summing e^{i·target} gives h_c. The autocorrelation has Fourier transform |ẑ|², and the
+  convolution has ẑ².
+- (c): F ≤ (1/p) Σ|ẑ|³ ≤ (1/p) max|ẑ| Σ|ẑ|² = p · max|ẑ|, by Parseval Σ|ẑ|² = p². ∎
+
+**Measured 1: the move dynamics on its own** (no locks, independent coordinates, from random starts; `p1_landscape.py`).
+
+| facts | coordinates reaching an exact solution |
+|---|---|
+| mod 97 from 30p facts | 100% (all at characters) |
+| mod 97, full table | 100% |
+| mod 17 from 145 facts | 100% |
+| addition 0..99 from 600 facts (6%) | 95% |
+| addition from 2,000 facts | 100% |
+| addition, full table | 100% |
+
+The 5% that fail at 600 facts are global wrong states: about 500 of the 600 facts are unsatisfied, and the coordinate is not
+close to any line kφ. They are not slow to converge, they are stuck: at 300 facts, 85% of coordinates are stuck at 3,000
+rounds and still 85% at 20,000; at 600 facts, 5.5% at both; at 1,000 facts, 0% (`p1_longer.py`). Some cells in
+the stuck states flip by half a turn every round, so the states are cycles, not resting points.
+
+**Measured 2: the information limit and the dynamics limit as the facts grow.** Mean degree d = facts per symbol × 3.
+`p1_density.py`, `p1_scaling.py`.
+
+| p | ln p | facts decide ≥ 99% at degree | dynamics exact: 50% of coordinates at degree | 100% at degree | 100% degree / √p |
+|---|---|---|---|---|---|
+| 31 | 3.4 | 4.5 | ≈ 6 | 9 | 1.6 |
+| 97 | 4.6 | 6 | ≈ 7.5 | 15 | 1.5 |
+| 307 | 5.7 | 4.5-6 | ≈ 14.5 | 30 | 1.7 |
+| 997 | 6.9 | not computed (the exact lattice is too slow) | ≈ 30 | 50 | 1.6 |
+
+- The full rows for p = 997: degree 9: 0%, 15: 0%, 24: 9%, 30: 47%, 40: 97%, 50: 100%.
+- The threshold is not caused by the round cap: p = 307 at degree 18 is 75% exact at both 4,000 and 16,000 rounds.
+
+- **The information limit.** The facts decide everything once every symbol is seen and connected, at d ≈ ln p. This is a
+  coverage bound: a symbol in no fact has a free phase, so by Thm 1 every question involving it is undecided. With random
+  facts, a symbol is missed with probability e^{−d}, so d ≳ ln p is NECESSARY for any learner.
+- **The dynamics limit.** The move dynamics needs far more facts: about **1.6 √p** of degree for every coordinate to come
+  out exact. That is degree 9, 15, 30 and 50 for p = 31, 97, 307 and 997. Its growth is √p, not ln p: the log-log slope
+  between p = 97 and 997 is about 0.6. So the gap between what the facts allow and what the dynamics finds GROWS with p,
+  from 2× at p = 31 to more than 7× at p = 997.
+- **This explains an old failure.** mod 9,973 at 30p facts has degree 90, while the law predicts about 1.6 · √9,973 ≈ 160
+  is needed. That is why it was 0% (sections 57-58).
+- **Addition follows the same density law as mod p.** At 600 facts (d ≈ 10) the dynamics is exact in 91% of coordinates; at
+  1,000 facts (d ≈ 16), 100%. So the difficulty is not about addition being an interval rather than a group; it is about
+  data density.
+
+**Measured 3: what goes wrong in the real jar** (`p1_jarcoords.py`, `p1_amplify.py`, addition from 600, seeds 130/131).
+1. One or two of the 16 coordinates are stuck (residual 0.35-0.36). Every other coordinate sits at residual ≈ 0.03, NOT 0.
+   Only 3-5% of the facts fit in all 16 coordinates.
+2. **The cause.** A cell's residual is the MEAN over its m coordinates, so a fully wrong coordinate costs it only 1/m. One
+   stuck coordinate (≈ 0.35/16 = 0.022) keeps the mean below the fit margin 0.05 but stops it from improving. STALLED then
+   fires, and the law LOCKS the cell (LOCK = fits ∧ agree ∧ stalled) at approximate positions in all 16 coordinates.
+3. Locked approximations grow on unseen questions (Thm 7): the phase error is 0.34 rad on training facts and 0.55 rad on
+   unseen ones (1.6×). On mod 97 at 30p it is 0.029 → 0.031 rad (1.0×). So the unseen questions do not land, and the jar
+   abstains.
+
+**Prediction from this mechanism, tested.** Give the real jar (plain twins) addition at a density above the threshold.
+
+| addition facts | degree | right | wrong | time |
+|---|---|---|---|---|
+| 600 | 9 | 0.3% | 0% | |
+| **2,000** | **30** | **99.4%** | **0%** | 2 s |
+
+**P1 answer.**
+- Addition failed in section 68 because 600 facts (degree ≈ 9) are below the dynamics threshold (~15 at this size), even
+  though they are above the information threshold.
+- Then a stuck coordinate stalls the coupled residual, the law locks approximate positions, and the approximation errors
+  grow on unseen questions.
+- mod 97 at 30p has degree 90, far above the threshold.
+
+**Conjecture C1, corrected: the √p law.** I first conjectured d ≈ c · ln p; the data refute it. The measured law is d\* ≈ 1.6 √p.
+
+**Why √p is plausible.** Each fact is a random three-variable linear equation θ_a + θ_b − θ_c = 0 on the circle. The truth is
+a planted solution (a character). For random equations of this kind (planted 3-LIN / 3-XOR, order-3 tensor completion), two
+facts are known:
+- exact algebra (Gaussian elimination) recovers the solution from about n log n equations;
+- local and spectral methods need about n^{3/2} equations (Barak & Moitra 2016; Allen, O'Donnell & Witmer 2015), i.e.
+  degree ≈ √n.
+
+The jar's MOVE is a local method, and it needs degree ≈ √p. **Conjecture C1′:** this is the same threshold. Unproven: those
+results are for noisy or refutation settings and Boolean variables, not this exact dynamics.
+
+**The prediction that followed, and it FAILED** (`p1_combination_rescue.py`). If MOVE is the local method, then combination
+(elimination) should learn mod p below √p. It does not:
+
+| task | structure law only | + combination v1 | + combination v2 |
+|---|---|---|---|
+| mod 97, degree 9 | 0% right | 0% (10 derived facts) | 0.4% (16) |
+| mod 307, degree 12 | 0% | 0% (21) | 0% (24) |
+
+None of them answered anything wrong. One more detail: at mod 97, degree 9, the real jar gets 0% while the move dynamics alone
+reaches the exact solution in 84% of coordinates. The early locking of Measured 3 makes the jar worse than its bare dynamics.
+
+**Proposition 16 (why combination cannot eliminate 3-term facts). PROVEN.**
+- **Statement.** From facts with 3 cells, v1 (shorter than both parents) and v2 (shorter than the longer parent, or no longer
+  than the shorter) can only combine two facts that share TWO symbols with consistent signs.
+- *Proof.* By Lemma 13, the result has |f| + |g| − 2|overlap| = 6 − 2|overlap| cells. It is ≤ 3 only if the overlap is ≥ 2,
+  since an overlap of 1 gives 4 cells. A 2-cell fact meeting a 3-cell fact on one symbol gives 3 cells, which neither rule
+  allows. ∎
+- **Count.** For random facts of ℤ_p at degree d, the pairs sharing two symbols are (a, b, a+b) with (a+b, −b, a) or
+  (a+b, −a, b). Each appears with probability about 2N/p², so there are about 2d²/9 such pairs. They give only facts like
+  θ_b + θ_{−b} = 0. Prediction: 18 at d = 9 and 32 at d = 12. Measured: 10-24 derived facts, the same order, and far too few
+  to eliminate p unknowns.
+- **Conclusion.** The combination law can only do elimination where the original facts are LONG and their differences short
+  (parity, digit sums: sections 63, 69). On group tables it has to pass through longer facts first, and its length rules
+  forbid that.
+
+**So on group tables nothing in the jar spans the range from degree ≈ ln p (the information limit) to ≈ 1.6 √p (the dynamics
+limit).** A law that let a derivation grow temporarily (longer intermediate facts, within a budget) would be the missing piece,
+and exact elimination (`lattice_tools.py`) shows the facts allow it.
+
+### P2. Can ±1 combination reach what the facts imply? Mostly yes; the limits are the length rule and the room
+
+**Lemma 13 (combination is elimination over GF(2), gated by signs). PROVEN.** If f, g ∈ {−1,0,1}^S and r = f + εg (ε = ±1)
+is again in {−1,0,1}^S, then supp r = supp f △ supp g, and on the overlap f_s = −ε g_s. Conversely, a sign-consistent overlap
+always gives a ternary r.
+
+*Proof.* On the overlap f_s + εg_s ∈ {−2, 0, 2}, so it must be 0. Off the overlap, one term is 0. ∎
+
+So the combination law does Gaussian elimination on the SUPPORTS, but only between sign-consistent pairs. An overlap of one
+symbol is always consistent.
+
+**Lemma 14 (patch substitution, parity). PROVEN.**
+- **Setting.** Let x, y be strings, S = {i : x_i ≠ y_i}, and let z agree with x on S. Suppose par z = par x or par x = par y.
+- **Statement.** f_z − (f_x − f_y) = f_{z′}, where z′ is z with y's values on S. This is a correct fact about a new string,
+  and its coefficients stay ±1.
+- **Consequence.** Once two derived strings differ in only bit i, their difference is ±Δ_i.
+
+*Proof.*
+- On S, z's symbol cancels x's and y's symbol remains.
+- Off S, x and y cancel each other.
+- The wholes: if par x = par y they cancel and par z′ = par z. Otherwise W(z) = W(x) cancels and par z′ = par y. ∎
+
+**Conjecture C2 (±1 combination is complete for parity).** If the facts decide n-bit parity, then closing them under
+±1-preserving combination reaches every flip fact Δ_i.
+
+**Evidence: exhaustive closures** (`p2_ternary.py`, random instances with N = n+3 strings that decide parity).
+
+| rule | n = 5 | n = 6 | n = 7 | n = 8 |
+|---|---|---|---|---|
+| any ±1 combination (FULL) | 30/30 | 30/30 | 30/30 | 20/20 |
+| v2's length rule (shorter than the longer parent, or no longer than the shorter) | 30/30 | 23/30 | 30/30 | 20/20 |
+| v1's rule (shorter than both parents) | 0/30 | 0/30 | 0/30 | 0/20 |
+
+- The ±1 restriction itself lost nothing in any instance.
+- v2's length rule can block (7 of 30 at n = 6).
+- v1's rule almost never completes from few strings. That is why v1 stalled at 20 bits.
+- The FULL closure has about 0.8 · 3^n facts. Search without a plan needs room exponential in n.
+
+**The section 69 case, settled** (`p2_closure.py`: 20-bit parity from 40 strings, v2's own rules, structure dynamics off).
+
+| room | flip facts found |
+|---|---|
+| 4× the originals (the law's cap) | 1 of 20 |
+| 20× | 4 of 20 (60 rounds) |
+| **100×** | **20 of 20 in 18 derivation rounds** (3,686 derived facts) |
+
+So v2's abstention there is the ROOM cap. It is not a gap in the law, and not the facts leaving the answers open.
+
+**Design consequence** (not tested in the jar). Room should scale with what elimination needs, not with the number of
+originals. A pivoted partner rule (systematic elimination) would need only room O(N).
+
+### P3. The robust body: when it helps, and why it hurts clean data. PROVEN (fixed points) + measured
+
+**Proposition 12b (fit what you keep: false fixed points). PROVEN.**
+- **Setting.** Let K be a set of more than half the facts, and let θ satisfy every fact in K exactly. Suppose every other fact
+  has residual above its fit margin, and every cell touches a fact of K.
+- **Statement.** Then θ is a fixed point of the robust MOVE, whether θ is the truth or not.
+
+*Proof.*
+- The median fact residual is 0, so a fact is kept iff its residual is within its margin. The kept set is exactly K.
+- Each cell's kept targets all equal its current phase, so nothing moves. ∎
+
+**Proposition 12c (local convergence under a noisy teacher). PROVEN.**
+- **Setting.** Let K\* be the correct facts, a majority, and let θ\* solve them. Let U be the region where every fact of K\* is
+  within its margin, every wrong fact is above its margin, and the median residual is ≤ margin/2.
+- **Statement.** In U the robust MOVE equals the clean MOVE on K\*, so it contracts toward Sol(K\*) by Thm 5.
+
+*Proof.* In U the set-aside threshold is the margin, so the kept set is K\*. ∎
+
+**Measured (`p3_trim.py`, clean addition from 600 facts, 12 jars × 16 coordinates).** Setting facts aside freezes wrong
+states:
+- exact coordinates fall from 94.8% to 62.5%;
+- jars with all 16 coordinates exact fall from 5 of 12 to 0 of 12.
+
+That is Prop 12b at work: while the dynamics is still settling, a majority of facts fits a wrong state, and the rest are set
+aside. This is why the robust body scored 0% on clean addition in section 68. **Rule that follows:** the set-aside rule should
+switch on only once the cells' own fits show conflicting facts, not from the start (not tested).
+
+### P4. How much the twin guard catches. PROVEN (under Haar) + measured
+
+**Proposition 15. PROVEN (if the exact solution is Haar-random with independent coordinates).** For a question the facts do not
+decide, the composition lands on any given whole in all m coordinates with probability:
+- 0, if the image is T;
+- k^−m, if the image is the cyclic group of order k (Thm 1).
+
+So a jar at an exact solution essentially never answers an undecided question. *Proof:* Cor 1b, applied independently in each
+coordinate. ∎
+
+**Measured (`p4_twins.py`, mod 31 / 97 with too few facts, 40 jars from random starts, landing rule only).**
+- On undecided questions, single jars were 0% right and 0% wrong: they never landed.
+- On decided questions they were never wrong.
+- Twins agreeing were never wrong either.
+- The jars reach characters nearly uniformly: the trivial character showed up in 2% of mod-97 coordinates (1/97 = 1%) and 8%
+  of mod-17 coordinates (1/17 = 6%). That is close to the Haar assumption.
+
+**P4 answer.** At exact solutions, the m coordinates and the landing rule already prevent wrong answers to undecided
+questions. The twin guard earns its keep only against approximate, locked states, the "luck" errors of Thm 10 such as v1's 4%.
+Its power there is Thm 10's ε².
+
+### P5. Rates. Measured; the bound holds
+
+The local rate is set by the gap μ, the smallest positive eigenvalue of (ETA/L)·D⁻¹CᵀC (Thm 5). The rounds needed to cut the
+residual by 10⁴ are at most ln(10⁴) / (−2 ln(1 − μ)). On mod 97 (`p5_gap.py`):
+
+| degree d | gap μ | measured rounds | bound |
+|---|---|---|---|
+| 9 | 0.033 | 61 | 136 |
+| 15 | 0.044 | 44 | 102 |
+| 30 | 0.050 | 37 | 89 |
+| 90 | 0.054 | 32 | 83 |
+
+The measured rounds stay under the bound at about 0.4 of it. More facts give a larger gap and faster convergence, and the gap
+saturates at ETA/L scale.
+
+### Still OPEN after part 2
+
+- **C1′:** a proof of the √p dynamics threshold for three-body phase facts, and whether it is the known n^{3/2} threshold.
+- A combination law that lets derivations grow temporarily, to close the ln p to √p gap on group tables.
+- **C2:** a proof that ±1 combination is complete for parity (and beyond parity).
+- A pivoted partner rule with O(N) room.
+- A switch-on rule for the robust body.
+- A per-coordinate fit (a cell fits only if EVERY coordinate fits) plus per-coordinate restarts. P1's mechanism predicts this
+  removes the stuck-coordinate locks.

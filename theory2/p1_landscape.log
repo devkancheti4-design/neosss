@@ -1,0 +1,8 @@
+mod 97, 30p facts     : residual per coordinate median 0.00e+00, max 0.00e+00 | best-character correlation: median 1.000, min 1.000, coords at a character (>0.99) 1.00, trivial character 0.02 | 36s
+mod 97, full table    : residual per coordinate median 0.00e+00, max 0.00e+00 | best-character correlation: median 1.000, min 1.000, coords at a character (>0.99) 1.00, trivial character 0.00 | 165s
+mod 17, 145 facts     : residual per coordinate median 0.00e+00, max 0.00e+00 | best-character correlation: median 1.000, min 1.000, coords at a character (>0.99) 1.00, trivial character 0.08 | 167s
+add 0..99, 600 facts  : residual per coordinate median 0.00e+00, max 3.85e-01 | best linear fit k*phi: median 1.000, min 0.219, coords linear (>0.99) 0.95; |phi| of linear coords median 1.7621 | 184s
+add 0..99, 2000 facts : residual per coordinate median 0.00e+00, max 0.00e+00 | best linear fit k*phi: median 1.000, min 1.000, coords linear (>0.99) 1.00; |phi| of linear coords median 1.6295 | 227s
+add 0..99, full table : residual per coordinate median 0.00e+00, max 0.00e+00 | best linear fit k*phi: median 1.000, min 1.000, coords linear (>0.99) 1.00; |phi| of linear coords median 1.5001 | 432s
+
+[exited with code 0]

@@ -1,0 +1,6 @@
+mod 97 degree 9 (291 facts, 3.1% of the table) structure law only  : right   0.0% wrong  0.0% | locked 9/97 derived 0 rounds 3000 28s
+mod 97 degree 9 (291 facts, 3.1% of the table) + combination v1    : right   0.0% wrong  0.0% | locked 1/97 derived 10 rounds 3000 29s
+mod 97 degree 9 (291 facts, 3.1% of the table) + combination v2    : right   0.4% wrong  0.0% | locked 13/97 derived 16 rounds 3000 23s
+mod 307 degree 12 (1228 facts, 1.3% of the table) structure law only  : right   0.0% wrong  0.0% | locked 0/307 derived 0 rounds 3000 66s
+mod 307 degree 12 (1228 facts, 1.3% of the table) + combination v1    : right   0.0% wrong  0.0% | locked 0/307 derived 21 rounds 3000 30s
+mod 307 degree 12 (1228 facts, 1.3% of the table) + combination v2    : right   0.0% wrong  0.0% | locked 0/307 derived 24 rounds 3000 41s

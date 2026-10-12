@@ -1,0 +1,2 @@
+add 600    trim=False: coordinates exact  94.8% | jars with ALL 16 coordinates exact 5 of 12
+add 600    trim=True : coordinates exact  62.5% | jars with ALL 16 coordinates exact 0 of 12

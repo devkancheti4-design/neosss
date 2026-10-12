@@ -1,0 +1,11 @@
+p= 307 ln p= 5.7 degree 12.0 (N=  1228) | dynamics exact  18.8% | 33s
+p= 307 ln p= 5.7 degree 15.0 (N=  1535) | dynamics exact  56.2% | 37s
+p= 307 ln p= 5.7 degree 18.0 (N=  1842) | dynamics exact  75.0% | 38s
+p= 307 ln p= 5.7 degree 24.0 (N=  2456) | dynamics exact  96.9% | 45s
+p= 307 ln p= 5.7 degree 30.0 (N=  3070) | dynamics exact 100.0% | 57s
+p= 307 ln p= 5.7 degree 40.0 (N=  4093) | dynamics exact 100.0% | 67s
+p= 997 ln p= 6.9 degree  9.0 (N=  2991) | dynamics exact   0.0% | 81s
+p= 997 ln p= 6.9 degree 15.0 (N=  4985) | dynamics exact   0.0% | 113s
+p= 997 ln p= 6.9 degree 24.0 (N=  7976) | dynamics exact   9.4% | 128s
+p= 997 ln p= 6.9 degree 30.0 (N=  9970) | dynamics exact  46.9% | 184s
+p= 997 ln p= 6.9 degree 40.0 (N= 13293) | dynamics exact  96.9% | 156s

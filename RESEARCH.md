@@ -2511,6 +2511,53 @@ The user: "start the theoretical math now". The full statements and proofs are i
 - P4: the twins' power on undecided questions;
 - P5: rates from the spectral gap.
 
+## 71. THEORY, part 2: the open problems worked out (experiment branch, 2026-10-12)
+
+The user: "do the theoretical math yourself and figure out the open-ended math in jars". The write-up is `THEORY.md`
+section V; the scripts and logs are in `theory2/`.
+
+**P1, solved: why addition from 6% failed.**
+- Two thresholds:
+  - the facts decide at a degree of about ln p;
+  - the move dynamics needs about 1.6 √p (degree 9 / 15 / 30 / 50 for p = 31 / 97 / 307 / 997; not a round-cap artifact).
+- Below the dynamics threshold, coordinates get stuck in wrong global states (cycles), and these persist for 20,000 rounds.
+- In the real jar:
+  - a stuck coordinate stalls the residual, which is the mean over 16 coordinates;
+  - LOCK (fits ∧ agree ∧ stalled) then freezes approximate positions;
+  - the errors grow on unseen questions (0.34 → 0.55 rad).
+- Prediction, confirmed: addition from 2,000 facts gives 99.4% right, 0% wrong, in 2 s (600 facts: 0.3%).
+- The √p law explains the mod 9,973 failure: degree 90 against about 160 needed.
+- Proven: the Fourier form of MOVE and an inverse theorem for the complete ℤ_p table.
+- C1 (ln p) was refuted and replaced by C1′ (√p, possibly the known n^{3/2} threshold for random order-3 problems).
+
+**P2.**
+- Proven:
+  - Lemma 13: combination is GF(2) elimination on supports, allowed only when the overlap's signs are consistent;
+  - Lemma 14: patch substitution for parity.
+- Exhaustive tests (n = 5-8, 110 instances): any ±1 combination 110/110; v2's length rule 103/110; v1's 0/110.
+- 20-bit parity from 40 strings with v2's own rules: room 4× finds 1 of 20 flip facts, 100× finds all 20 in 18 rounds. So the
+  section 69 abstention was the room cap.
+- **A prediction FAILED:** combination does not rescue mod p below √p (0-0.4%). Prop 16 (proven): from 3-cell facts, the
+  length rules only allow pairs sharing two symbols, about 2d²/9 of them, so no elimination is possible.
+
+**P3.**
+- Proven:
+  - Prop 12b: any state that fits a majority of the facts is a fixed point of the robust body;
+  - Prop 12c: local convergence under a correct majority.
+- Measured on clean addition: setting facts aside cuts exact coordinates from 94.8% to 62.5% and full jars from 5 of 12 to 0.
+
+**P4.**
+- Proposition 15: at a Haar-random exact solution, an undecided question lands with probability 0 or k^-m.
+- Measured: jars never answered undecided questions (0% right, 0% wrong), so the twins matter only against approximate locks.
+
+**P5.** The bound on rounds holds: measured 32-61 rounds against bounds of 83-136, and the gap grows with density.
+
+**Open:**
+- proofs of C1′ and C2;
+- a combination law that lets derivations grow temporarily (to close the ln p to √p gap);
+- per-coordinate FITS and restarts;
+- a switch-on rule for the robust body.
+
 ## 50. File map
 
 | path | what |
@@ -2538,6 +2585,7 @@ The user: "start the theoretical math now". The full statements and proofs are i
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| theory2/ (p1_*, p2_*, p3_*, p4_*, p5_* scripts and logs), lattice_tools.py | theory, part 2 (section 71) |
 | THEORY.md, theory_checks.py, theory_checks.json, logs/theory_checks.log | theory, part 1 (section 70) |
 | prompts/combination_law_v2_prompt.md, dotlaw/originals/combination2.c, combination_v2_test.py, stream_v2_run.py, PREDICTIONS_combination2.md, combination_v2_results_*.json, stream_v2_results_s120.json, logs/comb2_*.log | combination law v2 (section 69) |
 | teacher_pool.py, teacher_pool.json, teaching_test.py, PREDICTIONS_teaching.md, teaching_results.json, teaching_dev.json, logs/teaching_*.log | machine teaching (section 68) |

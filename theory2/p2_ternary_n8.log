@@ -1,0 +1,3 @@
+n=8 N=11 (facts decide all), rule FULL: instances reaching ALL 8 flip facts: 20/20 | mean flips 8.0 | closure size median 5176 (capped: 0)
+n=8 N=11 (facts decide all), rule V2: instances reaching ALL 8 flip facts: 20/20 | mean flips 8.0 | closure size median 1091 (capped: 0)
+n=8 N=11 (facts decide all), rule V1: instances reaching ALL 8 flip facts: 0/20 | mean flips 1.3 | closure size median 52 (capped: 0)
