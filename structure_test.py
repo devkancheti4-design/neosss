@@ -18,6 +18,11 @@ BODY VERSION 2 (VERSION=2; the law is unchanged; the user: "fix parity and test 
   MOVE steps 0.5 / (cells in a fact) of the way (version 1: 0.5): the 11 cells of a parity fact corrected the same error
   at once and overshot ~5x; STUCK = no new best mean residual for 5 rounds (version 1: not fallen for 5 rounds in a row,
   which an oscillating cell never met); at most 1,000 rounds (smaller steps need more). Writes structure_results_v2.json.
+BODY VERSION 3 (VERSION=3; the law unchanged): as version 2, and FITS's tolerance grows with the cells in a fact,
+  0.05 x (cells in the fact) / 3 (0.05 for a + b; 0.183 for 10-bit parity): each cell's phase error adds into the
+  composition, so equal precision per cell gives a residual in proportion to the cells. Found on seeds 0-4 after
+  version 2 (parity structure on 7-11 of 16 coordinates, residual flat at 0.048-0.055 against 0.05); judged on FRESH
+  seeds 5-9 (SEEDS=5). Writes structure_results_v3.json.
   T1 a + b mod 97: learn a random half of the 9,409 facts, answer the other half
   T2 10-bit parity: learn a random half of the 1,024 strings, answer the other half
   T3 a + b mod 97 from 20% of the table
@@ -37,7 +42,8 @@ from structure_law import FOLLOW, HOLD, LOCK, MOVE, RESEED, TABLE
 
 M, ETA, TOL_FIT, TOL_AGREE, TOL_IMPROVE, STUCK_ROUNDS, MAX_ROUNDS, LAND = 16, 0.5, 0.05, 0.9, 0.01, 5, 200, 0.9
 VERSION = int(os.environ.get("VERSION", 1))
-if VERSION == 2:
+SEED0 = int(os.environ.get("SEEDS", 0))
+if VERSION >= 2:
     MAX_ROUNDS = 1000
 TAU = 2 * np.pi
 CLAIM = 2
@@ -83,10 +89,10 @@ class Jar:
             res = rs / np.maximum(occ, 1)
             self.ops += self.S * M * 6
             involved = occ >= 2
-            fits = involved & (res <= TOL_FIT)
+            fits = involved & (res <= (TOL_FIT * (p + 1) / 3 if VERSION >= 3 else TOL_FIT))
             agree = involved & (agreement >= TOL_AGREE)
             improving = involved & ~np.isnan(self.prev) & (self.prev - res >= TOL_IMPROVE)
-            if VERSION == 2:
+            if VERSION >= 2:
                 fell = res < self.best - 1e-9                                  # a new best
                 self.best = np.minimum(self.best, res)
             else:
@@ -99,7 +105,7 @@ class Jar:
             act = np.array(TABLE)[bits]
             self.acts += np.bincount(act, minlength=5)
             mv, rsd, lk = act == MOVE, act == RESEED, act == LOCK
-            eta = ETA / (p + 1) if VERSION == 2 else ETA                      # version 2: shared by the fact's cells
+            eta = ETA / (p + 1) if VERSION >= 2 else ETA                      # version 2: shared by the fact's cells
             self.theta = np.where(mv[:, None], (th + eta * wrap(consensus - th)) % TAU, th)
             n = int(rsd.sum())
             if n:
@@ -218,28 +224,28 @@ def t_forget(seed):
 if __name__ == "__main__":
     t_all = time.time()
     res = {"T1": [], "T2": [], "T3": [], "T4_random": [], "T4_unseen": [], "T5": []}
-    for s in range(5):
+    for s in range(SEED0, SEED0 + 5):
         J, r1 = t_modadd(s, 0.5)
         res["T1"].append(r1)
         print(f"T1 seed {s}: right {100 * r1['right']:5.1f}% wrong {100 * r1['wrong']:5.1f}% abstain {100 * r1['abstained']:5.1f}%  "
               f"locked {100 * r1['locked']:5.1f}%  rounds {r1['rounds']}  reseeds {r1['reseeds']}  {r1['seconds']:.1f}s", flush=True)
-    for s in range(5):
+    for s in range(SEED0, SEED0 + 5):
         r = t_parity(s)
         res["T2"].append(r)
         print(f"T2 seed {s}: right {100 * r['right']:5.1f}% wrong {100 * r['wrong']:5.1f}% abstain {100 * r['abstained']:5.1f}%  "
               f"locked {100 * r['locked']:5.1f}%  rounds {r['rounds']}  reseeds {r['reseeds']}", flush=True)
-    for s in range(5):
+    for s in range(SEED0, SEED0 + 5):
         _, r = t_modadd(s, 0.2)
         res["T3"].append(r)
         print(f"T3 seed {s}: right {100 * r['right']:5.1f}% wrong {100 * r['wrong']:5.1f}% abstain {100 * r['abstained']:5.1f}%  locked {100 * r['locked']:5.1f}%", flush=True)
-    for s in range(5):
+    for s in range(SEED0, SEED0 + 5):
         _, r = t_modadd(s, 0.5, random_wholes=True)
         res["T4_random"].append(r)
         u = t_unseen(s)
         res["T4_unseen"].append(u)
         print(f"T4 seed {s}: random wholes: locked {100 * r['locked']:5.1f}%  answered {100 * (1 - r['abstained']):5.1f}% "
               f"(wrong {100 * r['wrong']:5.1f}%) | unseen symbol: abstain {100 * u['abstained']:5.1f}% wrong {100 * u['wrong']:5.1f}%", flush=True)
-    for s in range(5):
+    for s in range(SEED0, SEED0 + 5):
         r = t_forget(s)
         res["T5"].append(r)
         print(f"T5 seed {s}: skill 1 {100 * r['skill1_before']['right']:5.1f}% -> {100 * r['skill1_after']['right']:5.1f}%  positions unchanged "
@@ -247,5 +253,5 @@ if __name__ == "__main__":
     t1 = res["T1"]
     print(f"T6 T1 cost: {np.mean([r['ops'] for r in t1]):.3g} operations (MLP 4.7e12 multiply-adds), "
           f"{np.mean([r['seconds'] for r in t1]):.1f} s, {np.mean([r['bytes'] for r in t1]) / 1024:.1f} KB")
-    json.dump(res, open("structure_results.json" if VERSION == 1 else "structure_results_v2.json", "w"), indent=1)
+    json.dump(res, open("structure_results.json" if VERSION == 1 else f"structure_results_v{VERSION}{'_s' + str(SEED0) if SEED0 else ''}.json", "w"), indent=1)
     print(f"total {time.time() - t_all:.0f}s")

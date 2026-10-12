@@ -43,3 +43,18 @@ at most 1,000 rounds. Same tests, same seeds.
 | T1 / T3 mod 97 | still >= 90% on at least 4 of 5 seeds, more rounds than version 1 (about 3x smaller steps) |
 | T1 seed 0 | its 7 unlocked cells now reseed or settle: >= 90% |
 | T4, T5, T6 | unchanged: nothing locks without structure; skill 1 bit for bit; cost under 1/1,000 of the MLP |
+
+## Body version 2 results (structure_results_v2.json)
+T1 99.7 / 100 / 94.9 / 100 / 100% right, 0% wrong (5 of 5 >= 90%: right; seed 0 fixed: right); T3 99.6 / 85.8 / 90.7 /
+93.3 / 93.4% (lower than version 1); T2 parity 0 / 0 / 40.8 / 79.5 / 0% right, 0% wrong (WRONG: predicted >= 90% on 3).
+Diagnosis: parity's structure WAS found on every seed (7-11 of 16 coordinates where every bit flips by exactly pi); the
+mean residual fell from 1.0 to 0.048-0.055 and stayed there, against FITS <= 0.05, so few cells locked. T4-T6 as before.
+
+# Body version 3: predictions, written before its run (judged on FRESH seeds 5-9; also run on 0-4)
+Change: FITS tolerance 0.05 x (cells in a fact) / 3. 
+| test | prediction (seeds 5-9) |
+|---|---|
+| T2 parity | >= 90% right, <= 2% wrong on at least 4 of 5 seeds |
+| T1 / T3 mod 97 | as version 2 (tolerance unchanged for 3-cell facts) |
+| T4 random wholes | still nothing locks (their residual stays near 1) |
+| T5, T6 | unchanged |
