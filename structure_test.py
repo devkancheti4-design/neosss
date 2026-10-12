@@ -28,6 +28,11 @@ BODY VERSION 4 (VERSION=4; the law unchanged): as version 3, and AGREE's margin 
   relies on (FITS => AGREE): parity cells fitted the looser tolerance with agreement under 0.9, the law answered the word
   it calls unreachable (S4b, HOLD), and every cell waited. Agreement is about 1 - residual for centred errors, so scaling
   both margins together keeps FITS => AGREE for any fact size. Found on seeds 5-9; judged on FRESH seeds 10-14.
+BODY VERSION 5 (VERSION=5; the law unchanged): as version 4, and the answer's landing margin scales the same way, mean
+  cosine >= 1 - 0.1 x (cells in the question + its whole) / 3 (0.9 for a + b, as before; 0.633 for parity). Version 4
+  locked parity's cells but abstained on 92-99%: on seeds 10-11 the closest whole was right on 100% of held-out strings at
+  cosine ~0.77 (the other whole ~0.17), under the fixed 0.9. Found on seeds 10-11; judged on FRESH seeds 15-19.
+  All three margins (FITS, AGREE, LANDS) now follow one rule: equal precision per cell.
   T1 a + b mod 97: learn a random half of the 9,409 facts, answer the other half
   T2 10-bit parity: learn a random half of the 1,024 strings, answer the other half
   T3 a + b mod 97 from 20% of the table
@@ -128,6 +133,7 @@ class Jar:
     def answer(self, P, wholes):
         """Answers for queries (Q, p); -1 = abstain. wholes: the symbols that can be answers."""
         out = np.full(len(P), -1)
+        land_at = 1 - (1 - LAND) * (P.shape[1] + 1) / 3 if VERSION >= 5 else LAND
         ok = self.locked[P].all(1)
         if ok.any():
             comp = self.theta[P[ok]].sum(1)                                # (q, M)
@@ -135,7 +141,7 @@ class Jar:
             cos = np.cos(comp[:, None, :] - Wt[None, :, :]).mean(2)        # (q, w)
             self.ops += int(ok.sum()) * len(wholes) * M * 2
             best = cos.argmax(1)
-            land = cos[np.arange(len(best)), best] >= LAND
+            land = cos[np.arange(len(best)), best] >= land_at
             out[np.flatnonzero(ok)[land]] = np.asarray(wholes)[best[land]]
         return out
 

@@ -71,3 +71,15 @@ Change: AGREE >= 1 - 0.1 x (cells in a fact) / 3 (unchanged 0.9 for a + b; 0.633
 | T2 parity | >= 90% right, <= 2% wrong on at least 3 of 5 seeds |
 | T1 / T3 | as versions 2-3 (both margins unchanged for 3-cell facts) |
 | T4 | nothing locks on random wholes |
+
+## Body version 4 results (fresh seeds 10-14, structure_results_v4_s10.json)
+T1 97.1-100%, T3 91.5-99.9%, T4-T6 as before; T2 parity: 91-100% of cells LOCKED, but 92-99% abstained, 0.6-7.6% right,
+0% wrong (WRONG: predicted >= 90% on 3). On seeds 10-11 the closest whole was right on 100% of held-out strings, at mean
+cosine ~0.77 (other whole ~0.17), under the fixed landing margin 0.9.
+
+# Body version 5: predictions, written before its run (judged on FRESH seeds 15-19)
+Change: LANDS at mean cosine >= 1 - 0.1 x (cells in the question + its whole) / 3 (0.9 for a + b; 0.633 for parity).
+| test | prediction (seeds 15-19) |
+|---|---|
+| T2 parity | >= 90% right, <= 2% wrong on at least 4 of 5 seeds |
+| T1 / T3 / T4 / T5 / T6 | as version 4 (margins unchanged for 3-cell facts; random wholes still lock nothing) |
