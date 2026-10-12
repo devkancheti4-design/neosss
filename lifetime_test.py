@@ -61,7 +61,7 @@ class SmallJar:
     def __init__(self, P, W, seed, born):
         self.sym = np.unique(np.concatenate([P.ravel(), W]))
         self.J = s3.Jar(len(self.sym), 16, seed)
-        self.P = np.zeros((0, 2), int); self.W = np.zeros(0, int)
+        self.P = np.zeros((0, P.shape[1]), int); self.W = np.zeros(0, int)
         self.born, self.res_prev = born, None
         self.add(P, W)
 
@@ -80,7 +80,7 @@ class SmallJar:
         J.reseeds, J.reopens = grow(J.reseeds, 0)[order], grow(J.reopens, 0)[order]
         self.sym = self.sym[order]
         J.S = len(self.sym)
-        self.P = np.zeros((0, 2), int); self.W = np.zeros(0, int)
+        self.P = np.zeros((0, P_g.shape[1]), int); self.W = np.zeros(0, int)
         self.add(P_g, W_g)
 
     def local(self, x):
@@ -119,9 +119,10 @@ def largest_group(P, W):
         while parent[a] != a:
             parent[a] = parent[parent[a]]; a = parent[a]
         return a
-    for (a, b), c in zip(P, W):
-        ra, rb, rc = find(idx[a]), find(idx[b]), find(idx[c])
-        parent[rb] = ra; parent[rc] = ra
+    for parts, c in zip(P, W):
+        r0 = find(idx[c])
+        for a in parts:
+            parent[find(idx[a])] = r0
     roots = np.array([find(idx[a]) for a in P[:, 0]])
     vals, counts = np.unique(roots, return_counts=True)
     return np.flatnonzero(roots == vals[np.argmax(counts)])
@@ -131,7 +132,7 @@ def ask(P, owner, slots, archive):
     """Each question goes to the jar that owns ALL its symbols (living or archived); otherwise it is abstained."""
     out = np.full(len(P), -1)
     o0 = owner[P[:, 0]]
-    same = (owner[P[:, 1]] == o0) & (o0 >= 0)
+    same = (owner[P] == o0[:, None]).all(1) & (o0 >= 0)
     for o in np.unique(o0[same]):
         jar = slots[o] if o < 100 else archive[o - 100][0]
         if jar is None:
@@ -141,8 +142,15 @@ def ask(P, owner, slots, archive):
     return out
 
 
-def run(seed, use_law):
-    sk, n_sym = skills(seed)
+def run(seed, use_law, sk_override=None, batch=None, rounds=None, extra=None):
+    global BATCH, ROUNDS, EXTRA
+    if batch:
+        BATCH = batch
+    if rounds:
+        ROUNDS = rounds
+    if extra is not None:
+        EXTRA = extra
+    sk, n_sym = sk_override if sk_override else skills(seed)
     stream_P = np.concatenate([s["P"][: s["n_tr"]] for s in sk]); stream_W = np.concatenate([s["W"][: s["n_tr"]] for s in sk])
     first_batch = {}
     pos = 0
@@ -152,19 +160,19 @@ def run(seed, use_law):
     slots = [None] * K
     archive = []                                        # (jar, theta snapshot at retirement)
     owner = np.full(n_sym, -1)                          # symbol -> slot (0..K-1) or archive (100 + index) or -1
-    pool_P, pool_W = np.zeros((0, 2), int), np.zeros(0, int)
+    pool_P, pool_W = np.zeros((0, stream_P.shape[1]), int), np.zeros(0, int)
     log, acts_count = [], np.zeros(5, int)
     reach90 = {i: None for i in range(len(sk))}
     max_living, spawns_without_novel, used_dissolved = 0, 0, 0
     t0 = time.time()
     total = len(batches) + EXTRA
     for b in range(total):
-        P, W = batches[b] if b < len(batches) else (np.zeros((0, 2), int), np.zeros(0, int))
+        P, W = batches[b] if b < len(batches) else (np.zeros((0, stream_P.shape[1]), int), np.zeros(0, int))
         if b >= len(batches) and all(s is None for s in slots) and not len(pool_W):
             break
         window = {k: [] for k in range(K)}
         for f in range(len(W)):
-            syms = np.array([P[f, 0], P[f, 1], W[f]])
+            syms = np.concatenate([P[f], [W[f]]])
             o = set(owner[syms].tolist())
             known = o - {-1}
             if BODY >= 3 and len(known) == 1 and next(iter(known)) < 100 and -1 in o:
