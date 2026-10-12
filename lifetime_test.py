@@ -27,6 +27,9 @@ import time
 import numpy as np
 
 import structure3_test as s3
+from combination_jar import RelJar
+import os as _os
+ENGINE = _os.environ.get("ENGINE", "v3")       # "rel": each small jar is the combining jar (structure v3 + combination law)
 from lifetime_law import DISSOLVE, KEEP, RETIRE, SPAWN, TABLE as LT
 from routed import routing_act
 
@@ -60,7 +63,7 @@ def skills(seed):
 class SmallJar:
     def __init__(self, P, W, seed, born):
         self.sym = np.unique(np.concatenate([P.ravel(), W]))
-        self.J = s3.Jar(len(self.sym), 16, seed)
+        self.J = (RelJar if ENGINE == "rel" else s3.Jar)(len(self.sym), 16, seed)
         self.P = np.zeros((0, P.shape[1]), int); self.W = np.zeros(0, int)
         self.born, self.res_prev = born, None
         self.add(P, W)
@@ -80,6 +83,8 @@ class SmallJar:
         J.reseeds, J.reopens = grow(J.reseeds, 0)[order], grow(J.reopens, 0)[order]
         self.sym = self.sym[order]
         J.S = len(self.sym)
+        if hasattr(J, "clear_derived"):
+            J.clear_derived()                     # derived facts were in the old symbol order: they are derived again
         self.P = np.zeros((0, P_g.shape[1]), int); self.W = np.zeros(0, int)
         self.add(P_g, W_g)
 

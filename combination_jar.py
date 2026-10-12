@@ -1,0 +1,256 @@
+"""THE COMBINING JAR: the structure law v3 over RELATIONS, with derivation rounds under THE COMBINATION LAW
+(prompt: prompts/combination_law_prompt.md; the law: dotlaw/originals/combination.c, port combination_law.py).
+
+A FACT CELL is a relation: symbols with coefficients (an original fact "parts compose to a whole" has +1 for every part
+and -1 for the whole), exact when sum c_s theta_s = 0 (mod 2 pi). The structure law v3 body (as structure3_test.py) runs
+on every fact cell, original or derived: the target of symbol s in a fact is theta_s - c_s * (the fact's sum), the
+consensus is their circular mean, and FITS / AGREE / STALLED / OUTLIER / BLAMED and the acts are exactly v3's.
+Every 25 consolidation rounds, a DERIVATION ROUND: every fact cell f that is not flagged is paired with the fact cell
+sharing the most symbols (ties: lowest index; flagged ones excluded), the combination r = f - g or f + g is the one that
+cancels more symbols among those whose coefficients all stay in {-1, +1} (ties: f - g; if neither stays, there is no
+combination: CANCELS = 0), and THE COMBINATION LAW decides from the byte FACT | PARTNER | CANCELS | SHORTER | NOVEL |
+CONFLICT | ROOM | PROTECTED: DERIVE stores r as a new derived fact cell; FLAG marks f and g CONFLICTING (never combined
+again, and no symbol of a flagged fact may LOCK: its FITS is read as 0). Derived facts are capped at 4 x the originals.
+ANSWER symbols = wholes of original facts. CONFLICT = r holds exactly two answer symbols with opposite coefficients and
+nothing else ("two different answers are the same").
+Answering: as the flat jar (every part LOCKED, the composition lands on a LOCKED whole at 1 - 0.1 n / 3).
+"""
+import time
+
+import numpy as np
+import scipy.sparse as sp
+
+from combination_law import DERIVE, FLAG, TABLE as CT
+from structure_law import LOCK, MOVE, REOPEN, RESEED, TABLE3
+
+ETA, TAU = 0.5, 2 * np.pi
+
+
+def wrap(a):
+    return (a + np.pi) % TAU - np.pi
+
+
+def key_of(rel):
+    """Canonical key of a relation {sym: coef}; a relation and its negation share one key."""
+    items = sorted(rel.items())
+    if items and items[0][1] < 0:
+        items = [(s, -c) for s, c in items]
+    return tuple(items)
+
+
+class RelJar:
+    def __init__(self, S, m, seed, use_combination=True, derive_every=25):
+        self.rng = np.random.default_rng(seed)
+        self.S, self.m = S, m
+        self.theta = self.rng.uniform(0, TAU, (S, m)).astype(np.float32)
+        self.locked = np.zeros(S, bool); self.protected = np.zeros(S, bool)
+        self.reseeds = np.zeros(S, int); self.reopens = np.zeros(S, int)
+        self.acts = np.zeros(6, int); self.ops = 0; self.reseed_share = []
+        self.use_comb, self.derive_every = use_combination, derive_every
+        self.comb_acts = np.zeros(4, int)
+        self.clear_derived()
+
+    def clear_derived(self):
+        self.derived = []                      # list of {sym: coef} (local symbols)
+        self.flagged = set()                   # keys of flagged facts
+
+    # ---------- facts ----------
+    def originals(self, P, W):
+        rels = []
+        for parts, w in zip(P, W):
+            r = {}
+            for s in parts:
+                r[int(s)] = r.get(int(s), 0) + 1
+            r[int(w)] = r.get(int(w), 0) - 1
+            rels.append({s: c for s, c in r.items() if c != 0})
+        return rels
+
+    @staticmethod
+    def grouped(rels):
+        """Relations grouped by length: [(sym (F, L), coef (F, L))]."""
+        by = {}
+        for r in rels:
+            if r:
+                by.setdefault(len(r), []).append(r)
+        out = []
+        for L, rs in by.items():
+            out.append((np.array([list(r.keys()) for r in rs]), np.array([list(r.values()) for r in rs], np.float32)))
+        return out
+
+    # ---------- the structure law v3 over relations ----------
+    def round(self, groups, flagged_sym, hist, ghist, rnd):
+        S, m = self.S, self.m
+        th = self.theta
+        C = np.zeros((S, m), np.float32); Sn = np.zeros((S, m), np.float32)
+        rs = np.zeros(S); occ = np.zeros(S); nsum = np.zeros(S)
+        allr = []
+        fact_inc = []                                                         # (S, F) per group: symbol in fact
+        for sym, coef in groups:
+            F_, L = sym.shape
+            comp = (coef[:, :, None] * th[sym]).sum(1)                       # (F, m)
+            r = 1 - np.cos(comp).mean(1)
+            allr.append(r)
+            fact_inc.append(sp.csr_matrix((np.ones(F_ * L, np.float32), (sym.ravel(), np.repeat(np.arange(F_), L))), shape=(S, F_)))
+            for j in range(L):
+                inc = sp.csr_matrix((np.ones(F_, np.float32), (sym[:, j], np.arange(F_))), shape=(S, F_))
+                t = th[sym[:, j]] - coef[:, j, None] * comp
+                C += inc @ np.cos(t); Sn += inc @ np.sin(t)
+                rs += inc @ r
+                c = np.bincount(sym[:, j], minlength=S)
+                occ += c; nsum += c * L
+            self.ops += F_ * L * m * 6
+        n_cell = np.where(occ > 0, nsum / np.maximum(occ, 1), 3)
+        tol_fit, tol_agree = 0.05 * n_cell / 3, 1 - 0.1 * n_cell / 3
+        consensus = np.arctan2(Sn, C)
+        agreement = (np.sqrt(C ** 2 + Sn ** 2) / np.maximum(occ, 1)[:, None]).mean(1)
+        res = (rs / np.maximum(occ, 1)).astype(np.float32)
+        g = float(np.concatenate(allr).mean()) if allr else 0.0
+        ghist.append(g)
+        Wp = 5
+        for k in range(1, min(200, len(ghist) - 1) + 1):
+            if ghist[-1 - k] >= g / 0.9:
+                Wp = max(5, k); break
+        else:
+            if len(ghist) > 200 and ghist[-201] < g / 0.9:
+                Wp = 200
+        hist[:, rnd % 201] = res
+        old = hist[:, (rnd - Wp) % 201] if rnd >= Wp else np.full(S, np.nan, np.float32)
+        active = occ >= 2
+        stalled = active & ~np.isnan(old) & ((old - res) < 0.01 * np.maximum(old, tol_fit))
+        fits = active & (res <= tol_fit) & ~flagged_sym                      # a flagged symbol never fits (never locks)
+        agree = active & (agreement >= tol_agree)
+        free = active & ~self.locked & ~self.protected
+        need = np.flatnonzero(free & ~fits & stalled)
+        outlier = np.zeros(S, bool); blamed = np.zeros(S, bool)
+        if len(need):
+            A = sp.hstack(fact_inc).tocsr()
+            AT = A.T.tocsr()
+            ok = self.locked & ~self.protected & (self.reopens < 2)
+            for s in need:
+                facts = A[s].indices
+                ps = np.unique(AT[facts].indices) if len(facts) else np.array([], int)
+                ps = ps[ps != s]
+                if not len(ps):
+                    continue
+                if agree[s]:
+                    q = ps[ok[ps]]
+                    if len(q):
+                        blamed[q[np.argmax(res[q])]] = True
+                elif res[s] >= 2 * np.median(res[ps]) and res[s] > tol_fit[s]:
+                    outlier[s] = True
+        bits = (active.astype(int) | (outlier.astype(int) << 1) | (fits.astype(int) << 2) | (agree.astype(int) << 3)
+                | (blamed.astype(int) << 4) | (stalled.astype(int) << 5) | (self.locked.astype(int) << 6)
+                | (self.protected.astype(int) << 7))
+        act = np.array(TABLE3)[bits]
+        self.acts += np.bincount(act, minlength=6)
+        mv, rsd, lk, ro = act == MOVE, act == RESEED, act == LOCK, act == REOPEN
+        step = (ETA / np.maximum(n_cell, 1))[:, None]
+        self.theta = np.where(mv[:, None], (th + step * wrap(consensus - th)) % TAU, th).astype(np.float32)
+        k = int(rsd.sum())
+        if k:
+            self.theta[rsd] = self.rng.uniform(0, TAU, (k, m)).astype(np.float32); self.reseeds[rsd] += 1
+        self.reseed_share.append(k / max(int(active.sum()), 1))
+        self.locked |= lk
+        self.locked[ro] = False; self.reopens[ro] += 1
+        hist[rsd | ro] = np.nan
+        return bool(mv.any() or rsd.any() or lk.any() or ro.any())
+
+    # ---------- THE COMBINATION LAW ----------
+    def derive(self, origs, answers):
+        facts = origs + self.derived
+        keys = [key_of(r) for r in facts]
+        held = set(keys)
+        usable = [i for i, k in enumerate(keys) if k not in self.flagged and all(abs(c) == 1 for c in facts[i].values())]
+        if len(usable) < 2:
+            return 0
+        idx = {s: j for j, s in enumerate(sorted({s for i in usable for s in facts[i]}))}
+        rows, cols = [], []
+        for a, i in enumerate(usable):
+            for s in facts[i]:
+                rows.append(a); cols.append(idx[s])
+        A = sp.csr_matrix((np.ones(len(rows), np.float32), (rows, cols)), shape=(len(usable), len(idx)))
+        partner = np.full(len(usable), -1); overlap = np.zeros(len(usable))
+        for c0 in range(0, len(usable), 1000):
+            O = (A[c0:c0 + 1000] @ A.T).toarray()
+            O[np.arange(O.shape[0]), np.arange(c0, c0 + O.shape[0])] = -1
+            partner[c0:c0 + O.shape[0]] = O.argmax(1)
+            overlap[c0:c0 + O.shape[0]] = O.max(1)
+        room = len(self.derived) < 4 * len(origs)
+        new, flags = {}, set()
+        for a, i in enumerate(usable):
+            f = facts[i]
+            has_partner = overlap[a] >= 1
+            cancels = shorter = novel = conflict = False
+            r = None
+            prot = False
+            if has_partner:
+                g = facts[usable[partner[a]]]
+                prot = any(self.protected[s] for s in f) or any(self.protected[s] for s in g)
+                best = None
+                for sign in (-1, 1):                                        # f - g first (ties: f - g)
+                    rr = dict(f)
+                    for s, c in g.items():
+                        rr[s] = rr.get(s, 0) + sign * c
+                    rr = {s: c for s, c in rr.items() if c != 0}
+                    if all(abs(c) == 1 for c in rr.values()) and (best is None or len(rr) < len(best)):
+                        best = rr
+                if best is not None:
+                    r = best
+                    union = len(set(f) | set(g))
+                    cancels = len(r) < union
+                    shorter = len(r) < min(len(f), len(g))
+                    novel = bool(r) and key_of(r) not in held
+                    conflict = (len(r) == 2 and set(r) <= answers and sorted(r.values()) == [-1, 1])
+            x = (1 | (int(has_partner) << 1) | (int(cancels) << 2) | (int(shorter) << 3) | (int(novel) << 4)
+                 | (int(conflict) << 5) | (int(room) << 6) | (int(prot) << 7))
+            act = CT[x]
+            self.comb_acts[act] += 1
+            if act == DERIVE:
+                new[key_of(r)] = r
+            elif act == FLAG:
+                flags.add(keys[i]); flags.add(keys[usable[partner[a]]])
+        cap = 4 * len(origs) - len(self.derived)
+        self.derived += list(new.values())[:max(cap, 0)]
+        self.flagged |= flags
+        return len(new)
+
+    # ---------- learning and answering (the s3.Jar interface) ----------
+    def consolidate(self, P, W, max_seconds=None, max_rounds=3000):
+        origs = self.originals(P, W)
+        answers = set(int(w) for w in np.unique(W))
+        hist = np.full((self.S, 201), np.nan, np.float32)
+        ghist = []
+        t0 = time.time()
+        last_derived = -1
+        for rnd in range(max_rounds or 3000):
+            added = 0
+            if self.use_comb and rnd % self.derive_every == 0:
+                added = self.derive(origs, answers)
+                last_derived = rnd if added else last_derived
+            facts = origs + self.derived
+            flagged_sym = np.zeros(self.S, bool)
+            for r in facts:
+                if key_of(r) in self.flagged:
+                    flagged_sym[list(r)] = True
+            changed = self.round(self.grouped(facts), flagged_sym, hist, ghist, rnd)
+            if not changed and not added and (not self.use_comb or rnd - last_derived > self.derive_every):
+                break
+            if max_seconds and time.time() - t0 > max_seconds:
+                break
+        return rnd + 1
+
+    def answer(self, P, wholes):
+        out = np.full(len(P), -1)
+        land_at = 1 - 0.1 * (P.shape[1] + 1) / 3
+        ok = np.flatnonzero(self.locked[P].all(1))
+        wholes = np.asarray(wholes)
+        Wt = self.theta[wholes]
+        cW, sW = np.cos(Wt), np.sin(Wt)
+        for i in range(0, len(ok), 2000):
+            q = ok[i:i + 2000]
+            comp = self.theta[P[q]].sum(1)
+            cos = (np.cos(comp) @ cW.T + np.sin(comp) @ sW.T) / self.m
+            best = cos.argmax(1)
+            land = (cos[np.arange(len(q)), best] >= land_at) & self.locked[wholes[best]]
+            out[q[land]] = wholes[best[land]]
+        return out
