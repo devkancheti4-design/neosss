@@ -45,3 +45,24 @@ by `combination_v2_test.py`). Each twin is capped at 3,000 rounds or 10 minutes.
 - **E6** Y6's "under 10 minutes, twins included" may fail for 30 bits: two twins of ~230 s each come to ~8 minutes, close to the cap.
 
 A failed criterion is reported as failed.
+
+## Results (seeds 120-122)
+
+**Seed tests:**
+- Y1: parity 20 100 / 100 / 100%; parity 30 100 / 100 / 100%; 0% wrong.
+- Y2: 0% wrong, 100% abstained.
+- Y3: 100 / 100 / 100%, 0% wrong.
+- Y5: 0% wrong, 100% abstained, 515-556 flagged.
+- Parity 14: 100% x3.
+- Parity 10, mod 97 and mod 997: 100%.
+- Y7: bit for bit, mod 97 100% -> 100%, parity 10 alongside 100%.
+
+**The mixed stream (seed 120):** 9 of 11 (mod 89 80%, digit sum 5 0%), 0% wrong, retired skills bit for bit, 2,222 s.
+
+**Y6:** derived facts = 4.0 x the originals at most; the longest run was 586 s; the learned state is under 1 MB; the runs were not pinned to one core (5 processes in parallel).
+
+**Verdicts:**
+- Y1 PASS, Y2 PASS, Y3 PASS, Y5 PASS, Y6 PASS (notes above), Y7 PASS.
+- **Y4 FAILED** (the stream: 9 of 11, not 11).
+- E1, E2, E3, E5 and E6 held.
+- **E4 FAILED** (expected 10-11).

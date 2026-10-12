@@ -1,0 +1,254 @@
+[
+ {
+  "test": "Y1 parity 20",
+  "seed": 121,
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstained": 0.0,
+  "single_twin_wrong": 0.0,
+  "rounds": [
+   3000,
+   3000
+  ],
+  "seconds": 222.1763961315155,
+  "derived": [
+   4000,
+   4000
+  ],
+  "originals": 1000,
+  "locked": [
+   42,
+   42
+  ],
+  "flagged": [
+   0,
+   0
+  ],
+  "comb_acts_FOLLOW_HOLD_DERIVE_FLAG_REPLACE": [
+   [
+    0,
+    534397,
+    47586,
+    0,
+    7727
+   ],
+   [
+    0,
+    534397,
+    47586,
+    0,
+    7727
+   ]
+  ]
+ },
+ {
+  "test": "Y1 parity 30",
+  "seed": 121,
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstained": 0.0,
+  "single_twin_wrong": 0.0,
+  "rounds": [
+   3000,
+   3000
+  ],
+  "seconds": 586.2819881439209,
+  "derived": [
+   6000,
+   6000
+  ],
+  "originals": 1500,
+  "locked": [
+   62,
+   62
+  ],
+  "flagged": [
+   0,
+   0
+  ],
+  "comb_acts_FOLLOW_HOLD_DERIVE_FLAG_REPLACE": [
+   [
+    0,
+    559239,
+    235220,
+    0,
+    88518
+   ],
+   [
+    0,
+    559239,
+    235220,
+    0,
+    88518
+   ]
+  ]
+ },
+ {
+  "test": "Y2 parity 20 from 40",
+  "seed": 121,
+  "right": 0.0,
+  "wrong": 0.0,
+  "abstained": 1.0,
+  "single_twin_wrong": 0.0,
+  "rounds": [
+   3000,
+   3000
+  ],
+  "seconds": 19.249982833862305,
+  "derived": [
+   160,
+   160
+  ],
+  "originals": 40,
+  "locked": [
+   2,
+   0
+  ],
+  "flagged": [
+   0,
+   0
+  ],
+  "comb_acts_FOLLOW_HOLD_DERIVE_FLAG_REPLACE": [
+   [
+    0,
+    14911,
+    6121,
+    0,
+    2165
+   ],
+   [
+    0,
+    14911,
+    6121,
+    0,
+    2165
+   ]
+  ]
+ },
+ {
+  "test": "Y3 digit sum 8",
+  "seed": 121,
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstained": 0.0,
+  "single_twin_wrong": 0.0,
+  "rounds": [
+   3000,
+   3000
+  ],
+  "seconds": 574.2824442386627,
+  "derived": [
+   8000,
+   8000
+  ],
+  "originals": 2000,
+  "locked": [
+   90,
+   90
+  ],
+  "flagged": [
+   0,
+   0
+  ],
+  "comb_acts_FOLLOW_HOLD_DERIVE_FLAG_REPLACE": [
+   [
+    0,
+    484346,
+    338910,
+    0,
+    291350
+   ],
+   [
+    0,
+    484346,
+    338910,
+    0,
+    291350
+   ]
+  ]
+ },
+ {
+  "test": "Y5 random labels 14",
+  "seed": 121,
+  "right": 0.0,
+  "wrong": 0.0,
+  "abstained": 1.0,
+  "single_twin_wrong": 0.0,
+  "rounds": [
+   3000,
+   3000
+  ],
+  "seconds": 93.78658699989319,
+  "derived": [
+   2051,
+   2051
+  ],
+  "originals": 700,
+  "locked": [
+   0,
+   0
+  ],
+  "flagged": [
+   516,
+   516
+  ],
+  "comb_acts_FOLLOW_HOLD_DERIVE_FLAG_REPLACE": [
+   [
+    0,
+    260268,
+    3181,
+    382,
+    0
+   ],
+   [
+    0,
+    260268,
+    3181,
+    382,
+    0
+   ]
+  ]
+ },
+ {
+  "test": "Y4 parity 14",
+  "seed": 121,
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstained": 0.0,
+  "single_twin_wrong": 0.0,
+  "rounds": [
+   152,
+   152
+  ],
+  "seconds": 3.575587034225464,
+  "derived": [
+   2800,
+   2800
+  ],
+  "originals": 700,
+  "locked": [
+   30,
+   30
+  ],
+  "flagged": [
+   0,
+   0
+  ],
+  "comb_acts_FOLLOW_HOLD_DERIVE_FLAG_REPLACE": [
+   [
+    0,
+    11205,
+    3683,
+    0,
+    0
+   ],
+   [
+    0,
+    11205,
+    3683,
+    0,
+    0
+   ]
+  ]
+ }
+]

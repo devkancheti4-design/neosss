@@ -1,0 +1,135 @@
+[
+ {
+  "test": "Y4 parity 10",
+  "seed": 120,
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstained": 0.0,
+  "single_twin_wrong": 0.0,
+  "rounds": [
+   66,
+   64
+  ],
+  "seconds": 0.40172600746154785,
+  "derived": [
+   110,
+   110
+  ],
+  "originals": 500,
+  "locked": [
+   22,
+   22
+  ],
+  "flagged": [
+   0,
+   0
+  ],
+  "comb_acts_FOLLOW_HOLD_DERIVE_FLAG_REPLACE": [
+   [
+    0,
+    1179,
+    540,
+    0,
+    0
+   ],
+   [
+    0,
+    1179,
+    540,
+    0,
+    0
+   ]
+  ]
+ },
+ {
+  "test": "Y4 mod 97",
+  "seed": 120,
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstained": 0.0,
+  "single_twin_wrong": 0.0,
+  "rounds": [
+   48,
+   50
+  ],
+  "seconds": 0.8016691207885742,
+  "derived": [
+   48,
+   48
+  ],
+  "originals": 2910,
+  "locked": [
+   97,
+   97
+  ],
+  "flagged": [
+   0,
+   0
+  ],
+  "comb_acts_FOLLOW_HOLD_DERIVE_FLAG_REPLACE": [
+   [
+    0,
+    3579,
+    2219,
+    0,
+    0
+   ],
+   [
+    0,
+    3579,
+    2219,
+    0,
+    0
+   ]
+  ]
+ },
+ {
+  "test": "Y4 mod 997",
+  "seed": 120,
+  "right": 1.0,
+  "wrong": 0.0,
+  "abstained": 0.0,
+  "single_twin_wrong": 0.0,
+  "rounds": [
+   147,
+   138
+  ],
+  "seconds": 64.88577032089233,
+  "derived": [
+   485,
+   485
+  ],
+  "originals": 29910,
+  "locked": [
+   997,
+   997
+  ],
+  "flagged": [
+   0,
+   0
+  ],
+  "comb_acts_FOLLOW_HOLD_DERIVE_FLAG_REPLACE": [
+   [
+    0,
+    178252,
+    3519,
+    0,
+    0
+   ],
+   [
+    0,
+    178252,
+    3519,
+    0,
+    0
+   ]
+  ]
+ },
+ {
+  "test": "Y7",
+  "mod97_before": 1.0,
+  "mod97_after": 1.0,
+  "bit_for_bit": true,
+  "parity10_alongside": 1.0
+ }
+]

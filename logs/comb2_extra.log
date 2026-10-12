@@ -1,0 +1,5 @@
+Y4 parity 10           seed 120: right 100.0% wrong  0.0% abstain   0.0% (one twin alone: wrong 0.0%) | rounds [66, 64]     0s derived [110, 110] locked [22, 22]
+Y4 mod 97              seed 120: right 100.0% wrong  0.0% abstain   0.0% (one twin alone: wrong 0.0%) | rounds [48, 50]     1s derived [48, 48] locked [97, 97]
+Y4 mod 997             seed 120: right 100.0% wrong  0.0% abstain   0.0% (one twin alone: wrong 0.0%) | rounds [147, 138]    65s derived [485, 485] locked [997, 997]
+Y7: mod 97 100.0% -> 100.0%, bit for bit True, parity 10 alongside 100.0%
+peak memory 1627 MB, total 70s

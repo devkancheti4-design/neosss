@@ -1,0 +1,7 @@
+Y1 parity 20           seed 121: right 100.0% wrong  0.0% abstain   0.0% (one twin alone: wrong 0.0%) | rounds [3000, 3000]   222s derived [4000, 4000] locked [42, 42]
+Y1 parity 30           seed 121: right 100.0% wrong  0.0% abstain   0.0% (one twin alone: wrong 0.0%) | rounds [3000, 3000]   586s derived [6000, 6000] locked [62, 62]
+Y2 parity 20 from 40   seed 121: right   0.0% wrong  0.0% abstain 100.0% (one twin alone: wrong 0.0%) | rounds [3000, 3000]    19s derived [160, 160] locked [2, 0]
+Y3 digit sum 8         seed 121: right 100.0% wrong  0.0% abstain   0.0% (one twin alone: wrong 0.0%) | rounds [3000, 3000]   574s derived [8000, 8000] locked [90, 90]
+Y5 random labels 14    seed 121: right   0.0% wrong  0.0% abstain 100.0% (one twin alone: wrong 0.0%) | rounds [3000, 3000]    94s derived [2051, 2051] locked [0, 0]
+Y4 parity 14           seed 121: right 100.0% wrong  0.0% abstain   0.0% (one twin alone: wrong 0.0%) | rounds [152, 152]     4s derived [2800, 2800] locked [30, 30]
+peak memory 1119 MB, total 1499s

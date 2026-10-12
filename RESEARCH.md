@@ -2425,6 +2425,52 @@ Honest limits:
 - mod 17 shows the limit of learning from a teacher: a student cannot learn the wrap-around from facts that never show it.
   The jar abstained there; backprop answered wrongly.
 
+## 69. THE COMBINATION LAW v2 on fresh seeds (experiment branch, 2026-10-12)
+
+**Setup:**
+- Law: `dotlaw/originals/combination2.c` (CLEAN, port equal on all 256 words); prompt `prompts/combination_law_v2_prompt.md`.
+- The jar: structure law v3 + combination law v2 and its body + the TWIN GUARD (two twins from independent starts; a question is answered only when both give the same answer).
+- Two body changes were made on dev seed 119 and stated before this run:
+  - only derived facts shorter than half the shortest original feed the cells;
+  - facts are weighted 1 / (n - 1).
+- Criteria Y1-Y7 were fixed in the prompt before the law was written. Predictions are in `PREDICTIONS_combination2.md` (commit 27016c8, before the runs).
+- Fresh seeds 120-122, files `combination_v2_test.py` and `stream_v2_run.py`. Five processes ran in parallel, not pinned to one core.
+
+| test | v1 (section 63) | **v2 + twins, seeds 120 / 121 / 122** |
+|---|---|---|
+| 20-bit parity, 1,000 strings | 0% (abstained) | **100 / 100 / 100% right, 0% wrong** (222 s, both twins) |
+| 30-bit parity, 1,500 strings | 0% (abstained) | **100 / 100 / 100%, 0% wrong** (583-586 s) |
+| 20-bit parity, 40 strings (facts leave it open) | ~4% right, **~4% wrong** | **0% wrong**, 100% abstained |
+| digit sum mod 10, 8 digits, 2,000 numbers | 0% | **100 / 100 / 100%, 0% wrong** (574-579 s) |
+| random labels, 14 bits | abstained | 0% wrong, 100% abstained, 515-556 facts flagged, nothing locked |
+| 14-bit parity / 10-bit / mod 97 / mod 997 | 100% | 100% (152 rounds) / 100 / 100 / 100% |
+| a protected skill (mod 97), then parity 10 in the same jar | bit for bit | **bit for bit**, mod 97 100% -> 100%, parity 10 alongside 100% |
+| 12-skill mixed stream, all laws, seed 120 | 11 of 11 | **9 of 11** (mod 89 80%, digit sum 5 0%), 0% wrong, retired skills bit for bit, 37 min |
+
+The derived facts reached exactly the cap, 4 x the originals (4,000 / 6,000 / 8,000), and never went over it. A single twin alone was 0% wrong
+everywhere too.
+
+**Verdicts:**
+- **Y1 PASS** (3/3 at 20 and at 30 bits).
+- **Y2 PASS.**
+- **Y3 PASS** (3/3; I had given it 50/50).
+- **Y4 FAILED.** Every single skill stays at 100%, but the mixed stream fell from 11 to 9 of 11. It was 10 on dev; I expected 10-11.
+- **Y5 PASS.**
+- **Y6 PASS with notes:**
+  - derived facts <= 4 x;
+  - no gradients;
+  - every run under 10 minutes with both twins (the longest was 586 s);
+  - the learned state is under 1 MB (phases plus derived facts). The peak process memory was 1.1-1.6 GB;
+  - the runs were not pinned to one core.
+- **Y7 PASS.**
+
+**What it means:** with v2 the jar does Gaussian elimination by itself, cell by cell. The averaging barrier (section 61) is
+broken up to 30-bit parity and 8-digit sums from about 1-2% of the data, with no wrong answers. Where the facts leave the
+answer open, the twins disagree and the jar says nothing.
+
+**Open:** in the lifetime stream, v2 + twins (37 min) is slower and learns fewer skills than v1 (11 of 11 in 45 s). Most
+likely the lifetime law retires a jar before both twins finish.
+
 ## 50. File map
 
 | path | what |
@@ -2452,6 +2498,7 @@ Honest limits:
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| prompts/combination_law_v2_prompt.md, dotlaw/originals/combination2.c, combination_v2_test.py, stream_v2_run.py, PREDICTIONS_combination2.md, combination_v2_results_*.json, stream_v2_results_s120.json, logs/comb2_*.log | combination law v2 (section 69) |
 | teacher_pool.py, teacher_pool.json, teaching_test.py, PREDICTIONS_teaching.md, teaching_results.json, teaching_dev.json, logs/teaching_*.log | machine teaching (section 68) |
 | rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
 | analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
