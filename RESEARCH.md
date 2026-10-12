@@ -2685,6 +2685,32 @@ on one thread each and passed. Contention is the likely cause; it is not proven.
 with the typical original length, and the time problem has a simple stopping rule. Both are body measurements and rules,
 fixed in my prompt, not in the superoptimizer's law.
 
+## 75. The jar as a training method that trains other machines (experiment branch, 2026-10-13)
+
+**The user's framing:** "it is for machines training machines, not frontier but the future" and "the jar is not a filter,
+it is a training method".
+
+**Setup.**
+- Files: `trainer_test.py`; predictions `PREDICTIONS_trainer.md` (c73b24e, before the run); `trainer_results_s16*.json`,
+  `logs/trainer_s16*.log`. Fresh seeds 160-162.
+- The jar learns from 1,000 of Qwen's answers (digit sums; Qwen is 66% right). It then trains a backprop student by answering
+  fresh questions.
+
+| student (backprop MLP) | right on held-out numbers |
+|---|---|
+| trained by Qwen directly, 1,000 / 2,000 answers | 15-19% / 25-26% |
+| trained by the JAR, 1,000 / 5,000 questions | 24-29% / **72-79%** |
+| trained on the truth, 1,000 / 5,000 (reference) | 35% / 99.6-99.9% |
+| (the jar itself) | 69-78%, 0.1% wrong, the rest abstained |
+
+**Findings.**
+- A machine trained by a jar learns about 3× better than one trained by the noisy machine directly: 72-79% against 25%.
+- 99.7-100% of the jar's teaching is right, and it can answer as many questions as asked.
+- The student it trained even passes the jar itself, because the student answers the questions the jar abstained on.
+- The limit: the jar-trained student is 21-28 points below a truth-trained one (P3 failed). The jar abstains on 22-31% of
+  questions, and the student never sees what the jar never locked.
+- P1, P2 and P4 pass; P3 fails.
+
 ## 50. File map
 
 | path | what |
@@ -2712,6 +2738,7 @@ fixed in my prompt, not in the superoptimizer's law.
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| trainer_test.py, PREDICTIONS_trainer.md, trainer_results_s16*.json, logs/trainer_s16*.log | the jar as a training method that trains other machines (section 75) |
 | derivation_investigation.py, derivation_diag_median.py, logs/derivation_why/ | why the derivation laws failed (section 74) |
 | prompts/derivation_law*_prompt.md, dotlaw/originals/derivation*.c, derivation_law.py, derivation_test.py, PREDICTIONS_derivation*.md, derivation*_results_*.json, stream_rel3/4_results_s150.json, logs/derivation*/ | the derivation law v1 and v2 (section 73) |
 | prompts/derivation_law_prompt.md, chain_test.py, PREDICTIONS_chain.md, chain_results_s14*.json, logs/chain_s14*.log | machines teaching machines, a chain (section 72) |

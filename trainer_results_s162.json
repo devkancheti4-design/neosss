@@ -1,0 +1,48 @@
+{
+ "seed": 162,
+ "qwen_right_on_its_answers": 0.663,
+ "jar": {
+  "right": 0.694,
+  "wrong": 0.001,
+  "abstain": 0.305,
+  "seconds": 97.1463532447815
+ },
+ "students": {
+  "A1 Qwen 1,000": {
+   "taught": 992,
+   "taught_right": 0.6663306451612904,
+   "right": 0.189,
+   "seconds": 7.250440835952759
+  },
+  "A2 Qwen 2,000": {
+   "taught": 1983,
+   "taught_right": 0.6686838124054463,
+   "right": 0.2625,
+   "seconds": 8.999536991119385
+  },
+  "B1 jar 1,000": {
+   "taught": 676,
+   "taught_right": 1.0,
+   "right": 0.25,
+   "seconds": 5.859508991241455
+  },
+  "B2 jar 5,000": {
+   "taught": 3471,
+   "taught_right": 0.996830884471334,
+   "right": 0.724,
+   "seconds": 13.392354965209961
+  },
+  "T1 truth 1,000": {
+   "taught": 1000,
+   "taught_right": 1.0,
+   "right": 0.352,
+   "seconds": 7.069050073623657
+  },
+  "T2 truth 5,000": {
+   "taught": 5000,
+   "taught_right": 1.0,
+   "right": 0.9965,
+   "seconds": 17.688494205474854
+  }
+ }
+}

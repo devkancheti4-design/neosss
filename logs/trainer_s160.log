@@ -1,0 +1,7 @@
+seed 160: Qwen right on its answers 66% | the JAR itself: right 77.8% wrong 0.1% abstain 22.1% | 95s
+seed 160 student A1 Qwen 1,000  : taught   989 answers ( 66.9% of them right) -> right  14.8% on held-out numbers | 7s
+seed 160 student A2 Qwen 2,000  : taught  1983 answers ( 66.9% of them right) -> right  25.3% on held-out numbers | 9s
+seed 160 student B1 jar 1,000   : taught   777 answers ( 99.7% of them right) -> right  29.3% on held-out numbers | 6s
+seed 160 student B2 jar 5,000   : taught  3839 answers ( 99.8% of them right) -> right  79.0% on held-out numbers | 14s
+seed 160 student T1 truth 1,000 : taught  1000 answers (100.0% of them right) -> right  35.5% on held-out numbers | 7s
+seed 160 student T2 truth 5,000 : taught  5000 answers (100.0% of them right) -> right  99.9% on held-out numbers | 18s
