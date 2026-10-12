@@ -1,0 +1,440 @@
+{
+ "modp": [
+  {
+   "p": 97,
+   "seed": 30,
+   "train_facts": 2910,
+   "share_of_table": 0.30927835051546393,
+   "jar": {
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0,
+    "rounds": 59,
+    "locked": 1.0,
+    "reopens": 0,
+    "reseeds": 0,
+    "seconds": 0.1532449722290039,
+    "ops": 75663104,
+    "state_bytes": 12513
+   },
+   "mlp": {
+    "right": 0.9050623178482056,
+    "steps": 60228,
+    "seconds": 60.00418829917908,
+    "train_macs": 8359962476544
+   }
+  },
+  {
+   "p": 97,
+   "seed": 31,
+   "train_facts": 2910,
+   "share_of_table": 0.30927835051546393,
+   "jar": {
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0,
+    "rounds": 46,
+    "locked": 1.0,
+    "reopens": 0,
+    "reseeds": 0,
+    "seconds": 0.12967801094055176,
+    "ops": 63436448,
+    "state_bytes": 12513
+   },
+   "mlp": {
+    "right": 0.7419602870941162,
+    "steps": 49684,
+    "seconds": 60.00266075134277,
+    "train_macs": 6896399941632
+   }
+  },
+  {
+   "p": 97,
+   "seed": 32,
+   "train_facts": 2910,
+   "share_of_table": 0.30927835051546393,
+   "jar": {
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0,
+    "rounds": 50,
+    "locked": 1.0,
+    "reopens": 0,
+    "reseeds": 0,
+    "seconds": 0.1558549404144287,
+    "ops": 67198496,
+    "state_bytes": 12513
+   },
+   "mlp": {
+    "right": 0.8350515365600586,
+    "steps": 50137,
+    "seconds": 60.0031521320343,
+    "train_macs": 6959278718976
+   }
+  },
+  {
+   "p": 997,
+   "seed": 30,
+   "train_facts": 29910,
+   "share_of_table": 0.03009027081243731,
+   "jar": {
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0,
+    "rounds": 213,
+    "locked": 1.0,
+    "reopens": 0,
+    "reseeds": 4130,
+    "seconds": 6.968817949295044,
+    "ops": 2697132256,
+    "state_bytes": 128613
+   },
+   "mlp": {
+    "right": 0.00019999999494757503,
+    "steps": 24141,
+    "seconds": 60.01660180091858,
+    "train_macs": 11894262202368
+   }
+  },
+  {
+   "p": 997,
+   "seed": 31,
+   "train_facts": 29910,
+   "share_of_table": 0.03009027081243731,
+   "jar": {
+    "right": 0.73825,
+    "wrong": 0.0,
+    "abstained": 0.26175,
+    "rounds": 1000,
+    "locked": 0.966900702106319,
+    "reopens": 1943,
+    "reseeds": 6321,
+    "seconds": 31.70298194885254,
+    "ops": 10263740128,
+    "state_bytes": 128613
+   },
+   "mlp": {
+    "right": 0.0003000000142492354,
+    "steps": 23423,
+    "seconds": 60.02040481567383,
+    "train_macs": 11540503855104
+   }
+  },
+  {
+   "p": 997,
+   "seed": 32,
+   "train_facts": 29910,
+   "share_of_table": 0.03009027081243731,
+   "jar": {
+    "right": 0.72735,
+    "wrong": 0.0,
+    "abstained": 0.27265,
+    "rounds": 1000,
+    "locked": 0.966900702106319,
+    "reopens": 1938,
+    "reseeds": 23093,
+    "seconds": 34.82505416870117,
+    "ops": 10262751104,
+    "state_bytes": 128613
+   },
+   "mlp": {
+    "right": 0.0002500000118743628,
+    "steps": 23084,
+    "seconds": 60.016860008239746,
+    "train_macs": 11373478674432
+   }
+  },
+  {
+   "p": 9973,
+   "seed": 30,
+   "train_facts": 299190,
+   "share_of_table": 0.003008121929208864,
+   "jar": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0,
+    "rounds": 1000,
+    "locked": 0.0,
+    "reopens": 0,
+    "reseeds": 396740,
+    "seconds": 346.6778130531311,
+    "ops": 96698208000,
+    "state_bytes": 1286517
+   },
+   "mlp": {
+    "right": 4.999999873689376e-05,
+    "steps": 5062,
+    "seconds": 60.157989263534546,
+    "train_macs": 20360409120768
+   }
+  },
+  {
+   "p": 9973,
+   "seed": 31,
+   "train_facts": 299190,
+   "share_of_table": 0.003008121929208864,
+   "jar": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0,
+    "rounds": 1000,
+    "locked": 0.0,
+    "reopens": 0,
+    "reseeds": 396639,
+    "seconds": 345.9832479953766,
+    "ops": 96698208000,
+    "state_bytes": 1286517
+   },
+   "mlp": {
+    "right": 0.0001500000071246177,
+    "steps": 4750,
+    "seconds": 60.194822788238525,
+    "train_macs": 19105480704000
+   }
+  },
+  {
+   "p": 9973,
+   "seed": 32,
+   "train_facts": 299190,
+   "share_of_table": 0.003008121929208864,
+   "jar": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0,
+    "rounds": 1000,
+    "locked": 0.0,
+    "reopens": 0,
+    "reseeds": 396713,
+    "seconds": 354.7431638240814,
+    "ops": 96698208000,
+    "state_bytes": 1286517
+   },
+   "mlp": {
+    "right": 0.0001500000071246177,
+    "steps": 4542,
+    "seconds": 60.16132616996765,
+    "train_macs": 18268861759488
+   }
+  }
+ ],
+ "parity": [
+  {
+   "bits": 10,
+   "seed": 30,
+   "train_strings": 500,
+   "share": 0.48828125,
+   "jar": {
+    "right": 0.9923664122137404,
+    "wrong": 0.0,
+    "abstained": 0.007633587786259542,
+    "rounds": 132,
+    "locked": 1.0,
+    "reopens": 0,
+    "reseeds": 0,
+    "seconds": 0.38666796684265137,
+    "ops": 72120320,
+    "state_bytes": 2838
+   },
+   "mlp": {
+    "right": 0.5667939186096191,
+    "steps": 324922,
+    "seconds": 60.00027298927307,
+    "train_macs": 95823396864
+   }
+  },
+  {
+   "bits": 10,
+   "seed": 31,
+   "train_strings": 500,
+   "share": 0.48828125,
+   "jar": {
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0,
+    "rounds": 161,
+    "locked": 1.0,
+    "reopens": 0,
+    "reseeds": 0,
+    "seconds": 0.3361198902130127,
+    "ops": 87957568,
+    "state_bytes": 2838
+   },
+   "mlp": {
+    "right": 0.6164122223854065,
+    "steps": 310101,
+    "seconds": 60.00318789482117,
+    "train_macs": 91452506112
+   }
+  },
+  {
+   "bits": 10,
+   "seed": 32,
+   "train_strings": 500,
+   "share": 0.48828125,
+   "jar": {
+    "right": 1.0,
+    "wrong": 0.0,
+    "abstained": 0.0,
+    "rounds": 323,
+    "locked": 1.0,
+    "reopens": 0,
+    "reseeds": 0,
+    "seconds": 0.7188689708709717,
+    "ops": 176427712,
+    "state_bytes": 2838
+   },
+   "mlp": {
+    "right": 0.5572519302368164,
+    "steps": 291731,
+    "seconds": 60.00217294692993,
+    "train_macs": 86034972672
+   }
+  },
+  {
+   "bits": 14,
+   "seed": 30,
+   "train_strings": 700,
+   "share": 0.042724609375,
+   "jar": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0,
+    "rounds": 1000,
+    "locked": 0.0,
+    "reopens": 0,
+    "reseeds": 185,
+    "seconds": 4.5054240226745605,
+    "ops": 1033280000,
+    "state_bytes": 3870
+   },
+   "mlp": {
+    "right": 0.4901810884475708,
+    "steps": 292178,
+    "seconds": 60.00085401535034,
+    "train_macs": 114889064448
+   }
+  },
+  {
+   "bits": 14,
+   "seed": 31,
+   "train_strings": 700,
+   "share": 0.042724609375,
+   "jar": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0,
+    "rounds": 1000,
+    "locked": 0.0,
+    "reopens": 0,
+    "reseeds": 187,
+    "seconds": 4.529989004135132,
+    "ops": 1033280000,
+    "state_bytes": 3870
+   },
+   "mlp": {
+    "right": 0.5045269131660461,
+    "steps": 307895,
+    "seconds": 60.0008978843689,
+    "train_macs": 121069240320
+   }
+  },
+  {
+   "bits": 14,
+   "seed": 32,
+   "train_strings": 700,
+   "share": 0.042724609375,
+   "jar": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0,
+    "rounds": 1000,
+    "locked": 0.0,
+    "reopens": 0,
+    "reseeds": 341,
+    "seconds": 4.526303052902222,
+    "ops": 1033280000,
+    "state_bytes": 3870
+   },
+   "mlp": {
+    "right": 0.5093088746070862,
+    "steps": 307827,
+    "seconds": 60.00088095664978,
+    "train_macs": 121042501632
+   }
+  },
+  {
+   "bits": 20,
+   "seed": 30,
+   "train_strings": 1000,
+   "share": 0.00095367431640625,
+   "jar": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0,
+    "rounds": 1000,
+    "locked": 0.0,
+    "reopens": 0,
+    "reseeds": 396,
+    "seconds": 8.757733821868896,
+    "ops": 2052032000,
+    "state_bytes": 5418
+   },
+   "mlp": {
+    "right": 0.4950000047683716,
+    "steps": 267731,
+    "seconds": 60.001588106155396,
+    "train_macs": 144754655232
+   }
+  },
+  {
+   "bits": 20,
+   "seed": 31,
+   "train_strings": 1000,
+   "share": 0.00095367431640625,
+   "jar": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0,
+    "rounds": 1000,
+    "locked": 0.0,
+    "reopens": 0,
+    "reseeds": 390,
+    "seconds": 13.781632900238037,
+    "ops": 2052032000,
+    "state_bytes": 5418
+   },
+   "mlp": {
+    "right": 0.5082499980926514,
+    "steps": 225890,
+    "seconds": 60.00160217285156,
+    "train_macs": 122132398080
+   }
+  },
+  {
+   "bits": 20,
+   "seed": 32,
+   "train_strings": 1000,
+   "share": 0.00095367431640625,
+   "jar": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstained": 1.0,
+    "rounds": 1000,
+    "locked": 0.0,
+    "reopens": 0,
+    "reseeds": 389,
+    "seconds": 14.106034994125366,
+    "ops": 2052032000,
+    "state_bytes": 5418
+   },
+   "mlp": {
+    "right": 0.49935001134872437,
+    "steps": 221481,
+    "seconds": 60.00184106826782,
+    "train_macs": 119748575232
+   }
+  }
+ ],
+ "peak_rss_mb": 761.359375,
+ "wall_seconds": 2254.0267729759216
+}

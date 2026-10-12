@@ -2136,6 +2136,33 @@ results `structure2_results_s20.json`, 55 s.
 - The caveat of section 54 stands: the body gives the cells the form (phases that compose by adding); the law finds
   which structure of that form the facts have.
 
+## 57. Scaling the structure law (experiment branch, 2026-10-12)
+
+The user: "test scaling now" (structure scaling, then lighter image scaling). `structure_scale_test.py`, predictions
+`PREDICTIONS_structure_scale.md` (before the run), results `structure_scale_results.json`, 38 min, peak 761 MB. Law v2 and
+its body, with one change stated before the run (a new best must improve by >= 0.001); a fixed amount of data per symbol,
+so the share of the table falls as the problem grows; backprop (embeddings / MLP, 60 s each); fresh seeds 30-32.
+
+| problem | data seen | jar right (wrong) | backprop |
+|---|---|---|---|
+| a + b mod 97 | 31% | **100 / 100 / 100% (0%)** | 74-91% |
+| a + b mod 997 | 3% | **100 / 74 / 73% (0%)** | 0% |
+| a + b mod 9,973 | 0.3% | 0% (abstained on all, 0% wrong) | 0% |
+| 10-bit parity | 49% | **99-100% (0%)** | 56-62% |
+| 14-bit parity | 4.3% | 0% (abstained on all) | 49-51% (chance) |
+| 20-bit parity | 0.1% | 0% (abstained on all) | 50% (chance) |
+
+- At 10x the symbols and 3% of the table the jar still answers 73-100% (backprop 0%), and it never answered wrong at any
+  size; at 100x (mod 9,973, 0.3%) and at 14-20-bit parity it found nothing and abstained.
+- Why: a RESEED storm (mod 9,973: ~397,000 reseeds in 1,000 rounds, ~4% of all cells every round). My change for this run
+  (a new best must gain >= 0.001) labels slowly improving cells STALLED, and the law reseeds a STALLED cell that neither fits
+  nor agrees, wiping its progress. In a bigger system each round improves each cell less, so a fixed 5-round window and a
+  fixed gain do not scale; the measurement must scale with how fast the whole system is converging. At mod 997 REOPEN fired
+  for the first time (~1,940, near the limit of 2 per cell) and 3% of cells still never locked.
+- Cost grew with the facts: mod 9,973 took 347 s for 1,000 rounds (1.29 MB of state); mod 997 7-35 s.
+- Verdict for this test: the structure law scales to 10x with little data, ahead of backprop, but not to 100x as measured;
+  the limit found is in my body's STALLED measurement, not yet in the law.
+
 ## 50. File map
 
 | path | what |
