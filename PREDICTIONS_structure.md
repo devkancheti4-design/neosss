@@ -58,3 +58,16 @@ Change: FITS tolerance 0.05 x (cells in a fact) / 3.
 | T1 / T3 mod 97 | as version 2 (tolerance unchanged for 3-cell facts) |
 | T4 random wholes | still nothing locks (their residual stays near 1) |
 | T5, T6 | unchanged |
+
+## Body version 3 results (fresh seeds 5-9, structure_results_v3_s5.json)
+T1 100 / 91.4 / 100 / 100 / 100%, T3 91.5-99.6%, T4-T6 as before; T2 parity 0% locked, 100% abstained on all 5 (WRONG:
+predicted >= 90% on 4). Cause, mine: the looser FITS broke the body fact FITS => AGREE; parity cells fitted with agreement
+under 0.9, the law answered S4b (HOLD) as specified, every cell waited, and the rounds stopped (101-740).
+
+# Body version 4: predictions, written before its run (judged on FRESH seeds 10-14)
+Change: AGREE >= 1 - 0.1 x (cells in a fact) / 3 (unchanged 0.9 for a + b; 0.633 for parity).
+| test | prediction (seeds 10-14) |
+|---|---|
+| T2 parity | >= 90% right, <= 2% wrong on at least 3 of 5 seeds |
+| T1 / T3 | as versions 2-3 (both margins unchanged for 3-cell facts) |
+| T4 | nothing locks on random wholes |

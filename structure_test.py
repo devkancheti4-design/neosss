@@ -23,6 +23,11 @@ BODY VERSION 3 (VERSION=3; the law unchanged): as version 2, and FITS's toleranc
   composition, so equal precision per cell gives a residual in proportion to the cells. Found on seeds 0-4 after
   version 2 (parity structure on 7-11 of 16 coordinates, residual flat at 0.048-0.055 against 0.05); judged on FRESH
   seeds 5-9 (SEEDS=5). Writes structure_results_v3.json.
+BODY VERSION 4 (VERSION=4; the law unchanged): as version 3, and AGREE's margin scales the same way, agreement >=
+  1 - 0.1 x (cells in the fact) / 3 (0.9 for a + b, as before; 0.633 for parity). Version 3 broke the body fact the law
+  relies on (FITS => AGREE): parity cells fitted the looser tolerance with agreement under 0.9, the law answered the word
+  it calls unreachable (S4b, HOLD), and every cell waited. Agreement is about 1 - residual for centred errors, so scaling
+  both margins together keeps FITS => AGREE for any fact size. Found on seeds 5-9; judged on FRESH seeds 10-14.
   T1 a + b mod 97: learn a random half of the 9,409 facts, answer the other half
   T2 10-bit parity: learn a random half of the 1,024 strings, answer the other half
   T3 a + b mod 97 from 20% of the table
@@ -90,7 +95,7 @@ class Jar:
             self.ops += self.S * M * 6
             involved = occ >= 2
             fits = involved & (res <= (TOL_FIT * (p + 1) / 3 if VERSION >= 3 else TOL_FIT))
-            agree = involved & (agreement >= TOL_AGREE)
+            agree = involved & (agreement >= (1 - (1 - TOL_AGREE) * (p + 1) / 3 if VERSION >= 4 else TOL_AGREE))
             improving = involved & ~np.isnan(self.prev) & (self.prev - res >= TOL_IMPROVE)
             if VERSION >= 2:
                 fell = res < self.best - 1e-9                                  # a new best
