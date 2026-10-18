@@ -2711,6 +2711,52 @@ it is a training method".
   questions, and the student never sees what the jar never locked.
 - P1, P2 and P4 pass; P3 fails.
 
+## 76. The derivation law v2 with the corrected body: group tables cracked (experiment branch, 2026-10-18)
+
+**The law is unchanged** (derivation2.c). Two body corrections from section 74:
+- REDUCED is measured against the TYPICAL original length;
+- deriving stops once every cell is locked.
+
+Predictions `PREDICTIONS_derivation2c.md` (b8d68ce, before the run). FRESH seeds 170-172, twins, one thread per run.
+Results: `derivation2c_results_*.json`, `stream_rel4c_results_s170.json`, `logs/derivation2c/`.
+
+| test | before the correction (section 73) | **corrected, seeds 170 / 171 / 172** |
+|---|---|---|
+| Z1 mod 307 from degree 12 (1.3% of the table) | 0% | **99.4 / 98.6 / 95.5%**, 18-26 s |
+| Z2 mod 997 from degree 15 (0.5%) | 0% | 0 / 0 / 0% |
+| Z3 addition from 600 (6%) | 0.4-22% | **96.5 / 95.7 / 96.0%**, 41 s |
+| Z4 20-bit parity from 40, room 4x | 100 / 0 / 100% | **100 / 0 / 100%**, 16-25 s |
+| Z6 mod 307 from degree 3: wrong | 0% | 0% |
+| Z5 parity 14 | 100%, 227 rounds | 100%, 77 rounds, 1 s |
+| Z5 parity 20 from 1,000 | 100%, 3,000 rounds, 668 s | **100%, 402 rounds, 26 s** |
+| Z5 parity 30 | 100%, 560 s | 100%, 166 s |
+| Z5 8-digit sums | 100%, 746 s | 100%, 175 s |
+| Z5 mod 97 at 30p | 100%, 297 s | 100%, 1 s |
+| Z5 mod 997 at 30p | 0% (time cap) | **100%**, 417 s |
+| Z5 12-skill stream (seed 170) | 11 of 11, 937 s | **11 of 11, 174 s** |
+| Z8 protected skill | bit for bit | **bit for bit**, 100% -> 100% |
+
+Every run gave 0% wrong answers.
+
+**What this means.**
+- On group tables the jar now learns between the two thresholds of section 71.
+  - mod 307 from degree 12: the facts decide from about 6, and the move dynamics alone needs about 30. It gets 95-99%.
+  - addition from 6%: 96%. Both with 0% wrong.
+- Derivation turns the facts into new table facts until the cells cross their threshold (Lemma 14, Prop 16). This closes
+  most of the ln p to √p gap left open in section 71.
+- Everything else got faster, with no loss:
+  - parity 20: 26 s against 668 s;
+  - 8-digit sums: 175 s against 746 s;
+  - the stream: 174 s against 937 s, and against 37 min for combination v2;
+  - mod 997 at 30p now finishes (417 s).
+- Six of eight criteria pass.
+- **Failures:**
+  - mod 997 from degree 15 (0.5% of the table) is limited by ROOM: derived facts plus steps hit 4x the originals with only
+    about half the needed new facts;
+  - that run took 14 min.
+- **Next:** room scaled to the dynamics threshold (about 1.6 √p · p / 3 facts for a group table) rather than to the number
+  of originals.
+
 ## 50. File map
 
 | path | what |
@@ -2738,6 +2784,7 @@ it is a training method".
 | presentation/, post/ | presentation PDF and LinkedIn post with chart |
 | concept_jar.py, concept_test.py, PREDICTIONS_concept.md, prompts/, concept_results.json | concept law, generalization step 1 (section 13) |
 | relate_jar.py, relate_test.py, PREDICTIONS_relate.md, relate_results.json | relate law, generalization step 2 (section 14) |
+| PREDICTIONS_derivation2c.md, derivation2c_results_*.json, stream_rel4c_results_s170.json, logs/derivation2c*/ | derivation law v2 with the corrected body (section 76) |
 | trainer_test.py, PREDICTIONS_trainer.md, trainer_results_s16*.json, logs/trainer_s16*.log | the jar as a training method that trains other machines (section 75) |
 | derivation_investigation.py, derivation_diag_median.py, logs/derivation_why/ | why the derivation laws failed (section 74) |
 | prompts/derivation_law*_prompt.md, dotlaw/originals/derivation*.c, derivation_law.py, derivation_test.py, PREDICTIONS_derivation*.md, derivation*_results_*.json, stream_rel3/4_results_s150.json, logs/derivation*/ | the derivation law v1 and v2 (section 73) |

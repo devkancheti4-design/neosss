@@ -1,0 +1,5 @@
+law 4c mod307_d12  seed 170: right  99.4% wrong  0.0% (one twin wrong 0.0%) | rounds [602, 827] 25s | derived [4481, 4692] steps [219, 220] max [4912, 4912] cap 4912 | acts [0, 58284, 27214, 34370, 0, 6484, 4105]
+law 4c add600      seed 170: right  96.5% wrong  0.0% (one twin wrong 0.0%) | rounds [3000, 3000] 41s | derived [1573, 1573] steps [553, 553] max [2400, 2400] cap 2400 | acts [0, 162493, 3251, 148919, 0, 4771, 16211]
+law 4c par20_40    seed 170: right 100.0% wrong  0.0% (one twin wrong 0.0%) | rounds [2202, 2052] 16s | derived [160, 160] steps [0, 0] max [160, 160] cap 160 | acts [0, 5722, 6254, 0, 0, 4555, 0]
+law 4c mod307_d3   seed 170: right   0.2% wrong  0.0% (one twin wrong 0.0%) | rounds [3000, 3000] 40s | derived [42, 42] steps [277, 277] max [1228, 1228] cap 1228 | acts [0, 64775, 120, 70305, 0, 36, 20145]
+law 4c mod997_d15  seed 170: right   0.0% wrong  0.0% (one twin wrong 0.0%) | rounds [3000, 3000] 855s | derived [7073, 7073] steps [12867, 12867] max [19940, 19940] cap 19940 | acts [0, 1225252, 35115, 1165473, 0, 9235, 252885]

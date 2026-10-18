@@ -1,0 +1,53 @@
+{
+ "test": "par14",
+ "seed": 170,
+ "law": 4,
+ "corrected": true,
+ "twins": true,
+ "right": 1.0,
+ "wrong": 0.0,
+ "single_twin_wrong": 0.0,
+ "rounds": [
+  77,
+  77
+ ],
+ "seconds": 1.1986758708953857,
+ "originals": 700,
+ "derived": [
+  1599,
+  1599
+ ],
+ "steps": [
+  0,
+  0
+ ],
+ "max_derived_plus_steps": [
+  1599,
+  1599
+ ],
+ "cap": 2800,
+ "locked": [
+  30,
+  30
+ ],
+ "acts_FOLLOW_HOLD_DERIVE_STEP_FLAG_SWAP_DROP": [
+  [
+   0,
+   1077,
+   2227,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1077,
+   2227,
+   0,
+   0,
+   0,
+   0
+  ]
+ ]
+}

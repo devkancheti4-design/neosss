@@ -1,0 +1,92 @@
+{
+ "seed": 170,
+ "engine": "rel4c",
+ "law": true,
+ "final": [
+  {
+   "skill": "mod 97",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "parity 10",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "mod 89",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "parity 12",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "digits 4",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "mod 83",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "noise 12",
+   "right": 0.0,
+   "wrong": 0.0,
+   "abstained": 1.0
+  },
+  {
+   "skill": "parity 14",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "mod 79",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "digits 5",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "parity 11",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  },
+  {
+   "skill": "mod 73",
+   "right": 1.0,
+   "wrong": 0.0,
+   "abstained": 0.0
+  }
+ ],
+ "acts_FOLLOW_KEEP_RETIRE_DISSOLVE_SPAWN": [
+  0,
+  371,
+  11,
+  16,
+  28
+ ],
+ "retired": 11,
+ "archive_bit_for_bit": true,
+ "max_living": 2,
+ "dissolved_while_used": 0,
+ "seconds": 174.4487910270691,
+ "arm": "A all laws, rel4c + twins"
+}
