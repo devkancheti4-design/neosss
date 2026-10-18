@@ -61,9 +61,12 @@ class SmallJar:
     def __init__(self, facts, engine, seed, born):
         self.engine = engine
         self.sym = np.unique(np.concatenate([np.concatenate([f[0], [f[1]]]) for f in facts]))
-        if engine in ("rel2", "rel3", "rel4"):  # combination v2 (rel2), DERIVATION LAW v1 (rel3) / v2 (rel4), two TWINS
-            lv = {"rel2": 2, "rel3": 3, "rel4": 4}[engine]
+        if engine in ("rel2", "rel3", "rel4", "rel4c"):  # combination v2, DERIVATION LAW v1 / v2 / v2 corrected; two TWINS
+            lv = {"rel2": 2, "rel3": 3, "rel4": 4, "rel4c": 4}[engine]
             self.Js = [RelJar(len(self.sym), 16, seed, law_version=lv), RelJar(len(self.sym), 16, seed + 7919, law_version=lv)]
+            if engine == "rel4c":
+                for J in self.Js:
+                    J.reduced_len, J.stop_when_locked = "median", True
         else:
             self.Js = [RelJar(len(self.sym), 16, seed) if engine == "rel" else s3.Jar(len(self.sym), 16, seed)]
         self.J = self.Js[0]

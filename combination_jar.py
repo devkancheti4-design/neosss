@@ -370,7 +370,7 @@ class RelJar:
         room = len(self.derived) + len(self.steps) < cap
         v2 = self.law_version == 4
         shortest_orig = min(len(r) for r in origs)
-        if getattr(self, "reduced_len", None) == "median":            # diagnostic only (RESEARCH 74): the typical original length
+        if getattr(self, "reduced_len", None) == "median":            # corrected body (RESEARCH 74/76): the typical original length
             shortest_orig = int(np.median([len(r) for r in origs]))
         if len(self.step_age) != len(self.steps):
             self.step_age = [0] * len(self.steps)
@@ -444,9 +444,12 @@ class RelJar:
         ghist = []
         t0 = time.time()
         last_derived = -1
+        used = np.unique([s for r in origs for s in r]) if origs else np.zeros(0, int)
         for rnd in range(max_rounds or 3000):
             added = 0
-            if self.use_comb and rnd % self.derive_every == 0:
+            # corrected body (RESEARCH 76): derive only while some cell of the facts is still unlocked
+            done = getattr(self, "stop_when_locked", False) and len(used) and self.locked[used].all()
+            if self.use_comb and rnd % self.derive_every == 0 and not done:
                 added = self.derive(origs, answers)
                 last_derived = rnd if added else last_derived
             facts = origs + self.derived
