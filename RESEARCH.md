@@ -2757,6 +2757,57 @@ Every run gave 0% wrong answers.
 - **Next:** room scaled to the dynamics threshold (about 1.6 √p · p / 3 facts for a group table) rather than to the number
   of originals.
 
+## 77. The memory jar for recall: memjar 0.2.0, RecallJar (2026-10-27)
+
+The user's request: "a memory jar, a jar for exact recall, so it fits into another tool; the
+frontier stays the ultimate jar". Built into the memory-jar product (separate private repo
+https://github.com/devkancheti4-design/memjar, commit 372d393, version 0.2.0, recall jar v1), next
+to the MemoryJar of section 31. It holds **the relate law** (section 14) and nothing from the
+frontier (no structure, combination, derivation, lifetime or routing law, no training code).
+
+- **The law:** law/relate.c verbatim; self-check CLEAN (recompiled with -Werror); the Python port
+  equals the compiled C on all 256 bytes.
+- **The jar:** every item (any JSON value) is a cell holding it exactly. A fact is one window: the
+  key's cell, then the value's. Each cell has 8 link slots; at the end of each window the relate
+  law picks each slot's act. STALE counts only the cell's own active windows (the "own fade" that
+  gave section 14's 100%). Recall follows the key's strongest link; an unknown key, or one without
+  a link, abstains.
+- **The engine** evaluates the law only on cells that can act (active cells and cells with a stale,
+  unprotected link); on all others every act is HOLD (relate.c R8, R8b).
+  - Checked against neosss `relate_jar.Links` (torch, every slot of every cell): identical state
+    after every window in 6 random cases (all six acts and PROTECT exercised).
+  - The package test repeats this against a numpy full engine.
+- **One choice of mine:** `protect(keys)` seals all 8 slots of a key, not only its linked ones.
+  Sealing only the linked slot (as in section 14's T4) let a later contradiction FORM in an empty
+  slot and outrank the sealed value (found by the package test).
+
+Package tests (`tests/test_recall.py`, all pass, numpy only; the 0.1 MemoryJar tests still pass):
+
+| check | result |
+|---|---|
+| 100,000 facts stored once each (10,000 distinct values) | **100% recalled exactly** |
+| 10,000 keys never given; all 10,000 values asked as keys | **0 answers (all abstained)** |
+| first 10,000 facts after 90,000 more | **cells bit for bit unchanged** |
+| 1,000 chains a -> b -> c -> d, facts stored shuffled | 1 / 2 / 3 hops **100%**; 4th hop abstains |
+| contradiction of a once-seen fact | replaced by one new showing (0.3 beats 0.21) |
+| contradiction of a fact seen 5 times (STRONG) | kept; the new value needs 6 showings to win |
+| sealed key, 100 contradictions | kept bit for bit |
+| save, load, continue | identical state |
+| cost (M4 Pro, one core) | ~100 us per put, ~10 us per get, 260 bytes per fact on disk |
+
+**For other tools:** `python3 -m memjar put|get|chain|stats FILE ...`, where get's exit code 1
+means abstain, and `python3 -m memjar serve FILE`, which takes JSON lines (put, get, recall, chain,
+protect, stats, save).
+
+**Limits:**
+- exact keys only;
+- links are directed (k -> v, not v -> k);
+- at most 8 links per key; a contradicted key follows its strongest link (`recall()` shows them all).
+
+Honest note: on plain key -> value a dictionary is also exact. What the jar adds is the law's
+behaviour: abstaining, confirmed facts resisting one-off contradictions, use-it-or-lose-it fading,
+sealing, chains, and the same substrate as the rest of the jar.
+
 ## 50. File map
 
 | path | what |
@@ -2793,6 +2844,7 @@ Every run gave 0% wrong answers.
 | THEORY.md, theory_checks.py, theory_checks.json, logs/theory_checks.log | theory, part 1 (section 70) |
 | prompts/combination_law_v2_prompt.md, dotlaw/originals/combination2.c, combination_v2_test.py, stream_v2_run.py, PREDICTIONS_combination2.md, combination_v2_results_*.json, stream_v2_results_s120.json, logs/comb2_*.log | combination law v2 (section 69) |
 | teacher_pool.py, teacher_pool.json, teaching_test.py, PREDICTIONS_teaching.md, teaching_results.json, teaching_dev.json, logs/teaching_*.log | machine teaching (section 68) |
+| memjar_recall_vs_relate.py; ~/memjar (separate private repo memjar, 0.2.0): memjar/recall.py, memjar/relate_law.py, memjar/__main__.py, law/relate.c, tests/test_recall.py | the memory jar for recall, RecallJar (section 77) |
 | rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
 | analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
 | merge_test.py, PREDICTIONS_merge.md, merge_results.json | merge law (section 17) |
