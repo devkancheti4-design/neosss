@@ -2808,6 +2808,14 @@ Honest note: on plain key -> value a dictionary is also exact. What the jar adds
 behaviour: abstaining, confirmed facts resisting one-off contradictions, use-it-or-lose-it fading,
 sealing, chains, and the same substrate as the rest of the jar.
 
+**Public release (user's request, same day):** the recall jar alone, outside the flagship jar.
+- Repo: **PUBLIC** https://github.com/devkancheti4-design/memrecall, package `memrecall` 0.1.0 (= memjar 0.2.0's RecallJar).
+- License: Apache-2.0 (the user's choice), with a NOTICE file.
+- Contents: numpy only, with the same tests (8 pass), CLI and JSON-lines server; `pip install .` gives a `memrecall` command.
+- law/relate.c is verbatim except for the user's choice "strip tool names": the lines naming the superoptimizer's files and their
+  hashes are removed, and "THE SPHERE" is replaced by "THE SUPEROPTIMIZER". The self-check is CLEAN and the table is unchanged.
+- Nothing else from the jar is in it (no other law, no flagship code).
+
 ## 50. File map
 
 | path | what |
@@ -2844,7 +2852,7 @@ sealing, chains, and the same substrate as the rest of the jar.
 | THEORY.md, theory_checks.py, theory_checks.json, logs/theory_checks.log | theory, part 1 (section 70) |
 | prompts/combination_law_v2_prompt.md, dotlaw/originals/combination2.c, combination_v2_test.py, stream_v2_run.py, PREDICTIONS_combination2.md, combination_v2_results_*.json, stream_v2_results_s120.json, logs/comb2_*.log | combination law v2 (section 69) |
 | teacher_pool.py, teacher_pool.json, teaching_test.py, PREDICTIONS_teaching.md, teaching_results.json, teaching_dev.json, logs/teaching_*.log | machine teaching (section 68) |
-| memjar_recall_vs_relate.py; ~/memjar (separate private repo memjar, 0.2.0): memjar/recall.py, memjar/relate_law.py, memjar/__main__.py, law/relate.c, tests/test_recall.py | the memory jar for recall, RecallJar (section 77) |
+| memjar_recall_vs_relate.py; ~/memjar (separate private repo memjar, 0.2.0): memjar/recall.py, memjar/relate_law.py, memjar/__main__.py, law/relate.c, tests/test_recall.py | the memory jar for recall, RecallJar (section 77); public copy: ~/memrecall, github.com/devkancheti4-design/memrecall |
 | rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
 | analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
 | merge_test.py, PREDICTIONS_merge.md, merge_results.json | merge law (section 17) |
