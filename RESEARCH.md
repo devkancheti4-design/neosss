@@ -2816,6 +2816,61 @@ sealing, chains, and the same substrate as the rest of the jar.
   hashes are removed, and "THE SPHERE" is replaced by "THE SUPEROPTIMIZER". The self-check is CLEAN and the table is unchanged.
 - Nothing else from the jar is in it (no other law, no flagship code).
 
+## 78. The jar agent on ARC-AGI-3 (2026-10-28): built, measured locally, NOT submitted
+
+The user's request: "full jar on ARC-AGI-3 (Kaggle ARC Prize 2026), submit a notebook, full potential jar tuned
+for ARC". The user had joined before the entry deadline (Oct 26) and approved the downloads: the official
+starter kit, arc-agi 0.9.9 and the 25 public games. After seeing the predicted score, the user decided: "its
+not worth it, jar is more valuable than that ... record it dont submit". **Nothing was submitted.**
+
+**The agent: THE JAR AGENT v1** (`arc3_jar/jar_agent_v1.py`; no model, no gradients).
+- **Exact memory.** Every distinct screen is a cell. Every move tried is a fact (screen, move) -> screen, held
+  in the recall jar (the relate law, memrecall). Nothing is forgotten across deaths, resets and levels, so the
+  jar never repeats a tried move on the same screen.
+- **Abstains from the known-useless.** A move that changed nothing is not repeated; a move that ended the game
+  is never taken again.
+- **Rules across levels.** It counts which kinds of moves worked (a direction, or a click on a colour) and
+  tries those first on later screens and levels.
+- **Chains.** It does a breadth-first search through remembered facts to the nearest screen with untried
+  moves, preferring the highest level.
+- **Clocks ignored.** A row or column that ticks along on small steps (3+ positions over 2+ steps) is a clock,
+  and so is a pixel that changes on most steps. Both are left out of a screen's identity.
+- **Wider when stuck.** Clicks go first to objects (connected regions), then to grids every 8, 4 and 2 pixels.
+  After that it wanders among moves that did something.
+- **Settings:** 15,000 moves per game, and a 7.5 h guard.
+
+**Bugs found and fixed while building:**
+- Step-counter bars made every screen look new.
+- The first clock rule masked whole columns when the bar re-ticked after a reset.
+- The 48-click cap cut off ft09's clickable tiles.
+- Two RESETs in a row restart the whole game. This wiped levels locally; competition mode turns them into level
+  resets.
+
+**Local results** (25 public games, the official engine; score in leaderboard units, where 100 = human
+efficiency on every level):
+
+| version | moves per game | levels completed | games with a level | score |
+|---|---|---|---|---|
+| v1a (stops when exhausted) | 3,000 | 13 of 183 | 11 of 25 | 0.307 |
+| v1b (widens and wanders) | 15,000 | 20 of 183 | 15 of 25 | 0.249 |
+
+- v1b completed more levels but scored lower: each level scores (human moves / agent moves)^2, and its extra
+  levels took thousands of moves.
+- **The Kaggle path, rehearsed end to end:** the notebook's own run script, the framework's main.py and a
+  local gateway in competition mode. It ran with no errors: vc33 2 levels and ls20 1 level, 15,000 moves each,
+  about 135 moves per second.
+
+**Context on Kaggle (2026-10-28):**
+- the sample agents score random 0.18, Just Explore 0.19, Stochastic Goose 0.25;
+- the top is 75.56, and many forks of the public Milestone-2 solutions are around 32-36;
+- predicted score for the jar agent on the hidden games: 0.2-1.0, most likely about 0.4.
+
+**Verdict.** The jar's memory does what it is meant to do here: it is exact, never forgets, and never repeats a
+failed move. But ARC-AGI-3 rewards solving new games in about as many moves as a person, which needs priors the
+jar does not have. The user judged that a leaderboard entry would misrepresent the jar, whose purpose is the
+exact core of machines training machines. Files: `arc3_jar/` (agent, eval, notebook builder, rehearsal,
+results). The starter kit and games are in `arc3/`, gitignored.
+
 ## 50. File map
 
 | path | what |
@@ -2853,6 +2908,7 @@ sealing, chains, and the same substrate as the rest of the jar.
 | prompts/combination_law_v2_prompt.md, dotlaw/originals/combination2.c, combination_v2_test.py, stream_v2_run.py, PREDICTIONS_combination2.md, combination_v2_results_*.json, stream_v2_results_s120.json, logs/comb2_*.log | combination law v2 (section 69) |
 | teacher_pool.py, teacher_pool.json, teaching_test.py, PREDICTIONS_teaching.md, teaching_results.json, teaching_dev.json, logs/teaching_*.log | machine teaching (section 68) |
 | memjar_recall_vs_relate.py; ~/memjar (separate private repo memjar, 0.2.0): memjar/recall.py, memjar/relate_law.py, memjar/__main__.py, law/relate.c, tests/test_recall.py | the memory jar for recall, RecallJar (section 77); public copy: ~/memrecall, github.com/devkancheti4-design/memrecall |
+| arc3_jar/: jar_agent_v1.py, jar_eval.py, build_jar_notebook.py, rehearse_kaggle.py, jar_submission.ipynb, jar_v1a_all.json, jar_v1b_all.json/.log, rehearsal_tail.log | the jar agent on ARC-AGI-3, not submitted (section 78) |
 | rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
 | analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
 | merge_test.py, PREDICTIONS_merge.md, merge_results.json | merge law (section 17) |
