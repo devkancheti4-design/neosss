@@ -2871,6 +2871,44 @@ jar does not have. The user judged that a leaderboard entry would misrepresent t
 exact core of machines training machines. Files: `arc3_jar/` (agent, eval, notebook builder, rehearsal,
 results). The starter kit and games are in `arc3/`, gitignored.
 
+## 79. MMLU: the flagship jar + a frontier model (Sonnet 5.5 via Claude Code), full test (2026-11-12)
+
+The user asked for "mmlu, our flagship model + a frontier": "the jar as brain understands and reteaches the frontier",
+using their Claude Code account with Sonnet on the full test.
+- **Files:** `mmlu/mmlu_jar.py`; predictions `PREDICTIONS_mmlu.md` (commit 950363d, before the run); results in
+  `mmlu/results/` (`mmlu_results.json`, per-read answers, `calls.jsonl`).
+- **Data:** cais/mmlu test, 14,042 questions in 57 subjects, downloaded with permission.
+
+**Design:**
+- Sonnet 5.5 answers every question twice. The second read shuffles question order and choice order.
+- The flagship's concept law (`concept_jar.ConceptPool`, rho 0.86, no labels) forms concept cells from local bge-base
+  embeddings and holds the agreed answers.
+- Where the twins disagree, the jar re-teaches Sonnet with up to 5 agreed questions from the same cell.
+- A fair control uses the identical prompt without examples.
+
+| measure | result |
+|---|---|
+| single read (standard zero-shot MMLU) | 87.6% |
+| twins agree | 90.2% of questions, 92.1% right |
+| the jar's teaching, 384 re-taught questions: jar / fair control | 60.4% / 58.6%, **+1.8 points (95% CI -3.9 to +7.3)** |
+| run-to-run noise (992 abstained questions, identical prompts) | 1.6 points |
+| final accuracy: jar / fair control | 88.90% / 88.74% |
+| cost | 1,015 calls on the user's Claude Code plan ($28.66 at list price) |
+
+**Verdict.** The jar's re-teaching has **no measurable effect** on a frontier model's MMLU accuracy.
+- What gains there are come from the frontier answering twice and a third time, not from the jar.
+- The jar can only return the frontier's own agreed answers (8% of them wrong).
+- Its concept cells were almost one per question, so it abstained on 72% of the disagreements.
+- What the jar does offer is the honest choice: answering only where the twins agree gives 92.1% right at 90.2% coverage.
+
+**A fault in my design, found at scoring:**
+- The first control asked 40 questions per call against the JAR arm's 10. That made the JAR arm look +3.5 points
+  better (CI +0.6 to +6.5).
+- The fair control was added and run after the first score; its comparison is the one above.
+
+Predictions: M1 FAIL (87.6 vs 88-93), M2 coverage FAIL and precision PASS, M3 PASS, M4 no measurable effect,
+"not significant" right, M5 as stated.
+
 ## 50. File map
 
 | path | what |
@@ -2909,7 +2947,7 @@ results). The starter kit and games are in `arc3/`, gitignored.
 | teacher_pool.py, teacher_pool.json, teaching_test.py, PREDICTIONS_teaching.md, teaching_results.json, teaching_dev.json, logs/teaching_*.log | machine teaching (section 68) |
 | memjar_recall_vs_relate.py; ~/memjar (separate private repo memjar, 0.2.0): memjar/recall.py, memjar/relate_law.py, memjar/__main__.py, law/relate.c, tests/test_recall.py | the memory jar for recall, RecallJar (section 77); public copy: ~/memrecall, github.com/devkancheti4-design/memrecall |
 | arc3_jar/: jar_agent_v1.py, jar_eval.py, build_jar_notebook.py, rehearse_kaggle.py, jar_submission.ipynb, jar_v1a_all.json, jar_v1b_all.json/.log, rehearsal_tail.log | the jar agent on ARC-AGI-3, not submitted (section 78) |
-| rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
+| mmlu/mmlu_jar.py, mmlu/results/ (mmlu_results.json, readA/B, thirdC/J/F, jar, calls.jsonl), PREDICTIONS_mmlu.md, data/mmlu (not in git) | MMLU with the jar + Sonnet 5.5 (section 79) |\n| rule_jar.py, rule_test.py, PREDICTIONS_rule.md, rule_results.json | rule law, generalization step 3 (section 15) |
 | analogy_test.py, PREDICTIONS_analogy.md, analogy_results.json, data/ (not in git) | rule law on real word analogies (section 16) |
 | merge_test.py, PREDICTIONS_merge.md, merge_results.json | merge law (section 17) |
 | merge2_test.py, PREDICTIONS_merge2.md, merge2_results*.json | merge law v2 (section 18) |

@@ -12,3 +12,5 @@ arc3/
 jar_video/render/
 jar_video/inter/
 jar_video/out/
+mmlu/results/embeddings.npy
+mmlu/results/*.tmp

@@ -1,0 +1,53 @@
+{
+ "questions": 14042,
+ "subjects": 57,
+ "readA": 0.8755875231448511,
+ "readB": 0.8683236006266913,
+ "agree_coverage": 0.9020082609314912,
+ "agree_precision": 0.9205747670930049,
+ "disagreed": 1376,
+ "taught_by_jar": 384,
+ "jar_abstained": 992,
+ "on_disagreed": {
+  "readA": 0.46148255813953487,
+  "readB": 0.3873546511627907,
+  "control": 0.563953488372093,
+  "jar": 0.5988372093023255,
+  "jar_minus_control": 0.03488372093023256,
+  "ci95": [
+   0.005813953488372093,
+   0.06468023255813954
+  ]
+ },
+ "on_taught": {
+  "control": 0.6510416666666666,
+  "jar": 0.6041666666666666,
+  "fair_control": 0.5859375
+ },
+ "final_control": 0.8856288278023073,
+ "final_jar": 0.8890471442814414,
+ "fair": {
+  "on_disagreed": 0.5821220930232558,
+  "on_abstained": {
+   "jar": 0.5967741935483871,
+   "fair": 0.5806451612903226
+  },
+  "on_taught_jar_minus_fair": 0.018229166666666668,
+  "ci95": [
+   -0.0390625,
+   0.07291666666666667
+  ],
+  "final_fair": 0.887409200968523
+ },
+ "missing": {
+  "A": 0,
+  "B": 0
+ },
+ "usage": {
+  "calls": 1015,
+  "input_tokens": 6395190,
+  "output_tokens": 348637,
+  "thinking_tokens": 205234,
+  "list_cost_usd": 28.66
+ }
+}

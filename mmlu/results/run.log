@@ -1,0 +1,204 @@
+readA: 0 batches done, 352 to go
+  readA: 10/352 batches
+  readA: 20/352 batches
+  readA: 30/352 batches
+  readA: 40/352 batches
+  readA: 50/352 batches
+  readA: 60/352 batches
+  readA: 70/352 batches
+  readA: 80/352 batches
+  readA: 90/352 batches
+  readA: 100/352 batches
+  readA: 110/352 batches
+  readA: 120/352 batches
+  readA: 130/352 batches
+  readA: 140/352 batches
+  readA: 150/352 batches
+  readA: 160/352 batches
+  readA: 170/352 batches
+  readA: 180/352 batches
+  readA: 190/352 batches
+  readA: 200/352 batches
+  readA: 210/352 batches
+  readA: 220/352 batches
+  readA: 230/352 batches
+  readA: 240/352 batches
+  readA: 250/352 batches
+  readA: 260/352 batches
+  readA: 270/352 batches
+  readA: 280/352 batches
+  readA: 290/352 batches
+  readA: 300/352 batches
+  readA: 310/352 batches
+  readA: 320/352 batches
+  readA: 330/352 batches
+  readA: 340/352 batches
+  readA: 350/352 batches
+readB: 0 batches done, 352 to go
+  readB: 10/352 batches
+  readB: 20/352 batches
+  readB: 30/352 batches
+  readB: 40/352 batches
+  readB: 50/352 batches
+  readB: 60/352 batches
+  readB: 70/352 batches
+  readB: 80/352 batches
+  readB: 90/352 batches
+  readB: 100/352 batches
+  readB: 110/352 batches
+  readB: 120/352 batches
+  readB: 130/352 batches
+  readB: 140/352 batches
+  readB: 150/352 batches
+  readB: 160/352 batches
+  readB: 170/352 batches
+  readB: 180/352 batches
+  readB: 190/352 batches
+  readB: 200/352 batches
+  readB: 210/352 batches
+  readB: 220/352 batches
+  readB: 230/352 batches
+  readB: 240/352 batches
+  readB: 250/352 batches
+  readB: 260/352 batches
+  readB: 270/352 batches
+  readB: 280/352 batches
+  readB: 290/352 batches
+  readB: 300/352 batches
+  readB: 310/352 batches
+  readB: 320/352 batches
+  readB: 330/352 batches
+  readB: 340/352 batches
+  readB: 350/352 batches
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8248.67it/s]
+  embedded 0/14042
+  embedded 2560/14042
+  embedded 5120/14042
+  embedded 7680/14042
+  embedded 10240/14042
+  embedded 12800/14042
+jar: 12042 concept cells; agreed 12666; disagreed 1376; taught 384 (abstained on 992)
+thirdC: 0 batches done, 35 to go
+  thirdC: 10/35 batches
+  thirdC: 20/35 batches
+  thirdC: 30/35 batches
+thirdJ: 0 batches done, 138 to go
+  thirdJ: 10/138 batches
+  thirdJ: 20/138 batches
+  thirdJ: 30/138 batches
+  thirdJ: 40/138 batches
+  thirdJ: 50/138 batches
+  thirdJ: 60/138 batches
+  thirdJ: 70/138 batches
+  thirdJ: 80/138 batches
+  thirdJ: 90/138 batches
+  thirdJ: 100/138 batches
+  thirdJ: 110/138 batches
+  thirdJ: 120/138 batches
+  thirdJ: 130/138 batches
+{
+ "questions": 14042,
+ "subjects": 57,
+ "readA": 0.8755875231448511,
+ "readB": 0.8683236006266913,
+ "agree_coverage": 0.9020082609314912,
+ "agree_precision": 0.9205747670930049,
+ "disagreed": 1376,
+ "taught_by_jar": 384,
+ "jar_abstained": 992,
+ "on_disagreed": {
+  "readA": 0.46148255813953487,
+  "readB": 0.3873546511627907,
+  "control": 0.563953488372093,
+  "jar": 0.5988372093023255,
+  "jar_minus_control": 0.03488372093023256,
+  "ci95": [
+   0.005813953488372093,
+   0.06468023255813954
+  ]
+ },
+ "on_taught": {
+  "control": 0.6510416666666666,
+  "jar": 0.6041666666666666
+ },
+ "final_control": 0.8856288278023073,
+ "final_jar": 0.8890471442814414,
+ "missing": {
+  "A": 0,
+  "B": 0
+ },
+ "usage": {
+  "calls": 877,
+  "input_tokens": 6017221,
+  "output_tokens": 316584,
+  "thinking_tokens": 181156,
+  "list_cost_usd": 27.18
+ }
+}
+thirdF: 0 batches done, 138 to go
+  thirdF: 10/138 batches
+  thirdF: 20/138 batches
+  thirdF: 30/138 batches
+  thirdF: 40/138 batches
+  thirdF: 50/138 batches
+  thirdF: 60/138 batches
+  thirdF: 70/138 batches
+  thirdF: 80/138 batches
+  thirdF: 90/138 batches
+  thirdF: 100/138 batches
+  thirdF: 110/138 batches
+  thirdF: 120/138 batches
+  thirdF: 130/138 batches
+{
+ "questions": 14042,
+ "subjects": 57,
+ "readA": 0.8755875231448511,
+ "readB": 0.8683236006266913,
+ "agree_coverage": 0.9020082609314912,
+ "agree_precision": 0.9205747670930049,
+ "disagreed": 1376,
+ "taught_by_jar": 384,
+ "jar_abstained": 992,
+ "on_disagreed": {
+  "readA": 0.46148255813953487,
+  "readB": 0.3873546511627907,
+  "control": 0.563953488372093,
+  "jar": 0.5988372093023255,
+  "jar_minus_control": 0.03488372093023256,
+  "ci95": [
+   0.005813953488372093,
+   0.06468023255813954
+  ]
+ },
+ "on_taught": {
+  "control": 0.6510416666666666,
+  "jar": 0.6041666666666666,
+  "fair_control": 0.5859375
+ },
+ "final_control": 0.8856288278023073,
+ "final_jar": 0.8890471442814414,
+ "fair": {
+  "on_disagreed": 0.5821220930232558,
+  "on_abstained": {
+   "jar": 0.5967741935483871,
+   "fair": 0.5806451612903226
+  },
+  "on_taught_jar_minus_fair": 0.018229166666666668,
+  "ci95": [
+   -0.0390625,
+   0.07291666666666667
+  ],
+  "final_fair": 0.887409200968523
+ },
+ "missing": {
+  "A": 0,
+  "B": 0
+ },
+ "usage": {
+  "calls": 1015,
+  "input_tokens": 6395190,
+  "output_tokens": 348637,
+  "thinking_tokens": 205234,
+  "list_cost_usd": 28.66
+ }
+}
