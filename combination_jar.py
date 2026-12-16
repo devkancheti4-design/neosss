@@ -203,6 +203,8 @@ class RelJar:
 
     # ---------- THE COMBINATION LAW ----------
     def derive(self, origs, answers):
+        if self.law_version == 4 and getattr(self, "fast_search", False):
+            return self.derive_c(origs, answers)
         if self.law_version in (3, 4):
             return self.derive3(origs, answers)
         if self.law_version == 2:
@@ -340,6 +342,71 @@ class RelJar:
         self.flagged |= flags
         return len(store)
 
+    def derive_c(self, origs, answers):
+        """derive3 for law 4 with its search in C (derive_fast.c): same partners, ties, results and law; checked bit for bit."""
+        import derive_fast
+        n_orig, n_der = len(origs), len(self.derived)
+        facts = origs + self.derived + self.steps
+        pm1 = np.fromiter((all(c == 1 or c == -1 for c in r.values()) for r in facts), bool, len(facts))
+        ok = pm1 if not self.flagged else pm1 & np.fromiter((key_of(r) not in self.flagged for r in facts), bool, len(facts))
+        usable = np.flatnonzero(ok).astype(np.int64)
+        if len(usable) < 2:
+            return 0
+        bound = max(len(r) for r in origs) + 2
+        cap = self.room_factor * n_orig
+        room = len(self.derived) + len(self.steps) < cap
+        shortest_orig = min(len(r) for r in origs)
+        if getattr(self, "reduced_len", None) == "median":
+            shortest_orig = int(np.median([len(r) for r in origs]))
+        if len(self.step_age) != len(self.steps):
+            self.step_age = [0] * len(self.steps)
+        lens = np.fromiter((len(r) if k else 0 for r, k in zip(facts, pm1)), np.int64, len(facts))
+        g, n, rs, rc = derive_fast.search(facts, pm1, lens, usable, self.S, bound)
+        has = n > 0
+        fl, gl = lens[usable], lens[np.maximum(g, 0)]
+        shorter = has & ((n < np.minimum(fl, gl)) | (n <= shortest_orig))
+        ans = np.zeros(self.S, bool); ans[list(answers)] = True
+        conflict = has & (n == 2)
+        c2 = np.flatnonzero(conflict)
+        conflict[c2] = ans[rs[c2, 0]] & ans[rs[c2, 1]] & (rc[c2, 0] + rc[c2, 1] == 0)
+        prot = np.zeros(len(usable), bool)
+        if self.protected.any():
+            pf = np.fromiter((any(self.protected[s] for s in r) for r in facts), bool, len(facts))
+            prot = has & (pf[usable] | pf[np.maximum(g, 0)])
+        age = np.zeros(len(facts), np.int64); age[n_orig + n_der:] = self.step_age
+        stepcell = usable >= n_orig + n_der
+        x = (1 | ((usable >= n_orig).astype(int) << 1) | (shorter.astype(int) << 2) | ((stepcell & (age[usable] >= self.stale_after)).astype(int) << 3)
+             | (has.astype(int) << 4) | (conflict.astype(int) << 5) | (int(room) << 6) | (prot.astype(int) << 7))
+        act = np.asarray(dl.TABLE2)[x]
+        self.comb_acts3 += np.bincount(act, minlength=7)
+        new_der, new_steps, drop_steps, drop_der, flags, parents = {}, {}, set(), set(), set(), set()
+        for a in np.flatnonzero((act != dl.FOLLOW) & (act != dl.HOLD)).tolist():
+            i, g_i, ac = int(usable[a]), int(g[a]), act[a]
+            if ac == dl.DROP:
+                drop_steps.add(i - n_orig - n_der); continue
+            if ac == dl.FLAG:
+                flags.add(key_of(facts[i])); flags.add(key_of(facts[g_i])); continue
+            L = int(n[a]); best = dict(zip(rs[a, :L].tolist(), rc[a, :L].tolist())); k = key_of(best)
+            if ac == dl.STEP:
+                new_steps[k] = best; continue
+            if ac == dl.SWAP:
+                drop_steps.add(i - n_orig - n_der) if i >= n_orig + n_der else drop_der.add(i - n_orig)
+            new_der[k] = best; parents.update((i, g_i))
+        ages = [0 if (n_orig + n_der + j) in parents else a_ + 1 for j, a_ in enumerate(self.step_age)]
+        keep_s = [j for j in range(len(self.steps)) if j not in drop_steps]
+        steps = [self.steps[j] for j in keep_s]; ages = [ages[j] for j in keep_s]
+        derived = [r for j, r in enumerate(self.derived) if j not in drop_der]
+        free = cap - len(derived) - len(steps)
+        der_add = [r for k, r in new_der.items() if k not in new_steps][:max(free, 0)]
+        self.derived = derived + der_add
+        free -= len(der_add)
+        step_add = [r for k, r in new_steps.items() if k not in new_der][:max(free, 0)]
+        self.steps = steps + step_add
+        self.step_age = ages + [0] * len(step_add)
+        self.flagged |= flags
+        self.max_total = max(self.max_total, len(self.derived) + len(self.steps))
+        return len(der_add) + len(step_add) + len(drop_steps) + len(drop_der)
+
     def derive3(self, origs, answers):
         """THE DERIVATION LAW. Fact cells: ORIGINAL (data), DERIVED (reductions; feed the cells), STEP (intermediates; never
         feed the cells). Partner (v2's rule): among the 10 facts sharing most symbols, the one whose combination is SHORTEST
@@ -359,13 +426,27 @@ class RelJar:
                 rows.append(a); cols.append(idx[s])
         A = sp.csr_matrix((np.ones(len(rows), np.float32), (rows, cols)), shape=(len(usable), len(idx)))
         cand = np.zeros((len(usable), 10), int); candn = np.zeros(len(usable), int)
-        for c0 in range(0, len(usable), 1000):
-            O = (A[c0:c0 + 1000] @ A.T).toarray()
-            O[np.arange(O.shape[0]), np.arange(c0, c0 + O.shape[0])] = -1
-            top = np.argsort(-O, axis=1, kind="stable")[:, :10]
-            ok = np.take_along_axis(O, top, 1) >= 1
-            cand[c0:c0 + O.shape[0]] = top
-            candn[c0:c0 + O.shape[0]] = ok.sum(1)
+        if getattr(self, "sparse_search", False):              # the same 10 partners, found without the dense N x N table
+            AT = A.T.tocsr()
+            for c0 in range(0, len(usable), 2000):
+                M = (A[c0:c0 + 2000] @ AT).tocsr()
+                n_ = M.shape[0]
+                ro = np.repeat(np.arange(n_), np.diff(M.indptr)); co = M.indices; va = M.data
+                k_ = co != ro + c0
+                ro, co, va = ro[k_], co[k_], va[k_]
+                o_ = np.lexsort((co, -va, ro)); ro, co = ro[o_], co[o_]
+                first = np.searchsorted(ro, np.arange(n_)); rank = np.arange(len(ro)) - first[ro]
+                k_ = rank < 10
+                cand[c0 + ro[k_], rank[k_]] = co[k_]
+                candn[c0:c0 + n_] = np.bincount(ro[k_], minlength=n_)
+        else:
+            for c0 in range(0, len(usable), 1000):
+                O = (A[c0:c0 + 1000] @ A.T).toarray()
+                O[np.arange(O.shape[0]), np.arange(c0, c0 + O.shape[0])] = -1
+                top = np.argsort(-O, axis=1, kind="stable")[:, :10]
+                ok = np.take_along_axis(O, top, 1) >= 1
+                cand[c0:c0 + O.shape[0]] = top
+                candn[c0:c0 + O.shape[0]] = ok.sum(1)
         cap = self.room_factor * n_orig
         room = len(self.derived) + len(self.steps) < cap
         v2 = self.law_version == 4
@@ -445,13 +526,27 @@ class RelJar:
         t0 = time.time()
         last_derived = -1
         used = np.unique([s for r in origs for s in r]) if origs else np.zeros(0, int)
+        groups = flagged_sym = None
         for rnd in range(max_rounds or 3000):
-            added = 0
+            added, derived_now = 0, False
             # corrected body (RESEARCH 76): derive only while some cell of the facts is still unlocked
             done = getattr(self, "stop_when_locked", False) and len(used) and self.locked[used].all()
             if self.use_comb and rnd % self.derive_every == 0 and not done:
                 added = self.derive(origs, answers)
                 last_derived = rnd if added else last_derived
+                derived_now = True
+            if groups is None or derived_now:
+                groups, flagged_sym = self.fed_facts(origs)
+            changed = self.round(groups, flagged_sym, hist, ghist, rnd)
+            if not changed and not added and (not self.use_comb or rnd - last_derived > self.derive_every):
+                break
+            if max_seconds and time.time() - t0 > max_seconds:
+                break
+        return rnd + 1
+
+    def fed_facts(self, origs):
+        """The facts that feed the cells now (grouped by length) and the symbols frozen by flagged facts."""
+        if True:
             facts = origs + self.derived
             if self.law_version == 2 and origs:
                 # v2 body: long derived facts are stepping stones for further combining; only derived facts shorter than
@@ -462,15 +557,10 @@ class RelJar:
             if self.robust:
                 facts = [r for r in facts if key_of(r) not in self.flagged]
             else:
-                for r in facts:
+                for r in (facts if self.flagged else ()):
                     if key_of(r) in self.flagged:
                         flagged_sym[list(r)] = True
-            changed = self.round(self.grouped(facts), flagged_sym, hist, ghist, rnd)
-            if not changed and not added and (not self.use_comb or rnd - last_derived > self.derive_every):
-                break
-            if max_seconds and time.time() - t0 > max_seconds:
-                break
-        return rnd + 1
+            return self.grouped(facts), flagged_sym
 
     def answer(self, P, wholes):
         out = np.full(len(P), -1)
