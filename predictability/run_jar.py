@@ -1,4 +1,4 @@
-"""The flagship jar (structure v3 + derivation v2 with the corrected body, RESEARCH 76; sparse partner search, same result) with
+"""The flagship jar (structure v3 + derivation v2 with the corrected body, RESEARCH 76; search in C, bit-for-bit the same result) with
 twins.   python3 run_jar.py <p> <degrees> <seeds> [workers] [max_rounds]    resumable; CPU cost is recorded, never a stop."""
 import sys
 import time
@@ -18,7 +18,7 @@ def job(a):
     t0 = time.time(); outs, info = [], []
     for s in (seed, seed + 7919):
         J = RelJar(p, 16, s, law_version=4)
-        J.reduced_len, J.stop_when_locked, J.sparse_search = "median", True, True
+        J.reduced_len, J.stop_when_locked, J.fast_search = "median", True, True
         r = J.consolidate(P, C, max_rounds=cap)
         o = J.answer(Q, np.arange(p))
         snap = J.theta.copy()                                     # what keeps changing after it has learned?

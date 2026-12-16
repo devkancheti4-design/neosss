@@ -1,0 +1,4 @@
+p=3001 degree 34 (0.38%): right 0.0% wrong 0.0% locked 0.00 | rounds 1500 194s (0.13 s/round) | derived 60577 steps 75467 | peak 0.7 GB
+p=3001 degree 48 (0.53%): right 100.0% wrong 0.0% locked 1.00 | rounds 427 101s (0.24 s/round) | derived 125107 steps 55129 | peak 0.9 GB
+p=997 degree 17 (0.57%): right 7.8% wrong 0.0% locked 0.50 | rounds 3000 172s (0.06 s/round) | derived 10686 steps 11914 | peak 0.9 GB
+p=997 degree 12 (0.40%): right 0.0% wrong 0.0% locked 0.00 | rounds 3000 326s (0.11 s/round) | derived 3388 steps 3885 | peak 0.9 GB

@@ -1,0 +1,134 @@
+phase p=97: 3105 parameters (jar twins 3104) 
+  degree    12 ( 4.1%) lr 0.1 wd 0: final  12.0% best  13.0%  path 8 13 12 12 12 12 12 12 12 12  loss 0.000
+  degree    12 ( 4.1%) lr 0.3 wd 0: final  99.5% best  99.5%  path 9 39 99 99 99 99 99 99 99 99  loss 0.000
+  degree    17 ( 5.8%) lr 0.1 wd 0: final  98.8% best  98.8%  path 10 97 99 99 99 99 99 99 99 99  loss 0.000
+  degree    17 ( 5.8%) lr 0.3 wd 0: final  99.6% best  99.6%  path 22 76 100 100 100 100 100 100 100 100  loss 0.000
+  degree    24 ( 8.2%) lr 0.1 wd 0: final 100.0% best 100.0%  path 21 100 100 100 100 100 100 100 100 100  loss 0.000
+  degree    24 ( 8.2%) lr 0.3 wd 0: final 100.0% best 100.0%  path 91 100 100 100 100 100 100 100 100 100  loss 0.000
+  12s, 1.2 ms/step for 6 runs
+phase p=307: 9825 parameters (jar twins 9824) 
+  degree    17 ( 1.8%) lr 0.1 wd 0: final  84.0% best  84.0%  path 3 3 9 15 20 31 66 71 74 84  loss 0.000
+  degree    17 ( 1.8%) lr 0.3 wd 0: final  62.6% best  65.4%  path 50 58 57 63 63 65 62 64 63 63  loss 0.037
+  degree    24 ( 2.6%) lr 0.1 wd 0: final 100.0% best 100.0%  path 30 66 73 79 97 99 100 100 100 100  loss 0.000
+  degree    24 ( 2.6%) lr 0.3 wd 0: final  85.0% best  86.2%  path 76 77 77 81 84 86 85 84 85 85  loss 0.045
+  degree    34 ( 3.7%) lr 0.1 wd 0: final 100.0% best 100.0%  path 91 95 100 100 100 100 100 100 100 100  loss 0.000
+  degree    34 ( 3.7%) lr 0.3 wd 0: final  93.8% best  94.2%  path 93 94 93 94 93 93 94 93 94 94  loss 0.068
+  23s, 2.3 ms/step for 6 runs
+phase p=997: 31905 parameters (jar twins 31904) 
+  degree    34 ( 1.1%) lr 0.1 wd 0: final   4.5% best   5.7%  path 2 2 3 4 3 2 3 5 6 5  loss 0.178
+  degree    34 ( 1.1%) lr 0.3 wd 0: final  66.6% best  67.7%  path 46 66 64 67 67 68 64 65 65 67  loss 0.225
+  degree    48 ( 1.6%) lr 0.1 wd 0: final  86.3% best  87.2%  path 16 30 62 82 86 86 87 87 87 86  loss 0.019
+  degree    48 ( 1.6%) lr 0.3 wd 0: final  88.8% best  89.2%  path 89 89 87 86 89 88 89 89 87 89  loss 0.149
+  degree    68 ( 2.3%) lr 0.1 wd 0: final  96.0% best  97.0%  path 92 96 96 97 97 96 96 95 96 96  loss 0.019
+  degree    68 ( 2.3%) lr 0.3 wd 0: final  91.1% best  92.9%  path 92 91 92 93 92 92 93 93 92 91  loss 0.114
+  206s, 17.2 ms/step for 6 runs
+net p=97: 3054 parameters (jar twins 3104) (11, 40)
+  degree    34 (11.7%) lr 0.01 wd 0: final  11.2% best  11.2%  path 8 9 10 11 11 11 11 11 11 11  loss 0.001
+  degree    34 (11.7%) lr 0.01 wd 0.03: final  10.9% best  11.1%  path 7 9 10 11 11 11 11 11 11 11  loss 0.164
+  degree    34 (11.7%) lr 0.01 wd 0.1: final  10.2% best  10.2%  path 7 9 9 9 10 10 10 9 10 10  loss 0.574
+  degree    34 (11.7%) lr 0.01 wd 0.3: final   8.5% best   8.5%  path 6 7 7 7 7 8 8 8 8 8  loss 1.155
+  degree    34 (11.7%) lr 0.03 wd 0: final  10.2% best  10.2%  path 9 9 10 9 10 10 10 10 10 10  loss 0.445
+  degree    34 (11.7%) lr 0.03 wd 0.03: final  10.5% best  10.6%  path 8 10 10 10 10 10 10 10 11 10  loss 0.323
+  degree    34 (11.7%) lr 0.03 wd 0.1: final   8.5% best   8.9%  path 7 8 8 8 8 9 8 8 9 8  loss 0.808
+  degree    34 (11.7%) lr 0.03 wd 0.3: final   7.3% best   7.3%  path 6 6 7 7 7 7 7 7 7 7  loss 1.258
+  degree    48 (16.5%) lr 0.01 wd 0: final   9.2% best   9.6%  path 6 8 8 8 9 9 10 10 9 9  loss 1.568
+  degree    48 (16.5%) lr 0.01 wd 0.03: final   8.6% best   8.6%  path 6 7 8 8 8 8 8 8 8 9  loss 1.596
+  degree    48 (16.5%) lr 0.01 wd 0.1: final   6.8% best   6.8%  path 5 6 6 6 6 7 7 7 7 7  loss 1.888
+  degree    48 (16.5%) lr 0.01 wd 0.3: final  97.2% best  97.4%  path 4 28 85 97 97 97 97 97 97 97  loss 0.000
+  degree    48 (16.5%) lr 0.03 wd 0: final   8.1% best   8.1%  path 6 7 7 7 7 8 7 8 8 8  loss 1.544
+  degree    48 (16.5%) lr 0.03 wd 0.03: final  97.8% best  99.5%  path 9 47 51 81 90 96 99 100 99 98  loss 0.002
+  degree    48 (16.5%) lr 0.03 wd 0.1: final  61.5% best  61.5%  path 21 22 24 26 30 56 58 61 60 62  loss 0.027
+  degree    48 (16.5%) lr 0.03 wd 0.3: final  87.8% best  88.4%  path 61 87 87 87 88 87 88 88 87 88  loss 0.072
+  57s, 5.7 ms/step for 16 runs
+net p=307: 9710 parameters (jar twins 9824) (13, 64)
+  degree    48 ( 5.2%) lr 0.01 wd 0: final   1.9% best   2.1%  path 1 2 2 2 2 2 2 2 2 2  loss 2.797
+  degree    48 ( 5.2%) lr 0.01 wd 0.03: final   1.8% best   1.8%  path 1 1 2 2 2 2 2 2 2 2  loss 2.778
+  degree    48 ( 5.2%) lr 0.01 wd 0.1: final   1.7% best   1.9%  path 1 1 1 1 1 1 2 2 2 2  loss 2.978
+  degree    48 ( 5.2%) lr 0.01 wd 0.3: final   1.4% best   1.5%  path 1 1 1 1 1 1 1 2 1 1  loss 3.376
+  degree    48 ( 5.2%) lr 0.03 wd 0: final   1.8% best   2.2%  path 1 1 2 2 2 2 2 2 2 2  loss 2.920
+  degree    48 ( 5.2%) lr 0.03 wd 0.03: final   1.7% best   1.9%  path 1 2 2 1 2 2 2 2 1 2  loss 2.894
+  degree    48 ( 5.2%) lr 0.03 wd 0.1: final   1.4% best   1.8%  path 2 1 2 1 2 2 1 2 2 1  loss 3.030
+  degree    48 ( 5.2%) lr 0.03 wd 0.3: final   1.1% best   1.2%  path 1 1 1 1 1 1 1 1 1 1  loss 3.454
+  degree    68 ( 7.4%) lr 0.01 wd 0: final   1.1% best   1.3%  path 1 1 1 1 1 1 1 1 1 1  loss 3.754
+  degree    68 ( 7.4%) lr 0.01 wd 0.03: final   1.8% best   1.8%  path 1 1 1 1 1 1 2 1 2 2  loss 3.724
+  degree    68 ( 7.4%) lr 0.01 wd 0.1: final   1.1% best   1.5%  path 0 1 1 1 1 1 2 1 1 1  loss 3.868
+  degree    68 ( 7.4%) lr 0.01 wd 0.3: final  27.9% best  27.9%  path 1 1 5 4 5 5 4 7 28 28  loss 1.008
+  degree    68 ( 7.4%) lr 0.03 wd 0: final   1.6% best   1.8%  path 1 2 2 1 1 1 1 2 1 2  loss 3.823
+  degree    68 ( 7.4%) lr 0.03 wd 0.03: final   6.6% best   7.5%  path 1 6 7 6 7 7 8 7 6 7  loss 1.784
+  degree    68 ( 7.4%) lr 0.03 wd 0.1: final   0.8% best   1.4%  path 1 1 1 1 1 1 1 1 1 1  loss 3.871
+  degree    68 ( 7.4%) lr 0.03 wd 0.3: final  92.0% best  93.1%  path 17 35 87 92 93 92 92 93 92 92  loss 0.171
+  degree    96 (10.4%) lr 0.01 wd 0: final  17.1% best  17.1%  path 1 1 1 1 2 2 2 2 12 17  loss 1.594
+  degree    96 (10.4%) lr 0.01 wd 0.03: final  42.2% best  42.2%  path 1 1 10 9 9 11 32 38 41 42  loss 0.549
+  degree    96 (10.4%) lr 0.01 wd 0.1: final 100.0% best 100.0%  path 1 7 12 41 58 60 80 96 100 100  loss 0.005
+  degree    96 (10.4%) lr 0.01 wd 0.3: final 100.0% best 100.0%  path 1 1 1 33 54 99 99 99 100 100  loss 0.003
+  degree    96 (10.4%) lr 0.03 wd 0: final  98.9% best  98.9%  path 1 10 11 26 86 90 96 97 98 99  loss 0.016
+  degree    96 (10.4%) lr 0.03 wd 0.03: final 100.0% best 100.0%  path 6 6 7 54 100 100 100 100 99 100  loss 0.000
+  degree    96 (10.4%) lr 0.03 wd 0.1: final 100.0% best 100.0%  path 1 35 88 100 100 100 100 100 94 100  loss 0.014
+  degree    96 (10.4%) lr 0.03 wd 0.3: final  99.8% best 100.0%  path 12 100 100 100 100 100 100 99 100 100  loss 0.062
+  176s, 17.6 ms/step for 24 runs
+net p=997: 31894 parameters (jar twins 31904) (15, 64)
+  degree   136 ( 4.5%) lr 0.01 wd 0: final   0.1% best   0.2%  path 0 0 0 0 0 0 0 0 0 0  loss 5.983
+  degree   136 ( 4.5%) lr 0.01 wd 0.03: final   0.3% best   0.4%  path 0 0 0 0 0 0 0 0 0 0  loss 5.994
+  degree   136 ( 4.5%) lr 0.01 wd 0.1: final   0.1% best   0.3%  path 0 0 0 0 0 0 0 0 0 0  loss 6.052
+  degree   136 ( 4.5%) lr 0.01 wd 0.3: final  76.8% best  76.8%  path 0 0 0 0 2 3 9 30 63 77  loss 0.634
+  degree   136 ( 4.5%) lr 0.03 wd 0: final   0.2% best   0.3%  path 0 0 0 0 0 0 0 0 0 0  loss 6.061
+  degree   136 ( 4.5%) lr 0.03 wd 0.03: final   0.3% best   0.4%  path 0 0 0 0 0 0 0 0 0 0  loss 6.080
+  degree   136 ( 4.5%) lr 0.03 wd 0.1: final   2.5% best   2.5%  path 0 0 0 0 0 0 0 0 0 3  loss 3.971
+  degree   136 ( 4.5%) lr 0.03 wd 0.3: final  95.0% best  95.4%  path 0 0 2 4 13 89 94 95 95 95  loss 0.235
+  degree   192 ( 6.4%) lr 0.01 wd 0: final   0.1% best   0.4%  path 0 0 0 0 0 0 0 0 0 0  loss 6.254
+  degree   192 ( 6.4%) lr 0.01 wd 0.03: final   0.1% best   0.2%  path 0 0 0 0 0 0 0 0 0 0  loss 6.314
+  degree   192 ( 6.4%) lr 0.01 wd 0.1: final  91.6% best  91.6%  path 0 0 0 0 0 0 12 15 24 92  loss 0.271
+  degree   192 ( 6.4%) lr 0.01 wd 0.3: final  99.8% best  99.8%  path 0 0 3 31 43 60 85 97 100 100  loss 0.086
+  degree   192 ( 6.4%) lr 0.03 wd 0: final   0.2% best   0.4%  path 0 0 0 0 0 0 0 0 0 0  loss 6.328
+  degree   192 ( 6.4%) lr 0.03 wd 0.03: final   0.4% best   0.4%  path 0 0 0 0 0 0 0 0 0 0  loss 6.237
+  degree   192 ( 6.4%) lr 0.03 wd 0.1: final 100.0% best 100.0%  path 0 20 95 97 97 97 96 96 99 100  loss 0.029
+  degree   192 ( 6.4%) lr 0.03 wd 0.3: final  89.5% best  89.9%  path 12 47 59 83 81 84 89 88 90 89  loss 0.450
+  degree   272 ( 9.1%) lr 0.01 wd 0: final   8.0% best   8.0%  path 0 0 4 5 5 5 5 7 7 8  loss 3.013
+  degree   272 ( 9.1%) lr 0.01 wd 0.03: final  92.9% best  92.9%  path 0 0 0 0 0 3 4 22 79 93  loss 0.196
+  degree   272 ( 9.1%) lr 0.01 wd 0.1: final  99.9% best 100.0%  path 0 3 6 99 100 100 100 100 100 100  loss 0.014
+  degree   272 ( 9.1%) lr 0.01 wd 0.3: final  46.0% best  46.9%  path 0 36 42 42 41 43 40 47 44 46  loss 1.704
+  degree   272 ( 9.1%) lr 0.03 wd 0: final  93.9% best  93.9%  path 0 34 54 73 81 86 87 87 90 94  loss 0.214
+  degree   272 ( 9.1%) lr 0.03 wd 0.03: final  99.7% best 100.0%  path 0 31 94 96 99 98 99 100 100 100  loss 0.016
+  degree   272 ( 9.1%) lr 0.03 wd 0.1: final  98.5% best 100.0%  path 43 95 97 99 92 91 100 99 88 98  loss 0.062
+  degree   272 ( 9.1%) lr 0.03 wd 0.3: final  33.4% best  33.4%  path 4 16 29 33 33 31 31 32 31 33  loss 1.836
+  571s, 47.6 ms/step for 24 runs
+net:12:256 p=997: 30328 parameters (jar twins 31904) (12, 256)
+  degree   136 ( 4.5%) lr 0.01 wd 0: final   0.2% best   0.2%  path 0 0 0 0 0 0 0 0 0 0  loss 5.926
+  degree   136 ( 4.5%) lr 0.01 wd 0.03: final   0.2% best   0.2%  path 0 0 0 0 0 0 0 0 0 0  loss 5.961
+  degree   136 ( 4.5%) lr 0.01 wd 0.1: final   0.2% best   0.4%  path 0 0 0 0 0 0 0 0 0 0  loss 6.041
+  degree   136 ( 4.5%) lr 0.01 wd 0.3: final  94.1% best  94.1%  path 0 0 0 2 3 3 14 59 94 94  loss 0.311
+  degree   136 ( 4.5%) lr 0.03 wd 0: final   0.2% best   0.4%  path 0 0 0 0 0 0 0 0 0 0  loss 6.025
+  degree   136 ( 4.5%) lr 0.03 wd 0.03: final   0.2% best   0.3%  path 0 0 0 0 0 0 0 0 0 0  loss 6.060
+  degree   136 ( 4.5%) lr 0.03 wd 0.1: final  87.9% best  87.9%  path 0 0 2 3 5 6 8 54 85 88  loss 0.400
+  degree   136 ( 4.5%) lr 0.03 wd 0.3: final  58.4% best  58.4%  path 0 0 4 8 28 46 55 57 57 58  loss 1.105
+  degree   192 ( 6.4%) lr 0.01 wd 0: final   0.4% best   0.4%  path 0 0 0 0 0 0 0 0 0 0  loss 6.177
+  degree   192 ( 6.4%) lr 0.01 wd 0.03: final   0.1% best   0.3%  path 0 0 0 0 0 0 0 0 0 0  loss 6.252
+  degree   192 ( 6.4%) lr 0.01 wd 0.1: final  98.9% best  99.6%  path 0 0 2 25 36 100 97 98 98 99  loss 0.056
+  degree   192 ( 6.4%) lr 0.01 wd 0.3: final  98.9% best  99.3%  path 1 4 95 98 99 99 99 99 99 99  loss 0.138
+  degree   192 ( 6.4%) lr 0.03 wd 0: final   0.2% best   0.4%  path 0 0 0 0 0 0 0 0 0 0  loss 6.311
+  degree   192 ( 6.4%) lr 0.03 wd 0.03: final  88.8% best  99.3%  path 0 0 0 2 41 66 98 99 95 89  loss 0.381
+  degree   192 ( 6.4%) lr 0.03 wd 0.1: final  95.8% best  97.5%  path 0 2 85 96 97 93 96 97 94 96  loss 0.172
+  degree   192 ( 6.4%) lr 0.03 wd 0.3: final  78.8% best  79.3%  path 0 37 59 68 77 79 77 79 79 79  loss 0.764
+  degree   272 ( 9.1%) lr 0.01 wd 0: final   8.1% best   8.1%  path 0 0 4 4 4 5 5 6 6 8  loss 3.127
+  degree   272 ( 9.1%) lr 0.01 wd 0.03: final  70.7% best  70.7%  path 0 0 3 3 3 3 5 36 48 71  loss 0.690
+  degree   272 ( 9.1%) lr 0.01 wd 0.1: final 100.0% best 100.0%  path 0 3 55 98 99 99 100 99 100 100  loss 0.017
+  degree   272 ( 9.1%) lr 0.01 wd 0.3: final  74.4% best  75.6%  path 2 33 58 73 74 75 74 76 75 74  loss 0.807
+  degree   272 ( 9.1%) lr 0.03 wd 0: final  49.9% best  49.9%  path 0 0 2 4 3 5 6 6 7 50  loss 1.200
+  degree   272 ( 9.1%) lr 0.03 wd 0.03: final  99.9% best  99.9%  path 2 62 94 100 100 100 100 98 99 100  loss 0.024
+  degree   272 ( 9.1%) lr 0.03 wd 0.1: final  94.9% best  96.0%  path 2 86 93 94 95 96 96 96 94 95  loss 0.170
+  degree   272 ( 9.1%) lr 0.03 wd 0.3: final  68.6% best  70.4%  path 30 59 68 68 67 70 69 70 70 69  loss 1.047
+  625s, 52.1 ms/step for 24 runs
+big p=997: 386816 parameters (jar twins 31904) (128, 512)
+  degree   192 ( 6.4%) lr 0.003 wd 0: final   6.2% best   6.3%  path 3 5 6 6 6 6 6 6 6 6  loss 0.222
+  degree   192 ( 6.4%) lr 0.003 wd 0.1: final   6.2% best   6.2%  path 2 4 5 6 6 6 6 6 6 6  loss 0.341
+  degree   192 ( 6.4%) lr 0.003 wd 0.3: final   4.9% best   5.0%  path 1 2 3 4 4 4 5 5 5 5  loss 1.268
+  degree   192 ( 6.4%) lr 0.01 wd 0: final   5.1% best   5.3%  path 3 4 5 5 5 5 5 5 5 5  loss 1.364
+  degree   192 ( 6.4%) lr 0.01 wd 0.1: final   8.0% best   8.0%  path 4 5 4 4 5 6 6 6 6 8  loss 0.308
+  degree   192 ( 6.4%) lr 0.01 wd 0.3: final 100.0% best 100.0%  path 3 4 3 4 10 18 24 100 94 100  loss 0.001
+  degree   272 ( 9.1%) lr 0.003 wd 0: final   5.1% best   5.5%  path 2 3 4 4 5 4 4 6 5 5  loss 1.756
+  degree   272 ( 9.1%) lr 0.003 wd 0.1: final  18.1% best  18.1%  path 1 3 4 4 4 5 5 9 10 18  loss 0.042
+  degree   272 ( 9.1%) lr 0.003 wd 0.3: final  25.1% best  25.1%  path 0 2 2 2 3 3 6 8 8 25  loss 0.168
+  degree   272 ( 9.1%) lr 0.01 wd 0: final  98.1% best  98.1%  path 3 4 4 5 8 10 35 84 94 98  loss 0.285
+  degree   272 ( 9.1%) lr 0.01 wd 0.1: final  99.8% best  99.9%  path 2 6 83 99 100 100 100 99 100 100  loss 0.010
+  degree   272 ( 9.1%) lr 0.01 wd 0.3: final 100.0% best 100.0%  path 2 99 100 100 100 100 100 100 100 100  loss 0.001
+  470s, 47.0 ms/step for 12 runs
