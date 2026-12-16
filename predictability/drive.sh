@@ -1,5 +1,5 @@
 #!/bin/zsh
-# The whole test, detached and resumable (finished runs are skipped).  usage: drive.sh jar|nets|jar_big|nets_big
+# The whole test, detached and resumable (finished runs are skipped).  usage: drive.sh jar|nets   (p = 9,973 is added after the forecast is committed)
 cd /Users/kanchetidevieswar/neosss/predictability
 case $1 in
 jar)
@@ -8,8 +8,9 @@ jar)
   python3 run_jar.py 307 6,8.5,12,17,24,34 300,301,302,303,304 3
   python3 run_jar.py 997 12,17,24,34,48 300,301,302,303,304 3
   python3 run_jar.py 3001 24,34,48,68 300,301,302 3
-  python3 run_tasks.py jar add,times,squares 0.08,0.15,0.25,0.4 300,301,302
-  python3 run_tasks.py jar mixed,s5 0.25,0.4,0.6 300,301,302 ;;
+  for sd in 300 301 302; do          # one process per seed, three at once
+    (python3 run_tasks.py jar add,times,squares 0.08,0.15,0.25,0.4 $sd; python3 run_tasks.py jar mixed,s5 0.25,0.4,0.6 $sd) &
+  done; wait ;;
 nets)
   python3 run_nets.py phase 97 8.5,12,17,24,34 300,301,302,303,304 0.3 0 10000 512 full 25
   python3 run_nets.py net 97 34,48,68,96,136 300,301,302,303,304 0.03 0.3 10000 512 full 25
