@@ -4,7 +4,8 @@ import re
 
 import numpy as np
 
-E9 = "/Users/kanchetidevieswar/map_qa_test/enwik9"
+import os
+E9 = os.environ.get("E9", "/Users/kanchetidevieswar/map_qa_test/enwik9")
 LINK = re.compile(rb"\[\[")
 TARGET = re.compile(rb"[^\[\]|#\n{}<>]*")
 
