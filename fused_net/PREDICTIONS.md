@@ -59,3 +59,10 @@ Qwen2.5 base 0.5B, 1.5B, 3B, 7B, 14B; E = 1 MB of enwik9 article text, C = 1 MB 
 - S2: on E, 14B is 3-8% below 7B.
 - S3: the gap C - E grows with size (bigger nets remember more); if it does not grow, the size gains are mostly real prediction.
 - Fit b(N) = E0 + A / N^alpha on each set; the fit is only trusted if all 5 points sit within 2% of the curve.
+
+### Scaling curve results (2026-12-18, 1x A100, about 6 min)
+bits per byte, enwik9 E / unseen new C / ratio: 0.5B 0.923/0.744/0.81, 1.5B 0.774/0.620/0.80, 3B 0.716/0.572/0.80, 7B 0.657/0.529/0.80, 14B 0.577/0.483/0.84.
+Fit b(N)=E0+A/N^alpha: C E0=0.364 alpha=0.33 max miss 1.8% (trusted), 70B -> 0.44; E E0=0.190 alpha=0.18 max miss 2.9% (NOT trusted, bends at 14B).
+- S1 PASS. S2 MISS: 14B is 12% below 7B (predicted 3-8%), part of it memory. S3 PARTLY: gap flat through 7B, grows at 14B.
+Reading: up to 7B the gains look like real prediction; at 14B memory of Wikipedia shows up.
+Caveat: E (2006, XML-escaped) and C (2026, template-heavy) differ in style, so only the ratio's trend is used, not its level.

@@ -1,0 +1,10 @@
+{"net": "Qwen/Qwen2.5-0.5B", "params": 490000000.0, "set": "E", "bytes": 1006146, "bpb": 0.9234, "seconds": 8}
+{"net": "Qwen/Qwen2.5-0.5B", "params": 490000000.0, "set": "C", "bytes": 1059536, "bpb": 0.7438, "seconds": 9}
+{"net": "Qwen/Qwen2.5-1.5B", "params": 1540000000.0, "set": "E", "bytes": 1006146, "bpb": 0.7744, "seconds": 11}
+{"net": "Qwen/Qwen2.5-1.5B", "params": 1540000000.0, "set": "C", "bytes": 1059536, "bpb": 0.62, "seconds": 13}
+{"net": "Qwen/Qwen2.5-3B", "params": 3090000000.0, "set": "E", "bytes": 1006146, "bpb": 0.7158, "seconds": 18}
+{"net": "Qwen/Qwen2.5-3B", "params": 3090000000.0, "set": "C", "bytes": 1059536, "bpb": 0.5722, "seconds": 22}
+{"net": "Qwen/Qwen2.5-7B", "params": 7620000000.0, "set": "E", "bytes": 1006146, "bpb": 0.6573, "seconds": 30}
+{"net": "Qwen/Qwen2.5-7B", "params": 7620000000.0, "set": "C", "bytes": 1059536, "bpb": 0.5287, "seconds": 38}
+{"net": "Qwen/Qwen2.5-14B", "params": 14700000000.0, "set": "E", "bytes": 1006146, "bpb": 0.5768, "seconds": 57}
+{"net": "Qwen/Qwen2.5-14B", "params": 14700000000.0, "set": "C", "bytes": 1059536, "bpb": 0.4832, "seconds": 72}
