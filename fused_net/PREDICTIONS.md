@@ -101,3 +101,17 @@ Nets: Qwen2.5 base 0.5B, 1.5B, 3B, 7B, 14B. 95% error bars by bootstrap over chu
 - R4: for 1.5B, 3B and 7B the 95% interval of mu contains 0 (or lies below +1%).
 - R5: slope d ln b / d ln N from 0.5B to 7B: the B and C slopes' 95% intervals overlap.
 - R6: at 14B, mu > 0 (memory appears), as in the first scaling run.
+
+### Rigorous test results (2026-12-18, 6 x A100) — results/rigor/analysis.txt
+30 fresh chunks (all 5 nets), 600 seen + 400 unseen articles, 95% bootstrap intervals.
+Jar saving: 0.5B 9.62% [8.46,10.81], 1.5B 9.44%, 3B 8.17%, 7B 8.06% [6.92,9.35], 14B 8.57% [7.40,9.89].
+- R1 PASS: sample 7B net+jar 0.5436 [0.5043,0.5771] contains the full-file 0.5555.
+- R2 PASS: j(N) = 9.22% * N^-0.047, all sizes inside 5-11%. The jar's share is roughly constant with net size.
+- R3 MISS (narrowly): b_net(N) = 0.275 + 0.483/N^0.228 falls every step, but largest miss 2.12% > 2%.
+- R4 MISS: memory index mu at 7B is +3.23% [+2.31,+4.08] (3B +1.74%, 1.5B +0.47%), above the +1% limit.
+- R5 MISS: slope 0.5B->7B seen -0.1448 vs unseen -0.1328, difference [-0.0152,-0.0085] (does not include 0).
+- R6 PASS: 14B mu +6.46% [+5.31,+7.54].
+CORRECTION of the earlier memory reading: the first test (enwik9 2006 vs new articles) showed mu ~0 at 7B, but that compared different eras/formats.
+With a same-era control, memory is measurable and grows with size: about +3.2% of bits at 7B (beyond what 0.5B holds), +6.5% at 14B.
+It is a minor part of the gain (the 0.5B->7B drop on seen text is ~33%; memory accounts for ~3 points of it), not the driver.
+Memory-corrected 7B full file: about 0.5555 * 1.033 = 0.574 bpb -> ~71.7 MB pages, still below the best published frozen-net figure (8.04%).

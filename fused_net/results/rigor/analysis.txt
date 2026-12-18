@@ -1,0 +1,24 @@
+chunks common to all 5 nets: 30
+
+Jar scaling (bits per byte; 95% interval):
+  0.5B  bare net 0.8444 [0.8053,0.8775]  net+jar 0.7632  jar saves 9.62% [8.46,10.81]
+  1.5B  bare net 0.7074 [0.6676,0.7414]  net+jar 0.6406  jar saves 9.44% [8.16,10.88]
+  3B    bare net 0.6461 [0.6073,0.6793]  net+jar 0.5933  jar saves 8.17% [7.06,9.41]
+  7B    bare net 0.5912 [0.5542,0.6231]  net+jar 0.5436  jar saves 8.06% [6.92,9.35]
+  14B   bare net 0.5291 [0.4978,0.5568]  net+jar 0.4837  jar saves 8.57% [7.40,9.89]
+
+R1 calibration: sample 7B net+jar 0.5436, 95% [0.5043,0.5771] vs full file 0.5555 -> PASS
+R2 jar saving fit j(N) = 9.22% * N^-0.047 (N in billions); all j in 5-11%: True
+R3 bare net fit b(N) = 0.275 + 0.483/N^0.228; largest miss 2.12%; falls every step: True
+   formula at   7.6B: net+jar 0.5302 bpb -> pages 66.3 MB + 7.3 maps = 73.6 MB
+   formula at  14.7B: net+jar 0.4929 bpb -> pages 61.6 MB + 7.3 maps = 68.9 MB
+   formula at  32.0B: net+jar 0.4553 bpb -> pages 56.9 MB + 7.3 maps = 64.2 MB
+   formula at  70.0B: net+jar 0.4236 bpb -> pages 53.0 MB + 7.3 maps = 60.3 MB
+
+Memory (same era): B = today's text of old articles (seen), C = new in the last 30 days (unseen)
+  0.5B  seen 0.9689 unseen 0.8732  memory index mu +0.00% [+0.00,+0.00]
+  1.5B  seen 0.7935 unseen 0.7186  memory index mu +0.47% [-0.02,+0.93]
+  3B    seen 0.7210 unseen 0.6613  memory index mu +1.74% [+1.04,+2.38]
+  7B    seen 0.6512 unseen 0.6065  memory index mu +3.23% [+2.31,+4.08]
+  14B   seen 0.5756 unseen 0.5546  memory index mu +6.46% [+5.31,+7.54]
+R5 slope 0.5B->7B: seen -0.1448 [-0.1470,-0.1425]  unseen -0.1328 [-0.1354,-0.1304]  difference [-0.0152,-0.0085]
