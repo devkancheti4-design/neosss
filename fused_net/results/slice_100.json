@@ -1,0 +1,28 @@
+{
+ "pages": 100,
+ "bytes": 392618,
+ "seconds": 53,
+ "zstd_bpb": 2.225,
+ "design_bpb": 0.89,
+ "total_bits": 349261,
+ "zstd_bits": 873392,
+ "links": 1447,
+ "links_from_jar": 1090,
+ "where_bits_go": {
+  "header": "10.6% of bits",
+  "links_net": "0.2% of bits",
+  "links_jar": "1.5% of bits",
+  "flags": "0.9% of bits",
+  "text": "86.8% of bits"
+ },
+ "bits_per_byte_by_part": {
+  "header": 1.062,
+  "links": 0.331,
+  "text": 0.893
+ },
+ "bytes_by_part": {
+  "header": "8.9%",
+  "links": "4.7%",
+  "text": "86.4%"
+ }
+}

@@ -6,7 +6,97 @@
   "bpb": 0.8034934497816594,
   "links_on_list": 1,
   "exact": true,
+  "encode_s": 2.9,
+  "decode_s": 2.6
+ },
+ {
+  "piece": 105,
+  "bytes": 434,
+  "coded": 47,
+  "bpb": 0.8663594470046083,
+  "links_on_list": 1,
+  "exact": true,
+  "encode_s": 2.7,
+  "decode_s": 2.8
+ },
+ {
+  "piece": 457,
+  "bytes": 447,
+  "coded": 65,
+  "bpb": 1.1633109619686801,
+  "links_on_list": 1,
+  "exact": true,
+  "encode_s": 2.8,
+  "decode_s": 2.9
+ },
+ {
+  "piece": 952,
+  "bytes": 435,
+  "coded": 46,
+  "bpb": 0.8459770114942529,
+  "links_on_list": 1,
+  "exact": true,
   "encode_s": 2.7,
   "decode_s": 2.6
+ },
+ {
+  "piece": 953,
+  "bytes": 374,
+  "coded": 53,
+  "bpb": 1.1336898395721926,
+  "links_on_list": 0,
+  "exact": true,
+  "encode_s": 2.3,
+  "decode_s": 2.4
+ },
+ {
+  "piece": 1504,
+  "bytes": 720,
+  "coded": 88,
+  "bpb": 0.9777777777777777,
+  "links_on_list": 1,
+  "exact": true,
+  "encode_s": 3.8,
+  "decode_s": 3.8
+ },
+ {
+  "piece": 1891,
+  "bytes": 388,
+  "coded": 47,
+  "bpb": 0.9690721649484536,
+  "links_on_list": 1,
+  "exact": true,
+  "encode_s": 2.3,
+  "decode_s": 2.3
+ },
+ {
+  "piece": 2117,
+  "bytes": 434,
+  "coded": 45,
+  "bpb": 0.8294930875576036,
+  "links_on_list": 1,
+  "exact": true,
+  "encode_s": 2.5,
+  "decode_s": 2.5
+ },
+ {
+  "piece": 2192,
+  "bytes": 333,
+  "coded": 39,
+  "bpb": 0.9369369369369369,
+  "links_on_list": 1,
+  "exact": true,
+  "encode_s": 2.3,
+  "decode_s": 2.2
+ },
+ {
+  "piece": 2441,
+  "bytes": 402,
+  "coded": 49,
+  "bpb": 0.9751243781094527,
+  "links_on_list": 1,
+  "exact": true,
+  "encode_s": 2.5,
+  "decode_s": 2.4
  }
 ]
