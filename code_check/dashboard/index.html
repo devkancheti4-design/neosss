@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Small net hallucinates, jar judges</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e3de;--ok:#0f6e56;--okbg:#e1f5ee;--bad:#a32d2d;--badbg:#fcebeb;--neu:#5e5e5e;--neubg:#efefef;--acc:#534ab7}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1a;--card:#262624;--ink:#ecebe6;--mute:#a3a29c;--line:#3a3a37;--ok:#5dcaa5;--okbg:#0b3a2e;--bad:#f09595;--badbg:#4a1b1b;--neu:#b3b3b3;--neubg:#333;--acc:#afa9ec}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:22px}
+h1{font-size:20px;font-weight:500;margin:0 0 2px}.sub{color:var(--mute);margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:22px;font-weight:500}.kpi span{color:var(--mute);font-size:12px}
+.now{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0;padding:10px 14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:14px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;gap:8px}.row:hover,.row.sel{background:var(--neubg)}
+.pill{font-size:11px;padding:1px 7px;border-radius:9px;white-space:nowrap}.ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}.neu{background:var(--neubg);color:var(--neu)}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.jarbox{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);margin:6px 0 12px}.jarbox b{color:var(--ink);font-weight:500}
+.cand{border:1px solid var(--line);border-radius:8px;margin-bottom:8px}.ch{display:flex;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+pre{margin:0;padding:8px 10px;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:150px;overflow:auto}
+.note{color:var(--mute);font-size:12px;margin-top:12px}
+</style></head><body><div class="wrap">
+<h1>Small net hallucinates Python, the jar judges</h1>
+<div class="sub" id="sub">connecting…</div>
+<div class="kpis" id="kpis"></div>
+<div class="now" id="now"></div>
+<div class="grid"><div class="list" id="list"></div><div class="detail" id="detail">Pick a question.</div></div>
+<div class="note">The jar is shown 25% of correct examples and learns the rule; it then checks every try on all inputs, mostly ones it never saw. Under 90% coverage it says "cannot judge". "Truth" is an answer key only the referee holds. Unit test = ordinary check against the same 25% examples.</div>
+</div><script>
+let sel=null,S=null;const pc=(v,t)=>`<span class="pill ${v}">${t}</span>`,P=x=>(100*x).toFixed(1)+'%';
+function verdict(v){return v==='accept'?pc('ok','jar: accept'):v==='reject'?pc('bad','jar: reject'):pc('neu','jar: cannot judge')}
+function render(){if(!S)return;const T=S.tasks;let C=T.flatMap(t=>t.candidates||[]);
+const fa=C.filter(c=>c.jar==='accept'&&!c.truth).length,fr=C.filter(c=>c.jar==='reject'&&c.truth).length,ufa=C.filter(c=>c.unit==='accept'&&!c.truth).length;
+document.getElementById('sub').textContent=`${S.model} · ${S.k} tries per question · started ${S.started} · updated ${S.updated}`;
+document.getElementById('kpis').innerHTML=[[T.filter(t=>t.candidates&&t.candidates.length).length+' / '+T.length,'questions asked'],[C.length,'tries written'],[C.filter(c=>c.truth).length,'tries actually right'],[C.filter(c=>c.jar==='accept').length+' / '+C.filter(c=>c.jar==='reject').length,'jar accepted / rejected'],[fa+' / '+fr,'jar mistakes: wrong code let in / right code refused']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+document.getElementById('now').innerHTML='<b>Now:</b> '+S.step+(ufa?` &nbsp;·&nbsp; unit test let in ${ufa} wrong tries`:'');
+document.getElementById('list').innerHTML=T.map((t,i)=>{const c=t.candidates||[];const r=c.filter(x=>x.truth).length;
+return `<div class="row ${sel===i?'sel':''}" onclick="sel=${i};render()"><span>${t.task} ${t.in_form?'':'<span class=pill neu>outside form</span>'}</span><span>${t.status==='waiting'?pc('neu','waiting'):t.status!=='done'?pc('neu',t.status):pc(r?'ok':'bad',r+'/'+c.length+' right')}</span></div>`}).join('');
+if(sel===null){const k=T.findIndex(t=>t.status!=='done'&&t.status!=='waiting');sel=k>=0?k:0}
+const t=T[sel],j=t.jar||{};let h=`<div><b>Question:</b> ${t.doc}</div>`;
+if(j.examples)h+=`<div class="jarbox"><span>shown <b>${j.examples}</b> of ${j.inputs} examples</span>`+(j.answers!==undefined?`<span>answers <b>${P(j.unseen_answered)}</b> of inputs it never saw, <b>${P(j.unseen_right)}</b> right</span><span>wrong answers <b>${P(j.wrong)}</b></span><span>${j.can_judge?pc('ok','can judge'):pc('neu','cannot judge')}</span><span>${j.seconds}s</span>`:'<span>learning…</span>')+'</div>';
+h+=(t.candidates||[]).map((c,k)=>`<div class="cand"><div class="ch">try ${k+1} ${verdict(c.jar)} ${c.truth?pc('ok','truth: right'):pc('bad','truth: wrong ('+P(c.right_share)+' of inputs)')} ${pc(c.unit==='accept'?'ok':'bad','unit test: '+c.unit)}</div><pre>${c.code.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}</pre></div>`).join('');
+document.getElementById('detail').innerHTML=h}
+async function tick(){try{S=await (await fetch('state.json?'+Date.now())).json();render()}catch(e){}setTimeout(tick,1000)}tick();
+</script></body></html>

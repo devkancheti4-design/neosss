@@ -15,3 +15,5 @@ jar_video/out/
 mmlu/results/embeddings.npy
 mmlu/results/*.tmp
 derive_fast.dylib*
+code_check/results/
+code_check/dashboard/state.json*
