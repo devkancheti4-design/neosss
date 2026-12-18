@@ -78,3 +78,13 @@ A enwik9 2006 text 0.6564 (236 articles, 1.69 MB); B same articles today 0.6028 
 - U1 MISS (the good direction): unseen C is BETTER than likely-seen B (C/B = 0.87). No sign that memory drives the result.
 - U2 MISS: A is not between B and C; 2006 text is the hardest.
 Caveat: new articles differ in kind (shorter, template-heavy), so this does not prove zero memory; it shows memory is not the main effect at 7B.
+
+### Round trip results (G5) and baseline results (J1-J3), 2026-12-18
+- G5 PASS: 40/40 toughest pages bit-exact on GPU (Qwen2.5-7B, bf16, deterministic kernels), 601,791 bytes, real stream + side tables = 0.4613 bits per byte, pages up to 38 KB, 0 errors.
+  Note: the compressed streams were decoded in memory and checked; they were not saved to disk.
+- Baseline, same 12 random chunks (21.8 MB): bare net / net + jar / saving: 0.5B 0.8853/0.8030/9.3%, 7B 0.6314/0.5835/7.6%, 14B 0.5634/0.5170/8.2%.
+  J1 PASS (jar helps at every size). J2 MOSTLY: 0.5B and 7B inside, 14B 8.2% just above 3-8%, and the saving did not shrink from 7B to 14B.
+  J3 BORDERLINE: 7B + jar on the sample is 5.0% above the full-file 0.5555.
+- Memory index mu(N) = 1 - b_E(N) / (b_E(0.5B) * b_C(N) / b_C(0.5B)): 1.5B -0.6%, 3B -0.8%, 7B -0.1%, 14B +3.9%.
+  Scaling slope d ln b / d ln N, 0.5B->7B: enwik9 -0.124, unseen new articles -0.124 (equal); 7B->14B: -0.199 vs -0.137.
+  Reading: through 7B the gains are prediction, not memory (beyond whatever 0.5B already holds); memory appears at 14B.
