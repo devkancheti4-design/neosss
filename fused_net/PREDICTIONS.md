@@ -35,3 +35,13 @@ A result outside these ranges is recorded as a miss.
   5 smallest, 30 random. Prediction: 95/95 bit-exact on GPU (7B, bf16, deterministic kernels, same one-token path both ways). Any miss is a failure.
 - G5 sample cut to 40 pages before any GPU round trip ran (budget): the first 5 of each kind from the 95 (the most extreme ones),
   all 8 kinds kept. The 95-page list is kept in results/tough_pages_95.json. Prediction unchanged: 40/40 bit-exact.
+
+### Results of the full build (2026-12-18, 5 x A100 40GB, about 1h50m)
+All 1,000,000,000 bytes, 243,427 pieces, 476 chunks, no gaps. Pages: 69.44 MB = 0.5555 bits per byte
+(text 62.97 MB 90.7%, header jar 2.40, links 2.34, header net 1.31, templates 0.32, template table 0.09). Plus ~7.3 MB maps (carried over, not re-measured) = ~76.7 MB.
+The 7B net's weights (~15 GB) are NOT counted: not comparable to LTCB/Hutter totals, which include the decompressor.
+- G1 MISS (better than predicted): 0.5555, outside 0.68-0.75.
+- G2 MISS (better than predicted): ~76.7 MB, outside 92-101.
+- G3 PASS: text 90.7%, jar parts 7.5%.
+- G4 NOT TESTED: the 0.5B net was never run on the same shares.
+- G5: round trip running (see results/gpu7b/roundtrip.jsonl).
