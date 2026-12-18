@@ -76,7 +76,8 @@ def cost(p):
 done = set()
 if os.path.exists(f"{OUT}/chunks.jsonl"):
     done = {json.loads(l)["start"] for l in open(f"{OUT}/chunks.jsonl")}
-for c0 in range(a0, a1, CHUNK):
+STARTS = [int(x) for x in os.environ["CHUNKS"].split(",")] if os.environ.get("CHUNKS") else range(a0, a1, CHUNK)
+for c0 in STARTS:
     if c0 in done:
         continue
     t0 = time.time(); pages = [prepare(i) for i in range(c0, min(c0 + CHUNK, a1))]
@@ -99,7 +100,8 @@ for c0 in range(a0, a1, CHUNK):
     for p in pages:
         for kk, v in cost(p).items():
             tot[kk] = tot.get(kk, 0.0) + float(v)
-    rec = dict(start=c0, pages=len(pages), bytes=sum(p["n"] for p in pages), tokens=sum(len(p["ids"]) for p in pages), bits=tot,
+    alone = sum(float(p["bits"][1:].sum()) + math.log2(lm.config.vocab_size) for p in pages)  # the bare net on every token, no jar
+    rec = dict(start=c0, net_alone_bits=alone, pages=len(pages), bytes=sum(p["n"] for p in pages), tokens=sum(len(p["ids"]) for p in pages), bits=tot,
                bpb=sum(tot.values()) / sum(p["n"] for p in pages), seconds=round(time.time() - t0, 1), model=MODEL)
     with open(f"{OUT}/chunks.jsonl", "a") as fh:
         fh.write(json.dumps(rec) + "\n")

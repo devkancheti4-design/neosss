@@ -66,3 +66,9 @@ Fit b(N)=E0+A/N^alpha: C E0=0.364 alpha=0.33 max miss 1.8% (trusted), 70B -> 0.4
 - S1 PASS. S2 MISS: 14B is 12% below 7B (predicted 3-8%), part of it memory. S3 PARTLY: gap flat through 7B, grows at 14B.
 Reading: up to 7B the gains look like real prediction; at 14B memory of Wikipedia shows up.
 Caveat: E (2006, XML-escaped) and C (2026, template-heavy) differ in style, so only the ratio's trend is used, not its level.
+
+## Baseline: bare net (no jar, no rules) vs net + jar, 0.5B / 7B / 14B (written 2026-12-18, before the run)
+Same enwik9 pages for all: 12 random chunks of 512 pages (starts 52224,52736,55296,81920,119296,141824,173568,182784,187904,197632,207872,228864), about 25 MB.
+- J1: the jar lowers the size at every net size.
+- J2: jar saving: 0.5B 6-12%, 7B 4-9%, 14B 3-8% (bigger nets already guess more of the structure, so the jar's share shrinks).
+- J3: 7B net + jar on this sample lands within 5% of the full-file 0.5555 (if not, the sample is not representative and is reported as such).
