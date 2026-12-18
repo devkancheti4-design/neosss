@@ -18,3 +18,15 @@ Setup: 2,000 random pages (seed 300) of the 243,427. Net: Qwen2.5-Coder-0.5B, lo
 - F5 Round trip: 10 of 10 pages bit-exact. Real coded size within 1% of the ideal plus 8 bytes per page.
 - F6 Opening one page takes 0.5 to 10 s on this laptop's CPU, not 0.03 ms. The decompressor is the net's weights (~1 GB
   as 16-bit), so this is not a Hutter Prize entry.
+
+## Full enwik9 build, Qwen2.5-7B + jar (links, headers, template names) — written 2026-12-18 before the run
+
+Setup: 3 × A100 40GB (E2E TIR containers), pages split by bytes: [0,47104) [47104,135168) [135168,243427), about 333 MB each.
+Measured on the same rules with the 0.5B net: 0.831 bits per byte (100-page slice), 0.899 (pages 1000-1100).
+
+- G1: pages coded at 0.68-0.75 bits per byte (best guess 0.72).
+- G2: page bits 85-94 MB; plus about 7.3 MB of maps (relations, titles, index) = 92-101 MB total, best guess about 95 MB. The net's weights are not counted.
+- G3: text stays above 85% of all bits; the jar parts (links, headers, templates) are under 10%.
+- G4: the 7B net beats the 0.5B net on every one of the three shares.
+- G5: a GPU round trip on a sample of pages comes back bit-exact (or this is recorded as a failure).
+A result outside these ranges is recorded as a miss.
