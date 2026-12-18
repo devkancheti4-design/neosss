@@ -33,3 +33,5 @@ A result outside these ranges is recorded as a miss.
 - G5 sample (added 2026-12-18, before any GPU round trip ran): the 95 toughest pages from all of enwik9 (results/tough_pages.json, gpu/tough.py):
   10 non-standard headers, 10 most links per byte, 10 most templates per byte, 10 most tables, 10 most non-ASCII, 10 biggest (20-40 KB),
   5 smallest, 30 random. Prediction: 95/95 bit-exact on GPU (7B, bf16, deterministic kernels, same one-token path both ways). Any miss is a failure.
+- G5 sample cut to 40 pages before any GPU round trip ran (budget): the first 5 of each kind from the 95 (the most extreme ones),
+  all 8 kinds kept. The 95-page list is kept in results/tough_pages_95.json. Prediction unchanged: 40/40 bit-exact.
