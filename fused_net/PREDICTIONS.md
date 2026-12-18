@@ -52,3 +52,10 @@ Text only (no jar), same net and windows as the build. About 1.5 MB per set.
 - U1: C is worse than B. If C/B is under 1.10 the net is mostly predicting; 1.10-1.30 means a real memory share; over 1.30 means the 0.5555 leans heavily on memory.
 - Best guess: C/B about 1.15-1.25 (some memory).
 - U2: A (2006 text) lands between B and C.
+
+## Scaling curve (written 2026-12-18, before the run) — gpu/scaling.py
+Qwen2.5 base 0.5B, 1.5B, 3B, 7B, 14B; E = 1 MB of enwik9 article text, C = 1 MB of articles created in the last 30 days (unseen).
+- S1: bits per byte falls with size on both sets, every step.
+- S2: on E, 14B is 3-8% below 7B.
+- S3: the gap C - E grows with size (bigger nets remember more); if it does not grow, the size gains are mostly real prediction.
+- Fit b(N) = E0 + A / N^alpha on each set; the fit is only trusted if all 5 points sit within 2% of the curve.
