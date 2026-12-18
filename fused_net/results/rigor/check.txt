@@ -1,0 +1,31 @@
+C1 reproducibility (7B, same chunk, two separate runs on different machines):
+   30 chunks, largest difference 0.0000%  -> PASS
+
+Formula (30 chunks, 5 sizes): b(N) = 0.275 + 0.483/N^0.228;  j(N) = 9.22% * N^-0.047
+
+C2 held-out chunks (12 baseline chunks never used in the fit):
+   0.5B measured net+jar 0.8030 (+/-0.0374)  formula 0.7623  miss 5.06%   bare 0.8853 vs 0.8426  -> MISS
+   7B   measured net+jar 0.5835 (+/-0.0305)  formula 0.5302  miss 9.12%   bare 0.6314 vs 0.5787  -> MISS
+   14B  measured net+jar 0.5170 (+/-0.0261)  formula 0.4929  miss 4.67%   bare 0.5634 vs 0.5365  -> PASS
+
+C3 leave one size out (fit on 4 sizes, predict the 5th, same 30 chunks):
+   0.5B (extrapolate) measured 0.7632 predicted 0.7389 miss +3.18%  95% [-4.77,-2.10]%  -> MISS
+   1.5B (interpolate) measured 0.6406 predicted 0.6533 miss +1.98%  95% [+1.72,+2.24]%  -> PASS
+   3B   (interpolate) measured 0.5933 predicted 0.5920 miss +0.21%  95% [-0.38,-0.06]%  -> PASS
+   7B   (interpolate) measured 0.5436 predicted 0.5239 miss +3.63%  95% [-3.94,-3.19]%  -> MISS
+   14B  (extrapolate) measured 0.4837 predicted 0.5174 miss +6.96%  95% [+6.11,+7.84]%  -> MISS
+
+C4 full file 7B (476 chunks, 1 GB):
+   measured full file 0.5555; formula 0.5302 (miss -4.55%); sample 0.5436 95% [0.5036,0.5792] -> PASS
+
+C5 parameter stability (refit on 1000 chunk-bootstraps):
+   E0    0.274  95% [0.205,0.321]
+   A     0.484  95% [0.409,0.579]
+   alpha 0.227  95% [0.188,0.273]
+   j0    0.092  95% [0.080,0.105]
+   beta  0.047  95% [0.037,0.057]
+   jar exponent beta interval includes 0 (jar saving flat with size): False
+   forecast 32B net+jar: 0.4561 bpb, 95% [0.4274,0.4833]  (~57 MB pages + 7.3 maps)
+   forecast 70B net+jar: 0.4245 bpb, 95% [0.3999,0.4483]  (~53 MB pages + 7.3 maps)
+
+checks passed: 5/10

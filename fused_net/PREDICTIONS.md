@@ -132,3 +132,16 @@ Only 33% (seen) / 18% (unseen) of links point to a 2006 enwik9 title, and few te
 - JU2: the saving falls with net size on both sets.
 Reading: this test cannot show the jar's 8% on enwik9 is memory-free, because the jar's tables are built from enwik9 itself and do not transfer to 2026 text.
 A fair version needs the jar's tables rebuilt from the modern corpus.
+
+### Formula checks (2026-12-18, after the run; checks designed after seeing R1-R6, so they are post-hoc) — results/rigor/check.txt, check2.txt
+All 6 E2E containers deleted after every result was copied home.
+ABSOLUTE formula b(N)=0.275+0.483/N^0.228, j(N)=9.22%*N^-0.047: 5/10 checks. FAILS as an absolute law:
+- reproducibility PASS (same chunk, two machines: 0.0000% difference); full-file 7B inside the sample's interval PASS.
+- held-out 12 chunks MISS at 0.5B and 7B (5-9% off: chunk difficulty differs); leave-one-size-out MISS at 0.5B, 7B, 14B (3-7%).
+- jar exponent beta 0.047 [0.037,0.057] excludes 0: the jar's saving declines slowly with size (about 10% relative per 10x), not perfectly flat.
+RELATIVE formula S(N) = S(7B) * R(N), R(N) = (N/7.6B)^-0.128 (largest miss 2.3%): 7/7 checks PASS.
+- R(N) measured on 30 chunks predicts the 12 held-out chunks: 0.5B within 2.0%, 14B within 0.4% (intervals overlap).
+- jar saving on held-out chunks matches the 30-chunk value at every size (0.5B 9.3 vs 9.6, 7B 7.6 vs 8.1, 14B 8.2 vs 8.6).
+- R(14B) per chunk varies only 1.9% while the chunks' own difficulty varies 18.8%.
+Full-file forecast from measured 7B (0.5555): 0.5B 97.5 MB, 1.5B 81.8, 3B 75.8, 7B 69.4 (measured), 14B 61.8 [61.3,62.3] MB pages (+7.3 maps).
+Rigorous claim: the RELATIVE law holds (ratios and jar saving transfer across chunks); the absolute curve does not.

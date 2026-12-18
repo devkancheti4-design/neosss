@@ -1,0 +1,37 @@
+R(N) = b(N)/b(7B), from the 30 rigor chunks (95% chunk bootstrap):
+   0.5B net+jar ratio 1.4040 [1.3821,1.4329]   bare ratio 1.4282
+   1.5B net+jar ratio 1.1785 [1.1723,1.1860]   bare ratio 1.1965
+   3B   net+jar ratio 1.0914 [1.0873,1.0963]   bare ratio 1.0927
+   7B   net+jar ratio 1.0000 [1.0000,1.0000]   bare ratio 1.0000
+   14B  net+jar ratio 0.8899 [0.8827,0.8972]   bare ratio 0.8948
+   power law fit: b_jar(N) = b_jar(7B) * (N/7.6B)^-0.1283; largest miss 2.26%
+
+H1 held-out chunks: predict 0.5B and 14B on the 12 baseline chunks from their measured 7B x R(N):
+   0.5B jar : held-out ratio 1.3762 [1.3648,1.3877]  rigor ratio 1.4040  diff +2.02%  -> PASS
+   0.5B bare: held-out ratio 1.4022 [1.3916,1.4129]  rigor ratio 1.4282  diff +1.85%  -> PASS
+   14B  jar : held-out ratio 0.8862 [0.8777,0.8947]  rigor ratio 0.8899  diff +0.42%  -> PASS
+   14B  bare: held-out ratio 0.8923 [0.8837,0.9014]  rigor ratio 0.8948  diff +0.29%  -> PASS
+
+H2 jar saving per held-out chunk set (jar saving j = 1 - netjar/bare):
+   0.5B 30 chunks 9.62%   12 held-out 9.30% (+/-3.64)  -> PASS
+   7B   30 chunks 8.06%   12 held-out 7.59% (+/-3.39)  -> PASS
+   14B  30 chunks 8.57%   12 held-out 8.23% (+/-3.62)  -> PASS
+
+H3 per-chunk stability: spread of R(0.5B), R(14B) and j across the 30 chunks (coefficient of variation):
+   R(0.5B) per chunk: mean 1.4225, sd 0.1104 (7.8%)
+   R(14B) per chunk: mean 0.8951, sd 0.0168 (1.9%)
+   compare: b_jar(7B) per chunk itself varies 18.8%
+   j(0.5B) per chunk: 10.52% sd 2.65
+   j(7B) per chunk: 9.18% sd 3.33
+   j(14B) per chunk: 9.68% sd 3.42
+
+Full-file forecast, S(N) = 0.5555 x R(N) (full 7B measured, ratios from 30 chunks):
+   0.5B 0.7799 bpb [0.7677,0.7960] -> 97.5 MB pages
+   1.5B 0.6547 bpb [0.6512,0.6588] -> 81.8 MB pages
+   3B   0.6063 bpb [0.6040,0.6090] -> 75.8 MB pages
+   7B   0.5555 bpb [0.5555,0.5555] -> 69.4 MB pages
+   14B  0.4944 bpb [0.4903,0.4984] -> 61.8 MB pages
+   32B (power law, extrapolated) 0.4621 bpb -> 57.8 MB pages
+   70B (power law, extrapolated) 0.4179 bpb -> 52.2 MB pages
+
+checks passed: 7/7
