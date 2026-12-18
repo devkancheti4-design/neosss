@@ -88,3 +88,16 @@ Caveat: new articles differ in kind (shorter, template-heavy), so this does not 
 - Memory index mu(N) = 1 - b_E(N) / (b_E(0.5B) * b_C(N) / b_C(0.5B)): 1.5B -0.6%, 3B -0.8%, 7B -0.1%, 14B +3.9%.
   Scaling slope d ln b / d ln N, 0.5B->7B: enwik9 -0.124, unseen new articles -0.124 (equal); 7B->14B: -0.199 vs -0.137.
   Reading: through 7B the gains are prediction, not memory (beyond whatever 0.5B already holds); memory appears at 14B.
+
+## Rigorous test: jar scaling formula + memory, 6 x A100 (written 2026-12-18, before the run)
+Formula: S(N) = 1e9 * b_net(N) * (1 - j(N)) / 8 + M, with b_net = bare net bits per byte, j = jar saving, M ~ 7.3 MB maps.
+Sample: 30 fresh random chunks of 512 pages (starts 24576,39936,58880,65536,67072,71680,72704,74240,80896,82944,94208,110080,114688,117248,129024,130048,132096,142848,144384,151552,165888,172544,218112,218624,222720,224256,225280,226304,240640,241664), none shared with the earlier 12.
+Nets: Qwen2.5 base 0.5B, 1.5B, 3B, 7B, 14B. 95% error bars by bootstrap over chunks (jar) and over articles (memory).
+- R1 (calibration): the sample's 7B net + jar, as a ratio-to-full-file estimate, has a 95% interval that contains the measured full-file 0.5555. If not, the sample-based formula is not trusted.
+- R2 (jar scaling): j(N) is between 5% and 11% at every size; fit j(N) = j0 * N^-beta with |beta| < 0.1 (the jar's share stays roughly constant).
+- R3 (net scaling): b_net(N) falls at every step; fit b = E0 + A/N^alpha within 2% at every point.
+- Memory, same era: B = today's text of random enwik9 articles (seen), C = articles created in the last 30 days and not in enwik9 (unseen), first 6,000 bytes of each.
+  mu(N) = 1 - [b_B(N)/b_B(0.5B)] / [b_C(N)/b_C(0.5B)].
+- R4: for 1.5B, 3B and 7B the 95% interval of mu contains 0 (or lies below +1%).
+- R5: slope d ln b / d ln N from 0.5B to 7B: the B and C slopes' 95% intervals overlap.
+- R6: at 14B, mu > 0 (memory appears), as in the first scaling run.
