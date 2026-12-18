@@ -125,7 +125,7 @@ Logic: memory can only help the net predict links/templates of text it has seen,
 If JU1 fails, the jar's gain partly depends on what the net has seen, and that is reported.
 
 ### Unseen jar test results (2026-12-18) — results/rigor/jar_unseen.jsonl
-Jar saving on modern articles (2006 tables): 0.5B seen 0.93% / unseen 0.36%; 7B 0.20% / 0.02%; 14B seen 0.03%.
+Jar saving on modern articles (2006 tables): 0.5B seen 0.93% / unseen 0.36%; 7B 0.20% / 0.02%; 14B 0.03% / -0.11%.
 Only 33% (seen) / 18% (unseen) of links point to a 2006 enwik9 title, and few template names match, so the jar has little to supply here.
 - JU1 PASS on its stated bar (j_C - j_B: 0.5B [-0.66,-0.49] points, 7B [-0.24,-0.12], both above -1), but the test is weak: the jar barely acts on modern text.
 - Net bits per jar-eligible link target are LOWER on unseen text (0.5B 7.65 vs 9.06; 7B 4.28 vs 4.71): no sign that memory makes the links the jar supplies cheaper for the net.

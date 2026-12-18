@@ -1,0 +1,8 @@
+0.5B B: alone 0.8733 jar 0.8652 saves 0.93%
+0.5B C: alone 0.8153 jar 0.8124 saves 0.36%
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.76it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.79it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.73it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.79it/s]
+7B B: alone 0.5886 jar 0.5874 saves 0.20%
+7B C: alone 0.5720 jar 0.5719 saves 0.02%
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:00<00:03,  1.83it/s]Loading checkpoint shards:  25%|██▌       | 2/8 [00:01<00:03,  1.75it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:01<00:02,  1.73it/s]Loading checkpoint shards:  50%|█████     | 4/8 [00:02<00:02,  1.71it/s]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:02<00:01,  1.73it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:03<00:01,  1.76it/s]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:04<00:00,  1.75it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:04<00:00,  2.18it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:04<00:00,  1.89it/s]
+14B B: alone 0.5230 jar 0.5228 saves 0.03%
+14B C: alone 0.5262 jar 0.5268 saves -0.11%
