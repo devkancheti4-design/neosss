@@ -72,3 +72,9 @@ Same enwik9 pages for all: 12 random chunks of 512 pages (starts 52224,52736,552
 - J1: the jar lowers the size at every net size.
 - J2: jar saving: 0.5B 6-12%, 7B 4-9%, 14B 3-8% (bigger nets already guess more of the structure, so the jar's share shrinks).
 - J3: 7B net + jar on this sample lands within 5% of the full-file 0.5555 (if not, the sample is not representative and is reported as such).
+
+### Memory test results (2026-12-18)
+A enwik9 2006 text 0.6564 (236 articles, 1.69 MB); B same articles today 0.6028 (9.34 MB); C new last 30 days 0.5267 (151 articles, 1.50 MB). Qwen2.5-7B, text only.
+- U1 MISS (the good direction): unseen C is BETTER than likely-seen B (C/B = 0.87). No sign that memory drives the result.
+- U2 MISS: A is not between B and C; 2006 text is the hardest.
+Caveat: new articles differ in kind (shorter, template-heavy), so this does not prove zero memory; it shows memory is not the main effect at 7B.

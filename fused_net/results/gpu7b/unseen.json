@@ -1,0 +1,17 @@
+{
+ "A_enwik9_2006": {
+  "texts": 236,
+  "bytes": 1688739,
+  "bpb": 0.6564
+ },
+ "B_same_articles_today": {
+  "texts": 236,
+  "bytes": 9338889,
+  "bpb": 0.6028
+ },
+ "C_new_last_30_days": {
+  "texts": 151,
+  "bytes": 1502108,
+  "bpb": 0.5267
+ }
+}
