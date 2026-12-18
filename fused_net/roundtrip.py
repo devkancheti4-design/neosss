@@ -3,6 +3,7 @@ CPU, float32, one token at a time with the same code path both ways (so both sid
 python3 roundtrip.py <pages> <max tokens per page>"""
 import json
 import math
+import os
 import sys
 import time
 
@@ -12,11 +13,14 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from pages import LINK, load, segments
 
-torch.set_num_threads(4)
-N, MAXT = int(sys.argv[1]), int(sys.argv[2]); SEED = 300
+torch.set_num_threads(4); SEED = 300
+DEV = os.environ.get("DEVICE", "cpu")
+if DEV == "cuda":  # same one-token path both ways + deterministic kernels, so encoder and decoder see identical probabilities
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8"); torch.use_deterministic_algorithms(True)
+    torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
 m, st, en, titles = load(); P = len(st); name = {v: k.encode() for k, v in titles.items()}
-M = "Qwen/Qwen2.5-Coder-0.5B"; tok = AutoTokenizer.from_pretrained(M, local_files_only=True)
-lm = AutoModelForCausalLM.from_pretrained(M, local_files_only=True, dtype=torch.float32).eval()
+M = os.environ.get("MODEL", "Qwen/Qwen2.5-Coder-0.5B"); tok = AutoTokenizer.from_pretrained(M, local_files_only=True)
+lm = AutoModelForCausalLM.from_pretrained(M, local_files_only=True, dtype=torch.bfloat16 if DEV == "cuda" else torch.float32).to(DEV).eval()
 NL, EOS = tok("\n")["input_ids"][0], tok.eos_token_id
 V = lm.config.vocab_size; TOT = 1 << 30
 JAR_BITS = math.log2(P)
@@ -83,11 +87,11 @@ class Net:
 
     def step(s, t):
         with torch.no_grad():
-            o = lm(input_ids=torch.tensor([[t]]), past_key_values=s.past, use_cache=True)
+            o = lm(input_ids=torch.tensor([[t]], device=DEV), past_key_values=s.past, use_cache=True)
         s.past = o.past_key_values; s.logits = o.logits[0, -1]
 
     def cdf(s):
-        p = torch.softmax(s.logits.double(), -1).numpy()
+        p = torch.softmax(s.logits.double(), -1).cpu().numpy()
         f = np.floor(p * (TOT - V)).astype(np.int64) + 1
         return np.concatenate([[0], np.cumsum(f)])
 
@@ -151,6 +155,7 @@ def decode(data, rel):
 
 
 if __name__ == "__main__":
+    N, MAXT = int(sys.argv[1]), int(sys.argv[2])
     pick = np.sort(np.random.default_rng(SEED).choice(np.arange(1, P), 2000, replace=False))
     res = []
     for i in pick:

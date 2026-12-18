@@ -30,3 +30,6 @@ Measured on the same rules with the 0.5B net: 0.831 bits per byte (100-page slic
 - G4: the 7B net beats the 0.5B net on every one of the three shares.
 - G5: a GPU round trip on a sample of pages comes back bit-exact (or this is recorded as a failure).
 A result outside these ranges is recorded as a miss.
+- G5 sample (added 2026-12-18, before any GPU round trip ran): the 95 toughest pages from all of enwik9 (results/tough_pages.json, gpu/tough.py):
+  10 non-standard headers, 10 most links per byte, 10 most templates per byte, 10 most tables, 10 most non-ASCII, 10 biggest (20-40 KB),
+  5 smallest, 30 random. Prediction: 95/95 bit-exact on GPU (7B, bf16, deterministic kernels, same one-token path both ways). Any miss is a failure.
