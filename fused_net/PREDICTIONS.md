@@ -115,3 +115,11 @@ CORRECTION of the earlier memory reading: the first test (enwik9 2006 vs new art
 With a same-era control, memory is measurable and grows with size: about +3.2% of bits at 7B (beyond what 0.5B holds), +6.5% at 14B.
 It is a minor part of the gain (the 0.5B->7B drop on seen text is ~33%; memory accounts for ~3 points of it), not the driver.
 Memory-corrected 7B full file: about 0.5555 * 1.033 = 0.574 bpb -> ~71.7 MB pages, still below the best published frozen-net figure (8.04%).
+
+## Unseen jar test (written 2026-12-18, before the run) — gpu/jar_unseen.py
+Jar link + template rules, identical to the build, applied to the same 600 seen (B) and 400 unseen (C) articles as the memory test,
+at 0.5B, 7B, 14B; per-article results, 95% bootstrap intervals. (No header rule: these texts have no XML header.)
+Logic: memory can only help the net predict links/templates of text it has seen, which would SHRINK the jar's saving on seen text.
+- JU1 (main): the jar's saving on unseen text is not lower than on seen text: 95% interval of j_C - j_B lies above -1 point.
+- JU2: the jar's saving on unseen text does not fall with net size faster than on seen text (no sign the jar rides on memory).
+If JU1 fails, the jar's gain partly depends on what the net has seen, and that is reported.
