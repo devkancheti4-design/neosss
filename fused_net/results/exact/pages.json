@@ -1,0 +1,42 @@
+[
+ {
+  "piece": 215342,
+  "kind": "smallest",
+  "bytes": 277
+ },
+ {
+  "piece": 190562,
+  "kind": "random",
+  "bytes": 377
+ },
+ {
+  "piece": 178327,
+  "kind": "nonstandard_header",
+  "bytes": 513
+ },
+ {
+  "piece": 219944,
+  "kind": "most_non_ascii",
+  "bytes": 6169
+ },
+ {
+  "piece": 167850,
+  "kind": "most_templates_per_byte",
+  "bytes": 7424
+ },
+ {
+  "piece": 23685,
+  "kind": "biggest_20_40KB",
+  "bytes": 21732
+ },
+ {
+  "piece": 181394,
+  "kind": "most_links_per_byte",
+  "bytes": 23822
+ },
+ {
+  "piece": 120440,
+  "kind": "most_tables",
+  "bytes": 30880
+ }
+]

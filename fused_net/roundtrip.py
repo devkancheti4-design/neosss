@@ -20,9 +20,15 @@ if DEV == "cuda":  # same one-token path both ways + deterministic kernels, so e
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
 m, st, en, titles = load(); P = len(st); name = {v: k.encode() for k, v in titles.items()}
 M = os.environ.get("MODEL", "Qwen/Qwen2.5-Coder-0.5B"); tok = AutoTokenizer.from_pretrained(M, local_files_only=True)
-lm = AutoModelForCausalLM.from_pretrained(M, local_files_only=True, dtype=torch.bfloat16 if DEV == "cuda" else torch.float32).to(DEV).eval()
+EXACT = os.environ.get("EXACT") == "1"  # device-independent integer-exact net (exactnet.py)
+if EXACT:
+    from huggingface_hub import snapshot_download
+    MDIR = snapshot_download(M, local_files_only=True); lm = None; V = json.load(open(f"{MDIR}/config.json"))["vocab_size"]
+else:
+    lm = AutoModelForCausalLM.from_pretrained(M, local_files_only=True, dtype=torch.bfloat16 if DEV == "cuda" else torch.float32).to(DEV).eval()
+    V = lm.config.vocab_size
 NL, EOS = tok("\n")["input_ids"][0], tok.eos_token_id
-V = lm.config.vocab_size; TOT = 1 << 30
+TOT = 1 << 30
 JAR_BITS = math.log2(P)
 
 BITS = 62; FULL = (1 << BITS) - 1; HALF = 1 << (BITS - 1); QTR = 1 << (BITS - 2)
@@ -94,6 +100,11 @@ class Net:
         p = torch.softmax(s.logits.double(), -1).cpu().numpy()
         f = np.floor(p * (TOT - V)).astype(np.int64) + 1
         return np.concatenate([[0], np.cumsum(f)])
+
+if EXACT:
+    import exactnet
+    exactnet.Net.M = exactnet.ExactQwen(MDIR); Net = exactnet.Net
+
 
 def flag_counts(n1, n):
     f1 = min(max(int(round(65536 * (n1 + .5) / (n + 1))), 1), 65535); return f1

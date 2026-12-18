@@ -145,3 +145,13 @@ RELATIVE formula S(N) = S(7B) * R(N), R(N) = (N/7.6B)^-0.128 (largest miss 2.3%)
 - R(14B) per chunk varies only 1.9% while the chunks' own difficulty varies 18.8%.
 Full-file forecast from measured 7B (0.5555): 0.5B 97.5 MB, 1.5B 81.8, 3B 75.8, 7B 69.4 (measured), 14B 61.8 [61.3,62.3] MB pages (+7.3 maps).
 Rigorous claim: the RELATIVE law holds (ratios and jar saving transfer across chunks); the absolute curve does not.
+
+## Any-device net tier (written 2026-12-18, before the run) — exactnet.py, exact_rt.py
+Design: Qwen2.5-Coder-0.5B with integer-exact matrix sums in float64 (weights int16/row, activations 20-bit, all sums < 2^53),
+only IEEE-exact ops elsewhere, own exp/sin/cos polynomials, int64 probability counts. Claim: same bits on any IEEE-754 device.
+Sanity (already seen): 42-token text, exact net 194.0 bits vs float32 net 194.0 bits; 48 ms/token on M4 Pro, 6.5 GB RAM.
+Test: 8 tough pages (one per kind, 91 KB). Encode once -> real compressed files. Decode in separate processes:
+ A default (Accelerate BLAS, all threads), B one BLAS thread, C no BLAS + random summation order (only the 5 smallest pages: slow).
+- X1: 8/8 exact in A and B, 5/5 in C (any failure = the claim is false as built).
+- X2: bits per byte within 1% of the float32 net on the same pages.
+- X3: x86 (Rosetta, OpenBLAS) decode of the same files: exact, if the user allows installing x86 numpy/torch.
