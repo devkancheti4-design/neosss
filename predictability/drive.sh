@@ -30,3 +30,10 @@ nets)
   python3 run_nets.py big 3001 192,272,384,544 300,301,302 0.01 0.3 16000 4096 one 3 ;;
 esac
 echo "$1 finished $(date)" >> results/finished.txt
+# p = 9,973, added after results/forecast_9973.json was committed:  drive.sh big9973
+if [ "$1" = big9973 ]; then
+  export DERIVE_THREADS=6 VECLIB_MAXIMUM_THREADS=1
+  python3 run_jar.py 9973 60,85,120 300 1
+  python3 run_nets.py phase 9973 96,137,192 300 0.3 0 16000 8192 one 3
+  python3 run_nets.py net 9973 250,349,490 300 0.03 0.3 16000 8192 one 3
+fi
