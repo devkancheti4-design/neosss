@@ -49,12 +49,18 @@ else:
             break
         cont = r["continue"]
     newt = [t for t in dict.fromkeys(newt) if t not in titles]
-    C = contents(newt)
+    rng.shuffle(newt); C = {}
+    for k in range(0, len(newt), 500):
+        C.update(contents(newt[k:k + 500]))
+        if len(C) >= 400:
+            break
+    C = dict(list(C.items())[:400])
     old = [t for t in titles if ":" not in t]; rng.shuffle(old); B = {}
     for k in range(0, len(old), 500):
         B.update(contents(old[k:k + 500]))
-        if len(B) >= 1.5 * len(C) and len(B) >= 400:
+        if len(B) >= 600:
             break
+    B = dict(list(B.items())[:600])
     T = dict(B=list(B.items()), C=list(C.items())); json.dump(T, open(TF, "w"))
 print({k: (len(v), sum(len(x.encode()) for _, x in v)) for k, v in T.items()}, flush=True)
 
