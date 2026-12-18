@@ -45,3 +45,10 @@ The 7B net's weights (~15 GB) are NOT counted: not comparable to LTCB/Hutter tot
 - G3 PASS: text 90.7%, jar parts 7.5%.
 - G4 NOT TESTED: the 0.5B net was never run on the same shares.
 - G5: round trip running (see results/gpu7b/roundtrip.jsonl).
+
+## Memory test: did the 7B net memorize Wikipedia? (written 2026-12-18, before the run) — gpu/unseen.py
+A = enwik9 2006 text of random articles, B = today's text of the same articles (likely seen), C = articles created in the last 30 days (unseen).
+Text only (no jar), same net and windows as the build. About 1.5 MB per set.
+- U1: C is worse than B. If C/B is under 1.10 the net is mostly predicting; 1.10-1.30 means a real memory share; over 1.30 means the 0.5555 leans heavily on memory.
+- Best guess: C/B about 1.15-1.25 (some memory).
+- U2: A (2006 text) lands between B and C.
