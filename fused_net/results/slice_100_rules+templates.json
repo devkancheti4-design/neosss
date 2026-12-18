@@ -1,0 +1,33 @@
+{
+ "pages": 100,
+ "bytes": 392618,
+ "seconds": 52,
+ "zstd_bpb": 2.225,
+ "design_bpb": 0.831,
+ "total_bits": 326072,
+ "zstd_bits": 873392,
+ "links": 1447,
+ "links_from_jar": 1089,
+ "where_bits_go": {
+  "templates_jar": "0.3% of bits",
+  "templates_net": "0.1% of bits",
+  "header_jar": "2.4% of bits",
+  "header": "2.2% of bits",
+  "links_net": "0.3% of bits",
+  "links_jar": "1.6% of bits",
+  "flags": "1.0% of bits",
+  "text": "92.1% of bits"
+ },
+ "rules": true,
+ "header_net_bits_replaced_by_jar": 30081,
+ "bits_per_byte_by_part": {
+  "header": 0.438,
+  "links": 0.331,
+  "text": 0.885
+ },
+ "bytes_by_part": {
+  "header": "8.9%",
+  "links": "4.7%",
+  "text": "86.4%"
+ }
+}
