@@ -15,3 +15,13 @@ Qwen2.5-Coder-0.5B, writes 10 tries per question at temperature 1.0. Seed 300.
   wrong on the others.
 - C5 The small net's first try is right on 3 to 6 of the 12 questions. Taking the try the jar accepts is right on every in-form
   question where any try is right.
+
+## Results (seed 300, 2026-12-18): all five predictions passed
+
+- C1 passed: on all 8 in-form questions the jar answered 100% of the inputs it never saw, 100% right, in 0-2 s each.
+- C2 passed: of 80 tries it judged, the jar accepted 52 and rejected 28. It let in 0 wrong tries and refused 0 right ones.
+- C3 passed: on all 4 controls it said "cannot judge", answering 0-0.2% of the inputs with 0 wrong answers.
+- C4 passed: the unit test on the same 25% examples agreed with the jar on 80 of 80 tries (100%). Here the jar added nothing
+  over an ordinary test: no try was right on the shown examples and wrong on the others.
+- C5 passed: the small net's first try was right on 5 of 12 questions. Taking the try the jar accepts was right on 8 of 8
+  in-form questions. Overall the net wrote 74 of 120 tries right.
