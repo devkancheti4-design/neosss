@@ -16,7 +16,7 @@ if sys.argv[1] == "encode":
                       sha_page=hashlib.sha256(t).hexdigest(), encode_s=round(time.time() - t0, 1))
         print(i, man[i], flush=True); json.dump(man, open(f"{D}/manifest.json", "w"), indent=1)
 else:
-    lab = sys.argv[2]; man = json.load(open(f"{D}/manifest.json")); out = f"{D}/decode_{lab}.jsonl"
+    lab = sys.argv[2]; man = json.load(open(os.environ.get("MANIFEST", f"{D}/manifest.json"))); out = f"{D}/decode_{lab}.jsonl"
     done = {json.loads(l)["piece"] for l in open(out)} if os.path.exists(out) else set()
     for i, r in man.items():
         if int(i) in done:

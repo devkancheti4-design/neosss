@@ -155,3 +155,9 @@ Test: 8 tough pages (one per kind, 91 KB). Encode once -> real compressed files.
 - X1: 8/8 exact in A and B, 5/5 in C (any failure = the claim is false as built).
 - X2: bits per byte within 1% of the float32 net on the same pages.
 - X3: x86 (Rosetta, OpenBLAS) decode of the same files: exact, if the user allows installing x86 numpy/torch.
+
+### Any-device results (2026-12-19)
+- X1 PASS: decode A (default BLAS) 8/8 byte-exact, B (1 thread) 8/8, C (random sum order) 5/5. 8 pages, 91,194 B -> 6,010 B stream (0.527 bpb).
+- X2 not yet run (needs a float32 run on the same pages).
+- X3 skipped: user chose not to install x86 numpy/torch.
+- Speed: ~48-170 ms/token; 31 KB page takes ~50 min to decode on this Mac. Not instant.
