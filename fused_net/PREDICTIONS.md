@@ -237,3 +237,13 @@ Note: random access costs a lot by itself on short units (json 0.633 -> 2.807 bp
 EXACT_LOWMEM=1: weights kept as int16 and widened to float64 a block at a time; the sums are the same exact integers, so it
 must decode the SAME streams written by the 64-bit version. Pages 190562 (377 B) and 219944 (6,169 B), one CPU thread.
 - P1: both byte-exact (same streams).  - P2: peak memory <= 2 GB (was 8.8 GB).  - P3: 2-5x slower than 7.0 s / 160 s.
+### 16-bit results
+| run | 377 B page | 6,169 B page | peak memory |
+|---|---|---|---|
+| 64-bit (before) | exact, 7.0 s | exact, 160 s | 8.8 GB |
+| 16-bit, built in process | exact, 23.0 s | exact, 345 s | 8.1 GB (load copies not returned) |
+| 16-bit file, memory-mapped | exact, 21.8 s | exact, 347 s | **2.83 GB** |
+- P1 PASS: same streams decode byte-exact with 16-bit weights.
+- P2 MISS: 2.83 GB, not <= 2 GB. Includes Python, torch, the tokenizer and the test harness mapping enwik9 (1 GB) to check
+  the page; weights are 1.4 GB.
+- P3 PASS: 2.2-3.1x slower (Python widens int16 blocks per token; native code would not need to).
