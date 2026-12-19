@@ -11,21 +11,21 @@ import numpy as np, torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from combination_jar import RelJar
 
-P = 97; SEED_FRAC = 0.04; ROUNDS = 4; DREAMS = 300
+P = 97; SEED_FRAC = float(__import__("os").environ.get("SEED_FRAC", 0.04)); ROUNDS = 4; DREAMS = 300
 rng = np.random.default_rng(11)
 T = (np.arange(P)[:, None] + np.arange(P)[None, :]) % P
 allp = np.array([(a, b) for a in range(P) for b in range(P)])
 known = {(int(a), int(b)): int(T[a, b]) for a, b in allp[rng.choice(len(allp), int(SEED_FRAC * P * P), replace=False)]}
-S = 3 * P; WH = np.arange(2 * P, 3 * P); QALL = np.stack([allp[:, 0], allp[:, 1] + P], 1)
+S = P; WH = np.arange(P); QALL = allp   # v3: shared symbols (a, b, answer are the same numbers), as in the jar's own mod-p tests
 
 
 def jar(facts, seed=42, extra=()):
     k = [(a, b, c) for (a, b), c in facts.items()] + list(extra); k = np.array(k)
-    Pp = np.stack([k[:, 0], k[:, 1] + P], 1); W = k[:, 2] + 2 * P
+    Pp = k[:, :2]; W = k[:, 2]
     outs = []
     for s in (seed, seed + 7919):
-        J = RelJar(S, 16, s, law_version=4, robust=True); J.reduced_len, J.stop_when_locked, J.fast_search = "median", True, True
-        J.consolidate(Pp, W, max_rounds=2500); o = J.answer(QALL, WH); outs.append(np.where(o >= 0, o - 2 * P, -1))
+        J = RelJar(S, 16, s, law_version=4); J.reduced_len, J.stop_when_locked = "median", True
+        J.consolidate(Pp, W, max_rounds=3000, max_seconds=300); outs.append(J.answer(QALL, WH))
     a = np.where(outs[0] == outs[1], outs[0], -1).reshape(P, P)
     return a
 
@@ -63,7 +63,7 @@ print(f"control (seed facts only, {len(known)}): jar right {cr:.1f}% wrong {cw:.
 for r in range(1, ROUNDS + 1):
     t0 = time.time()
     d = dream(known, DREAMS, r); true_d = sum(T[x, y] == c for x, y, c in d)
-    a = jar(known, extra=d); right, wrong = score(a)   # v2: dreams go INTO the jar; its robust rules set aside what does not fit
+    a = jar(known); right, wrong = score(a)   # v3: the jar judges dreams from what it holds; nothing enters unchecked
     kept = [(x, y, c) for x, y, c in d if a[x, y] == c]; true_k = sum(T[x, y] == c for x, y, c in kept)
     for x, y, c in kept:
         known[(x, y)] = c
@@ -72,4 +72,4 @@ for r in range(1, ROUNDS + 1):
     log.append(row); print(json.dumps(row), flush=True)
 a = jar(known); right, wrong = score(a)
 print(f"final: {len(known)} facts, jar right {right:.1f}% wrong {wrong:.1f}%  | control stays {cr:.1f}% / {cw:.1f}%")
-json.dump(dict(control=[cr, cw], rounds=log, final=[right, wrong]), open("results_goal_dream.json", "w"), indent=1)
+json.dump(dict(control=[cr, cw], rounds=log, final=[right, wrong]), open(f"results_goal_dream_{SEED_FRAC}.json", "w"), indent=1)

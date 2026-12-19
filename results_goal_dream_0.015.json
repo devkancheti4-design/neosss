@@ -1,0 +1,56 @@
+{
+ "control": [
+  50.19662025720055,
+  0.0
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "facts": 143,
+   "jar_right": 50.2,
+   "jar_wrong": 0.0,
+   "dreamed": 300,
+   "dreamed_true": 6,
+   "kept": 2,
+   "kept_true": 2,
+   "seconds": 43
+  },
+  {
+   "round": 2,
+   "facts": 149,
+   "jar_right": 69.3,
+   "jar_wrong": 0.0,
+   "dreamed": 300,
+   "dreamed_true": 8,
+   "kept": 6,
+   "kept_true": 6,
+   "seconds": 43
+  },
+  {
+   "round": 3,
+   "facts": 157,
+   "jar_right": 75.6,
+   "jar_wrong": 0.0,
+   "dreamed": 300,
+   "dreamed_true": 8,
+   "kept": 8,
+   "kept_true": 8,
+   "seconds": 43
+  },
+  {
+   "round": 4,
+   "facts": 165,
+   "jar_right": 80.7,
+   "jar_wrong": 0.0,
+   "dreamed": 300,
+   "dreamed_true": 9,
+   "kept": 8,
+   "kept_true": 8,
+   "seconds": 43
+  }
+ ],
+ "final": [
+  74.31182909979806,
+  0.0
+ ]
+}
