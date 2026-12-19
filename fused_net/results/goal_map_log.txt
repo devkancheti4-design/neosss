@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4892.46it/s]
+page 1/40: none 1.001 title 0.998 links 1.038 links+sections 1.041
+page 2/40: none 0.987 title 0.982 links 1.027 links+sections 1.030
+page 3/40: none 0.987 title 0.980 links 1.026 links+sections 1.031
+page 4/40: none 0.981 title 0.973 links 1.017 links+sections 1.022
+page 5/40: none 0.987 title 0.979 links 1.027 links+sections 1.032
+page 6/40: none 0.913 title 0.905 links 0.951 links+sections 0.954
+page 7/40: none 0.913 title 0.905 links 0.951 links+sections 0.955
+page 8/40: none 0.894 title 0.885 links 0.933 links+sections 0.937
+page 9/40: none 0.871 title 0.862 links 0.910 links+sections 0.915
+page 10/40: none 0.871 title 0.862 links 0.910 links+sections 0.915
+page 11/40: none 0.872 title 0.862 links 0.911 links+sections 0.916
+page 12/40: none 0.860 title 0.850 links 0.899 links+sections 0.905
+page 13/40: none 0.864 title 0.854 links 0.904 links+sections 0.910
+page 14/40: none 0.856 title 0.846 links 0.897 links+sections 0.903
+page 15/40: none 0.857 title 0.847 links 0.899 links+sections 0.905
+page 16/40: none 0.847 title 0.837 links 0.890 links+sections 0.897
+page 17/40: none 0.837 title 0.827 links 0.881 links+sections 0.887
+page 18/40: none 0.826 title 0.816 links 0.871 links+sections 0.878
+page 19/40: none 0.819 title 0.810 links 0.865 links+sections 0.872
+page 20/40: none 0.812 title 0.803 links 0.859 links+sections 0.866
+page 21/40: none 0.829 title 0.820 links 0.876 links+sections 0.883
+page 22/40: none 0.831 title 0.822 links 0.879 links+sections 0.886
+page 23/40: none 0.834 title 0.825 links 0.882 links+sections 0.889
+page 24/40: none 0.834 title 0.825 links 0.882 links+sections 0.890
+page 25/40: none 0.835 title 0.825 links 0.883 links+sections 0.891
+page 26/40: none 0.836 title 0.825 links 0.883 links+sections 0.891
+page 27/40: none 0.836 title 0.825 links 0.883 links+sections 0.892
+page 28/40: none 0.836 title 0.825 links 0.883 links+sections 0.892
+page 29/40: none 0.837 title 0.826 links 0.884 links+sections 0.892
+page 30/40: none 0.841 title 0.829 links 0.888 links+sections 0.897
+page 31/40: none 0.844 title 0.832 links 0.892 links+sections 0.901
+page 32/40: none 0.872 title 0.862 links 0.936 links+sections 0.945
+page 33/40: none 0.867 title 0.857 links 0.931 links+sections 0.940
+page 34/40: none 0.867 title 0.857 links 0.931 links+sections 0.940
+page 35/40: none 0.869 title 0.859 links 0.933 links+sections 0.942
+page 36/40: none 0.871 title 0.860 links 0.933 links+sections 0.942
+page 37/40: none 0.874 title 0.863 links 0.936 links+sections 0.945
+page 38/40: none 0.874 title 0.863 links 0.936 links+sections 0.945
+page 39/40: none 0.876 title 0.864 links 0.938 links+sections 0.947
+page 40/40: none 0.881 title 0.870 links 0.943 links+sections 0.952
+none            map 0.0000 + page|map 0.8812 = total 0.8812 bits/byte  (vs no map +0.0%; if the map were free +0.0%)
+title           map 0.0110 + page|map 0.8593 = total 0.8703 bits/byte  (vs no map -1.2%; if the map were free -2.5%)
+links           map 0.1710 + page|map 0.7716 = total 0.9426 bits/byte  (vs no map +7.0%; if the map were free -12.4%)
+links+sections  map 0.1841 + page|map 0.7678 = total 0.9519 bits/byte  (vs no map +8.0%; if the map were free -12.9%)
