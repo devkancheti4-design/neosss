@@ -188,3 +188,14 @@ results/rigor/mem.jsonl, ~/neosss/logs/*.log. Measured as saving of net+jar agai
 - G1 PASS: the net beats xz on all three (3.3x, 1.5x, 1.4x).
 - G2 MISS: python negative (the net already copies names well; flags cost more), json zero; logs +8.8%, above the 2-8% range.
 - G3 MISS for logs (8.8% is as large as enwik9's 8-10%); holds for python and json.
+
+## Structured hallucination on Python/JSON/logs: jar holds each kind's rules and relations (2026-12-19, before the run)
+sh_test.py; same net and files. JSON: schema + value relations (same / +1). Logs: line templates + slot relations.
+Python: indentation, 'self', call graph (self.<attr>, module.<name>). All bits counted.
+- S1: JSON saving large, 15-35% (keys and punctuation are most of each line and the schema fixes them).
+- S2: logs 5-15%.
+- S3: python 0-3% (the net already knows syntax and copies names).
+- Note before the full run: a 6 KB sanity run without gating lost badly (python -3%, json -29%, logs -37%): the net
+  already predicts keys, punctuation and templates almost free from the lines before, so the jar's yes/no costs more
+  than the bits it replaces. Gate added (the jar speaks only where the net's top probability < 0.5, as in general_test.py);
+  6 KB with the gate: -0.2%, -1.6%, -0.6%. Full run follows with the gate; S1-S3 kept as written.
