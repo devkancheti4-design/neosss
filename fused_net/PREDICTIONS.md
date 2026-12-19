@@ -170,3 +170,11 @@ B = cmix(residual) + xz(header columns) + jar choice bits. Residual built by ltc
 Decision rule set earlier: saving >15% -> LTCB within reach; ~8% or less -> not.
 - L1: strict saving 0-2%.
 - L2: full saving 1-5%. Both below 15% -> this route does not win LTCB.
+
+## General-compressor test: Python, JSON, logs (2026-12-19, before the run)
+Net: Qwen2.5-Coder-0.5B, frozen. Jar: one general rule for all kinds (the file's own name list, speaks only where the
+net's top probability < 0.5, exact copy + index, all costs counted). 120 KB each: fluidgraph 1.0.4 source (Dec 2026),
+results/rigor/mem.jsonl, ~/neosss/logs/*.log. Measured as saving of net+jar against net alone.
+- G1: net beats xz on all three.
+- G2: jar saving python 0.5-3%, json 1-6%, logs 2-8%; positive on all three.
+- G3: far below the enwik9 8-10% (there the link list came free from the fused file; here the jar pays for everything).
