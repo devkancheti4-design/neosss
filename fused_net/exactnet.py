@@ -61,13 +61,20 @@ def imatvec(Wi, x):
 
 class Lin:
     def __init__(s, w, b=None):
+        if LOWMEM:   # same integers, built a block of rows at a time (no full float64 copy)
+            m = np.max(np.abs(w), axis=1).astype(np.float64); e = np.frexp(m)[1]
+            s.sw = np.where(m == 0, 0, W_BITS - e).astype(np.int64); s.W = np.empty(w.shape, np.int32)
+            for r in range(0, w.shape[0], 1024):
+                s.W[r:r + 1024] = np.rint(np.ldexp(w[r:r + 1024].astype(np.float64), s.sw[r:r + 1024, None]))
+            if np.max(np.abs(s.W)) <= 32767:
+                s.W = s.W.astype(np.int16)
+            s.b = None if b is None else np.asarray(b, np.float64)
+            return
         w = np.asarray(w, np.float64); m = np.max(np.abs(w), axis=1)
         e = np.frexp(m)[1]; s.sw = np.where(m == 0, 0, W_BITS - e).astype(np.int64)
         s.W = np.rint(np.ldexp(w, s.sw[:, None])); assert np.max(np.abs(s.W)) <= 2 ** W_BITS
         s.b = None if b is None else np.asarray(b, np.float64)
 
-        if LOWMEM:
-            mx = float(np.max(np.abs(s.W))); s.W = s.W.astype(np.int16 if mx <= 32767 else np.int32)
 
     def mv(s, xi):
         if not LOWMEM:
@@ -164,3 +171,44 @@ class Net:
         S = int(ei.sum()); V = ei.shape[0]
         f = (ei * (TOT - V)) // S + 1                                                                    # int64, < 2^62
         return np.concatenate([[0], np.cumsum(f)])
+
+
+# ---------- 16-bit weight file: written once, then memory-mapped (what a phone would ship and load) ----------
+_LIN = ("q", "k", "v", "o", "gate", "up", "down")
+
+
+def save16(M, d):
+    os.makedirs(d, exist_ok=True); meta = dict(cfg=M.cfg)
+    def put(name, a):
+        np.save(f"{d}/{name}.npy", a)
+    put("emb", M.emb.astype(np.float32)); put("norm", M.norm); put("inv_freq", M.inv_freq); put("head_W", M.head.W); put("head_sw", M.head.sw)
+    for i, Ly in enumerate(M.layers):
+        put(f"{i}_n1", Ly["n1"]); put(f"{i}_n2", Ly["n2"])
+        for k in _LIN:
+            put(f"{i}_{k}_W", Ly[k].W); put(f"{i}_{k}_sw", Ly[k].sw)
+            if Ly[k].b is not None:
+                put(f"{i}_{k}_b", Ly[k].b)
+    json.dump(meta, open(f"{d}/meta.json", "w"))
+
+
+class _L16(Lin):
+    def __init__(s, W, sw, b):
+        s.W, s.sw, s.b = W, sw, b
+
+
+class ExactQwen16:
+    """loads the 16-bit file memory-mapped; same integers as ExactQwen, so the same bits"""
+    def __init__(s, d):
+        ld = lambda n: np.load(f"{d}/{n}.npy", mmap_mode="r")
+        cfg = json.load(open(f"{d}/meta.json"))["cfg"]; s.cfg = cfg
+        s.H, s.nh, s.nkv = cfg["hidden_size"], cfg["num_attention_heads"], cfg["num_key_value_heads"]; s.hd = s.H // s.nh
+        s.eps = cfg["rms_norm_eps"]; s.L = cfg["num_hidden_layers"]; s.V = cfg["vocab_size"]
+        s.emb = ld("emb"); s.norm = np.array(ld("norm")); s.inv_freq = np.array(ld("inv_freq"))
+        s.head = _L16(ld("head_W"), np.array(ld("head_sw")), None)
+        s.layers = []
+        for i in range(s.L):
+            Ly = dict(n1=np.array(ld(f"{i}_n1")), n2=np.array(ld(f"{i}_n2")))
+            for k in _LIN:
+                b = np.array(ld(f"{i}_{k}_b")) if os.path.exists(f"{d}/{i}_{k}_b.npy") else None
+                Ly[k] = _L16(ld(f"{i}_{k}_W"), np.array(ld(f"{i}_{k}_sw")), b)
+            s.layers.append(Ly)

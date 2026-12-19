@@ -103,7 +103,7 @@ class Net:
 
 if EXACT:
     import exactnet
-    exactnet.Net.M = exactnet.ExactQwen(MDIR); Net = exactnet.Net
+    exactnet.Net.M = exactnet.ExactQwen16(os.environ['EXACT16']) if os.environ.get('EXACT16') else exactnet.ExactQwen(MDIR); Net = exactnet.Net
 
 
 def flag_counts(n1, n):
