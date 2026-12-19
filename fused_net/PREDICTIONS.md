@@ -212,3 +212,12 @@ Python: indentation, 'self', call graph (self.<attr>, module.<name>). All bits c
 - S3 MISS (python slightly negative, predicted 0-3%).
 Reading: a frozen net already learns a file's rules and relations in context; a jar only pays where it knows
 something the context does not show (on enwik9: the full link list and global tables, from outside the page).
+
+## Structured hallucination with outside knowledge in the jar (2026-12-19, before the run)
+sh_outside.py. Jar preloaded from data outside the sample: python = symbol table of fluidgraph's other files + stdlib
+attribute usage; json = schema/values from the rest of mem.jsonl; logs = templates from all other logs under ~/neosss.
+Outside knowledge shared like the net (not counted), its xz size reported. A = whole sample; B = random access
+(each file / JSON line coded alone; jar keeps only outside knowledge between units).
+- O1: B json 20-40% (a lone line gives the net no schema; the jar has it).
+- O2: B logs 5-15%; B python 1-5%.
+- O3: A within 2 points of the earlier results (the net already sees the sample's own structure).

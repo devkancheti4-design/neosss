@@ -82,12 +82,14 @@ def template(line):
 
 
 class LogJar:
+    CAP = 60
+
     def __init__(s):
         s.T = []  # recent distinct templates, most recent first: (lits, slots of the latest line of it)
 
     def line_done(s, line):
         lits, slots = template(line)
-        s.T = [t for t in s.T if t[0] != lits][:60]; s.T.insert(0, (lits, slots))
+        s.T = [t for t in s.T if t[0] != lits][:s.CAP]; s.T.insert(0, (lits, slots))
 
     def predict(s, pre):
         if not s.T:
