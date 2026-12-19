@@ -1,0 +1,47 @@
+[
+ {
+  "kind": "python",
+  "bytes": 119951,
+  "tokens": 33034,
+  "xz_bpb": 2.0776483730856765,
+  "zstd_bpb": 2.1011913197889136,
+  "net_bpb": 0.6207250771167878,
+  "net_jar_bpb": 0.6231787384852788,
+  "saving_pct": -0.3952895507119081,
+  "jar_asks": 4549,
+  "jar_used": 636,
+  "flag_bits": 2662,
+  "jar_index_bits": 5675,
+  "net_bits_replaced": 8043
+ },
+ {
+  "kind": "json",
+  "bytes": 119989,
+  "tokens": 79937,
+  "xz_bpb": 0.954487494687013,
+  "zstd_bpb": 0.9650884664427573,
+  "net_bpb": 0.6332514460049861,
+  "net_jar_bpb": 0.6332683035508985,
+  "saving_pct": -0.0026620619690387315,
+  "jar_asks": 5,
+  "jar_used": 0,
+  "flag_bits": 2,
+  "jar_index_bits": 0,
+  "net_bits_replaced": 0
+ },
+ {
+  "kind": "logs",
+  "bytes": 119311,
+  "tokens": 57514,
+  "xz_bpb": 1.0065794436388933,
+  "zstd_bpb": 1.0834206401756754,
+  "net_bpb": 0.7401503800655115,
+  "net_jar_bpb": 0.6747300239002265,
+  "saving_pct": 8.83879248423739,
+  "jar_asks": 1702,
+  "jar_used": 907,
+  "flag_bits": 1702,
+  "jar_index_bits": 7668,
+  "net_bits_replaced": 17176
+ }
+]

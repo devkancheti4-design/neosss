@@ -178,3 +178,13 @@ results/rigor/mem.jsonl, ~/neosss/logs/*.log. Measured as saving of net+jar agai
 - G1: net beats xz on all three.
 - G2: jar saving python 0.5-3%, json 1-6%, logs 2-8%; positive on all three.
 - G3: far below the enwik9 8-10% (there the link list came free from the fused file; here the jar pays for everything).
+
+### General-compressor results (2026-12-19)
+| kind | bytes | xz bpb | net bpb | net+jar bpb | jar saving |
+|---|---|---|---|---|---|
+| python (fluidgraph) | 119,951 | 2.078 | 0.621 | 0.623 | -0.40% |
+| json (mem.jsonl) | 119,989 | 0.954 | 0.633 | 0.633 | -0.00% (jar asked only 5 times: net sure) |
+| logs | 119,311 | 1.007 | 0.740 | 0.675 | +8.84% |
+- G1 PASS: the net beats xz on all three (3.3x, 1.5x, 1.4x).
+- G2 MISS: python negative (the net already copies names well; flags cost more), json zero; logs +8.8%, above the 2-8% range.
+- G3 MISS for logs (8.8% is as large as enwik9's 8-10%); holds for python and json.
