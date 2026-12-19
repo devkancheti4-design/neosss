@@ -221,3 +221,14 @@ Outside knowledge shared like the net (not counted), its xz size reported. A = w
 - O1: B json 20-40% (a lone line gives the net no schema; the jar has it).
 - O2: B logs 5-15%; B python 1-5%.
 - O3: A within 2 points of the earlier results (the net already sees the sample's own structure).
+
+### Outside-knowledge results (2026-12-19)
+| kind | A whole sample | B random access (units) | B net -> net+jar bpb | outside knowledge (xz) |
+|---|---|---|---|---|
+| python | -0.13% | -0.12% (8 files) | 0.625 -> 0.626 | 1,372 B |
+| json | -1.29% | **+17.76%** (1,292 lines) | 2.807 -> 2.308 | 160 B |
+| logs | +4.00% | +0.57% (63 files) | 0.852 -> 0.848 | 5,572 B |
+- O1 MISS low (json B +17.8%, predicted 20-40%), but the one large win: a lone line gives the net no schema, the jar has it.
+- O2 MISS: logs B +0.6% (predicted 5-15%), python B -0.1% (predicted 1-5%).
+- O3 PASS: A within 2 points of before (python -0.13 vs -0.19, json -1.29 vs -1.34, logs +4.0 vs +3.6).
+Note: random access costs a lot by itself on short units (json 0.633 -> 2.807 bpb for the net alone); the jar wins back 18% of that.

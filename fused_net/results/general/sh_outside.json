@@ -1,0 +1,122 @@
+{
+ "python": {
+  "A": {
+   "kind": "python",
+   "bytes": 119951,
+   "net_bpb": 0.6207250771167878,
+   "sh_bpb": 0.6215563330546141,
+   "saving_pct": -0.1339169252976502,
+   "jar_offers": 356,
+   "jar_hits": 173,
+   "flag_bits": 322,
+   "index_bits": 831,
+   "net_bits_replaced": 1054,
+   "per_rule": {
+    "p_modattr": [
+     58,
+     128
+    ],
+    "p_indent": [
+     7,
+     62
+    ],
+    "p_pkgattr": [
+     27,
+     54
+    ],
+    "p_selfattr": [
+     81,
+     112
+    ]
+   }
+  },
+  "B": {
+   "units": 8,
+   "bytes": 119951,
+   "net_bpb": 0.6250404134220484,
+   "sh_bpb": 0.6257854273733536,
+   "saving_pct": -0.1191945249150006
+  },
+  "outside_xz_bytes": 1372
+ },
+ "json": {
+  "A": {
+   "kind": "json",
+   "bytes": 119989,
+   "net_bpb": 0.6332514460049861,
+   "sh_bpb": 0.6414150657331303,
+   "saving_pct": -1.2891592715099875,
+   "jar_offers": 20599,
+   "jar_hits": 271,
+   "flag_bits": 1803,
+   "index_bits": 4,
+   "net_bits_replaced": 828,
+   "per_rule": {
+    "j_open": [
+     2,
+     2
+    ],
+    "j_val:i": [
+     0,
+     2
+    ],
+    "j_val:bytes": [
+     90,
+     431
+    ],
+    "j_next": [
+     179,
+     19162
+    ],
+    "j_val:bits": [
+     0,
+     1002
+    ]
+   }
+  },
+  "B": {
+   "units": 1292,
+   "bytes": 119989,
+   "net_bpb": 2.8068012707406975,
+   "sh_bpb": 2.30838844805404,
+   "saving_pct": 17.75732496213134
+  },
+  "outside_xz_bytes": 160
+ },
+ "logs": {
+  "A": {
+   "kind": "logs",
+   "bytes": 119311,
+   "net_bpb": 0.7401503800655115,
+   "sh_bpb": 0.7105630358851743,
+   "saving_pct": 3.9974774015137826,
+   "jar_offers": 6641,
+   "jar_hits": 567,
+   "flag_bits": 2436,
+   "index_bits": 103,
+   "net_bits_replaced": 6069,
+   "per_rule": {
+    "l_start": [
+     37,
+     56
+    ],
+    "l_lit": [
+     234,
+     5346
+    ],
+    "l_slot": [
+     296,
+     1239
+    ]
+   }
+  },
+  "B": {
+   "units": 63,
+   "bytes": 119311,
+   "net_bpb": 0.8524014966417891,
+   "sh_bpb": 0.8475742563171845,
+   "saving_pct": 0.566310634556888
+  },
+  "outside_xz_bytes": 5572
+ }
+}
