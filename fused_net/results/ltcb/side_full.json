@@ -1,0 +1,22 @@
+{
+ "slice_bytes": 9997127,
+ "pages": 1325,
+ "standard_headers": 1307,
+ "residual_bytes": 9206671,
+ "columns_xz": {
+  "page_id": 328,
+  "rev_id": 4212,
+  "timestamp": 5764,
+  "contributor": 9052
+ },
+ "link_jar": 48293,
+ "link_bits": 717664,
+ "template_jar": 3588,
+ "template_bits": 24354,
+ "names_seen": 811,
+ "side_bytes": 112109,
+ "inverse_exact": true,
+ "links_total": 110784,
+ "templates_total": 4536,
+ "variant": "full"
+}

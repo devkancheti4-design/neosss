@@ -161,3 +161,12 @@ Test: 8 tough pages (one per kind, 91 KB). Encode once -> real compressed files.
 - X2 not yet run (needs a float32 run on the same pages).
 - X3 skipped: user chose not to install x86 numpy/torch.
 - Speed: ~48-170 ms/token; 31 KB page takes ~50 min to decode on this Mac. Not instant.
+
+## Cheap LTCB check: jar on top of cmix, 10 MB slice, everything counted (2026-12-19, before the run)
+Slice: first 9,997,127 B of enwik9 (1,325 pages). Predictor: cmix v21 (online learner). A = cmix(slice).
+B = cmix(residual) + xz(header columns) + jar choice bits. Residual built by ltcb_check.py; inverse verified byte-exact.
+- strict (self-contained; only links to the slice's own titles, 1,844 of 110,784): side 24,496 B.
+- full (links to any enwik9 title, as in the full file where every title is present anyway; 48,293 links): side 112,109 B.
+Decision rule set earlier: saving >15% -> LTCB within reach; ~8% or less -> not.
+- L1: strict saving 0-2%.
+- L2: full saving 1-5%. Both below 15% -> this route does not win LTCB.
