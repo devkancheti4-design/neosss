@@ -1,0 +1,53 @@
+[
+ {
+  "piece": 908,
+  "title": "Alan Kay",
+  "relations": 34,
+  "net alone": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "\n\n      '''A computer scientist, computer engineer, and inventor who has made significant contributions to the areas of computer science and the computer industry.\n\n[Above the fold]'''\n    </text>\n    </revision>\n    <contributors>\n      <contributor>\n        <username>Gaspacho</username>\n        <id>74520</id>\n      </contributor>\n      <contributor>\n        <username>Gazpacho</username>\n        <id>74520</id>\n      </contributor>\n      <contributor>\n        <username>Gazpacho</username>\n        <id>74520</id>\n      </contributor>\n    </contributors>\n    <revisions>\n      <revision>\n        <id>42107734</id>\n        <timestamp>2006-03-03T21:51:20Z</timestamp>\n        <contributor>\n          <username>Gaspacho</username>\n          <id>74"
+  },
+  "jar-steered": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "\n\n      '''A computer scientist, computer engineer, and inventor who has made significant contributions to the areas of computer science and the computer industry.\n\n[Above the fold]'''\n    </text>\n    </revision>\n    <contributors>\n      <contributor>\n        <username>Gaspacho</username>\n        <id>74520</id>\n      </contributor>\n      <contributor>\n        <username>Gazpacho</username>\n        <id>74520</id>\n      </contributor>\n      <contributor>\n        <username>Gazpacho</username>\n        <id>74520</id>\n      </contributor>\n    </contributors>\n    <revisions>\n      <revision>\n        <id>42107734</id>\n        <timestamp>2006-03-03T21:51:20Z</timestamp>\n        <contributor>\n          <username>Gaspacho</username>\n          <id>74"
+  }
+ },
+ {
+  "piece": 1260,
+  "title": "Approval voting",
+  "relations": 13,
+  "net alone": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "2-2-5-3-2-1-0, consists of {count} 1's and {count} 0's.  One (1) is an \"approval\", the other (0) is an \"approval\" by the opposed party.  The \"approval\" is always followed by a \"vote\" on the next round.  As long as some vote changes the number of votes, we are continuing the process of approval voting. Here are some examples:<br><br>```<vote vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes"
+  },
+  "jar-steered": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "2-2-5-3-2-1-0, consists of {count} 1's and {count} 0's.  One (1) is an \"approval\", the other (0) is an \"approval\" by the opposed party.  The \"approval\" is always followed by a \"vote\" on the next round.  As long as some vote changes the number of votes, we are continuing the process of approval voting. Here are some examples:<br><br>```<vote vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes"
+  }
+ },
+ {
+  "piece": 1280,
+  "title": "Art Deco",
+  "relations": 68,
+  "net alone": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "1881 - 1925 was a subculture that was famous for its asymmetrical designs, by the 1920s, it was considered the lowest point of aesthetic expression, more like a hollowed-out version of in the 20th century. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    </text>\n    </revision>\n  </page><|fim_middle|>    <text xml:space=\"preserve\">'''Art Deco''' 1881 - 1925 was a subculture that was famous for its asymmetrical designs, by the 1920s, it was considered the lowest point of aesthetic expression, more like a hollowed-out version of in the 20th century. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.</text><|endoftext|><|fim_prefix|></pages>\n</project>\n    <|endoftext|><|fim_prefix|>3.<|endoftext|><|fim_prefix|>2. Create a new class called 'page' within the 'Page' suite. This class should\n    extend"
+  },
+  "jar-steered": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "1881 - 1925 was a subculture that was famous for its asymmetrical designs, by the 1920s, it was considered the lowest point of aesthetic expression, more like a hollowed-out version of in the 20th century. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    </text>\n    </revision>\n  </page><|fim_middle|>    <text xml:space=\"preserve\">'''Art Deco''' 1881 - 1925 was a subculture that was famous for its asymmetrical designs, by the 1920s, it was considered the lowest point of aesthetic expression, more like a hollowed-out version of in the 20th century. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.</text><|endoftext|><|fim_prefix|></pages>\n</project>\n    <|endoftext|><|fim_prefix|>3.<|endoftext|><|fim_prefix|>2. Create a new class called 'page' within the 'Page' suite. This class should\n    extend"
+  }
+ }
+]

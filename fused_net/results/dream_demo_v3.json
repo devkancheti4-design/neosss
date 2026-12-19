@@ -1,0 +1,53 @@
+[
+ {
+  "piece": 908,
+  "title": "Alan Kay",
+  "relations": 34,
+  "net alone": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "\n\n      '''A computer scientist, computer engineer, and inventor who has made significant contributions to the areas of computer science and the computer industry.\n\n[Above the fold]'''\n    </text>\n    </revision>\n    <contributors>\n      <contributor>\n        <username>Gaspacho</username>\n        <id>74520</id>\n      </contributor>\n      <contributor>\n        <username>Gazpacho</username>\n        <id>74520</id>\n      </contributor>\n      <contributor>\n        <username>Gazpacho</username>\n        <id>74520</id>\n      </contributor>\n    </contributors>\n    <revisions>\n      <revision>\n        <id>42107734</id>\n        <timestamp>2006-03-03T21:51:20Z</timestamp>\n        <contributor>\n          <username>Gaspacho</username>\n          <id>74"
+  },
+  "jar-steered": {
+   "links": 6,
+   "real_page": 2,
+   "on_relation_list": 2,
+   "text": "\n\n      '''A computer scientist, computer engineer, and inventor who has made significant contributions to the areas of computer science and the computer industry.\n\n[Above the fold]'''\n    Alan Kay\n\n    '''The first person to design, produce and process a computer from its manufacturing stage to the point of final sale is the computer scientist Alan Kay. This person was born on [[1940]][[2004,AFP1975,footnote]][[Adele Goldberg (computer scientist)AppleApple MacAtBachelor'sBerlin University of [[World Summit on the Information Society]][[University of California, Los Angeles, USAFoundation of the Information Society]]\"\"\"'''\"\"\"\n\n    '''The term [[Xerox PARC, Santa Monica,California, USA]] be defined as original code written by the original inventor and public domain usage of that original code by the computer software company. A computer program is a well structured sequence of computer instructions; a computer program is either executable or stand alone; and includes the computer hardware used to carry out the instructions. A machine program is a"
+  }
+ },
+ {
+  "piece": 1260,
+  "title": "Approval voting",
+  "relations": 13,
+  "net alone": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "2-2-5-3-2-1-0, consists of {count} 1's and {count} 0's.  One (1) is an \"approval\", the other (0) is an \"approval\" by the opposed party.  The \"approval\" is always followed by a \"vote\" on the next round.  As long as some vote changes the number of votes, we are continuing the process of approval voting. Here are some examples:<br><br>```<vote vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes"
+  },
+  "jar-steered": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "2-2-5-3-2-1-0, consists of {count} 1's and {count} 0's.  One (1) is an \"approval\", the other (0) is an \"approval\" by the opposed party.  The \"approval\" is always followed by a \"vote\" on the next round.  As long as some vote changes the number of votes, we are continuing the process of approval voting. Here are some examples of approval voting:'''```\n\n  #### Follow-up\n\n  * Does an approval voting system require a majority of votes?\n\n  * Are there any \"sort of\" approval voting systems out there?\n\n  * Can a \"sort of\" approval voting system be used in practice?\n\n  * What is the difference between a ballot-and-voting system and an approval voting system?\n\n  * How would you implement an approval voting system with a turnkey voting system?\n\n  * [How would you implement an approval voting system with a turnkey voting system?](http://stackoverflow.com/questions/18"
+  }
+ },
+ {
+  "piece": 1280,
+  "title": "Art Deco",
+  "relations": 68,
+  "net alone": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "1881 - 1925 was a subculture that was famous for its asymmetrical designs, by the 1920s, it was considered the lowest point of aesthetic expression, more like a hollowed-out version of in the 20th century. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    </text>\n    </revision>\n  </page><|fim_middle|>    <text xml:space=\"preserve\">'''Art Deco''' 1881 - 1925 was a subculture that was famous for its asymmetrical designs, by the 1920s, it was considered the lowest point of aesthetic expression, more like a hollowed-out version of in the 20th century. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.</text><|endoftext|><|fim_prefix|></pages>\n</project>\n    <|endoftext|><|fim_prefix|>3.<|endoftext|><|fim_prefix|>2. Create a new class called 'page' within the 'Page' suite. This class should\n    extend"
+  },
+  "jar-steered": {
+   "links": 2,
+   "real_page": 2,
+   "on_relation_list": 2,
+   "text": "1881 - [[1920s]] Is a glorious time period. [[Art Deco]] was the time when modern art was introduced to the world. Much of the time is spent in museums because they only care about collecting and preserving the more famous works of art. However, in order to give a sense of the time, we must look back to an earlier time. To generate this, we must first understand what the word art deco means. Art is a collection of ideas, concepts and meanings. It is the result of the collection of many different elements and thus it is a collection of art. However, art in itself is limited in terms of the elements it can represent and not to keep in mind that art is a collection of ideas, concepts and meanings. Art is an art medium. It is a medium for the collection of ideas, concepts and meanings. However, art in itself is limited in terms of the elements it can represent. Art is not an installation art. Art does not focus on a specific place. However, art in art is limited by the"
+  }
+ }
+]

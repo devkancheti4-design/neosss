@@ -1,0 +1,53 @@
+[
+ {
+  "piece": 908,
+  "title": "Alan Kay",
+  "relations": 34,
+  "net alone": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "\n\n      '''A computer scientist, computer engineer, and inventor who has made significant contributions to the areas of computer science and the computer industry.\n\n[Above the fold]'''\n    </text>\n    </revision>\n    <contributors>\n      <contributor>\n        <username>Gaspacho</username>\n        <id>74520</id>\n      </contributor>\n      <contributor>\n        <username>Gazpacho</username>\n        <id>74520</id>\n      </contributor>\n      <contributor>\n        <username>Gazpacho</username>\n        <id>74520</id>\n      </contributor>\n    </contributors>\n    <revisions>\n      <revision>\n        <id>42107734</id>\n        <timestamp>2006-03-03T21:51:20Z</timestamp>\n        <contributor>\n          <username>Gaspacho</username>\n          <id>74"
+  },
+  "jar-steered": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "\n\n      '''A computer scientist, computer engineer, and inventor who has made significant contributions to the areas of computer science and the computer industry.\n\n[Above the fold]'''\n    Alan Kay\n\n    '''The first person to design, produce and process a computer from its manufacturing stage to the point of final sale is the computer scientist Alan Kay. This person was born on 13 April 1955 in the town of Melbourne, Victoria, Australia. He studied computer science at the University of New South Wales, but his academic career was more of an engineering type of work. His first completed computer was made in 1977 by IBM and was a 13848 at 45.6MB. It was designed to run BASIC.\n\n    In 1980, Alan went to work for the IBM computer design shop and in 1981, he became a computer engineer in the Group Management Software division. In 1983, he went on to become a software architect at Microsoft, where he worked on the Visual Basic"
+  }
+ },
+ {
+  "piece": 1260,
+  "title": "Approval voting",
+  "relations": 13,
+  "net alone": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "2-2-5-3-2-1-0, consists of {count} 1's and {count} 0's.  One (1) is an \"approval\", the other (0) is an \"approval\" by the opposed party.  The \"approval\" is always followed by a \"vote\" on the next round.  As long as some vote changes the number of votes, we are continuing the process of approval voting. Here are some examples:<br><br>```<vote vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes vote=yes"
+  },
+  "jar-steered": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "2-2-5-3-2-1-0, consists of {count} 1's and {count} 0's.  One (1) is an \"approval\", the other (0) is an \"approval\" by the opposed party.  The \"approval\" is always followed by a \"vote\" on the next round.  As long as some vote changes the number of votes, we are continuing the process of approval voting. Here are some examples of approval voting:'''```\n\n  #### Follow-up\n\n  * Does an approval voting system require a majority of votes?\n\n  * Are there any \"sort of\" approval voting systems out there?\n\n  * Can a \"sort of\" approval voting system be used in practice?\n\n  * What is the difference between a ballot-and-voting system and an approval voting system?\n\n  * How would you implement an approval voting system with a turnkey voting system?\n\n  * [How would you implement an approval voting system with a turnkey voting system?](http://stackoverflow.com/questions/18"
+  }
+ },
+ {
+  "piece": 1280,
+  "title": "Art Deco",
+  "relations": 68,
+  "net alone": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "1881 - 1925 was a subculture that was famous for its asymmetrical designs, by the 1920s, it was considered the lowest point of aesthetic expression, more like a hollowed-out version of in the 20th century. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    </text>\n    </revision>\n  </page><|fim_middle|>    <text xml:space=\"preserve\">'''Art Deco''' 1881 - 1925 was a subculture that was famous for its asymmetrical designs, by the 1920s, it was considered the lowest point of aesthetic expression, more like a hollowed-out version of in the 20th century. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.</text><|endoftext|><|fim_prefix|></pages>\n</project>\n    <|endoftext|><|fim_prefix|>3.<|endoftext|><|fim_prefix|>2. Create a new class called 'page' within the 'Page' suite. This class should\n    extend"
+  },
+  "jar-steered": {
+   "links": 0,
+   "real_page": 0,
+   "on_relation_list": 0,
+   "text": "1881 - 1925 was a subculture that was famous for its asymmetrical designs, by the 1920s, it was considered the lowest point of aesthetic expression, more like a hollowed-out version of in the 20th century. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tortor.\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed commodo tort"
+  }
+ }
+]
