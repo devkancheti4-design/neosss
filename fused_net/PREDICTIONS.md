@@ -199,3 +199,16 @@ Python: indentation, 'self', call graph (self.<attr>, module.<name>). All bits c
   already predicts keys, punctuation and templates almost free from the lines before, so the jar's yes/no costs more
   than the bits it replaces. Gate added (the jar speaks only where the net's top probability < 0.5, as in general_test.py);
   6 KB with the gate: -0.2%, -1.6%, -0.6%. Full run follows with the gate; S1-S3 kept as written.
+
+### Structured hallucination results, full 120 KB each (2026-12-19)
+| kind | net bpb | net + jar (rules+relations) | saving | generic name rule (general_test) |
+|---|---|---|---|---|
+| python | 0.621 | 0.622 | -0.19% | -0.40% |
+| json | 0.633 | 0.642 | -1.34% | -0.00% |
+| logs | 0.740 | 0.714 | +3.59% | +8.84% |
+- S1 MISS (json negative, predicted 15-35%): the net learns the schema from the lines before; where it is unsure
+  (number digits) the schema cannot help, and the 'value ended?' guesses inside numbers cost 1,795 flag bits.
+- S2 MISS low-side (logs +3.6%, predicted 5-15%); the generic name rule did better (+8.8%).
+- S3 MISS (python slightly negative, predicted 0-3%).
+Reading: a frozen net already learns a file's rules and relations in context; a jar only pays where it knows
+something the context does not show (on enwik9: the full link list and global tables, from outside the page).
