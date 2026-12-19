@@ -232,3 +232,8 @@ Outside knowledge shared like the net (not counted), its xz size reported. A = w
 - O2 MISS: logs B +0.6% (predicted 5-15%), python B -0.1% (predicted 1-5%).
 - O3 PASS: A within 2 points of before (python -0.13 vs -0.19, json -1.29 vs -1.34, logs +4.0 vs +3.6).
 Note: random access costs a lot by itself on short units (json 0.633 -> 2.807 bpb for the net alone); the jar wins back 18% of that.
+
+## 16-bit exact 0.5B (phone-sized memory), 2026-12-19, before the run
+EXACT_LOWMEM=1: weights kept as int16 and widened to float64 a block at a time; the sums are the same exact integers, so it
+must decode the SAME streams written by the 64-bit version. Pages 190562 (377 B) and 219944 (6,169 B), one CPU thread.
+- P1: both byte-exact (same streams).  - P2: peak memory <= 2 GB (was 8.8 GB).  - P3: 2-5x slower than 7.0 s / 160 s.

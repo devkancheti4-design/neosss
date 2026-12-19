@@ -11,6 +11,8 @@ Q = 20                                      # activation integer bits
 W_BITS = 15                                 # weight integer bits (int16)
 TOT = 1 << 30
 SCRAMBLE = os.environ.get("EXACT_SCRAMBLE") == "1"
+LOWMEM = os.environ.get("EXACT_LOWMEM") == "1"   # weights kept as int16 (2 bytes) and widened to float64 a block at a time: same bits, ~1/4 the memory
+_BLK = 256
 _rng = np.random.default_rng(int(os.environ.get("EXACT_SEED", "1")))
 
 # ---------- deterministic elementary functions (only + - * / and exact ldexp/frexp/floor/rint) ----------
@@ -64,8 +66,19 @@ class Lin:
         s.W = np.rint(np.ldexp(w, s.sw[:, None])); assert np.max(np.abs(s.W)) <= 2 ** W_BITS
         s.b = None if b is None else np.asarray(b, np.float64)
 
+        if LOWMEM:
+            mx = float(np.max(np.abs(s.W))); s.W = s.W.astype(np.int16 if mx <= 32767 else np.int32)
+
+    def mv(s, xi):
+        if not LOWMEM:
+            return imatvec(s.W, xi)
+        n = s.W.shape[0]; y = np.empty(n); buf = np.empty((min(_BLK, n), s.W.shape[1]))
+        for r in range(0, n, _BLK):
+            e = min(r + _BLK, n); b = buf[:e - r]; np.copyto(b, s.W[r:e], casting="unsafe"); y[r:e] = imatvec(b, xi)
+        return y
+
     def __call__(s, x):
-        xi, sx = snap(x); y = np.ldexp(imatvec(s.W, xi), -(sx + s.sw))
+        xi, sx = snap(x); y = np.ldexp(s.mv(xi), -(sx + s.sw))
         return y if s.b is None else y + s.b
 
 
@@ -81,16 +94,17 @@ class ExactQwen:
         from safetensors.numpy import load_file
         import glob
         cfg = json.load(open(f"{model_dir}/config.json")); s.cfg = cfg
-        T = {}
+        fh = {}
         for f in sorted(glob.glob(f"{model_dir}/*.safetensors")):
             from safetensors import safe_open
-            with safe_open(f, "pt") as fh:
-                for k in fh.keys():
-                    T[k] = fh.get_tensor(k).float().numpy()
+            h = safe_open(f, "pt")
+            for k in h.keys():
+                fh[k] = h
+        g = lambda k: fh[k].get_tensor(k).float().numpy()
+        T = fh
         s.H, s.nh, s.nkv = cfg["hidden_size"], cfg["num_attention_heads"], cfg["num_key_value_heads"]; s.hd = s.H // s.nh
         s.eps = cfg["rms_norm_eps"]; s.L = cfg["num_hidden_layers"]; s.V = cfg["vocab_size"]
-        s.emb = T["model.embed_tokens.weight"].astype(np.float64)
-        g = lambda k: T[k]
+        e = g("model.embed_tokens.weight"); s.emb = e.astype(np.float32 if LOWMEM else np.float64)   # bf16 values: exact in float32
         s.layers = []
         for i in range(s.L):
             p = f"model.layers.{i}."
@@ -99,11 +113,10 @@ class ExactQwen:
                 q=Lin(g(p + "self_attn.q_proj.weight"), g(p + "self_attn.q_proj.bias")), k=Lin(g(p + "self_attn.k_proj.weight"), g(p + "self_attn.k_proj.bias")),
                 v=Lin(g(p + "self_attn.v_proj.weight"), g(p + "self_attn.v_proj.bias")), o=Lin(g(p + "self_attn.o_proj.weight")),
                 gate=Lin(g(p + "mlp.gate_proj.weight")), up=Lin(g(p + "mlp.up_proj.weight")), down=Lin(g(p + "mlp.down_proj.weight"))))
-        s.norm = T["model.norm.weight"].astype(np.float64)
-        s.head = Lin(T.get("lm_head.weight", T["model.embed_tokens.weight"]))
+        s.norm = g("model.norm.weight").astype(np.float64)
+        s.head = Lin(g("lm_head.weight") if "lm_head.weight" in fh else e); del e
         theta = cfg.get("rope_theta", 1e6); half = s.hd // 2
         s.inv_freq = dexp(-(np.arange(half, dtype=np.float64) * 2.0 / s.hd) * math.log(theta))
-        del T
 
 
 class Net:
@@ -126,7 +139,7 @@ class Net:
             s._grow()
         sn, cs = dsincos(pos * M.inv_freq); half = M.hd // 2; rep = M.nh // M.nkv
         rope = lambda x: np.concatenate([x[..., :half] * cs - x[..., half:] * sn, x[..., half:] * cs + x[..., :half] * sn], -1)
-        h = M.emb[t].copy()
+        h = M.emb[t].astype(np.float64)
         for i, Ly in enumerate(M.layers):
             x = rmsnorm(h, Ly["n1"], M.eps)
             q = rope(Ly["q"](x).reshape(M.nh, M.hd)); k = rope(Ly["k"](x).reshape(M.nkv, M.hd)); v = Ly["v"](x).reshape(M.nkv, M.hd)
