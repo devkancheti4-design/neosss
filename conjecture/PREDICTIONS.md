@@ -11,3 +11,15 @@ is not built (3-symbol facts cannot combine into a 3-symbol original by +-1 sums
   SUPPORT needs the 0.5B net to repeat the same answer, and it is right only 2-3% of the time.
 - K2 beats fair control: likely MISS or tie (discoveries too few to beat random true facts).
 - K4, K6: not run; the law acts only on dream cells, so with no dreams the jar is the same code path.
+
+## Results (seeds 31-33, net; K5 seed 31 false)
+| seed | start | final | confirmed (true) | discoveries | control +N random true (mean) |
+|---|---|---|---|---|---|
+| 31 | 63.9% | 84.6% | 55 (55) | 0 | 83.9% |
+| 32 | 0.8% | 1.7% | 6 (6) | 1 (1) | 15.3% |
+| 33 | 5.0% | 5.0% | 0 | 0 | 5.0% (N=0) |
+- K1 MISS (1 discovery total; needed >= 10 per seed). K2: seed 31 ties/slightly beats, 32 misses, 33 vacuous -> MISS.
+- K3 PASS (0.0% wrong every round, all seeds). K5 PASS (all-false: 0 confirmed, real jar bit for bit).
+- Unexpected: FITS admitted 49 dreams across seeds, ALL 49 true, from dreams that were ~3% true. The shadow ended holding
+  9 and 12 true conjectures (seeds 32, 33) that never confirmed: GAIN & SUPPORT almost never fire together.
+  The bottleneck is confirmation, not admission.

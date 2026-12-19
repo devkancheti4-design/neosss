@@ -1,0 +1,170 @@
+{
+ "seed": 30,
+ "mode": "false",
+ "start": [
+  2.231905622276544,
+  0.0
+ ],
+ "final": [
+  2.231905622276544,
+  0.0
+ ],
+ "derived": 0,
+ "derived_true": 0,
+ "discoveries": 0,
+ "discoveries_true": 0,
+ "control_random_true": [
+  2.231905622276544,
+  2.231905622276544,
+  2.231905622276544
+ ],
+ "control_mean": 2.2,
+ "real_bit_for_bit_when_none_confirmed": true,
+ "rounds": [
+  {
+   "round": 1,
+   "real_right": 2.2,
+   "real_wrong": 0.0,
+   "dreams": 293,
+   "dreams_true": 0,
+   "admit": 0,
+   "admit_true": 0,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 0,
+    "ADMIT": 0,
+    "REJECT": 293,
+    "CONFIRM": 0,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 0,
+   "confirmed_true": 0,
+   "discoveries": 0,
+   "held": 0,
+   "held_true": 0,
+   "seconds": 0
+  },
+  {
+   "round": 2,
+   "real_right": 2.2,
+   "real_wrong": 0.0,
+   "dreams": 290,
+   "dreams_true": 0,
+   "admit": 0,
+   "admit_true": 0,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 0,
+    "ADMIT": 0,
+    "REJECT": 290,
+    "CONFIRM": 0,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 0,
+   "confirmed_true": 0,
+   "discoveries": 0,
+   "held": 0,
+   "held_true": 0,
+   "seconds": 10
+  },
+  {
+   "round": 3,
+   "real_right": 2.2,
+   "real_wrong": 0.0,
+   "dreams": 285,
+   "dreams_true": 0,
+   "admit": 0,
+   "admit_true": 0,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 0,
+    "ADMIT": 0,
+    "REJECT": 285,
+    "CONFIRM": 0,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 0,
+   "confirmed_true": 0,
+   "discoveries": 0,
+   "held": 0,
+   "held_true": 0,
+   "seconds": 11
+  },
+  {
+   "round": 4,
+   "real_right": 2.2,
+   "real_wrong": 0.0,
+   "dreams": 288,
+   "dreams_true": 0,
+   "admit": 0,
+   "admit_true": 0,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 0,
+    "ADMIT": 0,
+    "REJECT": 288,
+    "CONFIRM": 0,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 0,
+   "confirmed_true": 0,
+   "discoveries": 0,
+   "held": 0,
+   "held_true": 0,
+   "seconds": 11
+  },
+  {
+   "round": 5,
+   "real_right": 2.2,
+   "real_wrong": 0.0,
+   "dreams": 291,
+   "dreams_true": 0,
+   "admit": 0,
+   "admit_true": 0,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 0,
+    "ADMIT": 0,
+    "REJECT": 291,
+    "CONFIRM": 0,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 0,
+   "confirmed_true": 0,
+   "discoveries": 0,
+   "held": 0,
+   "held_true": 0,
+   "seconds": 11
+  },
+  {
+   "round": 6,
+   "real_right": 2.2,
+   "real_wrong": 0.0,
+   "dreams": 292,
+   "dreams_true": 0,
+   "admit": 0,
+   "admit_true": 0,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 0,
+    "ADMIT": 0,
+    "REJECT": 292,
+    "CONFIRM": 0,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 0,
+   "confirmed_true": 0,
+   "discoveries": 0,
+   "held": 0,
+   "held_true": 0,
+   "seconds": 11
+  }
+ ],
+ "discovery_list": []
+}
