@@ -1,0 +1,274 @@
+{
+ "law": "v2",
+ "expired": 1,
+ "expired_true": 1,
+ "evicted": 0,
+ "seed": 42,
+ "mode": "net",
+ "start": [
+  0.5845467105962376,
+  0.0
+ ],
+ "final": [
+  1.6261026676586248,
+  0.0
+ ],
+ "derived": 22,
+ "derived_true": 22,
+ "discoveries": 9,
+ "discoveries_true": 9,
+ "control_random_true": [
+  94.31395472420023,
+  58.805399085981506,
+  64.03443511531512
+ ],
+ "control_mean": 72.4,
+ "real_bit_for_bit_when_none_confirmed": false,
+ "rounds": [
+  {
+   "round": 1,
+   "real_right": 0.6,
+   "real_wrong": 0.0,
+   "dreams": 289,
+   "dreams_true": 8,
+   "admit": 2,
+   "admit_true": 2,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 0,
+    "ADMIT": 2,
+    "REJECT": 286,
+    "CONFIRM": 1,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 1,
+   "confirmed_true": 1,
+   "discoveries": 0,
+   "corrob": 0,
+   "expired_true": 0,
+   "evicted": 0,
+   "held": 2,
+   "held_true": 2,
+   "seconds": 31
+  },
+  {
+   "round": 2,
+   "real_right": 0.5,
+   "real_wrong": 0.0,
+   "dreams": 283,
+   "dreams_true": 13,
+   "admit": 2,
+   "admit_true": 2,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 0,
+    "ADMIT": 2,
+    "REJECT": 280,
+    "CONFIRM": 3,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 3,
+   "confirmed_true": 3,
+   "discoveries": 2,
+   "corrob": 0,
+   "expired_true": 0,
+   "evicted": 0,
+   "held": 2,
+   "held_true": 2,
+   "seconds": 155
+  },
+  {
+   "round": 3,
+   "real_right": 1.8,
+   "real_wrong": 0.0,
+   "dreams": 287,
+   "dreams_true": 17,
+   "admit": 7,
+   "admit_true": 7,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 0,
+    "ADMIT": 7,
+    "REJECT": 273,
+    "CONFIRM": 8,
+    "REFUTE": 0,
+    "EXPIRE": 1
+   },
+   "confirmed": 8,
+   "confirmed_true": 8,
+   "discoveries": 1,
+   "corrob": 1,
+   "expired_true": 1,
+   "evicted": 0,
+   "held": 7,
+   "held_true": 7,
+   "seconds": 155
+  },
+  {
+   "round": 4,
+   "real_right": 0.8,
+   "real_wrong": 0.0,
+   "dreams": 289,
+   "dreams_true": 13,
+   "admit": 5,
+   "admit_true": 5,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 7,
+    "ADMIT": 5,
+    "REJECT": 281,
+    "CONFIRM": 3,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 3,
+   "confirmed_true": 3,
+   "discoveries": 0,
+   "corrob": 0,
+   "expired_true": 1,
+   "evicted": 0,
+   "held": 12,
+   "held_true": 12,
+   "seconds": 188
+  },
+  {
+   "round": 5,
+   "real_right": 1.0,
+   "real_wrong": 0.0,
+   "dreams": 280,
+   "dreams_true": 18,
+   "admit": 10,
+   "admit_true": 10,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 12,
+    "ADMIT": 10,
+    "REJECT": 269,
+    "CONFIRM": 1,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 1,
+   "confirmed_true": 1,
+   "discoveries": 0,
+   "corrob": 6,
+   "expired_true": 1,
+   "evicted": 0,
+   "held": 22,
+   "held_true": 22,
+   "seconds": 187
+  },
+  {
+   "round": 6,
+   "real_right": 0.5,
+   "real_wrong": 0.0,
+   "dreams": 287,
+   "dreams_true": 13,
+   "admit": 7,
+   "admit_true": 7,
+   "acts": {
+    "FOLLOW": 0,
+    "HOLD": 16,
+    "ADMIT": 7,
+    "REJECT": 280,
+    "CONFIRM": 6,
+    "REFUTE": 0,
+    "EXPIRE": 0
+   },
+   "confirmed": 6,
+   "confirmed_true": 6,
+   "discoveries": 6,
+   "corrob": 13,
+   "expired_true": 1,
+   "evicted": 0,
+   "held": 23,
+   "held_true": 23,
+   "seconds": 192
+  }
+ ],
+ "discovery_list": [
+  {
+   "q": [
+    72,
+    0
+   ],
+   "c": 72,
+   "true": true,
+   "round": 2
+  },
+  {
+   "q": [
+    52,
+    0
+   ],
+   "c": 52,
+   "true": true,
+   "round": 2
+  },
+  {
+   "q": [
+    47,
+    15
+   ],
+   "c": 62,
+   "true": true,
+   "round": 3
+  },
+  {
+   "q": [
+    56,
+    0
+   ],
+   "c": 56,
+   "true": true,
+   "round": 6
+  },
+  {
+   "q": [
+    68,
+    0
+   ],
+   "c": 68,
+   "true": true,
+   "round": 6
+  },
+  {
+   "q": [
+    64,
+    0
+   ],
+   "c": 64,
+   "true": true,
+   "round": 6
+  },
+  {
+   "q": [
+    78,
+    0
+   ],
+   "c": 78,
+   "true": true,
+   "round": 6
+  },
+  {
+   "q": [
+    60,
+    0
+   ],
+   "c": 60,
+   "true": true,
+   "round": 6
+  },
+  {
+   "q": [
+    30,
+    47
+   ],
+   "c": 77,
+   "true": true,
+   "round": 6
+  }
+ ]
+}
