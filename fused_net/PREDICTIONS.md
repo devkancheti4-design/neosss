@@ -260,3 +260,10 @@ Dev tuning (3 dev pages, seed 999, not test pages): the cheap token model is far
 - V3 (40/40 byte-exact, separate process): PASS predicted.
 - V4 (31 KB page <= 2 min): not tested here (pages capped at 800 tokens).
 - V5 (no 1 KB window > 1.5x): PASS predicted.
+Result (40 pages, 33,048 bytes, seed 302):
+- V1 MISS: big-net calls 10,947 -> 5,365 (2.04x fewer); time 196 s -> 120 s (1.63x faster). Predicted ~1.5x: speed slightly better.
+- V2 MISS (against prediction): stream 2,599 -> 2,845 bytes (+9.5%). 29 of 40 pages identical size; the loss is on the
+  11 pages where the law handed tokens to the weak cheap token model (mostly over budget).
+- V3 PASS: 40/40 byte-exact, decoded in a separate process.
+- V4 not tested. V5 PASS: worst 1 KB window 1.41x its all-BIG bits.
+Reading: batching what the jar fixes (header, jar names) is free speed (~1.5x). More needs a cheap path close to the net.
