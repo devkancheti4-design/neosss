@@ -276,3 +276,8 @@ Pass = law precision >= 80% AND law right - wrong above every single-evidence ar
 - N1 ten options: PASS predicted, precision ~85%, fewer answers (~110 right).
 - N2 short pages (3-9 links): PASS predicted, precision ~80%, more don't-knows (less evidence).
 - G1 reverse ('which page links to B?', mirrored evidence): uncertain; predicted precision 70-85%.
+Result (results/map76/generalise.json): all 3 PASS, each better than predicted.
+- N1 ten options: law 133 right / 15 wrong / 52 don't know, precision 89.9% (best single evidence 47.4%, random 9.0%).
+- N2 short pages: law 148 / 1 / 51, precision 99.3% (best single 64.5%, random 14.0%).
+- G1 reverse: law 129 / 10 / 61, precision 92.8% (best single 52.2%, random 20.0%).
+The law, authored once for one question kind, transfers unchanged to a bigger option set, sparser pages and the reverse question.

@@ -1,0 +1,68 @@
+{
+ "N1 ten options": {
+  "law": [
+   52,
+   133,
+   15
+  ],
+  "f1 top alone": [
+   78,
+   53,
+   69
+  ],
+  "f3 top alone": [
+   103,
+   46,
+   51
+  ],
+  "random": [
+   0,
+   18,
+   182
+  ]
+ },
+ "N2 short pages (3-9 links)": {
+  "law": [
+   51,
+   148,
+   1
+  ],
+  "f1 top alone": [
+   147,
+   30,
+   23
+  ],
+  "f3 top alone": [
+   138,
+   40,
+   22
+  ],
+  "random": [
+   0,
+   28,
+   172
+  ]
+ },
+ "G1 reverse (which page links to B)": {
+  "law": [
+   61,
+   129,
+   10
+  ],
+  "f1 top alone": [
+   108,
+   48,
+   44
+  ],
+  "f3 top alone": [
+   87,
+   44,
+   69
+  ],
+  "random": [
+   0,
+   40,
+   160
+  ]
+ }
+}
