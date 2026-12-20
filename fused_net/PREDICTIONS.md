@@ -267,3 +267,12 @@ Result (40 pages, 33,048 bytes, seed 302):
 - V3 PASS: 40/40 byte-exact, decoded in a separate process.
 - V4 not tested. V5 PASS: worst 1 KB window 1.41x its all-BIG bits.
 Reading: batching what the jar fixes (header, jar names) is free speed (~1.5x). More needs a cheap path close to the net.
+
+## Does the relation reasoner generalise to new questions? (2026-12-20, written before the run) — gen_test.py
+The hidden-link law (authored once on 5-option forward questions, pages with >= 10 links) used UNCHANGED on the 76 MB file's map,
+on 3 question kinds it never practised. 200 fresh questions each, no practice page reused. Sealed baseline: 146 right / 10 wrong
+/ 44 don't know (precision 93.6%).
+Pass = law precision >= 80% AND law right - wrong above every single-evidence arm and random, per set.
+- N1 ten options: PASS predicted, precision ~85%, fewer answers (~110 right).
+- N2 short pages (3-9 links): PASS predicted, precision ~80%, more don't-knows (less evidence).
+- G1 reverse ('which page links to B?', mirrored evidence): uncertain; predicted precision 70-85%.
