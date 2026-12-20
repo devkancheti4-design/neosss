@@ -1,0 +1,50 @@
+{
+ "pages": 243426,
+ "std_headers": 242407,
+ "open_s": 0.79,
+ "ask_us_per_page": 1.57,
+ "correct": {
+  "title": 241977,
+  "length": 243426,
+  "page_id": 242407,
+  "rev_id": 242407,
+  "timestamp": 242407,
+  "contributor": 242407,
+  "links_equal": 54921,
+  "links_checked": 243426,
+  "title_after_xml_escape": 243426
+ },
+ "info_bytes_rebuilt": 55684304,
+ "link_diff_examples": [
+  {
+   "page": "AaA",
+   "only_text": 1,
+   "only_map": 0
+  },
+  {
+   "page": "AlgeriA",
+   "only_text": 1,
+   "only_map": 0
+  },
+  {
+   "page": "AmericanSamoa",
+   "only_text": 1,
+   "only_map": 0
+  },
+  {
+   "page": "AppliedEthics",
+   "only_text": 1,
+   "only_map": 0
+  },
+  {
+   "page": "AdA",
+   "only_text": 1,
+   "only_map": 0
+  }
+ ],
+ "notes": [
+  "titles: the map keeps titles unescaped; with the XML escaping rule (&amp; &quot; ...) all 243,426 match the header bytes",
+  "links: the map's relations are the file's own graph (FluidGraph: years/dates dropped, redirects and spellings resolved), so they equal the page's literal resolved link set on only 54,921 pages; the literal link list lives in the page text",
+  "header facts (page id, revision id, timestamp, contributor) for all 242,407 standard pages: exact"
+ ]
+}

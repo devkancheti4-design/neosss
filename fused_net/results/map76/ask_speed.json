@@ -1,0 +1,41 @@
+{
+ "open_s": 1.352,
+ "hidden_link_ms": {
+  "median": 1.46,
+  "p95": 2.892,
+  "max": 5.466
+ },
+ "page_decode_0.5B": [
+  {
+   "page": 62894,
+   "KB": 4.3,
+   "decode_s": 20.0,
+   "exact": true
+  },
+  {
+   "page": 149130,
+   "KB": 6.2,
+   "decode_s": 22.8,
+   "exact": true
+  },
+  {
+   "page": 89836,
+   "KB": 3.0,
+   "decode_s": 16.4,
+   "exact": true
+  },
+  {
+   "page": 223837,
+   "KB": 3.1,
+   "decode_s": 11.1,
+   "exact": true
+  },
+  {
+   "page": 146148,
+   "KB": 4.6,
+   "decode_s": 24.5,
+   "exact": true
+  }
+ ],
+ "decode_s_per_KB": 4.47
+}
