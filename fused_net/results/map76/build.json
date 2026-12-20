@@ -1,0 +1,11 @@
+{
+ "file": "/Users/kanchetidevieswar/neosss/fused_net/results/map76/enwik9.map76",
+ "MB": 5.837038,
+ "sections_MB": {
+  "titles": 1.40431,
+  "relations": 3.956198,
+  "page_lengths": 0.476256
+ },
+ "same_as_fused_map": true,
+ "note": "the real 76 MB file adds one stream offset per page (about 0.4 MB) to find each page's net-coded stream"
+}

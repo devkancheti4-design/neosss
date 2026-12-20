@@ -1,0 +1,11 @@
+{
+ "map_file": {"MB": 5.837, "titles_MB": 1.404, "relations_MB": 3.956, "page_lengths_MB": 0.476, "same_titles_relations_as_fused_map": true,
+              "plus_stream_offsets_in_real_file_MB": 0.4},
+ "hidden_link_200": {"sealed_on_fused_map": [146, 10, 44], "on_map76": [146, 10, 44], "answers_identical": "200/200", "ms_per_question": 1.9,
+                     "page_texts_read": 1200, "page_bytes_read": 22207877},
+ "hidden_link_200_f2_from_map": {"on_map76": [145, 10, 45], "answers_identical": "199/200", "page_texts_read": 200, "page_bytes_read": 1573919,
+                                 "note": "f2 ('option links to A') read from the map's relations instead of decoding each option page; agrees 996/1000"},
+ "inference_200": {"answers_identical": "200/200", "summary_identical": true, "page_texts_read": 200, "page_bytes_read": 1346358},
+ "page_text_source": "served from enwik9 (byte-identical to the net decoder's output); in the 76 MB file each read is a net decode",
+ "not_run": ["router law (needs the FluidGraph event set)", "practice (reads fused9.db)"]
+}
