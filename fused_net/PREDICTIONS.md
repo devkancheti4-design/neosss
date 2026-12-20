@@ -247,3 +247,16 @@ must decode the SAME streams written by the 64-bit version. Pages 190562 (377 B)
 - P2 MISS: 2.83 GB, not <= 2 GB. Includes Python, torch, the tokenizer and the test harness mapping enwik9 (1 GB) to check
   the page; weights are 1.4 GB.
 - P3 PASS: 2.2-3.1x slower (Python widens int16 blocks per token; native code would not need to).
+
+## Speed law test, 40 enwik9 pages (2026-12-20, written before the run)
+Body: speed_test.py (law = speed_law/speed.c via ctypes). BIG = Qwen2.5-Coder-0.5B, CPU float32, skipped tokens caught up in one
+batched pass. Baseline = same coder and jar, every token BIG, one token at a time. Pages: 40 random pieces > 20,000, seed 302,
+at most 800 tokens. Decode in a separate process.
+Dev tuning (3 dev pages, seed 999, not test pages): the cheap token model is far worse than the net. Budget B = 70 calls/KB gave
+2-4x speed but +40% to +80% bits; B = 140 gave +13% to +25%; B = 200 never used CHEAP, bits equal to baseline, 1.4-1.8x faster
+(the gain comes from FORCE and JAR: header and jar-supplied names fed in one batch). Fixed for the test: B = 200, tau 0.9, h 1.5.
+- V1 (calls cut >= 4x, time >= 3x): MISS predicted; calls ~1.5x fewer, time ~1.5x faster.
+- V2 (bits within +3%): PASS predicted (about 0%).
+- V3 (40/40 byte-exact, separate process): PASS predicted.
+- V4 (31 KB page <= 2 min): not tested here (pages capped at 800 tokens).
+- V5 (no 1 KB window > 1.5x): PASS predicted.
